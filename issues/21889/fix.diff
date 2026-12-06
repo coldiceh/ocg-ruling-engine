@@ -1,0 +1,26 @@
+--- a/c8165596.lua
++++ b/c8165596.lua
+@@ -69,7 +69,7 @@
+ 	return Duel.GetTurnPlayer()~=tp
+ end
+ function c8165596.filter(c,mc)
+-	return c:IsSetCard(0x55,0x7b) and (c:IsAbleToHand() or (mc:IsType(TYPE_XYZ) and c:IsCanOverlay()))
++	return c:IsSetCard(0x55,0x7b) and (c:IsAbleToHand() or (mc and mc:IsType(TYPE_XYZ) and c:IsCanOverlay()))
+ end
+ function c8165596.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c8165596.filter,tp,LOCATION_DECK,0,1,nil,e:GetHandler()) end
+@@ -77,10 +77,12 @@
+ function c8165596.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+ 	local c=e:GetHandler()
+-	local g=Duel.SelectMatchingCard(tp,c8165596.filter,tp,LOCATION_DECK,0,1,1,nil,c)
++	--the card can be attached to this card only while this card is still on the field
++	local mc=c:IsRelateToEffect(e) and c or nil
++	local g=Duel.SelectMatchingCard(tp,c8165596.filter,tp,LOCATION_DECK,0,1,1,nil,mc)
+ 	local tc=g:GetFirst()
+ 	if tc then
+-		if c:IsType(TYPE_XYZ) and tc:IsCanOverlay() and (not tc:IsAbleToHand() or Duel.SelectOption(tp,1190,aux.Stringid(8165596,2))==1) then
++		if mc and mc:IsType(TYPE_XYZ) and tc:IsCanOverlay() and (not tc:IsAbleToHand() or Duel.SelectOption(tp,1190,aux.Stringid(8165596,2))==1) then
+ 			Duel.Overlay(c,Group.FromCards(tc))
+ 		else
+ 			Duel.SendtoHand(tc,nil,REASON_EFFECT)

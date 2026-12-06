@@ -1,0 +1,43 @@
+{
+  "id": "18428",
+  "kind": "official-qa",
+  "cards": [
+    "巨神龙的遗迹(69868555)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18428&request_locale=ja",
+  "ruling": "官方 18428：像提问那样自己的主要怪兽区域有 5 只怪兽存在的场合，也能发动「巨神龙的遗迹」的②。但是，发动时作为代价送去墓地的“自己场上 1 张表侧表示的卡”必须是自己主要怪兽区域的怪兽（不能把额外怪兽区域的自己的怪兽、或魔法与陷阱区域的卡送去墓地来发动）。（提问：自己的主要怪兽区域有 5 只怪兽。这时能发动「巨神龙的遗迹」的②（1 回合 1 次，把这张卡以外的自己场上 1 张表侧表示的卡送去墓地才能发动，在自己场上把 1 只「巨龙衍生物」特殊召唤）吗？）",
+  "before": "修前：自己 5 个主要怪兽区域都满的时候，引擎让玩家把额外怪兽区域的怪兽送去墓地作为②的代价，结果没有地方放衍生物。",
+  "change": "「巨神龙的遗迹」脚本 c69868555.lua 第 77–86 行（②的代价）在主要怪兽区域没有空位时，可选的卡是“怪兽区域”的表侧表示怪兽，这也包括额外怪兽区域的怪兽。改成：送去墓地的卡必须让主要怪兽区域空出位置给衍生物（有空位时照旧可以选场上任何表侧表示的卡；满了时只能选主要怪兽区域的怪兽）。",
+  "files": [
+    "c69868555.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

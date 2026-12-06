@@ -1,0 +1,124 @@
+{
+ "qa_id": 9937,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 49919798,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 49919798,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     68933343
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 49919798,
+     "seq": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 68933343
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 49919798,
+     "seq": 1
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 68933343,
+       "controller": 0,
+       "from": "grave",
+       "seq": 0
+      }
+     ]
+    },
+    "note": "post-fix variant: the recorded choice is no longer offered"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "match": {
+    "player": 0,
+    "kind": "select_card"
+   }
+  },
+  {
+   "type": "card_state",
+   "card": 49919798,
+   "player": 0,
+   "location": "mzone",
+   "field": "current_code",
+   "value": 68933343,
+   "seq": 0
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "value": false,
+   "card": 49919798,
+   "seq": 0
+  }
+ ]
+}

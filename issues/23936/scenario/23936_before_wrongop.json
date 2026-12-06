@@ -1,0 +1,194 @@
+{
+ "qa_id": 23936,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     80254726
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 76913983,
+      "position": "faceup_defense",
+      "summon": {
+       "type": "synchro",
+       "from": "extra"
+      }
+     },
+     {
+      "seq": 2,
+      "code": 54594017,
+      "position": "faceup_defense"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     21623008,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 8491308,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 8491308,
+     "from": "mzone"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "yesno",
+    "choose": {
+     "answer": false
+    },
+    "note": "飒天可直接攻击：不直接攻击，改为攻击兵翼鸦"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 76913983,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 80254726,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 76913983,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "修前录像用：代价实际选将被战斗破坏的兵翼鸦"
+   }
+  ],
+  "probes": [
+   {
+    "after": 5,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 80254726,
+     "from": "hand"
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event",
+   "event": "battle",
+   "present": true
+  },
+  {
+   "type": "chaining_count",
+   "card": 8491308,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 80254726,
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  },
+  {
+   "type": "offered_at_step",
+   "step": 7,
+   "card": 76913983,
+   "controller": 0,
+   "location": "mzone",
+   "value": false
+  },
+  {
+   "type": "offered_at_step",
+   "step": 7,
+   "card": 54594017,
+   "controller": 0,
+   "location": "mzone",
+   "value": true
+  }
+ ],
+ "note_zh": "修前录像用的场景副本：原场景 23936.json 第 7 步（黑鸟断道翼的代价）由选下弦之光弓鸟改为选兵翼鸦，其余步骤、证据和断言不变。修前引擎实际把兵翼鸦送去墓地作代价并结算；修后引擎在第 7 步没有这个选项。"
+}

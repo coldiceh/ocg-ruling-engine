@@ -1,0 +1,174 @@
+{
+ "qa_id": 14686,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 21313376,
+      "seq": 0,
+      "position": "facedown_defense"
+     }
+    ],
+    "szone": [
+     {
+      "code": 34002992,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     32864
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "hand": [
+     46130346
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "card": 46130346,
+     "controller": 1,
+     "from": "hand",
+     "seq": 0,
+     "desc": 0,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 34002992,
+     "controller": 0,
+     "from": "szone",
+     "seq": 0,
+     "desc": 0
+    },
+    "chain_links": 1
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32864,
+       "seq": 0,
+       "from": "hand",
+       "controller": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 46130346,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 34002992,
+   "fields": {
+    "link": 2
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 32864,
+   "fields": {
+    "from": {
+     "location": "hand"
+    },
+    "to": {
+     "location": "grave"
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "damage",
+   "count": 0,
+   "fields": {
+    "player": 1,
+    "value": 500
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "recover",
+   "count": 1,
+   "fields": {
+    "player": 0,
+    "value": 500
+   }
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 8500
+  },
+  {
+   "type": "lp",
+   "player": 1,
+   "value": 8000
+  }
+ ]
+}

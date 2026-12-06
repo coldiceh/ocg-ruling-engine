@@ -1,0 +1,37 @@
+{
+  "id": "900001",
+  "kind": "code-scan",
+  "cards": [
+    "铁兽的邂逅(96378317)",
+    "天使的手镜(17653779)",
+    "味美喵★点心抓取猫(30581601)",
+    "硬毛鼠(549481)"
+  ],
+  "official_url": null,
+  "ruling": "扫描发现 1（没有对应的官方问答）：「铁兽的邂逅」（速攻魔法，①：以自己场上的连接状态的兽族·兽战士族·鸟兽族怪兽任意数量为对象才能发动，那些怪兽的攻击力直到回合结束时上升 700）只以 1 只怪兽为对象发动时，对方可以连锁「天使的手镜」（把以场上 1 只怪兽为对象发动的对方的魔法，转移给其他正确的对象），把对象换成另一只符合条件的怪兽。",
+  "before": "修前：对方想连锁「天使的手镜」时，引擎在检查『另一只怪兽是不是正确的对象』这一步报脚本错误（attempt to call a nil value (method 'IsController')），「天使的手镜」发动不了。",
+  "change": "「铁兽的邂逅」脚本 c96378317.lua 第 32 行，检查『某张卡能不能当这个效果的对象』的那一句把函数名 IsControler 写成了 IsController，引擎里没有这个函数。这一句只在别的效果要换对象、重新核对对象时才会执行，平时发动不经过它，所以一直没暴露。改成 IsControler。",
+  "files": [
+    "c96378317.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "redirect.json",
+      "after": "redirect.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "no-mirror.json",
+      "after": "no-mirror.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

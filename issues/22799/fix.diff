@@ -1,0 +1,12 @@
+--- a/c27024795.lua
++++ b/c27024795.lua
+@@ -52,7 +52,8 @@
+ 	local mg=Duel.GetMatchingGroup(c27024795.matfilter,tp,LOCATION_DECK+LOCATION_MZONE,0,nil)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+ 	local sg=mg:SelectSubGroup(tp,c27024795.fgoal,false,3,3,e,tp)
+-	if sg and Duel.SendtoGrave(sg,REASON_EFFECT)==3 then
++	--the 3 monsters must actually be in the GY (if they are banished instead, e.g. by Macro Cosmos, nothing is summoned)
++	if sg and Duel.SendtoGrave(sg,REASON_EFFECT)==3 and sg:FilterCount(Card.IsLocation,nil,LOCATION_GRAVE)==3 then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+ 		local tg=Duel.SelectMatchingCard(tp,c27024795.spfilter,tp,LOCATION_EXTRA,0,1,1,nil,e,tp,nil)
+ 		if tg:GetCount()>0 then

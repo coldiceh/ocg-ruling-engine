@@ -1,0 +1,123 @@
+{
+ "id": "P03",
+ "title": "唯一必发诱发：黑森林的魔女被战斗破坏（核心直接进连锁，不发决策）",
+ "origin": "constructed for replay-rule and probe coverage (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 11091375,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     91152256,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 78010363,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 11091375
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 78010363
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 91152256
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 78010363
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present_auto",
+   "automatic": true,
+   "chosen_step": null
+  },
+  {
+   "type": "chaining_order",
+   "cards": [
+    78010363
+   ]
+  },
+  {
+   "type": "card_count",
+   "card": 91152256,
+   "player": 1,
+   "location": "hand",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "a20b2afe90264f68b0228d5b630e54a0e45ef2660d6ef0c0153c56a49f1d4830"
+}

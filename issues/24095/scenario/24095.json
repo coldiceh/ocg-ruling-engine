@@ -1,0 +1,280 @@
+{
+ "qa_id": 24095,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "code": 78371393,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 87532344,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "grave": [],
+    "hand": [
+     48305365
+    ],
+    "extra": [
+     47172959
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "code": 74131780,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 87532344,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 1,
+    "until": "chain_end",
+    "player": 0,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 87532344
+    }
+   }
+  ],
+  "snapshots": [
+   {
+    "name": "initial",
+    "before_step": 0
+   },
+   {
+    "name": "after_flip",
+    "before_step": 1
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 87532344,
+   "player": 0,
+   "location": "szone",
+   "count": 1,
+   "snapshot": "initial",
+   "position": "facedown"
+  },
+  {
+   "type": "card_count",
+   "card": 78371393,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "snapshot": "initial"
+  },
+  {
+   "type": "card_count",
+   "card": 74131780,
+   "player": 1,
+   "location": "mzone",
+   "count": 1,
+   "snapshot": "initial"
+  },
+  {
+   "type": "card_count",
+   "card": 48305365,
+   "player": 0,
+   "location": "hand",
+   "count": 1,
+   "snapshot": "initial"
+  },
+  {
+   "type": "card_count",
+   "card": 47172959,
+   "player": 0,
+   "location": "extra",
+   "count": 1,
+   "snapshot": "initial"
+  },
+  {
+   "type": "event_count",
+   "count": 1,
+   "event": "pos_change",
+   "card": 87532344,
+   "fields": {
+    "from_position": "facedown",
+    "position": "faceup"
+   }
+  },
+  {
+   "type": "event_count",
+   "count": 1,
+   "event": "chaining",
+   "card": 87532344,
+   "fields": {
+    "link": 1,
+    "desc": 0
+   }
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "chaining",
+    "card": 87532344,
+    "fields": {
+     "desc": 0
+    }
+   },
+   "then": {
+    "event": "chain_end"
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "value": true,
+   "cmd": "activate",
+   "desc": 0,
+   "card": 87532344
+  },
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "value": false,
+   "cmd": "activate",
+   "desc": 1400517505,
+   "card": 87532344
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "event_count",
+   "count": 0,
+   "event": "move",
+   "before": {
+    "event": "chain_end"
+   },
+   "card": 87532344,
+   "fields": {
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "cost"
+    ]
+   }
+  },
+  {
+   "type": "event_count",
+   "count": 0,
+   "event": "move",
+   "before": {
+    "event": "chain_end"
+   },
+   "card": 48305365,
+   "fields": {
+    "reason": [
+     "cost",
+     "discard"
+    ]
+   }
+  },
+  {
+   "type": "event_count",
+   "count": 0,
+   "event": "spsummoning",
+   "before": {
+    "event": "chain_end"
+   },
+   "card": 47172959
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "chain_end"
+   },
+   "then": {
+    "snapshot": "after_flip"
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 87532344,
+   "player": 0,
+   "location": "szone",
+   "count": 1,
+   "snapshot": "after_flip",
+   "position": "faceup"
+  },
+  {
+   "type": "card_count",
+   "card": 48305365,
+   "player": 0,
+   "location": "hand",
+   "count": 1,
+   "snapshot": "after_flip"
+  },
+  {
+   "type": "card_count",
+   "card": 47172959,
+   "player": 0,
+   "location": "extra",
+   "count": 1,
+   "snapshot": "after_flip"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 1,
+   "value": true,
+   "cmd": "activate",
+   "desc": 1400517505,
+   "card": 87532344
+  }
+ ]
+}

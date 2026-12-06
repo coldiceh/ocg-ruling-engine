@@ -1,0 +1,73 @@
+{
+  "id": "15345",
+  "kind": "official-qa",
+  "cards": [
+    "异色眼剑甲龙(19221310)",
+    "异色眼龙(53025096)",
+    "星辉士 星圣冬钻龙(9272381)",
+    "超量苏生(26708437)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15345&request_locale=ja",
+  "ruling": "官方 15345：「星辉士 星圣冬钻龙」的效果（双方不能把卡从卡组送去墓地）已经适用时，只有能把手卡或自己场上表侧的「异色眼龙」送去墓地的情况才能发动手卡「异色眼剑甲龙」的效果；「异色眼龙」只在卡组时不能发动。「异色眼剑甲龙」的效果发动后被连锁「超量苏生」特殊召唤出「星圣冬钻龙」的话：手卡或场上有「异色眼龙」可以照常送去墓地并特殊召唤；只有卡组有「异色眼龙」时，不能进行特殊召唤的处理，「异色眼剑甲龙」留在手卡。",
+  "before": "修前：效果发动后才被连锁放出「星圣冬钻龙」、「异色眼龙」只在卡组时，处理到选「异色眼龙」那一步脚本报错（c19221310.lua 第 49 行），这次效果处理中断。",
+  "change": "脚本 c19221310.lua 第 49 行没有考虑『选不出可以送去墓地的「异色眼龙」』的情况，直接拿一张不存在的卡去送墓。加上判断：选不出来时什么都不做，「异色眼剑甲龙」留在手卡。",
+  "files": [
+    "c19221310.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "f.json",
+      "after": "f.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

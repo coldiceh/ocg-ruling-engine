@@ -1,0 +1,143 @@
+{
+ "qa_id": 13702,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     14745409,
+     23562407,
+     41359411,
+     1184620,
+     3134241,
+     3606209
+    ],
+    "hand": [
+     7452945
+    ],
+    "mzone": [
+     {
+      "code": 47120245,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 71564252,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [],
+    "szone": [
+     {
+      "code": 97077563,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 7452945
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 47120245
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 7452945,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 47120245,
+   "player": 0,
+   "location": "mzone",
+   "field": "level",
+   "value": 5
+  },
+  {
+   "type": "card_count",
+   "card": 71564252,
+   "location": "mzone",
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "match": {
+    "kind": "idle",
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "value": false,
+   "card": 47120245,
+   "cmd": "activate"
+  }
+ ]
+}

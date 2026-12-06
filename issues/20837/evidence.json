@@ -1,0 +1,54 @@
+{
+  "id": "20837",
+  "kind": "official-qa",
+  "cards": [
+    "空气解密风暴(98864751)",
+    "破解龙(60349525)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20837&request_locale=ja",
+  "ruling": "官方 20837：「空气解密风暴」『这次战斗阶段中，装备怪兽只再 1 次可以攻击』带来的第 2 次攻击，在「空气解密风暴」不再装备着时就不再适用，不能进行第 2 次攻击。所以「空气解密风暴」在「破解龙」第 2 次攻击宣言之前被「旋风」破坏的场合，「破解龙」不能进行第 2 次攻击宣言；在第 2 次攻击宣言的战斗步骤中被破坏的场合，那次攻击结束，不进行伤害计算。",
+  "before": "修前：(A) 「空气解密风暴」已被「旋风」破坏后，「破解龙」仍可以进行第 2 次攻击宣言；(B) 第 2 次攻击宣言时连锁「旋风」破坏「空气解密风暴」，攻击仍然继续，进行了伤害计算并战斗破坏了对方怪兽。",
+  "change": "「空气解密风暴」脚本 c98864751.lua 第 96–106 行：①的处理把『可以再攻击 1 次』的效果直接加在装备怪兽身上，装备卡离场后它仍然有效。改成这张装备卡自己的装备效果（EFFECT_TYPE_EQUIP，到战斗阶段结束为止），装备卡不再装备着时就不再适用。(A) 装备卡被破坏后，第 2 次攻击宣言的选项就不再出现；(B) 第 2 次攻击的战斗步骤中装备卡被破坏，额外攻击的权利随之消失，引擎原有的『攻击是否仍然成立』确认把这次攻击中止，不进行伤害计算。",
+  "files": [
+    "c98864751.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

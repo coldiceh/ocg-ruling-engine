@@ -1,0 +1,54 @@
+{
+  "id": "8994",
+  "kind": "official-qa",
+  "cards": [
+    "救世之美神 诺斯维姆科(61757117)",
+    "光之护封阵(69296555)",
+    "禁忌的圣杯(25789292)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8994&request_locale=ja",
+  "ruling": "官方 8994：「救世之美神 诺斯维姆科」的『这张卡仪式召唤成功时，以最多有这张卡的仪式召唤使用的怪兽数量的这张卡以外的场上表侧表示的卡为对象发动。只要那些卡在场上表侧表示存在，这张卡不会被卡的效果破坏』效果，选了场地区域表侧表示的「光之护封阵」。这个效果在仪式召唤成功、发动时已经处理，已经适用；下一回合对方发动「禁忌的圣杯」无效它的怪兽效果，『不会被卡的效果破坏』仍然适用，不能用卡的效果破坏它。",
+  "before": "修前：被「禁忌的圣杯」无效之后，「救世之美神 诺斯维姆科」被对方的「黑洞」破坏。",
+  "change": "「救世之美神 诺斯维姆科」脚本 c61757117.lua 第 16–23 行：『不会被效果破坏』写成一直挂在这张卡上、以『有选择中的卡』为条件的效果，没有设不会被无效，所以怪兽效果被无效时它跟着停止适用。给它设上不会被无效。诱发效果在处理时就已被无效的话选不到卡，条件不成立，仍然可以被破坏（另写了 negated-on-resolution.json 确认）。",
+  "files": [
+    "c61757117.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "negated-on-resolution.json",
+      "after": "negated-on-resolution.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

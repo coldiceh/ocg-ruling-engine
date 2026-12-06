@@ -1,0 +1,35 @@
+{
+  "id": "13621",
+  "kind": "official-qa",
+  "cards": [
+    "苍炎之剑士(50903514)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13621&request_locale=ja",
+  "ruling": "官方 13621：「苍炎之剑士」的①效果（1 回合 1 次，自己或对方的战斗阶段，以这张卡以外的自己场上 1 只战士族怪兽为对象才能发动，这张卡的攻击力下降 600，对象怪兽的攻击力上升 600）处理时，对象怪兽已经离开场上（被连锁发动的「强制脱出装置」弹回）的场合，只适用『「苍炎之剑士」的攻击力下降 600』的处理。",
+  "before": "修前：对象怪兽已经离开场上时，引擎什么都不做，「苍炎之剑士」的攻击力没有下降（仍是 1800）。",
+  "change": "「苍炎之剑士」脚本 c50903514.lua 第 47–54 行：对象无效时整个处理直接结束。改成先让这张卡的攻击力下降 600，再看对象：对象还在场上才让它的攻击力上升 600。",
+  "files": [
+    "c50903514.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

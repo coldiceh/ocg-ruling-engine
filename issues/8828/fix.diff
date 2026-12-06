@@ -1,0 +1,23 @@
+--- a/c78144171.lua
++++ b/c78144171.lua
+@@ -15,9 +15,18 @@
+ 	e1:SetOperation(c78144171.activate)
+ 	c:RegisterEffect(e1)
+ end
+-function c78144171.ovfilter(c)
++function c78144171.ovfilter(c,e,tp,xyzc)
+ 	if Duel.GetMatchingGroupCount(Card.IsAttribute,c:GetControler(),LOCATION_GRAVE,0,nil,ATTRIBUTE_DARK)~=5 then return false end
+-	return c:IsFaceup() and c:IsRace(RACE_DRAGON) and c:IsAttribute(ATTRIBUTE_DARK) and c:IsLevelAbove(5)
++	return c:IsFaceup() and c:IsRace(RACE_DRAGON) and c:IsAttribute(ATTRIBUTE_DARK)
++		and (c:IsLevelAbove(5) or xyzc and c78144171.xyzlvabove5(c,xyzc))
++end
++--a monster that can be used as Xyz Material for this card as a Level 5 or higher monster
++--(e.g. an Xyz Monster treated as a monster with a Level equal to its Rank by "Xiangke Magician")
++function c78144171.xyzlvabove5(c,xyzc)
++	for lv=5,13 do
++		if c:IsXyzLevel(xyzc,lv) then return true end
++	end
++	return false
+ end
+ function c78144171.xyzop(e,tp,chk)
+ 	if chk==0 then return Duel.GetFlagEffect(tp,78144171)==0 end

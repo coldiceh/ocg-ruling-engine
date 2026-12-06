@@ -1,0 +1,10 @@
+--- a/c25857246.lua
++++ b/c25857246.lua
+@@ -59,7 +59,6 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)
+ end
+ function c25857246.operation(e,tp,eg,ep,ev,re,r,rp)
+-	if not Duel.IsPlayerCanDraw(tp) then return end
+ 	local ct=Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)
+ 	if ct==0 then ct=1 end
+ 	if ct>2 then ct=2 end

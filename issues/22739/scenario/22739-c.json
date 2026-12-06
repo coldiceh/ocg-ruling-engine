@@ -1,0 +1,276 @@
+{
+ "qa_id": 22739,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 94207108,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     }
+    ],
+    "grave": [
+     5524387,
+     57541158
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 40155014,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 57541158,
+     "from": "grave",
+     "desc": 920658529
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 94207108,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 5524387,
+       "from": "grave",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 94207108,
+     "from": "mzone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 94207108,
+     "from": "mzone",
+     "desc": 1507313728
+    },
+    "at": "damage_calc"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 5524387,
+       "from": "szone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_m2"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 40155014,
+     "from": "szone",
+     "seq": 0
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 94207108,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    },
+    "note": "knight's trap returns the banished Wonder Heart in the next standby phase"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 94207108,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_match",
+   "event": "spsummoning",
+   "fields": {
+    "card": 5524387
+   },
+   "present": true
+  },
+  {
+   "type": "chaining_count",
+   "card": 40155014,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_match",
+   "event": "spsummoning",
+   "fields": {
+    "card": 94207108
+   },
+   "present": true
+  },
+  {
+   "type": "event_match",
+   "event": "turn",
+   "fields": {
+    "turn": 2
+   },
+   "present": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 5524387,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 5524387,
+   "player": 0,
+   "location": "mzone",
+   "count": 0
+  }
+ ]
+}

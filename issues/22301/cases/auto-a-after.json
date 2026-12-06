@@ -1,0 +1,235 @@
+{
+ "qa_id": 22301,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 85696777,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 30312361,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     90238142
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 37576645,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 94192409,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "special",
+       "from": "hand"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 30312361
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 90238142
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 83968380
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 94192409
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 30312361
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 85696777,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 89631139
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "copied",
+    "before_step": 2
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 30312361,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "hand"
+    }
+   }
+  },
+  {
+   "type": "card_state",
+   "card": 30312361,
+   "player": 0,
+   "location": "mzone",
+   "field": "current_code",
+   "value": 76812113,
+   "snapshot": "copied"
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 90238142,
+   "fields": {
+    "from": {
+     "location": "grave"
+    },
+    "to": {
+     "location": "removed"
+    }
+   }
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "move",
+    "card": 30312361,
+    "to": {
+     "location": "hand"
+    }
+   },
+   "then": {
+    "step": 6
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 85696777
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 89631139,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "hand"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+--- a/script/c48422921.lua
++++ b/script/c48422921.lua
+@@ -49,6 +49,9 @@
+ 	return tp==e:GetOwnerPlayer() and tc and tc:IsControler(1-tp) and tc:IsAttribute(e:GetLabel())
+ end
+ function c48422921.desop(e,tp,eg,ep,ev,re,r,rp)
+-	local tc=e:GetHandler():GetBattleTarget()
+-	Duel.Destroy(tc,REASON_EFFECT)
++	local c=e:GetHandler()
++	local tc=c:GetBattleTarget()
++	if c:IsRelateToBattle() and tc and tc:IsRelateToBattle() and c48422921.descon(e,tp,eg,ep,ev,re,r,rp) then
++		Duel.Destroy(tc,REASON_EFFECT)
++	end
+ end

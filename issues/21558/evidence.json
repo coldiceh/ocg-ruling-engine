@@ -1,0 +1,35 @@
+{
+  "id": "21558",
+  "kind": "official-qa",
+  "cards": [
+    "宝玉的牵绊(9334391)",
+    "魔法效果之矢(93260132)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21558&request_locale=ja",
+  "ruling": "官方 21558：「宝玉的牵绊」发动后，自己连锁从手卡发动「魔法效果之矢」，使自己的魔法与陷阱区域没有空位的场合，『当作永续魔法卡在自己的魔法与陷阱区域表侧表示放置』的处理不能适用，所以「宝玉的牵绊」的效果不适用（『从卡组把 1 只「宝玉兽」怪兽加入手卡』的处理也不适用）。",
+  "before": "修前：同样的情况下，处理时第一只「宝玉兽」怪兽仍然从卡组加入手卡，只是第二只没有放置。",
+  "change": "脚本 c9334391.lua 第 27 行起的处理到放置第二只之前才查魔法与陷阱区域有没有空位。改成一开始就查，没有空位时整个效果不处理。",
+  "files": [
+    "c9334391.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

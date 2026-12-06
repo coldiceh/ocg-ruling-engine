@@ -1,0 +1,48 @@
+{
+  "id": "19942",
+  "kind": "official-qa",
+  "cards": [
+    "栗子球(40640057)",
+    "星际仙踪-尾声(12385638)",
+    "星际仙踪-先行者号(20849090)",
+    "星际仙踪-魔鞋骑手(94454495)",
+    "星际仙踪-达克大弯刀号(55885348)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19942&request_locale=ja",
+  "ruling": "官方 19942：自己场上有表侧攻击表示的「星际仙踪-先行者号」「星际仙踪-魔鞋骑手」，对方场上有表侧攻击表示的「星际仙踪-达克大弯刀号」。对方回合的主要阶段 1，自己发动墓地「星际仙踪-尾声」②（这个回合，自己的「星际仙踪」怪兽的战斗让自己受到战斗伤害的场合，只有 1 次，作为代替自己回复那个数值的基本分）。这个回合的战斗阶段，对方用达克大弯刀号攻击先行者号的伤害计算时，因为尾声的效果正在适用，不能发动手卡「栗子球」的效果（那次战斗发生的对自己的战斗伤害变成 0）。这次战斗自己要受到战斗伤害时，尾声的处理适用，自己回复攻击力之差的 200 基本分。",
+  "before": "修前：伤害计算时引擎仍把手卡的「栗子球」列为可以发动。",
+  "change": "「栗子球」脚本 c40640057.lua 第 14–16 行：发动条件只看『自己预计受到的战斗伤害大于 0』，没考虑这次伤害会被尾声这类效果改成回复、自己其实不会受到战斗伤害。改成：作用于自己的『伤害变成回复』效果会把这次战斗伤害变成回复时，不能发动（第 17 行起逐个询问这类效果）。同时改「星际仙踪-尾声」脚本 c12385638.lua 第 46–48 行：尾声的判定函数在回答『会变成回复』的同时登记『这回合已经用过 1 次』，被栗子球这样提前询问就会把这 1 次用掉；改成只在战斗伤害真正结算（伤害计算之后）时才登记，提前询问不消耗。",
+  "files": [
+    "c12385638.lua",
+    "c40640057.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

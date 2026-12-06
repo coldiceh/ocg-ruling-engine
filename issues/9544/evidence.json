@@ -1,0 +1,47 @@
+{
+  "id": "9544",
+  "kind": "official-qa",
+  "cards": [
+    "附锁链的真红眼牙(57135971)",
+    "真红眼黑龙(74677422)",
+    "亚马逊射手(91869203)",
+    "亚马逊剑士(94004268)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9544&request_locale=ja",
+  "ruling": "官方 9544：自己怪兽区的「真红眼黑龙」装备着 2 张「附锁链的真红眼牙」，两张都处理了②『把装备的这张卡送去墓地，以场上 1 只效果怪兽为对象才能发动，那只效果怪兽当作装备卡使用给这张卡装备过的怪兽装备；只要用这个效果装备着怪兽，装备怪兽就变成和那只怪兽相同的攻击力·守备力』：先装备「亚马逊射手」，再装备「亚马逊剑士」。这时「真红眼黑龙」的攻击力·守备力和后装备的「亚马逊剑士」相同（1500/1600）。之后装备卡状态的「亚马逊剑士」被「旋风」破坏的场合，「真红眼黑龙」的攻击力·守备力回到原本的数值（2400/2000），不会变成第 1 张效果装备的「亚马逊射手」的数值。",
+  "before": "修前：「亚马逊剑士」被破坏后，「真红眼黑龙」变成「亚马逊射手」的 1400/1000。",
+  "change": "「附锁链的真红眼牙」脚本 c57135971.lua 第 112–140 行：②给装备上的怪兽登记『装备怪兽的攻击力·守备力变成这只怪兽的数值』，两次②的这两个效果同时存在，后来的那个没了，先前的那个就重新起作用。改成：②装备新怪兽时，把同一只怪兽身上先前由这个效果装备的怪兽标记为『已失效』（第 116–120 行），它的攻守效果从此不再适用（第 125、133 行的条件、第 148–150 行的判断）；后来的装备离开后，攻击力·守备力回到原本的数值。只破坏先装备的「亚马逊射手」时仍保持「亚马逊剑士」的数值（对照局面 second-lost-0.json）。",
+  "files": [
+    "c57135971.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

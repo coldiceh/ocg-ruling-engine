@@ -1,0 +1,19 @@
+--- a/c21686473.lua
++++ b/c21686473.lua
+@@ -113,7 +113,13 @@
+ 	else return false end
+ end
+ function c21686473.damlimit(e,c)
+-	if e:GetHandler():GetFlagEffect(21686473)==0 then
+-		return 1
+-	else return 0 end
++	local tc=e:GetHandler()
++	if tc:GetFlagEffect(21686473)~=0 then return 0 end
++	--④ is not applied when another effect already keeps this card from being destroyed by this battle
++	for _,te in ipairs({tc:IsHasEffect(EFFECT_INDESTRUCTABLE_BATTLE)}) do
++		local val=te:GetValue()
++		if aux.GetValueType(val)=="function" then val=val(te,c) end
++		if val==true or aux.GetValueType(val)=="number" and val~=0 then return 0 end
++	end
++	return 1
+ end

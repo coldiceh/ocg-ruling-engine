@@ -1,0 +1,51 @@
+--- a/script/c36708764.lua
++++ b/script/c36708764.lua
+@@ -26,7 +26,9 @@
+ 		Duel.SetLP(tp,math.ceil(lp/2))
+ 		return
+ 	elseif dc==2 then
+-		Duel.ChangeAttackTarget(nil)
++		if c36708764.atkcheck(Duel.GetAttacker(),e) then
++			Duel.ChangeAttackTarget(nil)
++		end
+ 		return
+ 	elseif dc==3 then
+ 		local bc=Duel.GetAttackTarget()
+@@ -35,7 +37,7 @@
+ 			Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(36708764,0))
+ 			local tc=g:Select(tp,1,1,nil):GetFirst()
+ 			local at=Duel.GetAttacker()
+-			if at:IsAttackable() and not at:IsImmuneToEffect(e) and not tc:IsImmuneToEffect(e) then
++			if c36708764.atkcheck(at,e) and not tc:IsImmuneToEffect(e) then
+ 				Duel.CalculateDamage(at,tc)
+ 			end
+ 		end
+@@ -47,21 +49,25 @@
+ 			Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(36708764,0))
+ 			local tc=g:Select(tp,1,1,nil):GetFirst()
+ 			local at=Duel.GetAttacker()
+-			if at:IsAttackable() and not at:IsImmuneToEffect(e) and not tc:IsImmuneToEffect(e) then
++			if c36708764.atkcheck(at,e) and not tc:IsImmuneToEffect(e) then
+ 				Duel.CalculateDamage(at,tc)
+ 			end
+ 		end
+ 		return
+ 	elseif dc==5 then
+ 		local at=Duel.GetFirstTarget()
+-		if at:IsRelateToEffect(e) and Duel.NegateAttack() and at:GetAttack()>0 then
++		if at:IsRelateToEffect(e) and c36708764.atkcheck(at,e) and Duel.NegateAttack() and at:GetAttack()>0 then
+ 			Duel.Damage(1-tp,at:GetAttack(),REASON_EFFECT)
+ 		end
+ 		return
+ 	elseif dc==6 then
+ 		local at=Duel.GetFirstTarget()
+-		if at:IsRelateToEffect(e) and at:IsControler(1-tp) and at:IsType(TYPE_MONSTER) then
++		if at:IsRelateToEffect(e) and at:IsType(TYPE_MONSTER) then
+ 			Duel.Destroy(at,REASON_EFFECT)
+ 		end
+ 	end
+ end
++--2~5 apply to "that attack": not applied once the attack has stopped (e.g. the attacker's control switched) or the attacker is unaffected
++function c36708764.atkcheck(at,e)
++	return at and at:IsAttackable() and not at:IsStatus(STATUS_ATTACK_CANCELED) and not at:IsImmuneToEffect(e)
++end

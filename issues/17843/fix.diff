@@ -1,0 +1,15 @@
+--- a/c75902998.lua
++++ b/c75902998.lua
+@@ -22,8 +22,11 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,1-tp,dam)
+ end
+ function c75902998.activate(e,tp,eg,ep,ev,re,r,rp)
++	--an attack negated by another effect leaves it no longer the attacking monster: nothing is applied
++	if Duel.GetAttacker():IsStatus(STATUS_ATTACK_CANCELED) then return end
+ 	local at=Duel.GetAttacker()
+-	if at:IsRelateToBattle() and Duel.Destroy(at,REASON_EFFECT)~=0 then
++	--once its control has switched it is no longer treated as the attacking monster: nothing is applied
++	if at:IsRelateToBattle() and at:IsControler(1-tp) and Duel.Destroy(at,REASON_EFFECT)~=0 then
+ 		local atk=math.floor(at:GetBaseAttack()/2)
+ 		if atk>0 then
+ 			Duel.Damage(1-tp,atk,REASON_EFFECT)

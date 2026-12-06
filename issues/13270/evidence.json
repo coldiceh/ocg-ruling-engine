@@ -1,0 +1,54 @@
+{
+  "id": "13270",
+  "kind": "official-qa",
+  "cards": [
+    "龙姬神 萨菲拉(56350972)",
+    "敌人操纵器(98045062)",
+    "祝祷的圣歌(80566312)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13270&request_locale=ja",
+  "ruling": "官方 13270：仪式召唤「龙姬神 萨菲拉」的回合，在进入结束阶段之前，这张卡被「敌人操纵器」的效果把控制权转给了对方。这时在结束阶段，「敌人操纵器」的效果结束适用之前，对方可以先发动并处理「龙姬神 萨菲拉」的效果。这样处理之后，「敌人操纵器」的效果结束、「龙姬神 萨菲拉」的控制权回到自己手里，自己也不能再发动「龙姬神 萨菲拉」的效果。",
+  "before": "修前：对方在结束阶段发动了「龙姬神 萨菲拉」的效果（抽 2 张丢 1 张）之后，控制权回到原主人手里，引擎在同一个结束阶段又让原主人发动这张卡的效果，双方各抽了一次。",
+  "change": "「龙姬神 萨菲拉」脚本 c56350972.lua：结束阶段发动的效果用的是『这个卡名的效果 1 回合只能使用 1 次』的计次（第 39 行），引擎里这个计次按玩家分别记，对方用过以后原主人那边还是 0 次，所以控制权回来后又能发动。改法：效果发动时在这张卡上做一个当回合有效的记号（第 58 行），发动条件（第 41 行、第 47–49 行）要求这张卡还没有这个记号，于是这张卡的这个效果当回合不管由谁控制都只能发动一次；卡名的计次照旧按玩家记。",
+  "files": [
+    "c56350972.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

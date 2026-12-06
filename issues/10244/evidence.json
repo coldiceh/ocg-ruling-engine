@@ -1,0 +1,63 @@
+{
+  "id": "10244",
+  "kind": "official-qa",
+  "cards": [
+    "废铁阵雨(48445393)",
+    "废铁兽(19139516)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10244&request_locale=ja",
+  "ruling": "官方 10244：「废铁阵雨」（选择自己场上表侧表示存在的 1 只名字带有「废铁」的怪兽发动。从自己卡组把 1 只名字带有「废铁」的怪兽送去墓地，抽 1 张卡。那之后，选择的怪兽破坏）处理时，选择的怪兽已经不在场上的话，仍然进行『从卡组把「废铁」怪兽送去墓地』和『抽卡』的处理。另外，作为对象的怪兽变成里侧表示时也进行处理。",
+  "before": "修前：发动「废铁阵雨」之后，选择的怪兽被连锁的「月之书」变成里侧守备表示时，送墓和抽卡照常进行，但那只里侧的怪兽不会被破坏。",
+  "change": "「废铁阵雨」脚本 c48445393.lua 处理时（第 39 行）要求选择的怪兽仍是表侧表示才破坏。去掉这个条件：选择的怪兽还在场上，就照常破坏。发动时要选表侧表示的「废铁」怪兽这一点没有变。",
+  "files": [
+    "c48445393.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "facedown-scrap-not-selectable.json",
+      "after": "facedown-scrap-not-selectable.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

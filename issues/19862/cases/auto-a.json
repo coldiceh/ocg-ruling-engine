@@ -1,0 +1,131 @@
+{
+ "qa_id": 19862,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 85991529,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     12385638
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "szone": [
+     {
+      "code": 67095270,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 12385638
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 85991529
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 67095270
+    },
+    "at": "attack_declaration"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 12385638,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 67095270,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "recover",
+   "count": 1,
+   "fields": {
+    "player": 0,
+    "value": 4000
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "damage",
+   "count": 0
+  }
+ ]
+}

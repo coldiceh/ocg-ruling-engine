@@ -1,0 +1,359 @@
+{
+ "qa_id": 7979,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 31629407,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 32864,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 92534075,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 29628180,
+      "seq": 1,
+      "position": "facedown"
+     },
+     {
+      "code": 98045062,
+      "seq": 2,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 30907810,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 49881766,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     20745268,
+     66149377,
+     70368879,
+     43422537,
+     19523799
+    ],
+    "grave": [
+     3134241
+    ]
+   }
+  ],
+  "first_turn_attack": false
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 20745268
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 49881766,
+       "from": "mzone",
+       "seq": 1,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 92534075
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 66149377
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 3134241,
+       "from": "grave",
+       "seq": 0,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 70368879
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 29628180
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 43422537
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 98045062
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_option",
+    "choose": {
+     "option": 1568720993
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32864,
+       "from": "mzone",
+       "seq": 1,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 30907810,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 19523799
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 20,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 30907810,
+     "cmd": "chain",
+     "desc": 494524961
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 20745268,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 66149377,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 92534075,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 29628180,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 98045062,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "phase",
+   "count": 1,
+   "fields": {
+    "phase": "end"
+   },
+   "turn": 1
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "chaining",
+    "card": 92534075
+   },
+   "then": {
+    "event": "chaining",
+    "card": 98045062
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

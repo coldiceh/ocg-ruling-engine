@@ -1,0 +1,11 @@
+--- a/c4549095.lua
++++ b/c4549095.lua
+@@ -21,7 +21,7 @@
+ 	local a=Duel.GetAttacker()
+ 	local d=Duel.GetAttackTarget()
+ 	return (a:IsControler(tp) and a:IsSetCard(0x1084) and a:IsRelateToBattle())
+-		or (d and d:IsControler(tp) and d:IsSetCard(0x1084) and d:IsRelateToBattle())
++		or (d and d:IsControler(tp) and d:IsFaceup() and d:IsSetCard(0x1084) and d:IsRelateToBattle())
+ end
+ function c4549095.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsAbleToRemoveAsCost() end

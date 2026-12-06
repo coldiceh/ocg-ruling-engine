@@ -1,0 +1,24 @@
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -6451,6 +6451,12 @@
+ 		e.reason_player = reason_player;
+ 		for(int32_t i = 0; i < MAX_COIN_COUNT; ++i)
+ 			core.coin_result[i] = 0;
++		// a coin toss done while another coin toss can still be redone (e.g. "Second Coin Toss" tossing again):
++		// the earlier toss is treated as not having been done, it raises no EVENT_TOSS_COIN
++		for(auto uit = std::next(core.units.begin()); uit != core.units.end(); ++uit) {
++			if(uit->type == PROCESSOR_TOSS_COIN && uit->step == 1)
++				uit->arg3 = 1;
++		}
+ 		auto pr = effects.continuous_effect.equal_range(EFFECT_TOSS_COIN_REPLACE);
+ 		for(auto eit = pr.first; eit != pr.second;) {
+ 			effect* pe = eit->second;
+@@ -6499,6 +6505,8 @@
+ 		return FALSE;
+ 	}
+ 	case 1: {
++		if(core.units.begin()->arg3)
++			return TRUE;
+ 		raise_event(nullptr, EVENT_TOSS_COIN, reason_effect, 0, reason_player, playerid, core.coin_count);
+ 		process_instant_event();
+ 		return TRUE;

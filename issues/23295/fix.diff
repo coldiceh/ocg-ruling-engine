@@ -1,0 +1,225 @@
+--- a/c23851033.lua
++++ b/c23851033.lua
+@@ -48,8 +48,7 @@
+ 	Duel.SendtoHand(sg,nil,REASON_EFFECT)
+ end
+ function c23851033.costchk(e,te_or_c,tp)
+-	local ct=Duel.GetFlagEffect(tp,23851033)
+-	return Duel.CheckLPCost(tp,ct*500)
++	return Duel.CheckLPCost(tp,500)
+ end
+ function c23851033.costop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.PayLPCost(tp,500)
+--- a/c49655592.lua
++++ b/c49655592.lua
+@@ -76,8 +76,7 @@
+ 	end
+ end
+ function c49655592.costchk(e,te_or_c,tp)
+-	local ct=Duel.GetFlagEffect(tp,49655592)
+-	return Duel.CheckLPCost(tp,ct*300)
++	return Duel.CheckLPCost(tp,300)
+ end
+ function c49655592.costtg(e,te,tp)
+ 	if not te:IsActiveType(TYPE_MONSTER) then return false end
+--- a/c6855503.lua
++++ b/c6855503.lua
+@@ -44,8 +44,7 @@
+ 	return e:GetHandler():IsSummonType(SUMMON_TYPE_FUSION)
+ end
+ function c6855503.costchk(e,te_or_c,tp)
+-	local ct=Duel.GetFlagEffect(tp,6855503)
+-	return Duel.CheckLPCost(tp,ct*600)
++	return Duel.CheckLPCost(tp,600)
+ end
+ function c6855503.costop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.PayLPCost(tp,600)
+--- a/c79323590.lua
++++ b/c79323590.lua
+@@ -22,7 +22,7 @@
+ 	e3:SetCode(EFFECT_SUMMON_COST)
+ 	e3:SetRange(LOCATION_SZONE)
+ 	e3:SetTargetRange(LOCATION_HAND,LOCATION_HAND)
+-	e3:SetCost(c79323590.costchk)
++	e3:SetCost(c79323590.sumcostchk)
+ 	e3:SetOperation(c79323590.costop)
+ 	c:RegisterEffect(e3)
+ 	local e4=e3:Clone()
+@@ -48,10 +48,15 @@
+ 	return te:GetHandler():IsLocation(LOCATION_HAND)
+ end
+ function c79323590.costchk(e,te_or_c,tp)
+-	local ct=Duel.GetFlagEffect(tp,79323590)
+-	return Duel.CheckLPCost(tp,ct*500)
++	return Duel.CheckLPCost(tp,500)
+ end
+ function c79323590.costop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_CARD,0,79323590)
+ 	Duel.PayLPCost(tp,500)
+ end
++--summon, special summon and set from the hand: the core adds up only the costs of an activation (EFFECT_ACTIVATE_COST),
++--so here every copy still checks the 500 LP of each face-up copy together
++function c79323590.sumcostchk(e,te_or_c,tp)
++	local ct=Duel.GetFlagEffect(tp,79323590)
++	return Duel.CheckLPCost(tp,ct*500)
++end
+--- a/c79582540.lua
++++ b/c79582540.lua
+@@ -72,8 +72,7 @@
+ 	return Duel.IsExistingMatchingCard(c79582540.costcfilter,tp,LOCATION_MZONE,0,1,nil)
+ end
+ function c79582540.costchk(e,te_or_c,tp)
+-	local ct=Duel.GetFlagEffect(tp,79582540)
+-	return Duel.CheckLPCost(tp,ct*400)
++	return Duel.CheckLPCost(tp,400)
+ end
+ function c79582540.costop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.PayLPCost(tp,400)
+--- a/effect.cpp
++++ b/effect.cpp
+@@ -390,11 +390,23 @@
+ 		pduel->lua->add_param(playerid, PARAM_TYPE_INT);
+ 		if(!pduel->lua->check_condition(eset[i]->target, 3))
+ 			continue;
++		// the LP this extra cost asks for is paid together with the other costs of this activation: the costs checked
++		// after it (other extra costs, then the effect's own cost) can only use the rest (field::check_lp_cost);
++		// asking several times while checking this one cost does not add up
++		auto& lpc = pduel->game_field->lpcosts[playerid];
++		int32_t orecording = lpc.recording, osource = lpc.source;
++		lpc.recording = TRUE;
++		lpc.source = 0;
+ 		pduel->lua->add_param(eset[i], PARAM_TYPE_EFFECT);
+ 		pduel->lua->add_param(this, PARAM_TYPE_EFFECT);
+ 		pduel->lua->add_param(playerid, PARAM_TYPE_INT);
+-		if(!pduel->lua->check_condition(eset[i]->cost, 3))
++		int32_t payable = pduel->lua->check_condition(eset[i]->cost, 3);
++		int32_t asked = lpc.source;
++		lpc.recording = orecording;
++		lpc.source = osource;
++		if(!payable)
+ 			return FALSE;
++		lpc.amount += asked;
+ 	}
+ 	return TRUE;
+ }
+@@ -425,7 +437,14 @@
+ 			pduel->lua->add_param(e.reason, PARAM_TYPE_INT);
+ 			pduel->lua->add_param(e.reason_player, PARAM_TYPE_INT);
+ 			pduel->lua->add_param(0, PARAM_TYPE_INT);
+-			if(!pduel->lua->check_condition(cost, 9)) {
++			// the LP costs of other sources for this activation are paid first: a cost worked out from the current LP
++			// (e.g. "pay LP so that you have 100") is worked out from the LP left after them (Duel.GetLP)
++			auto& lpc = pduel->game_field->lpcosts[playerid];
++			int32_t oown = lpc.own_cost;
++			lpc.own_cost = TRUE;
++			int32_t payable = pduel->lua->check_condition(cost, 9);
++			lpc.own_cost = oown;
++			if(!payable) {
+ 				reason_effect->cost_checked = FALSE;
+ 				return FALSE;
+ 			}
+--- a/field.cpp
++++ b/field.cpp
+@@ -2343,27 +2343,35 @@
+ 		if(effect_replace_check(EFFECT_LPCOST_REPLACE, e))
+ 			return TRUE;
+ 	}
+-	//cost[playerid].amount += val;
+-	if(val <= player[playerid].lp)
++	// compare with the LP not yet taken by the costs of other sources for the same activation
++	if(val <= player[playerid].lp - lpcosts[playerid].amount) {
++		if(lpcosts[playerid].recording && val > lpcosts[playerid].source)
++			lpcosts[playerid].source = val;
+ 		return TRUE;
++	}
+ 	return FALSE;
+ }
+-/*
++// every check of whether something can be done starts with no LP taken; the enclosing check's amount comes back after it
+ void field::save_lp_cost() {
+ 	for(uint8_t playerid = 0; playerid < 2; ++playerid) {
+-		if(cost[playerid].count < 8)
+-			cost[playerid].lpstack[cost[playerid].count] = cost[playerid].amount;
+-		++cost[playerid].count;
++		if(lpcosts[playerid].count < 8)
++			lpcosts[playerid].lpstack[lpcosts[playerid].count] = lpcosts[playerid].amount;
++		++lpcosts[playerid].count;
++		lpcosts[playerid].amount = 0;
+ 	}
+ }
+ void field::restore_lp_cost() {
+ 	for(uint8_t playerid = 0; playerid < 2; ++playerid) {
+-		--cost[playerid].count;
+-		if(cost[playerid].count < 8)
+-			cost[playerid].amount = cost[playerid].lpstack[cost[playerid].count];
++		if(lpcosts[playerid].count <= 0) {
++			lpcosts[playerid].count = 0;
++			lpcosts[playerid].amount = 0;
++			continue;
++		}
++		--lpcosts[playerid].count;
++		if(lpcosts[playerid].count < 8)
++			lpcosts[playerid].amount = lpcosts[playerid].lpstack[lpcosts[playerid].count];
+ 	}
+ }
+-*/
+ uint32_t field::get_field_counter(uint8_t self, uint8_t s, uint8_t o, uint16_t countertype) {
+ 	uint8_t c = s;
+ 	uint32_t count = 0;
+--- a/field.h
++++ b/field.h
+@@ -133,10 +133,16 @@
+ 	uint8_t priorities[2]{};
+ 	uint8_t can_shuffle{ TRUE };
+ };
++// LP costs of the activation being checked (effect::is_activateable): an LP cost demanded by another source for the
++// same activation (EFFECT_ACTIVATE_COST, e.g. "your opponent must pay 600 LP to activate a card or effect") takes LP
++// away from what the costs checked after it can use
+ struct lpcost {
+ 	int32_t count{};
+-	int32_t amount{};
+-	int32_t lpstack[8]{};
++	int32_t amount{};		// LP already taken by the costs of other sources checked so far
++	int32_t lpstack[8]{};	// amount of the enclosing checks (save_lp_cost / restore_lp_cost)
++	int32_t recording{};	// TRUE while one source's cost is checked: the LP it asks for is noted in source
++	int32_t source{};		// the largest LP cost the source being checked asked for (asking several times does not add up)
++	int32_t own_cost{};		// TRUE while the activation's own cost is checked: Duel.GetLP gives the LP left after amount
+ };
+ struct processor_unit {
+ 	uint16_t type{ 0 };
+@@ -367,7 +373,7 @@
+ 	player_info player[2];
+ 	card* temp_card{};
+ 	field_info infos;
+-	//lpcost cost[2];
++	lpcost lpcosts[2];
+ 	field_effect effects;
+ 	processor core;
+ 	return_value returns{};
+@@ -460,8 +466,8 @@
+ 	bool is_select_hide_deck_sequence(uint8_t playerid);
+ 
+ 	int32_t check_lp_cost(uint8_t playerid, int32_t cost, uint32_t must_pay);
+-	void save_lp_cost() {}
+-	void restore_lp_cost() {}
++	void save_lp_cost();
++	void restore_lp_cost();
+ 	int32_t pay_lp_cost(uint32_t step, uint8_t playerid, uint32_t cost, uint32_t must_pay);
+ 
+ 	uint32_t get_field_counter(uint8_t self, uint8_t s, uint8_t o, uint16_t countertype);
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -31,7 +31,12 @@
+ 	if(p != 0 && p != 1)
+ 		return 0;
+ 	duel* pduel = interpreter::get_duel_info(L);
+-	lua_pushinteger(L, pduel->game_field->player[p].lp);
++	int32_t lp = pduel->game_field->player[p].lp;
++	// while an activation's own cost is checked: the LP left after the LP costs of other sources for that activation
++	// (they are paid first, field::check_lp_cost)
++	if(pduel->game_field->lpcosts[p].own_cost)
++		lp -= pduel->game_field->lpcosts[p].amount;
++	lua_pushinteger(L, lp);
+ 	return 1;
+ }
+ int32_t scriptlib::duel_set_lp(lua_State *L) {

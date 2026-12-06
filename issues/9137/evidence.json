@@ -1,0 +1,35 @@
+{
+  "id": "9137",
+  "kind": "official-qa",
+  "cards": [
+    "深渊鳞甲-乌贼(8719957)",
+    "深海歌后(78868119)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9137&request_locale=ja",
+  "ruling": "官方 9137：自己魔法与陷阱区域有 2 张表侧的「深渊鳞甲-乌贼」时，对方召唤「深海歌后」并发动效果，那个效果处理时 2 张「深渊鳞甲-乌贼」的『把对方场上发动的效果怪兽的效果无效。那之后，这张卡送去墓地』都适用：「深海歌后」的效果无效，2 张「深渊鳞甲-乌贼」都送去墓地。",
+  "before": "修前：「深海歌后」的效果被无效，但只有 1 张「深渊鳞甲-乌贼」送去墓地，另 1 张留在场上。",
+  "change": "脚本 c8719957.lua 第 58–60 行只有『自己这张把效果无效成功』时才送去墓地；第 2 张处理时效果已经被第 1 张无效，于是不送墓。改成：效果刚被另一张同名卡的这个效果无效时，这张也一起送去墓地。",
+  "files": [
+    "c8719957.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+--- a/c77565204.lua
++++ b/c77565204.lua
+@@ -51,6 +51,7 @@
+ 	e1:SetCode(EVENT_PHASE_START+PHASE_STANDBY)
+ 	e1:SetCountLimit(1)
+ 	e1:SetOperation(c77565204.ctop)
++	e1:SetLabel(Duel.GetTurnCount(tp))
+ 	Duel.RegisterEffect(e1,tp)
+ 	c:CreateEffectRelation(e1)
+ end
+@@ -63,7 +64,8 @@
+ 		return
+ 	end
+ 	if Duel.GetTurnPlayer()~=tp then return end
+-	ct=ct+1
++	--own turns since this card was activated: a skipped Standby Phase (or turn) still counts
++	ct=Duel.GetTurnCount(tp)-e:GetLabel()
+ 	c:SetTurnCounter(ct)
+ end
+ function c77565204.tgcon(e,tp,eg,ep,ev,re,r,rp)

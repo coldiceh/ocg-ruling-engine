@@ -1,0 +1,137 @@
+{
+ "id": "P23b",
+ "title": "P23 对那个决定回答“发动”：处理中 P0 被问“是否使用寒武耙虾的效果代替破坏？”（描述号 96，必须回答）。回放停在这一问上，把它和两个选项交给调用方",
+ "origin": "2026-12-04 the production section of P22, driven one decision at a time instead of by a plan written in one go",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 36346532,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     },
+     {
+      "seq": 0,
+      "code": 13179332,
+      "position": "facedown_defense"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     73580471
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 63977008,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 73580471,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 63977008,
+       "from": "mzone"
+      },
+      {
+       "card": 1184620,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": [],
+  "answers": [
+   {
+    "decision": 8,
+    "choice": [
+     0
+    ]
+   }
+  ],
+  "ask_optional": true
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "not_reproduced"
+  },
+  {
+   "type": "failure",
+   "reason": "required_decision_pending",
+   "decision_kind": "effect_yn"
+  },
+  {
+   "type": "pending",
+   "required": true,
+   "decision_kind": "effect_yn",
+   "player": 0,
+   "card": 36346532,
+   "desc": 96
+  },
+  {
+   "type": "chaining_count",
+   "card": 73580471,
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "ef388880e4485a2f5b00b092eb5a2caf891f70d58a80e8104641772e641748a5"
+}

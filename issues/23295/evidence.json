@@ -1,0 +1,345 @@
+{
+  "id": "23295",
+  "kind": "official-qa",
+  "cards": [
+    "赫灼龙 伪装龙(6855503)",
+    "神之警告(84749824)",
+    "光之护封壁(17078030)",
+    "异色眼重力龙(23851033)",
+    "方程式运动员 甩尾越野骑手(49655592)",
+    "战华之暴-董颖(79582540)",
+    "魔力之枷(79323590)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23295&request_locale=ja",
+  "ruling": "官方 23295：对方场上有融合召唤的「赫灼龙 伪装龙」，它的①（融合召唤的这张卡在怪兽区域存在期间，对方不支付 600 基本分就不能发动卡的效果）适用中，这时自己发动「神之警告」：先因伪装龙的效果支付 600 基本分（这不是神之警告的发动代价），之后再支付神之警告的发动代价 2000 基本分。所以自己的基本分不到 2600 时不能发动「神之警告」。",
+  "before": "修前：支付的先后（先 600 再 2000）已经对，但判断能不能发动时 600 和 2000 各自单独和基本分比较，基本分在 2000～2599 之间也能发动神之警告。",
+  "change": "内核 field.cpp 的 check_lp_cost（脚本里的 Duel.CheckLPCost）只拿每一项代价单独和当前基本分比；原本把『同一次发动的各项基本分代价』加在一起比较的部分（累计那一句和 save_lp_cost / restore_lp_cost）被整段注释、换成了空函数。不能简单地放开那一句：一个代价函数里常常连续问好几次『付得起 1000 吗、2000 吗』（让玩家选付多少），放开后会被错误地加在一起。改法是按来源累计：effect.cpp 的 effect::is_action_check 检查『不付 X 就不能发动』这类外加代价（EFFECT_ACTIVATE_COST）时，记下它要求的基本分（检查这一项时问了几次只取最大的一次，不相加），加到 field 新加的 lpcosts（field.h）里；之后检查的其他外加代价和效果自己的代价，都只能用『基本分减去已被占用的数额』（check_lp_cost 里比较）。save_lp_cost / restore_lp_cost 恢复成实际的函数：每一次『能不能做某事』的检查开始时占用数额从 0 算起，结束时恢复成外层的值，所以一次『能否发动』的检查结束就清掉，真正支付时也不受影响。另外有 5 张卡的脚本原来自己做了『场上有几张同名卡就乘几倍』的累计（用 Duel.GetFlagEffect 数张数再乘每张的数额）；现在内核会把每一张各自占用的数额加起来，所以改成只检查自己那一份，否则场上有 2 张时会被重复计算：「赫灼龙 伪装龙」c6855503.lua 第 47 行（600）、「异色眼重力龙」c23851033.lua 第 51 行（500）、「方程式运动员 甩尾越野骑手」c49655592.lua 第 79 行（300）、「战华之暴-董颖」c79582540.lua 第 75 行（400）、「魔力之枷」c79323590.lua 第 51 行（500）。更正（第二版）：效果自己的代价是按当前基本分算数额的（例如「究极·背水之阵」『把基本分付到只剩 100』，脚本用 Duel.GetLP 算出要付多少），第一版仍按全部基本分算数额、再和『基本分减去已被占用的数额』比，于是有伪装龙时这类卡一律不能发动。改成：检查效果自己的代价时（effect.cpp is_activate_ready），Duel.GetLP 给出的是付完外加代价之后剩下的基本分（libduel.cpp duel_get_lp，field.h 的 lpcost 加一个标记 own_cost），这样算出的数额和实际支付时一致（实际支付时外加代价已经先付了）。只在检查效果自己的代价时这样算，发动条件等其他检查看到的仍是实际基本分。更正（第三版）：上面 5 张卡里只有「魔力之枷」把同一个检查函数还挂在『从手卡召唤·特殊召唤·盖放』的代价上（EFFECT_SUMMON_COST / EFFECT_SPSUMMON_COST / EFFECT_MSET_COST / EFFECT_SSET_COST）。这几种代价由 card.cpp 的 check_cost_condition 逐张检查，内核的累计只管『发动』（EFFECT_ACTIVATE_COST），所以第一、二版删掉乘张数以后，场上有 2 张魔力之枷时召唤·特殊召唤·盖放只按 500 检查（基本分 900 也能通常召唤）。改成：c79323590.lua 第 25 行召唤·特殊召唤·盖放这几个代价改用文件末尾新加的 sumcostchk，和修前一样检查『场上表侧的魔力之枷张数 × 500』；『发动』那一项仍只检查自己的 500、由内核把各张加起来。这次只改这一张卡的脚本，内核没有再改。",
+  "files": [
+    "c23851033.lua",
+    "c49655592.lua",
+    "c6855503.lua",
+    "c79323590.lua",
+    "c79582540.lua",
+    "effect.cpp",
+    "field.cpp",
+    "field.h",
+    "libduel.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "wall-mask-1599.json",
+      "after": "wall-mask-1599.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "sw-2mask-3199.json",
+      "after": "sw-2mask-3199.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "sw-2mask-3200.json",
+      "after": "sw-2mask-3200.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "sw-mask-2600.json",
+      "after": "sw-mask-2600.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "sw-plain-2000.json",
+      "after": "sw-plain-2000.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "wall-mask-1600.json",
+      "after": "wall-mask-1600.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "wall-mask-3500.json",
+      "after": "wall-mask-3500.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "wall-plain-3500.json",
+      "after": "wall-plain-3500.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "activate-with-tax.json",
+      "after": "activate-with-tax.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "activate-without-tax.json",
+      "after": "activate-without-tax.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "last-stand-tax-701.json",
+      "after": "last-stand-tax-701.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "last-stand-2tax-1301.json",
+      "after": "last-stand-2tax-1301.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-summon-900.json",
+      "after": "two-shackles-summon-900.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-summon-999.json",
+      "after": "two-shackles-summon-999.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-summon-1000.json",
+      "after": "two-shackles-summon-1000.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-spell-999.json",
+      "after": "two-shackles-spell-999.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-spell-1000.json",
+      "after": "two-shackles-spell-1000.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-spproc-999.json",
+      "after": "two-shackles-spproc-999.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-spproc-1000.json",
+      "after": "two-shackles-spproc-1000.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-speffect-999.json",
+      "after": "two-shackles-speffect-999.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-speffect-1000.json",
+      "after": "two-shackles-speffect-1000.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "one-shackles-summon-499.json",
+      "after": "one-shackles-summon-499.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "one-shackles-summon-500.json",
+      "after": "one-shackles-summon-500.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-summon-1100-do.json",
+      "after": "two-shackles-summon-1100-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-mset-1100-do.json",
+      "after": "two-shackles-mset-1100-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-sset-1100-do.json",
+      "after": "two-shackles-sset-1100-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-activate-1100-do.json",
+      "after": "two-shackles-activate-1100-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-spproc-1100-do.json",
+      "after": "two-shackles-spproc-1100-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-speffect-1100-do.json",
+      "after": "two-shackles-speffect-1100-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-shackles-speffect-fromhand-2100-do.json",
+      "after": "two-shackles-speffect-fromhand-2100-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "mask-and-shackles-activate-1100.json",
+      "after": "mask-and-shackles-activate-1100.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "mask-and-shackles-activate-1200-do.json",
+      "after": "mask-and-shackles-activate-1200-do.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

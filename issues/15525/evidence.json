@@ -1,0 +1,46 @@
+{
+  "id": "15525",
+  "kind": "official-qa",
+  "cards": [
+    "明亮融合(7394770)",
+    "宝石骑士女郎·亮钻(19355597)",
+    "禁忌的圣枪(27243130)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15525&request_locale=ja",
+  "ruling": "官方 15525：用「明亮融合」的效果融合召唤了「宝石骑士女郎·亮钻」，之后它受到「禁忌的圣枪」的效果、变成不受魔法卡的效果影响。(1) 亮钻是在『攻击力·守备力变成 0』已经适用的状态下特殊召唤的，之后即使不受魔法卡的效果影响，已经适用完的攻守 0 也不会消失。(2) 『这张卡从场上离开时那只怪兽破坏』是在「明亮融合」离开场上的时点才对怪兽适用的，所以那个时点亮钻处于不受魔法卡效果影响的状态的话，不会被「明亮融合」的效果破坏。",
+  "before": "修前：亮钻适用「禁忌的圣枪」之后，「明亮融合」被「旋风」破坏离开场上时，亮钻仍然被破坏。",
+  "change": "「明亮融合」脚本 c7394770.lua 第 16 行：『离开场上时那只怪兽破坏』这个效果带着 EFFECT_FLAG_IGNORE_IMMUNE（无视『不受效果影响』），所以亮钻不受魔法卡效果影响时也照样被破坏。去掉这个标记，破坏时按怪兽当时是否受这张魔法卡的效果影响来判断。没有「禁忌的圣枪」时，「明亮融合」离开场上照常破坏那只怪兽（对照局面 ordinary-destruction.json）。",
+  "files": [
+    "c7394770.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

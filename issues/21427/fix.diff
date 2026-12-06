@@ -1,0 +1,13 @@
+--- a/c16261341.lua
++++ b/c16261341.lua
+@@ -34,7 +34,10 @@
+ 	c:RegisterEffect(e6)
+ end
+ function c16261341.spcon1(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	--a card sent to the hand/GY as the cost of that activation was not in the hand/GY when the Counter Trap was activated
+ 	return rp==tp and re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:IsActiveType(TYPE_COUNTER)
++		and not (c:IsReason(REASON_COST) and c:GetReasonEffect()==re)
+ end
+ function c16261341.spcon2(e,tp,eg,ep,ev,re,r,rp)
+ 	local dp=Duel.GetChainInfo(ev,CHAININFO_DISABLE_PLAYER)

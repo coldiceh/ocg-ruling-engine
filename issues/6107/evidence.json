@@ -1,0 +1,45 @@
+{
+  "id": "6107",
+  "kind": "official-qa",
+  "cards": [
+    "联合攻击(8964854)",
+    "强化支援机械·重装铠甲(39890958)",
+    "YZ-战车龙(25119460)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6107&request_locale=ja",
+  "ruling": "官方 6107：用「强化支援机械·重装铠甲」的效果（以自己场上 1 只机械族怪兽为对象，把这张卡当作装备卡给那只怪兽装备）装备着 2 只「强化支援机械·重装铠甲」的「YZ-战车龙」进行过战斗的战斗阶段，可以以它为对象发动「联合攻击」：装备的 2 只重装铠甲特殊召唤，「YZ-战车龙」可以再攻击 1 次。另外，以装备着 2 只同盟怪兽的怪兽为对象发动「联合攻击」，必须是怪兽区域有 2 个以上空位等、能把它装备的同盟怪兽全部特殊召唤的状态，否则不能发动（例如自己怪兽区域只有 1 个空位，就不能把 2 只重装铠甲都特殊召唤，「联合攻击」本身不能发动）。",
+  "before": "修前：「YZ-战车龙」装备着 2 只「强化支援机械·重装铠甲」并已经攻击过，自己怪兽区域只剩 1 个空位。战斗阶段仍可以发动「联合攻击」，结果只有 1 只重装铠甲回到场上，「YZ-战车龙」还能再攻击 1 次。",
+  "change": "「联合攻击」脚本 c8964854.lua 第 18–25 行：选对象时只检查『装备着至少 1 只能特殊召唤的同盟怪兽、怪兽区域至少有 1 个空位』。改成：那只怪兽装备的同盟怪兽中能特殊召唤的必须全部特殊召唤——怪兽区域的空位不少于这些同盟怪兽的数量（有 2 只以上时，还要没有受到『不能同时特殊召唤 2 只以上』的效果影响），否则不能选它为对象，也就不能发动。本来就不能特殊召唤的同盟怪兽（例如被效果限制这回合不能特殊召唤的）不算在内，这和姊妹问答 12828 一致（那时仍可发动，只特殊召唤能特殊召唤的那只）。处理部分不变。",
+  "files": [
+    "c8964854.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

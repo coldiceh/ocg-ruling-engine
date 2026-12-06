@@ -1,0 +1,53 @@
+{
+  "id": "8167",
+  "kind": "official-qa",
+  "cards": [
+    "欧贝利斯克之巨神兵(10000000)",
+    "日全食之书(35480699)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8167&request_locale=ja",
+  "ruling": "官方 8167：特殊召唤的「欧贝利斯克之巨神兵」在结束阶段时是里侧表示的场合，把自身送去墓地的效果不发动；之后的回合的结束阶段时，特殊召唤的「欧贝利斯克之巨神兵」表侧表示存在的场合，会被自身的效果送去墓地（特殊召唤的「欧贝利斯克之巨神兵」把自身送去墓地的效果，是每个回合的结束阶段时发动的效果）。另外，对结束阶段时发动的「欧贝利斯克之巨神兵」的效果连锁发动「日全食之书」等，使它在效果处理时变成里侧表示的场合，它也会被自身的效果送去墓地。",
+  "before": "修前：对「欧贝利斯克之巨神兵」结束阶段的送墓效果连锁「日全食之书」把它变成里侧表示后，处理时它没有被送去墓地。",
+  "change": "「欧贝利斯克之巨神兵」脚本 c10000000.lua 第 86 行（结束阶段把自身送去墓地的处理）要求自身还是表侧表示。官方说发动后被变成里侧也照样送去墓地，所以处理时去掉“表侧表示”这个要求。结束阶段时本来就是里侧表示的场合，效果不发动（这由规则决定，不受这次改动影响，分支 b1 仍一致）。",
+  "files": [
+    "c10000000.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

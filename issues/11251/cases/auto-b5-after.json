@@ -1,0 +1,190 @@
+{
+ "qa_id": 11251,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 10712320,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 40619741,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 38679204,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     19230407
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 19230407
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 38679204,
+       "from": "mzone",
+       "seq": 2,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 38679204,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 40619741,
+       "from": "mzone",
+       "seq": 1,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    },
+    "note": "post-fix variant: the recorded action is no longer offered; a neutral choice is made instead"
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "attached-to-soldier",
+    "before_step": 6
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 38679204,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 38679204,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 0,
+    "location": "mzone",
+    "seq": 1,
+    "card": 40619741
+   },
+   "snapshot": "attached-to-soldier"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 6,
+   "card": 10712320,
+   "value": false,
+   "cmd": "activate"
+  },
+  {
+   "type": "event_count",
+   "event": "equip",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 38679204,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 0,
+    "location": "mzone",
+    "seq": 1,
+    "card": 40619741
+   }
+  }
+ ]
+}

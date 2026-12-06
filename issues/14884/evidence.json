@@ -1,0 +1,45 @@
+{
+  "id": "14884",
+  "kind": "official-qa",
+  "cards": [
+    "超重武者 手套-V(62017867)",
+    "千眼邪教神(27125110)",
+    "超重武者 大弁庆-K(3117804)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14884&request_locale=ja",
+  "ruling": "官方 14884：攻击力 0 的对方怪兽直接攻击宣言时，自己墓地的「超重武者 手套-V」的②（对方怪兽直接攻击宣言时，把墓地的这张卡除外才能发动。翻开自己卡组最上面的卡，是「超重武者」怪兽的话加入手卡，那只攻击怪兽的攻击力变成 0；不是的话翻开的卡送去墓地）不能发动：这种情况下没办法把对方怪兽的攻击力变成 0。",
+  "before": "修前：攻击力 0 的对方怪兽（局面里是「千眼邪教神」）直接攻击宣言时，引擎仍然询问要不要发动墓地「超重武者 手套-V」的②。",
+  "change": "「超重武者 手套-V」脚本 c62017867.lua 第 37 行：②的发动检查只看自己卡组能不能送墓，没有看攻击怪兽的攻击力。改成同时要求攻击怪兽的攻击力大于 0（第 37 行）。",
+  "files": [
+    "c62017867.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "review-no-trigger-prompt.json",
+      "after": "review-no-trigger-prompt-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-control-trigger-prompt.json",
+      "after": "review-control-trigger-prompt.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

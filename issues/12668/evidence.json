@@ -1,0 +1,34 @@
+{
+  "id": "12668",
+  "kind": "official-qa",
+  "cards": [
+    "火舞太刀(97396380)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12668&request_locale=ja",
+  "ruling": "官方 12668：「火舞太刀」效果处理时，选为对象的怪兽已经变成里侧表示的场合，那只怪兽不会被破坏，也不会给与对方 500 伤害。",
+  "before": "修前：「火舞太刀」的效果以对方表侧怪兽为对象发动，连锁「月之书」把它变成里侧，处理时仍然破坏它并给与对方 500 伤害。",
+  "change": "脚本 c97396380.lua 第 33 行处理时只查对象还和效果有关联，没有查它仍是表侧表示。加上表侧表示的要求。",
+  "files": [
+    "c97396380.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

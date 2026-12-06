@@ -1,0 +1,11 @@
+--- a/c95136979.lua
++++ b/c95136979.lua
+@@ -66,7 +66,7 @@
+ end
+ function s.cfilter(c,tp,se,re)
+ 	return c:IsPreviousLocation(LOCATION_ONFIELD)
+-		and (c:IsReason(REASON_BATTLE) or (c:IsReason(REASON_EFFECT) and not re:GetHandler():IsCode(id)))
++		and (c:IsReason(REASON_BATTLE) or (c:IsReason(REASON_EFFECT) and not (re and re:GetHandler():IsCode(id))))
+ 		and (se==nil or c:GetReasonEffect()~=se)
+ end
+ function s.thcon(e,tp,eg,ep,ev,re,r,rp)

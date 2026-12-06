@@ -1,0 +1,27 @@
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -3167,6 +3167,24 @@
+ 			delete peset;
+ 			core.units.begin()->ptr1 = 0;
+ 		}
++		// monsters Special Summoned at the same time by this procedure (e.g. a Pendulum Summon) whose SetUniqueOnField()
++		// conflict is only with each other: none of them arrived after the others, so they are not marked as the newcomer
++		// and the player chooses which one stays
++		for(auto& pcard : pgroup->container) {
++			if(pcard->unique_fieldid != UINT_MAX || !pcard->unique_code)
++				continue;
++			card_set cset;
++			pcard->get_unique_target(&cset, pcard->current.controler);
++			bool earlier = false;
++			for(auto& ucard : cset) {
++				if(ucard != pcard && !pgroup->container.count(ucard)) {
++					earlier = true;
++					break;
++				}
++			}
++			if(!earlier)
++				pcard->unique_fieldid = 0;
++		}
+ 		for(auto& pcard : pgroup->container) {
+ 			pcard->set_status(STATUS_SUMMONING, FALSE);
+ 			pcard->set_status(STATUS_SPSUMMON_TURN, TRUE);

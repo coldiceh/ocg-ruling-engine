@@ -1,0 +1,32 @@
+--- a/c10086952.lua
++++ b/c10086952.lua
+@@ -92,10 +92,17 @@
+ 			return false
+ 		end
+ 	end
++	local limit_adv=false
+ 	if c:IsHasEffect(EFFECT_LIMIT_SUMMON_PROC,c:GetControler()) then
+-		local tte=c:IsHasEffect(EFFECT_LIMIT_SUMMON_PROC,c:GetControler())
+-		local ec=tte:GetCondition()
+-		if not ec(e,c,0) then
++		local ok=false
++		for _,tte in ipairs({c:IsHasEffect(EFFECT_LIMIT_SUMMON_PROC,c:GetControler())}) do
++			local ec=tte:GetCondition()
++			if ec(tte,c,0) then
++				ok=true
++				if (tte:GetValue()&SUMMON_TYPE_ADVANCE)==SUMMON_TYPE_ADVANCE then limit_adv=true end
++			end
++		end
++		if not ok then
+ 			if e1 then e1:Reset() end
+ 			return false
+ 		end
+@@ -107,7 +114,7 @@
+ 			if e1 then e1:Reset() end
+ 			return true
+ 		end
+-	else
++	elseif not limit_adv then
+ 		if not Duel.CheckTribute(c,minc,maxc) then return false end
+ 	end
+ 	if c:IsHasEffect(EFFECT_CANNOT_SUMMON,c:GetControler()) then

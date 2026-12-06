@@ -1,0 +1,35 @@
+{
+  "id": "20329",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "力量之壁(76403456)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20329&request_locale=ja",
+  "ruling": "官方 20329：对方的「大宇宙」（送去墓地的卡不去墓地而是除外）适用中，也可以发动「力量之壁」（①：因对方怪兽的攻击让自己受到战斗伤害的伤害计算时才能发动。为让那次战斗发生的对自己的战斗伤害变成 0，每 500 伤害 1 张，从自己卡组上面把卡送去墓地）。这个场合，被送去墓地的卡全部被除外，但那次战斗发生的对自己的战斗伤害照常变成 0。",
+  "before": "修前：「大宇宙」适用中，对方「青眼白龙」直接攻击时发动「力量之壁」，卡组上面 6 张被除外，但自己仍然受到 3000 战斗伤害。",
+  "change": "「力量之壁」脚本 c76403456.lua 第 25–26 行：只有送去的卡全部在墓地时才让战斗伤害变成 0，被「大宇宙」改为除外的卡不算。改成按实际从卡组送出的张数判断（被改为除外的也算），张数足够就让战斗伤害变成 0。",
+  "files": [
+    "c76403456.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

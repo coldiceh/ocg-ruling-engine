@@ -1,0 +1,37 @@
+{
+  "id": "12383",
+  "kind": "official-qa",
+  "cards": [
+    "我我我回归(82052602)",
+    "英雄假面(75141056)",
+    "元素英雄 新宇侠(89943723)",
+    "我我我魔术师(26082117)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12383&request_locale=ja",
+  "ruling": "官方 12383：「我我我回归」要求作为名字带有「我我我」的怪兽存在于场上的怪兽，在被战斗破坏送去墓地时也是名字带有「我我我」的怪兽，否则不能发动。因此，因「英雄假面」的效果卡名变成「元素英雄 新宇侠」的「我我我魔术师」被战斗破坏送去墓地时，虽然送去墓地的时点卡名回到「我我我魔术师」，这个回合也不能发动「我我我回归」。",
+  "before": "修前：用「英雄假面」把「我我我魔术师」当作「元素英雄 新宇侠」使用，它被战斗破坏送去墓地后，同一回合仍然可以发动「我我我回归」。",
+  "change": "「我我我回归」脚本 c82052602.lua 第 32 行：记录『这个回合有名字带有「我我我」的怪兽被战斗破坏送去墓地』时，只看了它进入墓地以后的卡名（IsSetCard）；在墓地里改名效果已经结束，又是「我我我魔术师」了。加上按离开场上之前的卡名判断（IsPreviousSetCard），在场上被战斗破坏时也必须是名字带有「我我我」的怪兽才记录。",
+  "files": [
+    "c82052602.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

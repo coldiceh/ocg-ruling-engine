@@ -1,0 +1,226 @@
+{
+  "id": "11167",
+  "kind": "official-qa",
+  "cards": [
+    "机械驱动的魔镜(85758066)",
+    "邪心英雄 恶刃魔鬼(86676862)",
+    "欧贝利斯克之巨神兵(10000000)",
+    "圣精灵-圣爆裂疾风弹(15613529)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11167&request_locale=ja",
+  "ruling": "官方 11167：自己场上有2只「邪心英雄 恶刃魔鬼」，各自『可以攻击的场合必须向这张卡作出攻击』都适用时，对方怪兽要攻击其中1只；攻击时由被攻击的一方（自己）从这些『必须攻击』的效果中选1个。官方列出的其他『必须攻击』效果和它同时适用时同样处理，其中包括「机械驱动的魔镜」②（在对方回合发动时，对方可以攻击的怪兽必须攻击这个效果特殊召唤的「欧贝利斯克之巨神兵」）。",
+  "before": "修前：对方回合用「机械驱动的魔镜」②把「欧贝利斯克之巨神兵」守备表示特殊召唤，自己场上另有表侧表示的「邪心英雄 恶刃魔鬼」时，攻击对象由攻击方选，而且只能选恶刃魔鬼，不能选巨神兵。",
+  "change": "「机械驱动的魔镜」脚本 c85758066.lua 第 74–81 行：『必须向那只怪兽攻击』写成了『不能选择那只怪兽以外的怪兽为攻击对象』，和恶刃魔鬼等卡的『必须攻击这张卡』不是同一种效果，引擎无法让被攻击方在几个『必须攻击』效果之间选择。改成和「圣精灵-圣爆裂疾风弹」等卡相同的『必须攻击那只怪兽』效果（第 93–95 行的判断也相应改为『是那只怪兽』）。",
+  "files": [
+    "c85758066.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-s.json",
+      "after": "auto-s-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s-control1.json",
+      "after": "auto-s-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s-control2.json",
+      "after": "auto-s-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s-control3.json",
+      "after": "auto-s-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-g-adjacent.json",
+      "after": "auto-g-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-h-adjacent.json",
+      "after": "auto-h-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-i-adjacent.json",
+      "after": "auto-i-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-j-adjacent.json",
+      "after": "auto-j-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-k-adjacent.json",
+      "after": "auto-k-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-l-adjacent.json",
+      "after": "auto-l-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-m-adjacent.json",
+      "after": "auto-m-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-n-adjacent.json",
+      "after": "auto-n-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-o-adjacent.json",
+      "after": "auto-o-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-p-adjacent.json",
+      "after": "auto-p-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-q-adjacent.json",
+      "after": "auto-q-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-r-adjacent.json",
+      "after": "auto-r-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-t-adjacent.json",
+      "after": "auto-t-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

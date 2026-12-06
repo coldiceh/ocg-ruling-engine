@@ -1,0 +1,163 @@
+{
+ "qa_id": 22577,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 79130389,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 84430165,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     25789292
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 22953211,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "card": 79130389,
+     "controller": 0,
+     "from": "mzone",
+     "seq": 0,
+     "cmd": "attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 22953211,
+       "seq": 0,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 4,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 84430165,
+     "controller": 0,
+     "from": "szone",
+     "seq": 0,
+     "desc": 0
+    },
+    "note": "post-fix variant: the recorded activation is no longer offered",
+    "at": "damage_step_end"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 22953211,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 79130389,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ],
+ "allow_unreached_probes": true
+}

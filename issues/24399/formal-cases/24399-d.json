@@ -1,0 +1,197 @@
+{
+ "qa_id": 24399,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2311603,
+     2483611,
+     2118022
+    ],
+    "hand": [
+     49122098,
+     10000080,
+     70781052
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2311603,
+     2483611,
+     2118022
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 1761063,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 1784619,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 49122098,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_option",
+    "choose": {
+     "option": 785953571
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 70781052,
+       "from": "hand"
+      }
+     ]
+    },
+    "note": "Ra Sphere is not offered here after the fix; summon the Lv6 filler instead"
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_tribute",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    },
+    "note": "the target is the only Tribute (in place of 1 monster on your field)"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 49122098,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "field": "kind",
+   "value": "select_option"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "option": 785953571,
+   "value": true
+  },
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "field": "kind",
+   "value": "select_card"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 70781052,
+   "location": "hand",
+   "value": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 10000080,
+   "location": "hand",
+   "value": false
+  },
+  {
+   "type": "card_count",
+   "card": 10000080,
+   "player": 1,
+   "location": "mzone",
+   "count": 0
+  },
+  {
+   "type": "card_count",
+   "card": 10000080,
+   "player": 0,
+   "location": "mzone",
+   "count": 0
+  }
+ ]
+}

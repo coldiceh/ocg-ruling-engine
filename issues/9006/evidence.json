@@ -1,0 +1,34 @@
+{
+  "id": "9006",
+  "kind": "official-qa",
+  "cards": [
+    "地缚神 维拉科查·拉斯卡(41181774)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9006&request_locale=ja",
+  "ruling": "官方 9006：用「地缚神 维拉科查·拉斯卡」的效果（召唤成功时，以自己场上最多 3 张卡为对象回到卡组，对方手卡随机丢弃回去的数量，这张卡的攻击力上升丢弃数量×1000）把场地魔法卡送回卡组的场合，「地缚神 维拉科查·拉斯卡」要等这一连串的效果处理全部结束之后才被破坏，所以随机丢弃对方手卡的处理照常进行。",
+  "before": "修前：唯一的场地魔法回到卡组的那一刻，「地缚神 维拉科查·拉斯卡」就因为『没有场地魔法卡表侧表示存在』被破坏了，之后才随机丢弃对方手卡，攻击力上升也因为它已经不在场上而没有进行。",
+  "change": "「地缚神 维拉科查·拉斯卡」脚本 c41181774.lua 第 49–76 行：效果处理中途场地魔法离场后，引擎在处理途中的『中断效果』时就检查并执行了它的自我破坏。改为在把卡送回卡组之前调用 Duel.DisableSelfDestroyCheck() 暂停自我破坏的检查，处理结束（包括中途提前结束的地方）再恢复；这样自我破坏在这个效果处理完之后才进行。这个写法其他卡（如「诱饵龙」「高等宝玉兽 红玉兽」）已经在用。",
+  "files": [
+    "c41181774.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

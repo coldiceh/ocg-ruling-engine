@@ -1,0 +1,45 @@
+{
+  "id": "10786",
+  "kind": "official-qa",
+  "cards": [
+    "剑斗兽 斯巴达克斯(79580323)",
+    "剑斗兽 教斗(2067935)",
+    "剑斗兽 重斗(4253484)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10786&request_locale=ja",
+  "ruling": "官方 10786：「剑斗兽 教斗」因自己的效果卡名当作「剑斗兽 重斗」期间，战斗阶段结束时发动『把这张卡回到卡组，从卡组特殊召唤「剑斗兽 教斗」以外的「剑斗兽」怪兽』的效果，这个效果当作「剑斗兽 重斗」发动的效果。所以可以用它从卡组特殊召唤『不能用「剑斗兽 重斗」的效果以外的方式特殊召唤』的「剑斗兽 斯巴达克斯」。",
+  "before": "修前：卡名当作「剑斗兽 重斗」的「剑斗兽 教斗」在战斗阶段结束时发动效果，从卡组选怪兽的列表里没有「剑斗兽 斯巴达克斯」。",
+  "change": "脚本 c79580323.lua 第 32–34 行在特殊召唤时查发动效果的卡现在叫什么名字；「剑斗兽 教斗」作为代价回到卡组后已经变回原名。改成发动过的效果按发动时那张卡的卡名判断。",
+  "files": [
+    "c79580323.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

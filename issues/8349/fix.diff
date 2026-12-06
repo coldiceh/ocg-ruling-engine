@@ -1,0 +1,12 @@
+--- a/c28124263.lua
++++ b/c28124263.lua
+@@ -31,7 +31,8 @@
+ end
+ function c28124263.check(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if not c:IsDisabled() and c:IsAttackPos() then e:SetLabel(1)
++	--the effect is activated in the GY, so it does not matter whether this card's effects were negated on the field
++	if c:IsAttackPos() then e:SetLabel(1)
+ 	else e:SetLabel(0) end
+ end
+ function c28124263.cona(e,tp,eg,ep,ev,re,r,rp)

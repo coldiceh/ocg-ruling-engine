@@ -1,0 +1,157 @@
+--- a/c29301450.lua
++++ b/c29301450.lua
+@@ -120,18 +120,26 @@
+ 	local g=e:GetLabelObject():Filter(s.retfilter,nil,fid)
+ 	if #g<=0 then return end
+ 	Duel.Hint(HINT_CARD,0,id)
++	--both players' monsters come back at the same time: which of them can come back is decided on the field as it is
++	--before any of them comes back (Duel.ReturnToField with a group); a player who has more of them than free zones
++	--chooses the one that comes back first, the rest are put back afterwards (and so go to the GY)
++	local rg=Group.CreateGroup()
++	local lg=Group.CreateGroup()
+ 	for p in aux.TurnPlayers() do
+ 		local tg=g:Filter(Card.IsPreviousControler,nil,p)
+ 		local ft=Duel.GetLocationCount(p,LOCATION_MZONE)
+ 		if #tg>1 and ft==1 then
+ 			Duel.Hint(HINT_SELECTMSG,p,HINTMSG_TOFIELD)
+ 			local sg=tg:Select(p,1,1,nil)
+-			Duel.ReturnToField(sg:GetFirst())
+ 			tg:Sub(sg)
++			lg:Merge(tg)
++			tg=sg
+ 		end
+-		for tc in aux.Next(tg) do
+-			Duel.ReturnToField(tc)
+-		end
++		rg:Merge(tg)
++	end
++	Duel.ReturnToField(rg)
++	for tc in aux.Next(lg) do
++		Duel.ReturnToField(tc)
+ 	end
+ 	e:GetLabelObject():DeleteGroup()
+ end
+--- a/field.h
++++ b/field.h
+@@ -584,6 +584,7 @@
+ 	void send_to(const card_set& targets, effect* reason_effect, uint32_t reason, uint32_t reason_player, uint32_t playerid, uint32_t destination, uint32_t sequence, uint32_t position, uint8_t send_activating = FALSE);
+ 	void send_to(card* target, effect* reason_effect, uint32_t reason, uint32_t reason_player, uint32_t playerid, uint32_t destination, uint32_t sequence, uint32_t position, uint8_t send_activating = FALSE);
+ 	void move_to_field(card* target, uint32_t move_player, uint32_t playerid, uint32_t destination, uint32_t positions, uint32_t enable = FALSE, uint32_t ret = 0, uint32_t pzone = FALSE, uint32_t zone = 0xff, uint32_t flag = 0);
++	uint32_t get_return_to_field_flag(card* target, uint32_t positions, uint32_t zone);
+ 	void change_position(const card_set& targets, effect* reason_effect, uint32_t reason_player, uint32_t au, uint32_t ad, uint32_t du, uint32_t dd, uint32_t flag, uint32_t enable = FALSE);
+ 	void change_position(card* target, effect* reason_effect, uint32_t reason_player, uint32_t npos, uint32_t flag, uint32_t enable = FALSE);
+ 	void operation_replace(int32_t type, int32_t step, group* targets);
+@@ -655,6 +656,10 @@
+ //move_to_field() flags
+ #define MOVETOFIELD_IS_SPSUMMON	0x1
+ #define MOVETOFIELD_OPPO_SELECT_PLACE	0x2
++// Duel.ReturnToField with a group: decided, before any of the cards came back, that this card comes back (the count
++// limits such as EFFECT_MAX_MZONE are not applied again, a free zone is still needed) / that it cannot (it goes to the GY)
++#define MOVETOFIELD_RETURN_CHECKED	0x4
++#define MOVETOFIELD_RETURN_REFUSED	0x8
+ //Chain Info
+ #define CHAIN_DISABLE_ACTIVATE	0x01
+ #define CHAIN_DISABLE_EFFECT	0x02
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -885,6 +885,59 @@
+ int32_t scriptlib::duel_return_to_field(lua_State *L) {
+ 	check_action_permission(L);
+ 	check_param_count(L, 1);
++	if(check_param(L, PARAM_TYPE_GROUP, 1, TRUE)) {
++		// several cards banished temporarily by the same effect come back at the same time: first decide for every card,
++		// on the field as it is before any of them comes back, whether it can come back; then put back the cards that
++		// can without applying the count limits again, and the others are placed in the GY by the rule.
++		// Returns the number of cards that came back.
++		group* pgroup = *(group**) lua_touserdata(L, 1);
++		duel* pduel = pgroup->pduel;
++		field* pfield = pduel->game_field;
++		int32_t pos = -1;
++		if(lua_gettop(L) >= 2)
++			pos = (int32_t)lua_tointeger(L, 2);
++		uint32_t zone = 0xff;
++		if(lua_gettop(L) >= 3)
++			zone = (uint32_t)lua_tointeger(L, 3);
++		card_vector cv;
++		for(auto& pc : pgroup->container)
++			if(pc->current.reason & REASON_TEMPORARY)
++				cv.push_back(pc);
++		if(cv.empty()) {
++			lua_pushinteger(L, 0);
++			return 1;
++		}
++		// the turn player's cards are placed first
++		uint8_t tp = pfield->infos.turn_player;
++		std::stable_sort(cv.begin(), cv.end(), [tp](card* a, card* b) {
++			return a->previous.controler == tp && b->previous.controler != tp;
++		});
++		for(auto& pc : cv)
++			pc->enable_field_effect(false);
++		pfield->adjust_instant();
++		pfield->refresh_location_info_instant();
++		std::vector<uint32_t> flags;
++		for(auto& pc : cv)
++			flags.push_back(pfield->get_return_to_field_flag(pc, pos >= 0 ? (uint32_t)pos : pc->previous.position, zone));
++		group* returning = pduel->new_group();
++		returning->is_readonly = GTYPE_READ_ONLY;
++		for(size_t i = 0; i < cv.size(); ++i) {
++			card* pc = cv[i];
++			returning->container.insert(pc);
++			pfield->move_to_field(pc, pc->previous.controler, pc->previous.controler, pc->previous.location,
++				pos >= 0 ? (uint32_t)pos : pc->previous.position, TRUE, RETURN_TEMP_REMOVE_TO_FIELD, pc->previous.pzone, zone, flags[i]);
++		}
++		return lua_yieldk(L, 0, (lua_KContext)returning, [](lua_State *L, int32_t status, lua_KContext ctx) {
++			group* returning = (group*)ctx;
++			int32_t count = 0;
++			for(auto& pc : returning->container)
++				if(pc->current.location & LOCATION_ONFIELD)
++					++count;
++			returning->pduel->delete_group(returning);
++			lua_pushinteger(L, count);
++			return 1;
++		});
++	}
+ 	check_param(L, PARAM_TYPE_CARD, 1);
+ 	card* pcard = *(card**) lua_touserdata(L, 1);
+ 	if(!(pcard->current.reason & REASON_TEMPORARY))
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -4537,6 +4537,25 @@
+ 	}
+ 	return TRUE;
+ }
++// For a card banished temporarily that comes back together with other cards (Duel.ReturnToField with a group): decide,
++// on the field as it is before any of them comes back, whether it can come back, with the checks move_to_field() makes
++// for one card (a usable zone after the count limits such as EFFECT_MAX_MZONE, not forbidden, no "only 1" conflict).
++// Returns MOVETOFIELD_RETURN_CHECKED or MOVETOFIELD_RETURN_REFUSED, or 0 for a Field Spell or a Pendulum Zone
++// card, which are handled as when it comes back alone.
++uint32_t field::get_return_to_field_flag(card* target, uint32_t positions, uint32_t zone) {
++	uint32_t playerid = target->previous.controler;
++	uint32_t location = target->previous.location;
++	if(location != LOCATION_MZONE && location != LOCATION_SZONE)
++		return 0;
++	if(location == LOCATION_SZONE && zone == 0x1U << 5 && (target->data.type & TYPE_FIELD) && (target->data.type & TYPE_SPELL))
++		return 0;
++	if(target->previous.pzone && location == LOCATION_SZONE && (target->data.type & TYPE_PENDULUM))
++		return 0;
++	int32_t ct = get_useable_count(target, playerid, location, playerid, LOCATION_REASON_TOFIELD, zone);
++	if(ct <= 0 || target->is_status(STATUS_FORBIDDEN) || !(positions & POS_FACEDOWN) && check_unique_onfield(target, playerid, location))
++		return MOVETOFIELD_RETURN_REFUSED;
++	return MOVETOFIELD_RETURN_CHECKED;
++}
+ // move a card from anywhere to field, including sp_summon, Duel.MoveToField(), Duel.ReturnToField()
+ // ret: 0 = default, 1 = return after temporarily banished, 2 = trap_monster return to LOCATION_SZONE
+ // call move_card() in step 2
+@@ -4586,7 +4605,11 @@
+ 			uint32_t flag;
+ 			uint32_t lreason = (target->current.location == LOCATION_MZONE) ? LOCATION_REASON_CONTROL : LOCATION_REASON_TOFIELD;
+ 			int32_t ct = get_useable_count(target, playerid, location, move_player, lreason, zone, &flag);
+-			if((ret == RETURN_TEMP_REMOVE_TO_FIELD) && (ct <= 0 || target->is_status(STATUS_FORBIDDEN) || !(positions & POS_FACEDOWN) && check_unique_onfield(target, playerid, location))) {
++			// coming back at the same time as other cards and already found able to come back (Duel.ReturnToField with
++			// a group): the count limits are not applied again, only a free zone is needed
++			if((ret == RETURN_TEMP_REMOVE_TO_FIELD) && (move_flag & MOVETOFIELD_RETURN_CHECKED))
++				ct = get_tofield_count(target, playerid, location, move_player, lreason, zone, &flag);
++			if((ret == RETURN_TEMP_REMOVE_TO_FIELD) && ((move_flag & MOVETOFIELD_RETURN_REFUSED) || ct <= 0 || target->is_status(STATUS_FORBIDDEN) || !(positions & POS_FACEDOWN) && check_unique_onfield(target, playerid, location))) {
+ 				core.units.begin()->step = 3;
+ 				send_to(target, core.reason_effect, REASON_RULE, core.reason_player, PLAYER_NONE, LOCATION_GRAVE, 0, 0);
+ 				return FALSE;

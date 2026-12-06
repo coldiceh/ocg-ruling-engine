@@ -1,0 +1,44 @@
+--- a/c33453260.lua
++++ b/c33453260.lua
+@@ -52,7 +52,7 @@
+ 	return Duel.IsExistingMatchingCard(c33453260.cfilter,tp,LOCATION_ONFIELD,0,1,nil)
+ end
+ function c33453260.filter(c)
+-	return c:IsFaceup()
++	return c:IsFaceup() and c:IsAbleToChangeControler()
+ end
+ function c33453260.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(1-tp) and c33453260.filter(chkc) end
+--- a/c35877582.lua
++++ b/c35877582.lua
+@@ -31,13 +31,16 @@
+ 	local ph=Duel.GetCurrentPhase()
+ 	return ph==PHASE_MAIN1 or ph==PHASE_MAIN2
+ end
++function c35877582.eqfilter(c,tp)
++	return c:IsFaceup() and (c:IsControler(tp) or c:IsAbleToChangeControler())
++end
+ function c35877582.eqtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	local c=e:GetHandler()
+-	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsFaceup() and chkc~=c end
++	if chkc then return chkc:IsLocation(LOCATION_MZONE) and c35877582.eqfilter(chkc,tp) and chkc~=c end
+ 	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_SZONE)>0
+-		and Duel.IsExistingTarget(Card.IsFaceup,tp,LOCATION_MZONE,LOCATION_MZONE,1,c) end
++		and Duel.IsExistingTarget(c35877582.eqfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,c,tp) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
+-	local g=Duel.SelectTarget(tp,Card.IsFaceup,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,c)
++	local g=Duel.SelectTarget(tp,c35877582.eqfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,c,tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_EQUIP,c,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_CONTROL,g,0,0,0)
+ end
+--- a/c45247637.lua
++++ b/c45247637.lua
+@@ -44,7 +44,7 @@
+ 	Duel.Remove(g,POS_FACEUP,REASON_COST)
+ end
+ function c45247637.filter(c)
+-	return c:IsFaceup()
++	return c:IsFaceup() and c:IsAbleToChangeControler()
+ end
+ function c45247637.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(1-tp) and c45247637.filter(chkc) end

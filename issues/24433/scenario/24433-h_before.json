@@ -1,0 +1,161 @@
+{
+ "qa_id": 24433,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "szone": [
+     {
+      "seq": 1,
+      "code": 983995,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     101307008
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 66889139,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 101307008,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 66889139,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "cmd": "chain",
+     "card": 983995,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 66889139,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 983995,
+     "from": "szone"
+    },
+    "note": "before-engine copy: same probe; P0 then really chains Rebound, which negates Seductive Dance and sends the targeted Extra Deck monster to GY"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 101307008,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "fields": {
+    "cards": [
+     {
+      "player": 1,
+      "location": "mzone",
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 983995,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 66889139,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 101307008,
+   "player": 1,
+   "location": "hand",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

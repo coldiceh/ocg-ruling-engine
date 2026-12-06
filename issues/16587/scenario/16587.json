@@ -1,0 +1,59 @@
+{
+ "qa_id": 16587,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [40640057, 40640057, 40640057],
+    "mzone": [
+     {"seq": 2, "code": 85138716, "position": "faceup_attack"}
+    ],
+    "szone": [
+     {"seq": 0, "code": 48422921, "position": "facedown"}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [40640057, 40640057, 40640057],
+    "mzone": [
+     {"seq": 2, "code": 22996376, "position": "faceup_attack"}
+    ],
+    "szone": [
+     {"seq": 0, "code": 48422921, "position": "facedown"}
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 48422921, "from": "szone", "controller": 0}, "note": "自己的猪突猛进"},
+   {"player": 0, "decision": "select_card", "choose": {"cards": [{"card": 85138716, "from": "mzone", "controller": 0}]}, "note": "对象：救援兔"},
+   {"player": 0, "decision": "announce_attrib", "choose": {"value": 1}, "note": "宣言地属性"},
+   {"player": 1, "decision": "chain", "choose": {"card": 48422921, "from": "szone", "controller": 1}, "note": "对方的猪突猛进"},
+   {"player": 1, "decision": "select_card", "choose": {"cards": [{"card": 22996376, "from": "mzone", "controller": 1}]}, "note": "对象：百兽王 贝希摩斯"},
+   {"player": 1, "decision": "announce_attrib", "choose": {"value": 1}, "note": "宣言地属性"},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_bp"}},
+   {"player": 0, "decision": "battle", "choose": {"cmd": "attack", "card": 85138716}, "note": "救援兔攻击"},
+   {"player": 0, "decision": "select_card", "choose": {"cards": [{"card": 22996376, "controller": 1}]}, "note": "攻击对象：百兽王 贝希摩斯"}
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 48422921, "player": 0, "count": 1},
+  {"type": "chaining_count", "card": 48422921, "player": 1, "count": 1},
+  {"type": "event", "event": "attack", "present": true}
+ ],
+ "assertions": [
+  {"type": "card_count", "card": 22996376, "player": 1, "location": "grave", "count": 1},
+  {"type": "card_count", "card": 85138716, "player": 0, "location": "mzone", "count": 1},
+  {"type": "lp", "player": 0, "value": 8000},
+  {"type": "lp", "player": 1, "value": 8000},
+  {"type": "chaining_count", "card": 48422921, "count": 2}
+ ]
+}

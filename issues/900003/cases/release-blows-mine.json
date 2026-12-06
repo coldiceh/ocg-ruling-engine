@@ -1,0 +1,117 @@
+{
+ "qa_id": 900003,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     549481,
+     549481,
+     549481,
+     549481
+    ],
+    "mzone": [
+     {
+      "code": 52083044,
+      "seq": 1,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "normal",
+       "from": "hand"
+      }
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     549481,
+     549481,
+     549481,
+     549481
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 2,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "normal",
+       "from": "hand"
+      }
+     }
+    ],
+    "szone": [
+     {
+      "code": 42167046,
+      "seq": 0,
+      "position": "faceup",
+      "targets": [
+       {
+        "player": 1,
+        "zone": "mzone",
+        "seq": 2
+       },
+       {
+        "player": 0,
+        "zone": "mzone",
+        "seq": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 52083044
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 52083044,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "chaining_count",
+   "card": 52083044,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 42167046,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 1184620,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ]
+}

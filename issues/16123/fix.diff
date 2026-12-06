@@ -1,0 +1,28 @@
+--- a/c14057297.lua
++++ b/c14057297.lua
+@@ -27,14 +27,17 @@
+ 	for i=1,2 do
+ 		local sg=Duel.GetFieldGroup(p,LOCATION_HAND,0)
+ 		Duel.SendtoDeck(sg,nil,SEQ_DECKTOP,REASON_EFFECT)
+-		local og=Duel.GetOperatedGroup()
+-		local ct=og:FilterCount(Card.IsLocation,nil,LOCATION_DECK)
+-		if ct>0 then
+-			st=st+ct
+-			Duel.SortDecktop(p,p,ct)
+-			for j=1,ct do
+-				local mg=Duel.GetDecktopGroup(p,1)
+-				Duel.MoveSequence(mg:GetFirst(),SEQ_DECKBOTTOM)
++		local og=Duel.GetOperatedGroup():Filter(Card.IsLocation,nil,LOCATION_DECK)
++		st=st+og:GetCount()
++		--each card goes to the bottom of its owner's Deck (a card from the opponent, e.g. via "Hand Destruction", to the opponent's Deck)
++		for q=0,1 do
++			local ct=og:FilterCount(Card.IsControler,nil,q)
++			if ct>0 then
++				if ct>1 then Duel.SortDecktop(p,q,ct) end
++				for j=1,ct do
++					local mg=Duel.GetDecktopGroup(q,1)
++					Duel.MoveSequence(mg:GetFirst(),SEQ_DECKBOTTOM)
++				end
+ 			end
+ 		end
+ 		p=1-p

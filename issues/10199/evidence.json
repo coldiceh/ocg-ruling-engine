@@ -1,0 +1,35 @@
+{
+  "id": "10199",
+  "kind": "official-qa",
+  "cards": [
+    "冰结界之镜(10691144)",
+    "冰结界之龙 三叉龙(52687916)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10199&request_locale=ja",
+  "ruling": "官方 10199：发动了多张「冰结界之镜」时，除外的张数也叠加。例：自己发动 2 张「冰结界之镜」，那个回合对方「冰结界之龙 三叉龙」的效果只除外了自己的手卡，这时对方的手卡随机除外最多 4 张。",
+  "before": "修前：同一回合发动 2 张「冰结界之镜」，对方手卡仍然最多只除外 2 张。",
+  "change": "脚本 c10691144.lua 第 12 行规定同一回合第 2 张发动时什么都不做。去掉这个限制，每张各自适用；另外把『这次该除外哪些区域的卡』从共用的记号改成每次按那次被除外的卡现算（第 21–41 行），否则第 1 张的除外会把第 2 张要用的记号冲掉。",
+  "files": [
+    "c10691144.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

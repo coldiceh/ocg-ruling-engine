@@ -1,0 +1,48 @@
+{
+  "id": "20647",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐决斗(19162134)",
+    "王宫的敕命(61740673)",
+    "强欲而谦虚之壶(98645731)",
+    "灰流丽(14558127)",
+    "湿润之风(92266279)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20647&request_locale=ja",
+  "ruling": "官方 20647：自己场地区域有「娱乐决斗」时，连锁 1 自己「强欲而谦虚之壶」、连锁 2 对方「灰流丽」、连锁 3 自己「湿润之风」①、连锁 4 对方「旋风」、连锁 5 自己「王宫的敕命」。这时自己确实在连锁 5 以上发动了卡的效果，但连锁 5 发动的「王宫的敕命」的效果让「娱乐决斗」的效果也被无效，所以自己不能因『在连锁 5 以上发动卡的效果』这个条件抽卡。另外，那个回合之后「王宫的敕命」不再适用、又在连锁 5 以上发动了卡，那个回合自己也不能再因这个条件抽卡。",
+  "before": "修前：「王宫的敕命」这个连锁 5 开始处理时（它的效果还没适用），引擎就已经让自己抽了 2 张。",
+  "change": "「娱乐决斗」脚本 c19162134.lua：『连锁 5 以上发动』这个条件原来在连锁块开始处理时（EVENT_CHAIN_SOLVING）就判断并抽卡。按官方的处理（姊妹问答 20603、20602：在那个连锁块处理完之后，如果「娱乐决斗」仍表侧存在、效果没被无效，发动的玩家抽 2 张；发动被无效的不抽），改成两步（第 39–54 行、第 112–125 行）：发动时（EVENT_CHAINING）如果是连锁 5 以上、这张卡的效果没被无效、这名玩家这回合还没满足过这个条件，就记下『这回合已满足』和『哪一个连锁块』；那个连锁块处理完（EVENT_CHAIN_SOLVED）时抽 2 张，这一步受无效影响。所以连锁 5 的「王宫的敕命」处理完、「娱乐决斗」已被无效时不抽；条件已经算满足过，同一回合之后再达成也不抽。",
+  "files": [
+    "c19162134.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

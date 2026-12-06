@@ -1,0 +1,54 @@
+--- a/c19162134.lua
++++ b/c19162134.lua
+@@ -36,13 +36,21 @@
+ 	e0:SetRange(LOCATION_FZONE)
+ 	e0:SetOperation(aux.chainreg)
+ 	c:RegisterEffect(e0)
+-	local e6=e2:Clone()
+-	e6:SetCode(EVENT_CHAIN_SOLVING)
+-	e6:SetCondition(c19162134.chcon1)
++	--chain link 5 or higher: the condition is met when the effect is activated (once per turn for each player),
++	--the player draws after that chain link is resolved, if this card's effect still applies then
++	local e6=Effect.CreateEffect(c)
++	e6:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e6:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e6:SetCode(EVENT_CHAINING)
++	e6:SetRange(LOCATION_FZONE)
++	e6:SetOperation(c19162134.chmetop)
+ 	c:RegisterEffect(e6)
+-	local e7=e3:Clone()
+-	e7:SetCode(EVENT_CHAIN_SOLVING)
+-	e7:SetCondition(c19162134.chcon2)
++	local e7=Effect.CreateEffect(c)
++	e7:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e7:SetCode(EVENT_CHAIN_SOLVED)
++	e7:SetRange(LOCATION_FZONE)
++	e7:SetCondition(c19162134.chdrcon)
++	e7:SetOperation(c19162134.chdrop)
+ 	c:RegisterEffect(e7)
+ 	--
+ 	local e8=Effect.CreateEffect(c)
+@@ -101,11 +109,19 @@
+ 		return a:GetFlagEffect(19162134)==5
+ 	else return false end
+ end
+-function c19162134.chcon1(e,tp,eg,ep,ev,re,r,rp)
+-	return rp==tp and Duel.GetCurrentChain()>=5 and e:GetHandler():GetFlagEffect(FLAG_ID_CHAINING)>0
++function c19162134.chmetop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	if ev<5 or c:IsDisabled() or c:GetFlagEffect(19162139+rp)>0 then return end
++	c:RegisterFlagEffect(19162139+rp,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++	c:RegisterFlagEffect(19162141+rp,RESET_EVENT+RESETS_STANDARD+RESET_CHAIN,0,1,ev)
++end
++function c19162134.chdrcon(e,tp,eg,ep,ev,re,r,rp)
++	return e:GetHandler():GetFlagEffectLabel(19162141+rp)==ev
+ end
+-function c19162134.chcon2(e,tp,eg,ep,ev,re,r,rp)
+-	return rp==1-tp and Duel.GetCurrentChain()>=5 and e:GetHandler():GetFlagEffect(FLAG_ID_CHAINING)>0
++function c19162134.chdrop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetHandler():ResetFlagEffect(19162141+rp)
++	Duel.Hint(HINT_CARD,0,19162134)
++	Duel.Draw(rp,2,REASON_EFFECT)
+ end
+ function c19162134.tossop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

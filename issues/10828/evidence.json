@@ -1,0 +1,53 @@
+{
+  "id": "10828",
+  "kind": "official-qa",
+  "cards": [
+    "妖精传姬-辛德瑞拉(52022648)",
+    "尘妖的拖把(24845628)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10828&request_locale=ja",
+  "ruling": "官方 10828：「尘妖的拖把」是『自己场上只能有 1 张表侧表示存在』的卡。自己场上已经有表侧表示的「尘妖的拖把」（装备在对方怪兽上）时，不能用「妖精传姬-辛德瑞拉」②（从自己的手卡·卡组·墓地选 1 张装备魔法卡给这张卡装备）选第 2 张「尘妖的拖把」。自己手卡·卡组·墓地的装备魔法卡只有「尘妖的拖把」的场合，「妖精传姬-辛德瑞拉」的这个效果本身不能发动。",
+  "before": "修前：自己场上已有 1 张表侧的「尘妖的拖把」时，「妖精传姬-辛德瑞拉」②仍然把卡组的第 2 张「尘妖的拖把」列为可选，装备之后再按规则送去墓地；可选的只有它时效果也能发动。",
+  "change": "「妖精传姬-辛德瑞拉」脚本 c52022648.lua 第 38–40 行：选装备魔法卡的条件只看『是装备魔法卡、能装备给这张卡』，没有检查『场上只能有 1 张』的限制。加上 CheckUniqueOnField（按这张卡的控制者判断），发动时的检查和处理时的选择都用这个条件。",
+  "files": [
+    "c52022648.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

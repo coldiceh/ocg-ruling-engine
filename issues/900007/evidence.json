@@ -1,0 +1,37 @@
+{
+  "id": "900007",
+  "kind": "code-scan",
+  "cards": [
+    "我我我加把劲骑士(9491461)",
+    "黑羽-精锐之泽费洛斯(14785765)",
+    "魔物狩人(1184620)",
+    "硬毛鼠(549481)"
+  ],
+  "official_url": null,
+  "ruling": "扫描发现 7（没有对应的官方问答）：「我我我加把劲骑士」②：超量素材的这张卡为让超量怪兽的效果发动而被取除的场合才能发动，从卡组把1只「隆隆隆」怪兽加入手卡。从手卡通常召唤这张卡不是“作为超量素材被取除”，②不能发动，也不应出现脚本错误；之前它是否被当作代价送回过手卡，都不影响这一点。",
+  "before": "修前：这张卡曾被当作代价送回手卡（比如作为「黑羽-精锐之泽费洛斯」效果的代价），之后再通常召唤它时，引擎检查②的发动条件时报脚本错误（c9491461.lua 第 73 行 attempt to index a nil value (local 're')），召唤后的处理中断。局面 summon-after-cost-return.json：第 1 回合通常召唤这张卡，发动墓地「泽费洛斯」的效果把它送回手卡作为代价；第 3 回合再通常召唤它。",
+  "change": "「我我我加把劲骑士」脚本 c9491461.lua 第 73 行，②的条件先看这张卡的移动原因是不是“代价”，是就直接取发动的那个效果（re）。召唤时引擎先把卡移到场上、发出“移动”事件并检查条件，之后才把这张卡的移动原因改成“召唤”，所以检查条件时原因还是上次被当作代价送回手卡时留下的“代价”，而召唤没有发动的效果，re 为空。改成先确认 re 存在（c:IsReason(REASON_COST) and re and re:IsActivated() ...），这时条件按“不是超量素材被取除”判断为不成立。",
+  "files": [
+    "c9491461.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "summon-after-cost-return.json",
+      "after": "summon-after-cost-return.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "summon-first-time.json",
+      "after": "summon-first-time.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

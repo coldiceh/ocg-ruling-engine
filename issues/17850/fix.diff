@@ -1,0 +1,11 @@
+--- a/c48497555.lua
++++ b/c48497555.lua
+@@ -34,7 +34,7 @@
+ 		Duel.Destroy(eg,REASON_EFFECT)
+ 	end
+ 	local c=e:GetHandler()
+-	if c:IsRelateToEffect(e) and c:IsCanTurnSet() then
++	if c:IsRelateToEffect(e) and c:IsCanTurnSet() and c:IsSSetable(true) then
+ 		Duel.BreakEffect()
+ 		c:CancelToGrave()
+ 		Duel.ChangePosition(c,POS_FACEDOWN)

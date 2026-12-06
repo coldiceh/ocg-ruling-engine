@@ -1,0 +1,47 @@
+{
+  "id": "12095",
+  "kind": "official-qa",
+  "cards": [
+    "降阶魔法-源数之落(71345905)",
+    "No.39 希望皇 霍普·源望(84124261)",
+    "虚构王 无形巨洞(38180759)",
+    "活死人的呼声(97077563)",
+    "铠甲河童(50789693)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12095&request_locale=ja",
+  "ruling": "官方 12095：由「降阶魔法-源数之落」特殊召唤的「No.39 希望皇 霍普·源望」获得『这张卡和对方怪兽进行战斗的场合，那只对方怪兽的效果只在战斗阶段内无效化』的效果。它攻击「虚构王 无形巨洞」，攻击宣言时对方发动「活死人的呼声」把墓地的「铠甲河童」特殊召唤、发生战斗的卷回的场合，最初被选为攻击对象的「虚构王 无形巨洞」的效果在这个战斗阶段内仍然无效。卷回后把攻击对象重新选为「铠甲河童」的场合，「铠甲河童」的效果也在这个战斗阶段内无效。",
+  "before": "修前：卷回后把攻击对象重新选为「铠甲河童」时，「铠甲河童」的效果没有被无效（最初的攻击对象仍被无效，这部分正确）。",
+  "change": "「降阶魔法-源数之落」脚本 c71345905.lua（给特殊召唤的怪兽加的效果）：只在『这张卡攻击宣言时』和『这张卡被选为攻击对象时』给战斗对象打上无效的标记。战斗卷回后重新选择攻击对象时，引擎不会再发出攻击宣言的时点，于是新的攻击对象没有被标记。在第 57–66 行加一个效果：这张卡是攻击怪兽、有怪兽被选为攻击对象时（包括卷回后重新选择），同样给那只怪兽打上标记；第 82–84 行是它的条件。",
+  "files": [
+    "c71345905.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

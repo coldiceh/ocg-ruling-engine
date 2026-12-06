@@ -1,0 +1,12 @@
+--- a/c17841166.lua
++++ b/c17841166.lua
+@@ -18,7 +18,8 @@
+ 	Duel.RegisterEffect(e1,tp)
+ end
+ function c17841166.etarget(e,c)
+-	return bit.band(c:GetOriginalRace(),RACE_MACHINE+RACE_ROCK)~=0
++	--a monster unaffected by this card's effect (e.g. by Forbidden Lance) does not get its protection either
++	return bit.band(c:GetOriginalRace(),RACE_MACHINE+RACE_ROCK)~=0 and not c:IsImmuneToEffect(e)
+ end
+ function c17841166.efilter(e,te,c)
+ 	return te:IsActiveType(TYPE_MONSTER) and (te:GetOwner()~=c or te:IsActivated() and not c:IsRelateToEffect(te))

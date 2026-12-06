@@ -1,0 +1,24 @@
+--- a/c88482761.lua
++++ b/c88482761.lua
+@@ -34,6 +34,9 @@
+ 	return c:IsSetCard(0x2016) and c:IsType(TYPE_TUNER) and c:IsAbleToRemove()
+ 		and Duel.IsExistingMatchingCard(c88482761.spfilter,tp,LOCATION_EXTRA,0,1,nil,e,tp,c:GetOriginalLevel()+lv)
+ end
++function c88482761.rmfilter3(c,e,tp,lv)
++	return c:IsSetCard(0x2016) and c:IsType(TYPE_TUNER) and c:IsAbleToRemove()
++end
+ function c88482761.spfilter(c,e,tp,lv)
+ 	return c:IsLevel(lv) and c:IsType(TYPE_SYNCHRO) and c:IsCanBeSpecialSummoned(e,0,tp,false,false) and Duel.GetLocationCountFromEx(tp,tp,nil,c)>0
+ end
+@@ -50,7 +53,10 @@
+ 	if not tc:IsRelateToEffect(e) then return end
+ 	local lv=tc:GetOriginalLevel()
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+-	local g=Duel.SelectMatchingCard(tp,c88482761.rmfilter2,tp,LOCATION_HAND,0,1,1,nil,e,tp,lv)
++	local f=c88482761.rmfilter2
++	--even when no synchro monster can be special summoned (e.g. Vanity's Emptiness), the two monsters are banished
++	if not Duel.IsExistingMatchingCard(f,tp,LOCATION_HAND,0,1,nil,e,tp,lv) then f=c88482761.rmfilter3 end
++	local g=Duel.SelectMatchingCard(tp,f,tp,LOCATION_HAND,0,1,1,nil,e,tp,lv)
+ 	if g:GetCount()>0 then
+ 		lv=lv+g:GetFirst():GetOriginalLevel()
+ 		g:AddCard(tc)

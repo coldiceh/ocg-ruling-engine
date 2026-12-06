@@ -1,0 +1,15 @@
+--- a/c32825095.lua
++++ b/c32825095.lua
+@@ -18,8 +18,12 @@
+ end
+ c32825095.treat_itself_tuner=true
+ function c32825095.sumsuc(e,tp,eg,ep,ev,re,r,rp)
++	--the ability is gained only if this card's effects are not negated when it is Normal Summoned,
++	--and once gained it stays for the turn even if its effects are negated afterwards
++	if e:GetHandler():IsDisabled() then return end
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
++	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 	e1:SetCode(EFFECT_DIRECT_ATTACK)
+ 	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	e:GetHandler():RegisterEffect(e1)

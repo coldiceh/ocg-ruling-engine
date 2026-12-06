@@ -1,0 +1,20 @@
+--- a/c79279397.lua
++++ b/c79279397.lua
+@@ -3,7 +3,7 @@
+ 	--spsummon
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetDescription(aux.Stringid(79279397,0))
+-	e1:SetCategory(CATEGORY_SPECIAL_SUMMON)
++	e1:SetCategory(CATEGORY_SPECIAL_SUMMON+CATEGORY_DAMAGE)
+ 	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_FLIP+EFFECT_TYPE_TRIGGER_O)
+ 	e1:SetProperty(EFFECT_FLAG_DELAY)
+ 	e1:SetTarget(c79279397.target)
+@@ -14,6 +14,8 @@
+ 	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+ 		and Duel.IsExistingMatchingCard(c79279397.filter,tp,LOCATION_DECK,0,1,nil,e,tp) end
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_DECK)
++	--it inflicts damage to its controller (1000 for each monster Special Summoned)
++	Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,tp,1000)
+ end
+ function c79279397.filter(c,e,tp)
+ 	return c:IsCode(79279397) and c:IsCanBeSpecialSummoned(e,0,tp,false,false,POS_FACEUP_ATTACK)

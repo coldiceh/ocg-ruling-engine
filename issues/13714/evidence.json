@@ -1,0 +1,44 @@
+{
+  "id": "13714",
+  "kind": "official-qa",
+  "cards": [
+    "月舞的仪式(14005031)",
+    "禁忌的圣枪(27243130)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13714&request_locale=ja",
+  "ruling": "官方 13714：「月舞的仪式」②效果（发动回合的结束阶段把自己叠到对象怪兽下面作超量素材）发动时被连锁，对象怪兽变得不受陷阱卡效果影响的场合，『叠放作为超量素材』的处理不适用，「月舞的仪式」留在场上，继续以那只超量怪兽为对象，『场上表侧表示怪兽的效果无效』也继续适用。之后对象怪兽离场时「月舞的仪式」破坏。",
+  "before": "修前：结束阶段的效果被连锁「禁忌的圣枪」使对象怪兽不受陷阱影响后，「月舞的仪式」仍然叠到那只怪兽下面成为超量素材。",
+  "change": "脚本 c14005031.lua 第 71 行叠放前没有查对象怪兽是否不受这张陷阱卡的效果影响。加上这个检查，不受影响时不叠放。",
+  "files": [
+    "c14005031.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

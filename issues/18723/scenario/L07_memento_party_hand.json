@@ -1,0 +1,147 @@
+{
+ "qa_id": 18723,
+ "note": "Memento monster in hand -> may destroy it instead",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     18165869,
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [
+     17943271
+    ],
+    "mzone": [
+     {
+      "code": 17943271,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 80722024,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [],
+    "mzone": [
+     {
+      "code": 44508094,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 25789292,
+      "seq": 3,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 80722024
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 17943271,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 18165869,
+       "from": "deck",
+       "controller": 0,
+       "seq": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_option",
+    "choose": {
+     "option": 1190
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 1,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 44508094
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 80722024,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 17943271,
+   "location": "grave",
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

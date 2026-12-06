@@ -1,0 +1,19 @@
+--- a/c2220237.lua
++++ b/c2220237.lua
+@@ -44,6 +44,7 @@
+ 	e2:SetCode(EFFECT_NO_EFFECT_DAMAGE)
+ 	e2:SetReset(RESET_PHASE+PHASE_END)
+ 	Duel.RegisterEffect(e2,tp)
++	Duel.RegisterFlagEffect(tp,2220237,RESET_PHASE+PHASE_END,0,1)
+ end
+ function c2220237.matfilter(c)
+ 	return c:IsLinkRace(RACE_CYBERSE) and c:IsLinkType(TYPE_LINK)
+@@ -54,6 +55,8 @@
+ end
+ function c2220237.damval2(e,re,val,r,rp,rc)
+ 	local c=e:GetHandler()
++	--in the turn this card was special summoned, effect damage is already 0 by the ② effect: the ③ effect is not used for it
++	if bit.band(r,REASON_EFFECT)~=0 and Duel.GetFlagEffect(e:GetHandlerPlayer(),2220237)~=0 then return val end
+ 	if bit.band(r,REASON_BATTLE+REASON_EFFECT)~=0 and c:GetFlagEffect(2220237)==0 then
+ 		c:RegisterFlagEffect(2220237,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ 		return 0

@@ -1,0 +1,146 @@
+{
+ "id": "P08",
+ "title": "伤害步骤里按时点匹配：跳过伤害步骤开始时的发动机会，在伤害计算前发动欧尼斯特；对方在同一时点仍可发动",
+ "origin": "constructed for the step/probe \"at\" filter (欧尼斯特 question type; cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     37742478
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 70095154,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     37742478
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 2971090,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 70095154
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2971090,
+       "controller": 1,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 37742478,
+     "from": "hand"
+    },
+    "at": "before_damage_calc"
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 37742478
+    },
+    "at": "damage_step_start"
+   },
+   {
+    "after": 4,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 37742478
+    },
+    "at": "before_damage_calc"
+   },
+   {
+    "after": 4,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 37742478
+    },
+    "at": "damage_calc"
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present"
+  },
+  {
+   "type": "probe",
+   "index": 1,
+   "result": "present"
+  },
+  {
+   "type": "probe",
+   "index": 2,
+   "result": "absent"
+  },
+  {
+   "type": "chaining_count",
+   "card": 37742478,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 37742478,
+   "player": 1,
+   "count": 0
+  }
+ ],
+ "expected_log_sha256": "27a47d81a5bb534abdcfe8d4eb1b0103967133cc76283ed17539408609f166fe",
+ "note": "伤害步骤中核心不发阶段变更，决策的 phase 从第一个战斗指令起是 battle_step（2026-12-02 前一直是 battle_start）；核心在每个时点前发 HINT_EVENT（40 伤害步骤开始时、41 伤害计算前、42 伤害计算时）。setup 第 4 步带 at=before_damage_calc，所以伤害步骤开始时的发动机会被自动放弃（探测 0 为出现），在伤害计算前才发动；之后对方的响应窗口和处理后的窗口都列出欧尼斯特（探测 1），伤害计算时不再出现（探测 2）。"
+}

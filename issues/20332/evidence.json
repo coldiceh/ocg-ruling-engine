@@ -1,0 +1,36 @@
+{
+  "id": "20332",
+  "kind": "official-qa",
+  "cards": [
+    "白之衣(49306994)",
+    "旋风(5318639)",
+    "武装龙 LV10(59464593)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20332&request_locale=ja",
+  "ruling": "官方 20332：以自己场上表侧表示的「武装龙 LV10」为对象发动「白之衣」时，对方连锁发动「旋风」把「白之衣」破坏送去墓地的场合，「白之衣」发动时的处理还没完成、并没有装备给对象怪兽，所以『④：魔法与陷阱区域的表侧表示的这张卡从场上离开时自己受到 3000 伤害』不适用。",
+  "before": "修前：「白之衣」的发动被连锁「旋风」破坏后，引擎仍让自己受到 3000 伤害。",
+  "change": "「白之衣」脚本 c49306994.lua 第 129–134 行：离场前（EVENT_LEAVE_FIELD_P）只看这张卡的效果有没有被无效，没看它是否已经生效。卡的发动还在连锁上时，这张卡的效果还没开始适用（引擎里没有 STATUS_EFFECT_ENABLED 状态）。改成这种情况也和被无效一样处理：离场时不受伤害（第 130–131 行）。发动处理完、装备之后再离场，仍照常受到 3000 伤害（对照局面 after.json）。",
+  "files": [
+    "c49306994.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

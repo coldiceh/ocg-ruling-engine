@@ -1,0 +1,215 @@
+{
+ "id": "R22",
+ "title": "同一只超量怪兽身上的3张同名超量素材在一次选卡里全部选中",
+ "origin": "2026-12-02 rerun of the 2026-11-26 audit sections (hand-written plan)",
+ "scenario": {
+  "first_player": 0,
+  "players": [
+   {
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 46986414,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 46986414,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 46986414,
+      "position": "faceup_attack"
+     }
+    ],
+    "extra": [
+     9484285
+    ],
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   },
+   {
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 17242022,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      }
+     },
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 756652,
+      "position": "faceup_attack"
+     }
+    ],
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   }
+  ],
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026
+ },
+ "actions": {
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 9484285,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 46986414,
+       "from": "mzone",
+       "controller": 0,
+       "seq": 0
+      },
+      {
+       "card": 46986414,
+       "from": "mzone",
+       "controller": 0,
+       "seq": 1
+      },
+      {
+       "card": 46986414,
+       "from": "mzone",
+       "controller": 0,
+       "seq": 2
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 46986414,
+       "from": "overlay",
+       "controller": 0
+      },
+      {
+       "card": 46986414,
+       "from": "overlay",
+       "controller": 0
+      },
+      {
+       "card": 46986414,
+       "from": "overlay",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 17242022,
+       "from": "mzone",
+       "controller": 1
+      },
+      {
+       "card": 1184620,
+       "from": "mzone",
+       "controller": 1
+      },
+      {
+       "card": 756652,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "sort_card",
+    "choose": {
+     "order": [
+      0,
+      1
+     ]
+    }
+   }
+  ],
+  "schema": "ocg-repro-actions/v1",
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "card_count",
+   "card": 46986414,
+   "player": 0,
+   "location": "grave",
+   "count": 3
+  },
+  {
+   "type": "card_count",
+   "card": 17242022,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 1184620,
+   "player": 1,
+   "location": "deck",
+   "count": 2
+  }
+ ],
+ "expected_log_sha256": "e2b7e5c9fb91196cf10597aaa074c0526070fbbeeb9a50439fc7218759cd185d",
+ "note": "选卡选项里的超量素材带 overlay_seq；同一只怪兽身上的同名素材是可互换的同名卡，一个 select_card 步骤写三次同一张卡就选中三张（2026-12-02 之前选不出多张，回放停住）。"
+}

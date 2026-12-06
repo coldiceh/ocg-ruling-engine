@@ -1,0 +1,83 @@
+{
+ "id": "R06",
+ "title": "心眼之祭殿适用中直接攻击（对照：不发动伤害瘦身）",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 89631139,
+      "position": "faceup_attack"
+     }
+    ],
+    "fzone": {
+     "code": 92481084,
+     "position": "faceup"
+    }
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 89631139,
+     "from": "mzone",
+     "seq": 2
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 7000
+  }
+ ],
+ "expected_log_sha256": "31aed22943386662c3e02a40f58817c03bde3ff62af662105c148f20a5299299"
+}

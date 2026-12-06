@@ -1,0 +1,12 @@
+--- a/c64605089.lua
++++ b/c64605089.lua
+@@ -36,7 +36,8 @@
+ 	local at=Duel.GetAttacker()
+ 	if not c:IsRelateToEffect(e) then return end
+ 	if Duel.SpecialSummon(c,0,tp,tp,false,false,POS_FACEUP)~=0
+-		and at:IsFaceup() and at:IsRelateToBattle() and at:GetAttack()<c:GetDefense() then
++		and at:IsFaceup() and at:IsRelateToBattle() and not at:IsStatus(STATUS_ATTACK_CANCELED)
++		and at:GetAttack()<c:GetDefense() then
+ 		Duel.BreakEffect()
+ 		Duel.Destroy(at,REASON_EFFECT)
+ 	end

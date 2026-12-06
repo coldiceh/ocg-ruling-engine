@@ -1,0 +1,14 @@
+--- a/c29432790.lua
++++ b/c29432790.lua
+@@ -43,6 +43,11 @@
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c29432790.spfilter,tp,LOCATION_DECK,0,1,nil,e,tp)
+ 		and g:GetCount()>0 and Duel.GetMZoneCount(tp,g)>0 end
+ 	Duel.SetOperationInfo(0,CATEGORY_REMOVE,g,g:GetCount(),tp,LOCATION_HAND+LOCATION_ONFIELD+LOCATION_GRAVE)
++	--all the cards in the GY are banished (no choice): with cards there, the effect affects the GY
++	local gg=Duel.GetFieldGroup(tp,LOCATION_GRAVE,0)
++	if gg:GetCount()>0 then
++		Duel.SetOperationInfo(0,CATEGORY_LEAVE_GRAVE,gg,gg:GetCount(),tp,LOCATION_GRAVE)
++	end
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_DECK)
+ end
+ function c29432790.activate(e,tp,eg,ep,ev,re,r,rp)

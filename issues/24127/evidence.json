@@ -1,0 +1,100 @@
+{
+  "id": "24127",
+  "kind": "official-qa",
+  "cards": [
+    "电子壶(34124316)",
+    "俱舍怒威族的香格里拉茧(73542331)",
+    "白骨(32274490)",
+    "流氓佣兵部队(74131780)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24127&request_locale=ja",
+  "ruling": "官方 24127：「电子壶」的效果翻开的 4 星以下怪兽，是能用其他效果特殊召唤的怪兽、但没有可以使用的主要怪兽区域的场合，送去墓地；因为其他原因不能特殊召唤的场合，或者是像「基冈提斯」这样原本就不能用其他效果特殊召唤的怪兽，加入手卡。(A)(C) 不能特殊召唤的「基冈提斯」「流氓佣兵部队」加入手卡。(B) 不能特殊召唤的「流氓佣兵部队」加入自己手卡，对方照卡文处理。(D) 自己的主要怪兽区域没有可以使用的格子，「基冈提斯」加入手卡，「流氓佣兵部队」送去墓地（不当作被效果送去墓地）。(E) 因对方「俱舍怒威族的香格里拉茧」②自己可以使用的主要怪兽区域只剩 1 格、自己翻开的 5 张里有 2 张以上能特殊召唤的 4 星以下怪兽时，选 1 只特殊召唤，其余能特殊召唤的 4 星以下怪兽送去墓地（不当作被效果送去墓地）。",
+  "before": "修前：(E) 的情形下不让玩家选择，按翻开的顺序把第 1 只特殊召唤，其余送去墓地。",
+  "change": "「电子壶」脚本 c34124316.lua 按翻开的顺序逐只特殊召唤，格子用完后其余的特殊召唤失败、由规则送去墓地。第 16–30 行新加：每个玩家翻开后，能特殊召唤的 4 星以下怪兽比可用的主要怪兽区域多时，由那名玩家选出和格子数量相同的怪兽先特殊召唤（第 38–42、55–59 行），其余照原来的处理（规则送去墓地）。格子够用时不问，处理和原来相同。",
+  "files": [
+    "c34124316.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b6.json",
+      "after": "auto-b6-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-other-after.json",
+      "after": "choose-other-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b6-control1.json",
+      "after": "auto-b6-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b7-adjacent.json",
+      "after": "auto-b7-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "10201",
+  "kind": "official-qa",
+  "cards": [
+    "附火器的机甲铠(3492538)",
+    "甲虫装机 豆娘(68184115)",
+    "甲虫装机 蜈蚣(21790410)",
+    "DNA改造手术(74701381)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10201&request_locale=ja",
+  "ruling": "官方 10201：以「甲虫装机 豆娘」或「甲虫装机 蜈蚣」为对象发动只能给昆虫族怪兽装备的「附火器的机甲铠」，对方连锁发动「DNA改造手术」并宣言机械族。处理装备时它们已经被当作机械族，不再是「附火器的机甲铠」的正确对象，所以「附火器的机甲铠」不装备、直接送去墓地。因此「甲虫装机 豆娘」『这张卡装备的装备卡被送去自己墓地的场合，从卡组把 1 只「甲虫装机 豆娘」以外的「甲虫装机」怪兽特殊召唤』和「甲虫装机 蜈蚣」『这张卡装备的装备卡被送去自己墓地的场合，从卡组把 1 张「甲虫装机」卡加入手卡』的效果都不会发动。",
+  "before": "修前：「附火器的机甲铠」先装备上去，随后因为装备对象不是昆虫族被规则破坏送去墓地，于是「甲虫装机 豆娘」「甲虫装机 蜈蚣」『装备卡被送去墓地』的效果可以发动。",
+  "change": "「附火器的机甲铠」脚本 c3492538.lua 第 41 行：处理时只确认对象还在、是表侧表示就装备，没有确认对象仍是昆虫族。加上『对象仍是昆虫族』的条件；不满足时不装备，这张装备魔法在连锁结束后按规则直接送去墓地（从没装备过，也就不会引发『装备卡被送去墓地』的效果）。",
+  "files": [
+    "c3492538.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

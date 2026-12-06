@@ -1,0 +1,37 @@
+{
+  "id": "22301",
+  "kind": "official-qa",
+  "cards": [
+    "混沌幻影(30312361)",
+    "强制脱出装置(94192409)",
+    "鹰身引导者(85696777)",
+    "鹰身通灵师(90238142)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22301&request_locale=ja",
+  "ruling": "官方 22301：自己场上有「鹰身引导者」，和用自身①效果得到「鹰身通灵师」卡名的「混沌幻影」。对方发动「强制脱出装置」把这只「混沌幻影」弹回手卡的场合，也满足『这张卡以外的自己场上的表侧表示的「鹰身」怪兽回到自己手卡的场合』，可以发动「鹰身引导者」的③效果（以对方场上 1 只特殊召唤的怪兽为对象，那只怪兽回到持有者手卡）。",
+  "before": "修前：得到「鹰身」卡名的「混沌幻影」被弹回手卡后，「鹰身引导者」的③效果没有诱发。",
+  "change": "「鹰身引导者」脚本 c85696777.lua 第 61 行：判断回到手卡的怪兽是不是「鹰身」怪兽时，看的是它在手卡里现在的卡名。「混沌幻影」得到的卡名在离场后就没有了，于是不算。改成看它在场上时（离场前）的卡名（IsPreviousSetCard）。",
+  "files": [
+    "c85696777.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

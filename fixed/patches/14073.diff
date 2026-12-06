@@ -1,0 +1,11 @@
+--- a/c94944637.lua
++++ b/c94944637.lua
+@@ -35,7 +35,7 @@
+ 	local tc=g:GetFirst()
+ 	if tc then
+ 		if Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)==0 then return end
+-		if c:IsFaceup() and c:IsRelateToEffect(e) then c:SetCardTarget(tc) end
++		if c:IsFaceup() and c:IsDualState() and c:IsRelateToEffect(e) then c:SetCardTarget(tc) end
+ 	end
+ end
+ function c94944637.desfilter(c,rc)

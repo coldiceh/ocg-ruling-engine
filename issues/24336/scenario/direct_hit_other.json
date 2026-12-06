@@ -1,0 +1,194 @@
+{
+ "qa_id": 24336,
+ "note": "正对照（另一种成立方式）：同 yama_redirect_other 的局面，雷破直接以P1的弦魔人 跃跃节奏为对象。剑击指挥可以保护别的「魔人」超量怪兽：P1适用剑击指挥的效果，取除跃跃节奏的1个素材代替，跃跃节奏留场。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     2118022,
+     2311603,
+     32864,
+     1784619
+    ],
+    "mzone": [
+     {
+      "code": 94014327,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     4178474,
+     1784619
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2311603,
+     32864,
+     2118022
+    ],
+    "mzone": [
+     {
+      "code": 25341652,
+      "seq": 0,
+      "position": "faceup_attack",
+      "overlay": [
+       2118022
+      ]
+     },
+     {
+      "code": 26563200,
+      "seq": 1,
+      "position": "faceup_attack",
+      "overlay": [
+       2311603
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 4178474
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 4178474,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1784619,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26563200,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 25341652,
+     "answer": true
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2311603,
+       "from": "overlay",
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 6,
+    "player": 1,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 25341652
+    },
+    "note": "雷破直接以剑击指挥为对象时，处理中P1是否收到剑击指挥的代替破坏询问"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 4178474,
+   "turn": 2,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "count": 1,
+   "turn": 2
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  },
+  {
+   "type": "card_count",
+   "card": 26563200,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 2311603,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ]
+}

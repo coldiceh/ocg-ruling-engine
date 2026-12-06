@@ -1,0 +1,18 @@
+--- a/c10613952.lua
++++ b/c10613952.lua
+@@ -57,9 +57,13 @@
+ function c10613952.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local ft=Duel.GetLocationCount(tp,LOCATION_SZONE)
+ 	local g=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS):Filter(Card.IsRelateToEffect,nil,e)
+-	if ft<g:GetCount() then return end
+ 	local c=e:GetHandler()
+-	if c:IsFacedown() or not c:IsRelateToEffect(e) then return end
++	if c:IsFacedown() or not c:IsRelateToEffect(e) or ft<=0 then return end
++	if g:GetCount()>ft then
++		--fewer free zones than targets: the player chooses which of them are equipped, the rest stay in the GY
++		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
++		g=g:Select(tp,ft,ft,nil)
++	end
+ 	local tc=g:GetFirst()
+ 	while tc do
+ 		Duel.Equip(tp,tc,c,true,true)

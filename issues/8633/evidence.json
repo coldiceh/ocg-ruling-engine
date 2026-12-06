@@ -1,0 +1,131 @@
+{
+  "id": "8633",
+  "kind": "official-qa",
+  "cards": [
+    "电气红松鼠(23274061)",
+    "入魔鬼火(5284653)",
+    "武装海洋猎手(20470500)",
+    "黑羽-疾风之盖尔(2009101)",
+    "救援兔(85138716)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8633&request_locale=ja",
+  "ruling": "官方 8633：(A) 会被无效。(B) 不会被无效。「入魔鬼火」「武装海洋猎手」的怪兽效果适用的场合也同样。提问：(A) 适用了「电气红松鼠」的“和这张卡战斗的效果怪兽的效果在伤害计算后无效化”效果的「救援兔」，把自身除外来发动①（把场上的这张卡除外才能发动，从卡组把 2 只 4 星以下的同名通常怪兽特殊召唤，这个效果特殊召唤的怪兽在结束阶段破坏）的场合，会被无效吗？(B) 适用了「电气红松鼠」效果的「黑羽-疾风之盖尔」发动起动效果，因为同一连锁上发动的其他效果，处理时「黑羽-疾风之盖尔」变成了里侧守备表示的场合，会被无效吗？",
+  "before": "修前：被「电气红松鼠」（或「入魔鬼火」「武装海洋猎手」）无效化的「黑羽-疾风之盖尔」发动效果后，被连锁的「月之书」变成里侧守备表示，处理时它的效果仍被无效，对方「青眼白龙」的攻击力没有减半。",
+  "change": "引擎里，受到“效果无效化”的怪兽发动效果时，会给这次发动加一个“处理时无效”的记号；什么情况下撤掉这个记号，由施加无效化的效果自己写明，常见写法（例如「禁忌的圣杯」）都写了“变成里侧表示时撤掉”。这三张卡的脚本（c23274061.lua 第 37 行、c5284653.lua 第 31 行、c20470500.lua 第 40 行）原来没写这一项，所以盖尔变成里侧后效果照样被无效。补上之后，处理时已经是里侧表示的怪兽，效果不再被无效；「救援兔」把自身除外发动的场合仍然被无效（分支 b1、b3、b4 仍一致）。",
+  "files": [
+    "c20470500.lua",
+    "c23274061.lua",
+    "c5284653.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b5.json",
+      "after": "auto-b5.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b6.json",
+      "after": "auto-b6.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control2.json",
+      "after": "auto-b2-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b5-control1.json",
+      "after": "auto-b5-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b5-control2.json",
+      "after": "auto-b5-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b6-control1.json",
+      "after": "auto-b6-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b6-control2.json",
+      "after": "auto-b6-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

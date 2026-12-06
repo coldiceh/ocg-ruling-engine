@@ -1,0 +1,145 @@
+{
+  "id": "6224",
+  "kind": "official-qa",
+  "cards": [
+    "深海之都 墨瓦腊泥加(26534688)",
+    "王宫的铁壁(30459350)",
+    "浮幽樱(62015408)",
+    "红莲之指名者(43262273)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6224&request_locale=ja",
+  "ruling": "官方 6224：「王宫的铁壁」等『不能把卡除外』的效果适用中，「浮幽樱」的效果不能发动。「浮幽樱」的效果发动时被连锁发动「王宫的铁壁」、『不能把卡除外』适用的场合，处理会做到『选自己额外卡组 1 张卡给双方确认，之后确认对方额外卡组』为止，然后结束。答案列出的下面这些效果，发动时被连锁发动「王宫的铁壁」的场合也一样，给对方看卡、确认卡的处理照常进行，其中包括「深海之都 墨瓦腊泥加」③（把对方手卡确认，从中选 1 张卡直到结束阶段表侧表示除外）。",
+  "before": "修前：「深海之都 墨瓦腊泥加」③发动后被连锁发动「王宫的铁壁」，处理时连对方的手卡都不确认，直接结束。没有「王宫的铁壁」时会确认对方手卡并除外 1 张。",
+  "change": "「深海之都 墨瓦腊泥加」脚本 c26534688.lua 第 76–79 行：处理时先把对方手卡里『能除外的卡』挑出来，一张都没有就直接结束，确认的也只是这些能除外的卡。改成先把对方手卡全部确认，再从中挑能除外的卡选 1 张除外；一张都不能除外时，确认完洗切对方手卡后结束。写法和名单里已经正确的「红莲之指名者」一致。",
+  "files": [
+    "c26534688.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-j.json",
+      "after": "auto-j.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-j-control1.json",
+      "after": "auto-j-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-g-adjacent.json",
+      "after": "auto-g-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-h-adjacent.json",
+      "after": "auto-h-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-i-adjacent.json",
+      "after": "auto-i-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-k-adjacent.json",
+      "after": "auto-k-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-l-adjacent.json",
+      "after": "auto-l-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-m-adjacent.json",
+      "after": "auto-m-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

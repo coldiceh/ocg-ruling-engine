@@ -1,0 +1,51 @@
+--- a/c64631466.lua
++++ b/c64631466.lua
+@@ -13,21 +13,19 @@
+ 	e1:SetTarget(c64631466.eqtg)
+ 	e1:SetOperation(c64631466.eqop)
+ 	c:RegisterEffect(e1)
+-	--atk/def
++	--atk/def (a field effect on this card itself: the engine applies a card's own single "set ATK" effects before
++	--every other one, but this effect applies in the order the effects started to apply, e.g. after "Megamorph")
+ 	local e2=Effect.CreateEffect(c)
+-	e2:SetType(EFFECT_TYPE_SINGLE)
+-	e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetRange(LOCATION_MZONE)
++	e2:SetTargetRange(LOCATION_MZONE,0)
++	e2:SetTarget(c64631466.adtg)
+ 	e2:SetCode(EFFECT_SET_ATTACK)
+ 	e2:SetCondition(c64631466.adcon)
+ 	e2:SetValue(c64631466.atkval)
+ 	c:RegisterEffect(e2)
+-	local e3=Effect.CreateEffect(c)
+-	e3:SetType(EFFECT_TYPE_SINGLE)
+-	e3:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+-	e3:SetRange(LOCATION_MZONE)
++	local e3=e2:Clone()
+ 	e3:SetCode(EFFECT_SET_DEFENSE)
+-	e3:SetCondition(c64631466.adcon)
+ 	e3:SetValue(c64631466.defval)
+ 	c:RegisterEffect(e3)
+ 	--damage
+@@ -67,6 +65,10 @@
+ 	if not Duel.Equip(tp,tc,c,false) then return end
+ 	--Add Equip limit
+ 	tc:RegisterFlagEffect(64631466,RESET_EVENT+RESETS_STANDARD,0,0)
++	--check its ATK/DEF now: the engine dates an "ATK/DEF become" effect from the moment it first sees it apply,
++	--and this card's values apply from this moment (after a "Megamorph" equipped before, before one equipped later)
++	c:GetAttack()
++	c:GetDefense()
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetProperty(EFFECT_FLAG_OWNER_RELATE)
+@@ -102,6 +104,9 @@
+ function c64631466.damop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Damage(1-tp,ev,REASON_EFFECT)
+ end
++function c64631466.adtg(e,c)
++	return c==e:GetHandler()
++end
+ function c64631466.adcon(e)
+ 	local c=e:GetHandler()
+ 	local g=c:GetEquipGroup():Filter(c64631466.eqfilter,nil)

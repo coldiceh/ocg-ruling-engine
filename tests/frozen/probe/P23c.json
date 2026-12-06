@@ -1,0 +1,151 @@
+{
+ "id": "P23c",
+ "title": "P23b 回答“是”：寒武耙虾被除外，盖放的怪兽留在场上，黑蔷薇龙被自己的效果破坏；回放走到 P1 的行动选择",
+ "origin": "2026-12-04 the production section of P22, driven one decision at a time instead of by a plan written in one go",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 36346532,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     },
+     {
+      "seq": 0,
+      "code": 13179332,
+      "position": "facedown_defense"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     73580471
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 63977008,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 73580471,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 63977008,
+       "from": "mzone"
+      },
+      {
+       "card": 1184620,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": [],
+  "answers": [
+   {
+    "decision": 8,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 11,
+    "choice": [
+     0
+    ]
+   }
+  ],
+  "ask_optional": true
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "completion",
+   "kind": "action_window"
+  },
+  {
+   "type": "card_count",
+   "card": 36346532,
+   "player": 0,
+   "location": "removed",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 13179332,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "facedown_defense"
+  },
+  {
+   "type": "card_count",
+   "card": 73580471,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "ea72a9139a695fc17994aad0b8dbe898baaa3b0167fdfc4598aed89e9cfbcebb"
+}

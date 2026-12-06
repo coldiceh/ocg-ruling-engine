@@ -1,0 +1,11 @@
+--- a/script/c99004583.lua
++++ b/script/c99004583.lua
+@@ -21,7 +21,7 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c99004583.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.GetFlagEffect(tp,99004583)==0 or Duel.GetFlagEffect(1-tp,99004583)==0 end
++	if chk==0 then return Duel.GetFlagEffect(tp,99004583)==0 and Duel.GetFlagEffect(1-tp,99004583)==0 end
+ end
+ function c99004583.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())

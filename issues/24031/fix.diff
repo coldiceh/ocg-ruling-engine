@@ -1,0 +1,11 @@
+--- a/c28601770.lua
++++ b/c28601770.lua
+@@ -24,7 +24,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c28601770.destg)
+ 	e1:SetOperation(c28601770.desop)
+-	e1:SetReset(RESET_EVENT+0xee0000)
++	e1:SetReset(RESET_EVENT+0xc6e0000)
+ 	c:RegisterEffect(e1)
+ end
+ function c28601770.destg(e,tp,eg,ep,ev,re,r,rp,chk)

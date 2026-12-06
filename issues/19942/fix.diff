@@ -1,0 +1,48 @@
+--- a/c12385638.lua
++++ b/c12385638.lua
+@@ -10,6 +10,8 @@
+ 	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetRange(LOCATION_SZONE)
+ 	e2:SetCode(EFFECT_BATTLE_DESTROY_REDIRECT)
++	--not an effect the Kozmo monster receives: it applies even when that monster is unaffected by trap effects
++	e2:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+ 	e2:SetTargetRange(LOCATION_MZONE,0)
+ 	e2:SetTarget(c12385638.tdtg)
+ 	e2:SetValue(LOCATION_DECKSHF)
+@@ -42,7 +44,11 @@
+ 		local bc=rc:GetBattleTarget()
+ 		if bc and bc:IsSetCard(0xd2) and bc:IsControler(tp)
+ 			and Duel.GetFlagEffect(tp,12385638)==0 then
+-			Duel.RegisterFlagEffect(tp,12385638,RESET_PHASE+PHASE_END,0,1)
++			--the "only once" is used up when the battle damage is actually dealt (after damage calculation);
++			--an earlier check (e.g. whether a card can be activated at damage calculation) does not use it up
++			if Duel.IsDamageCalculated() then
++				Duel.RegisterFlagEffect(tp,12385638,RESET_PHASE+PHASE_END,0,1)
++			end
+ 			return true
+ 		end
+ 	end
+--- a/c40640057.lua
++++ b/c40640057.lua
+@@ -12,7 +12,20 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c40640057.con(e,tp,eg,ep,ev,re,r,rp)
+-	return Duel.GetTurnPlayer()~=tp and Duel.GetBattleDamage(tp)>0
++	return Duel.GetTurnPlayer()~=tp and Duel.GetBattleDamage(tp)>0 and not c40640057.reversed(tp)
++end
++function c40640057.reversed(tp)
++	--the battle damage would be turned into an LP gain instead: the player would not take battle damage
++	local a=Duel.GetAttacker()
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(tp,EFFECT_REVERSE_DAMAGE)}) do
++		local val=te:GetValue()
++		if type(val)=="function" then
++			if val(te,nil,REASON_BATTLE,1-tp,a) then return true end
++		elseif val and val~=0 then
++			return true
++		end
++	end
++	return false
+ end
+ function c40640057.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsDiscardable() end

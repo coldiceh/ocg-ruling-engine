@@ -1,0 +1,140 @@
+{
+ "qa_id": 23595,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 56832966,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      },
+      "overlay": [
+       1184620,
+       2118022,
+       2311603
+      ]
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2118022,
+     2118022,
+     2118022
+    ],
+    "grave": [
+     27660735
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 44095762,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 27660735,
+     "from": "grave"
+    },
+    "note": "opponent applies Tri-Eyed Dice for this turn"
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 56832966,
+     "from": "mzone"
+    },
+    "note": "direct attack with Utopia the Lightning"
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 44095762,
+     "from": "szone"
+    },
+    "at": "attack_declaration",
+    "note": "after fix: actually activate Mirror Force at the attack declaration and resolve it (replay only; evidence/assertions unchanged)"
+   }
+  ],
+  "probes": [
+   {
+    "after": 4,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 44095762,
+     "cmd": "chain"
+    },
+    "at": "attack_declaration",
+    "note": "can Mirror Force be activated at that attack declaration?"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 27660735,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "attack",
+   "present": true
+  },
+  {
+   "type": "event",
+   "event": "attack_disabled",
+   "present": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  }
+ ]
+}

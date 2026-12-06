@@ -1,0 +1,53 @@
+{
+  "id": "24253",
+  "kind": "official-qa",
+  "cards": [
+    "耀圣之诗～狂奏之狂想曲～(24092792)",
+    "耀圣之波诗 狄娜(59581480)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24253&request_locale=ja",
+  "ruling": "官方 24253：自己的「耀圣之诗～狂奏之狂想曲～」①（只要自己中央的主要怪兽区域有怪兽存在，对方怪兽只能向那只怪兽攻击）适用中，对方怪兽向自己中央的主要怪兽区域的怪兽攻击宣言。这时自己发动「耀圣之波诗 狄娜」③（对方回合才能发动：把自己主要怪兽区域的这张卡和中央的怪兽的位置交换，那之后可以随机选对方 1 张手卡直到结束阶段表侧表示除外）并处理的场合，发生战斗卷回，对方选择向「狄娜」攻击还是不攻击（狂想曲的①不是强制对方怪兽攻击的效果）。",
+  "before": "修前：位置交换后不发生战斗卷回，对方怪兽照样攻击原来的攻击对象（它已经不在中央）。",
+  "change": "「耀圣之诗～狂奏之狂想曲～」脚本 c24092792.lua 把『只能向中央的怪兽攻击』写成『不能把中央以外的怪兽选为攻击对象』（EFFECT_CANNOT_SELECT_BATTLE_TARGET）。引擎在攻击宣言后判断要不要卷回时不看『不能选为攻击对象』这类效果（已经宣言的攻击照常继续），所以中央的怪兽换了也不卷回。改成用引擎里专门表示『只能向那只怪兽攻击』的效果 EFFECT_ONLY_ATTACK_MONSTER（「仁王立」②也用它；第 9–20 行），对象是中央的怪兽（第 46–48 行）。攻击宣言后中央的怪兽换了，原来的攻击对象就不再是能攻击的怪兽，发生卷回。不能直接攻击的部分不变。",
+  "files": [
+    "c24092792.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

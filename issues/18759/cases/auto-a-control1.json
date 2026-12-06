@@ -1,0 +1,154 @@
+{
+ "qa_id": 18759,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 16178681,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "pzone": [
+     {
+      "code": 80896940
+     },
+     null
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 30328508,
+      "seq": 0,
+      "position": "facedown_defense"
+     },
+     {
+      "code": 89631139,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "card": 16178681,
+     "controller": 0,
+     "from": "mzone",
+     "seq": 0,
+     "cmd": "attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 30328508,
+       "seq": 0,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_m2"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "endbattle",
+    "before_step": 4
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "attack",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "kind": "battle"
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 80896940
+  },
+  {
+   "type": "card_state",
+   "player": 1,
+   "card": 89631139,
+   "location": "mzone",
+   "field": "attack",
+   "value": 500,
+   "snapshot": "endbattle"
+  }
+ ]
+}

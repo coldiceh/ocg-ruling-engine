@@ -1,0 +1,24 @@
+--- a/c56532353.lua
++++ b/c56532353.lua
+@@ -31,9 +31,20 @@
+ function c56532353.atcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	return c:IsSummonType(SUMMON_TYPE_FUSION)
+-		and Duel.GetAttacker()==c and c:IsChainAttackable(0)
++		and Duel.GetAttacker()==c and c:IsChainAttackable(0) and not c56532353.attackleft(c)
+ 		and not Duel.IsExistingMatchingCard(Card.IsFaceup,tp,LOCATION_ONFIELD,0,1,c)
+ end
++--not while it can still attack again anyway, because of an effect that lets it attack more than once in a Battle
++--Phase (such as the effect of c38568567) that it has not used up yet
++function c56532353.attackleft(c)
++	local ct=0
++	for _,te in ipairs({c:IsHasEffect(EFFECT_EXTRA_ATTACK)}) do
++		local v=te:GetValue()
++		if type(v)=="function" then v=v(te,c) end
++		if v>ct then ct=v end
++	end
++	return ct>0 and c:GetAttackAnnouncedCount()<=ct
++end
+ function c56532353.atcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c56532353.costfilter,tp,LOCATION_EXTRA,0,1,nil) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)

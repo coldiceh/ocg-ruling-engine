@@ -1,0 +1,132 @@
+{
+ "id": "R26",
+ "title": "同调素材写在一步里：核心先单独问调整（select_card，只列调整、只取 1 张），再问其余素材（select_sum）。一步列出的卡按列出的顺序分几次作答",
+ "origin": "2026-12-04 the same production section: the planner prompt tells the planner to list Synchro materials in one select_card step, and the replay refused it at the Tuner prompt (needs 1-1 cards, step gives 2)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     44508094
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 63977008,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 756652,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 1761063,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 44508094,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 756652,
+       "from": "mzone"
+      },
+      {
+       "card": 63977008,
+       "from": "mzone"
+      },
+      {
+       "card": 1761063,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "card_count",
+   "card": 44508094,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_attack"
+  },
+  {
+   "type": "card_count",
+   "card": 63977008,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 756652,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 1761063,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "3e23f2145e8070caaccb5ccc7a2e812f781cb5263d6cd241ba5e8836f91980d2"
+}

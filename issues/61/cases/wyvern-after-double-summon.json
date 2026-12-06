@@ -1,0 +1,241 @@
+{
+ "qa_id": 61,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3134241,
+     3606209,
+     3134241,
+     3606209,
+     3134241,
+     3606209
+    ],
+    "hand": [
+     43422537,
+     9952083,
+     70368879,
+     5318639,
+     4031928
+    ],
+    "grave": [
+     67300516,
+     74677422
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 3134241,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 3606209,
+      "seq": 2,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 89631139,
+      "seq": 3,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     53212882
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 53212882
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_tribute",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620
+      },
+      {
+       "card": 3134241
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 4031928
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 53212882
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 43422537
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 53212882,
+     "desc": 0,
+     "seq": 0,
+     "nth": 0
+    },
+    "note": "the End Phase window (Red-Eyes Wyvern would be listed here); as in the pack scene"
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    },
+    "note": "Floowandereeze & Snowl returns to its owner"
+   }
+  ],
+  "probes": [
+   {
+    "after": 11,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 67300516
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 43422537,
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ],
+ "allow_unreached_probes": true
+}

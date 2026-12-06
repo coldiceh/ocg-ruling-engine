@@ -1,0 +1,128 @@
+{
+ "qa_id": 18191,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 42110604,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 82732705,
+      "seq": 4,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": []
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 42110604
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "activate",
+     "card": 82732705
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "self-changed",
+    "before_step": 3
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_state",
+   "card": 42110604,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2200,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 42110604,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": false,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 42110604,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 42110604,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2000
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "id": "R27",
+ "title": "R08 的“战斗回卷，是否继续攻击？”（核心发 SELECT_YESNO）由写成 effect_yn 的步骤回答：是/否步骤两种问法都能答，日志与 R08 相同",
+ "origin": "2026-12-04: which of the two prompt forms a question takes is the card script's (or the core's) choice; a plan cannot tell, and a step that named the other form was a mismatch",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 89631139,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "grave": [
+     26202165
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 97077563,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 89631139,
+     "from": "mzone",
+     "seq": 2
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 97077563,
+     "from": "szone",
+     "desc": 0,
+     "seq": 0
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26202165,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": false
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_m2"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 7,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "repos",
+     "card": 89631139
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "phase",
+   "value": "main2"
+  },
+  {
+   "type": "card_count",
+   "card": 26202165,
+   "player": 1,
+   "location": "mzone",
+   "position": "faceup_attack",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 89631139,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "569819b9a454c87f29882a48dfd478a0b5bebfcb2613da8ae9f44627d8ec88cb"
+}

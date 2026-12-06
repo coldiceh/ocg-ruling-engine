@@ -1,0 +1,27 @@
+--- a/c41546.lua
++++ b/c41546.lua
+@@ -75,15 +75,16 @@
+ 			e2:SetValue(RESET_TURN_SET)
+ 			e2:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 			tc:RegisterEffect(e2)
++			--the opponent's battle damage is halved only when a monster is special summoned by this effect
++			local e3=Effect.CreateEffect(c)
++			e3:SetType(EFFECT_TYPE_FIELD)
++			e3:SetCode(EFFECT_CHANGE_BATTLE_DAMAGE)
++			e3:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++			e3:SetTargetRange(0,1)
++			e3:SetValue(HALF_DAMAGE)
++			e3:SetReset(RESET_PHASE+PHASE_END)
++			Duel.RegisterEffect(e3,tp)
+ 		end
+ 		Duel.SpecialSummonComplete()
+ 	end
+-	local e3=Effect.CreateEffect(c)
+-	e3:SetType(EFFECT_TYPE_FIELD)
+-	e3:SetCode(EFFECT_CHANGE_BATTLE_DAMAGE)
+-	e3:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+-	e3:SetTargetRange(0,1)
+-	e3:SetValue(HALF_DAMAGE)
+-	e3:SetReset(RESET_PHASE+PHASE_END)
+-	Duel.RegisterEffect(e3,tp)
+ end

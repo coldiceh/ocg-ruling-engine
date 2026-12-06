@@ -1,0 +1,54 @@
+{
+  "id": "22064",
+  "kind": "official-qa",
+  "cards": [
+    "毒之魔妖-束胫(5325155)",
+    "死之卡组破坏病毒(57728570)",
+    "骸之魔妖-夜叉(77714963)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22064&request_locale=ja",
+  "ruling": "官方 22064：自己墓地有「毒之魔妖-束胫」时，对方发动「死之卡组破坏病毒」，把自己手卡或卡组里的「骸之魔妖-夜叉」破坏送去墓地。「魔妖」怪兽在手卡或卡组被破坏的场合，也属于“「毒之魔妖-束胫」以外的自己的「魔妖」怪兽被战斗或对方的效果破坏的场合”，所以墓地的「毒之魔妖-束胫」②（这张卡特殊召唤）可以发动。",
+  "before": "修前：只有在怪兽区域被破坏的「魔妖」怪兽才算，手卡、卡组里被破坏时「毒之魔妖-束胫」②不能发动。",
+  "change": "「毒之魔妖-束胫」脚本 c5325155.lua 第 23–25 行（②的条件）要求被破坏的「魔妖」怪兽原本在怪兽区域。改成怪兽区域、手卡、卡组里被破坏的都算。在场上被破坏时照常可以发动（对照 destroyed-in-mzone.json）。",
+  "files": [
+    "c5325155.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

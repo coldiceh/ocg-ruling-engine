@@ -1,0 +1,11 @@
+--- a/c43014054.lua
++++ b/c43014054.lua
+@@ -27,7 +27,7 @@
+ end
+ function c43014054.damop(e,tp,eg,ep,ev,re,r,rp)
+ 	local p,d=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER,CHAININFO_TARGET_PARAM)
+-	Duel.Damage(p,d,REASON_EFFECT)
++	if Duel.Damage(p,d,REASON_EFFECT)<=0 then return end
+ 	local rc=Duel.GetFirstTarget()
+ 	if rc and rc:IsFaceup() and rc:IsRelateToChain() then
+ 		local e1=Effect.CreateEffect(e:GetHandler())

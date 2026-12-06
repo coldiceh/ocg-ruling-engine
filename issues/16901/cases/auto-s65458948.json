@@ -1,0 +1,263 @@
+{
+ "qa_id": 16901,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "hand": [
+     14087893,
+     38699854,
+     70368879,
+     83764718,
+     65458948
+    ],
+    "mzone": [
+     {
+      "code": 1784619,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 2118022,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 2311603,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 60238002,
+      "seq": 0,
+      "position": "faceup"
+     }
+    ],
+    "grave": [],
+    "fzone": {
+     "code": 7293697,
+     "position": "faceup"
+    }
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 65458948
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 3
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 14087893
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 65458948
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": false
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 38699854
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 65458948
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 1784619
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "after-book",
+    "before_step": 8
+   },
+   {
+    "name": "after-sun",
+    "before_step": 11
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 65458948,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_attack"
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 65458948,
+   "fields": {
+    "from": {
+     "location": "hand"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  },
+  {
+   "type": "chaining_count",
+   "card": 14087893,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 38699854,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 65458948,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "facedown_defense",
+   "snapshot": "after-book"
+  },
+  {
+   "type": "card_count",
+   "card": 65458948,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_attack",
+   "snapshot": "after-sun"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 12,
+   "card": 65458948,
+   "value": false,
+   "cmd": "attack"
+  }
+ ]
+}

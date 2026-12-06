@@ -1,0 +1,36 @@
+{
+  "id": "18277",
+  "kind": "official-qa",
+  "cards": [
+    "无形噬体·虚饰(69072185)",
+    "混沌幻影(30312361)",
+    "无形噬体·怠惰(32687071)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18277&request_locale=ja",
+  "ruling": "官方 18277：「无形噬体·虚饰」的灵摆效果（①：只要自己场上有「无形噬体」怪兽存在，「无形噬体」卡以外的送去双方墓地的卡不去墓地而除外）适用中，得到了「无形噬体·怠惰」卡名的「混沌幻影」送去墓地的场合：它在场上当作「无形噬体·怠惰」，但送去墓地时是作为「混沌幻影」送去的，所以不去墓地而除外。",
+  "before": "修前：得到「无形噬体·怠惰」卡名的「混沌幻影」被破坏后送去了墓地，没有被除外。",
+  "change": "「无形噬体·虚饰」脚本 c69072185.lua 判断『是不是「无形噬体」卡』时，用的是卡当时在场上的卡名；「混沌幻影」在场上带着「无形噬体·怠惰」的卡名，于是没有除外。改法：离开场上的卡按原本的卡名判断（第 31–33 行）；从手卡、卡组等处送去墓地的卡照旧。",
+  "files": [
+    "c69072185.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

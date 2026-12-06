@@ -1,0 +1,133 @@
+{
+ "qa_id": 24013,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 4042268,
+      "seq": 0,
+      "position": "facedown_defense"
+     }
+    ],
+    "szone": [
+     {
+      "code": 14087893,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 97836203,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "repos",
+     "card": 4042268
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 97836203
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 14087893
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 4042268,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 97836203,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 14087893,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "flipsummoning",
+   "count": 1,
+   "card": 4042268
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 4042268,
+   "player": 0,
+   "location": "mzone",
+   "field": "position",
+   "value": "facedown_defense"
+  },
+  {
+   "type": "event_count",
+   "event": "flipsummoned",
+   "count": 0
+  }
+ ]
+}

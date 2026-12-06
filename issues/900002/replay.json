@@ -1,0 +1,26 @@
+{
+  "case_before": "tydalus-with-valeonyx.json",
+  "case_after": "tydalus-with-valeonyx.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "engine_error",
+    "verdict": "NOT_REPLAYED",
+    "responses": 0,
+    "reproduced_script_error": true,
+    "yrp_sha256": "5a4c9b407cf59c38e30c4e7d83600e3245ecd6c899d1638894e7afa9a16a73f7",
+    "lua_sha256": "17141bf2ad509d81970a53f2e7b303bb80ec3ac58d1bfde83a3db4d490a996d9",
+    "log_sha256": "40cdf3e8119cf8023372a58e9ca0eccab17cb9bc13ba44f607fdfdd0fca9cfff",
+    "state_sha256": "1a569d3a2cdd99df2ca73e6fedc442bb37ee953b49e6e6203bf09939fc09f9be"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 8,
+    "reproduced_script_error": false,
+    "yrp_sha256": "9194697ccf719c23b1f07df549500bb24199accaafc9aadc655579f13e9a7489",
+    "lua_sha256": "17141bf2ad509d81970a53f2e7b303bb80ec3ac58d1bfde83a3db4d490a996d9",
+    "log_sha256": "2c6f8ae9fb9964ce382e34c1c3a20b5cfd3a14fec14186e4ce34845c0909901f",
+    "state_sha256": "82fc5949d868473858bbd06de812f32adb08c3840cc3c0c30d3a951b7b9bfed0"
+  }
+}

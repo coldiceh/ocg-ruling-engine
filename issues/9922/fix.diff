@@ -1,0 +1,60 @@
+--- a/c30064423.lua
++++ b/c30064423.lua
+@@ -40,7 +40,11 @@
+ 	return bit.extract(zone,seq)~=0
+ end
+ function s.econ(e,tp,eg,ep,ev,re,r,rp)
+-	local zone=Duel.GetLinkedZone(0)+(Duel.GetLinkedZone(1)<<0x10)
++	--only link monsters that were already on the field count, not ones summoned together with eg
++	local zone=0
++	for tc in aux.Next(Duel.GetFieldGroup(0,LOCATION_MZONE,LOCATION_MZONE)) do
++		if not eg:IsContains(tc) then zone=bit.bor(zone,tc:GetLinkedZone(0)) end
++	end
+ 	return not eg:IsContains(e:GetHandler()) and eg:IsExists(s.cfilter,1,nil,zone) and e:GetHandler():GetSequence()>4
+ end
+ function s.tdfilter(c)
+--- a/c53309998.lua
++++ b/c53309998.lua
+@@ -32,7 +32,11 @@
+ end
+ function c53309998.spcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local se=e:GetLabelObject():GetLabelObject()
+-	local zone=Duel.GetLinkedZone(0)+(Duel.GetLinkedZone(1)<<0x10)
++	--only link monsters that were already on the field count, not ones summoned together with eg
++	local zone=0
++	for tc in aux.Next(Duel.GetFieldGroup(0,LOCATION_MZONE,LOCATION_MZONE)) do
++		if not eg:IsContains(tc) then zone=bit.bor(zone,tc:GetLinkedZone(0)) end
++	end
+ 	return eg:IsExists(c53309998.cfilter,1,nil,zone,se)
+ end
+ function c53309998.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c5821478.lua
++++ b/c5821478.lua
+@@ -37,7 +37,11 @@
+ 	return bit.extract(zone,seq)~=0
+ end
+ function c5821478.descon(e,tp,eg,ep,ev,re,r,rp)
+-	local zone=Duel.GetLinkedZone(0)+(Duel.GetLinkedZone(1)<<0x10)
++	--only link monsters that were already on the field count, not ones summoned together with eg
++	local zone=0
++	for tc in aux.Next(Duel.GetFieldGroup(0,LOCATION_MZONE,LOCATION_MZONE)) do
++		if not eg:IsContains(tc) then zone=bit.bor(zone,tc:GetLinkedZone(0)) end
++	end
+ 	return not eg:IsContains(e:GetHandler()) and eg:IsExists(c5821478.cfilter,1,nil,zone)
+ end
+ function c5821478.desfilter(c)
+--- a/c66403530.lua
++++ b/c66403530.lua
+@@ -67,7 +67,11 @@
+ 	return bit.extract(zone,seq)~=0
+ end
+ function c66403530.rmcon(e,tp,eg,ep,ev,re,r,rp)
+-	local zone=Duel.GetLinkedZone(0)+(Duel.GetLinkedZone(1)<<0x10)
++	--only link monsters that were already on the field count, not ones summoned together with eg
++	local zone=0
++	for tc in aux.Next(Duel.GetFieldGroup(0,LOCATION_MZONE,LOCATION_MZONE)) do
++		if not eg:IsContains(tc) then zone=bit.bor(zone,tc:GetLinkedZone(0)) end
++	end
+ 	return not eg:IsContains(e:GetHandler()) and eg:IsExists(c66403530.cfilter,1,nil,zone)
+ end
+ function c66403530.rmtg(e,tp,eg,ep,ev,re,r,rp,chk)

@@ -1,0 +1,11 @@
+--- a/c40227329.lua
++++ b/c40227329.lua
+@@ -89,7 +89,7 @@
+ end
+ function c40227329.effop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	local b1=not c:IsHasEffect(EFFECT_DIRECT_ATTACK) and Duel.IsAbleToEnterBP()
++	local b1=c:IsRelateToEffect(e) and not c:IsHasEffect(EFFECT_DIRECT_ATTACK) and Duel.IsAbleToEnterBP()
+ 	local b2=Duel.GetFlagEffect(tp,40227330)==0
+ 	local b3=Duel.GetFlagEffect(tp,40227331)==0
+ 	local op=aux.SelectFromOptions(tp,

@@ -1,0 +1,43 @@
+{
+  "id": "21785",
+  "kind": "official-qa",
+  "cards": [
+    "恶之卡组破坏病毒(85555787)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21785&request_locale=ja",
+  "ruling": "官方 21785：「恶之卡组破坏病毒」要把自己场上 1 只攻击力 3000 以下的暗属性怪兽解放才能发动，处理是『那只怪兽的攻击力每有 500，对方从自身的手卡·卡组选 1 张卡破坏』。所以不能解放攻击力不到 500 的暗属性怪兽来发动。",
+  "before": "修前：自己场上只有攻击力 300 的暗属性怪兽时，引擎仍然让「恶之卡组破坏病毒」发动（解放那只怪兽，对方破坏 0 张）；场上同时有攻击力 1200 和 300 的暗属性怪兽时，两只都可以选来解放。",
+  "change": "「恶之卡组破坏病毒」脚本 c85555787.lua：选择解放的怪兽用的条件 costfilter（第 14–16 行）只检查了『暗属性、攻击力 3000 以下』，没有下限。在第 21–25 行给这个条件再加上『攻击力 500 以上』，发动时的检查和选择解放的怪兽都用它。写成在原条件外面加一层，是为了不改动第 14–16 行（题 21783 的修复改的就是那两行）。",
+  "files": [
+    "c85555787.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "select-mixed.json",
+      "after": "select-mixed.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

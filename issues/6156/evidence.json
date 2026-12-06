@@ -1,0 +1,72 @@
+{
+  "id": "6156",
+  "kind": "official-qa",
+  "cards": [
+    "纳祭之魔(64631466)",
+    "巨大化(22046459)",
+    "黑魔术师(46986414)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6156&request_locale=ja",
+  "ruling": "官方 6156：装备着「巨大化」的「纳祭之魔」用自身①的效果把「黑魔术师」当作装备卡装备后，攻击力变成 2500、守备力变成 2100；之后双方基本分变化、「巨大化」适用的处理（翻倍或减半）跟着变，「纳祭之魔」的攻击力和守备力也不会再变。",
+  "before": "修前：先装备「巨大化」、再吸收「黑魔术师」后，「纳祭之魔」攻击力是 0（「巨大化」把原本攻击力 0 翻倍或减半的结果），守备力 2100；基本分大小关系翻转前后都是这样。",
+  "change": "「纳祭之魔」脚本 c64631466.lua 第 16–29 行：『攻击力·守备力变成装备怪兽的数值』写成卡自身的单体效果。引擎算攻击力时，先用卡自身的单体『变成某数值』效果，再按开始适用的先后用装备卡、场地卡等其他效果，所以先装备的「巨大化」总是盖过它。改法：把这两个效果改成只作用于自身的场地效果，让引擎按开始适用的先后排序；并在吸收怪兽时（第 68–71 行）立刻算一次自身攻击力和守备力，因为引擎是在第一次算到一个『变成某数值』效果生效时才给它记开始时间的，这样记下的就是吸收的这一刻。",
+  "files": [
+    "c64631466.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "lp-6000.json",
+      "after": "lp-6000.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "lp-8000.json",
+      "after": "lp-8000.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

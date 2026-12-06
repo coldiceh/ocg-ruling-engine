@@ -1,0 +1,175 @@
+{
+ "qa_id": 24281,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     4810828,
+     1184620
+    ],
+    "szone": [
+     {
+      "code": 69279219,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 83968380,
+      "seq": 3,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     1184620
+    ],
+    "mzone": [
+     {
+      "code": 88284599,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "szone": [
+     {
+      "code": 40366667,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "grave": [
+     83968380
+    ],
+    "hand": [
+     70368879
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 70368879
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 88284599
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 40366667
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    },
+    "chain_links": 3
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 88284599,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "hand"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 88284599,
+   "fields": {
+    "player": 0,
+    "link": 2
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 40366667,
+   "fields": {
+    "link": 3,
+    "player": 1
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "kind": "chain",
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "value": false,
+   "card": 69279219,
+   "cmd": "chain",
+   "location": "szone"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "value": true,
+   "card": 83968380,
+   "cmd": "chain",
+   "location": "szone"
+  }
+ ]
+}

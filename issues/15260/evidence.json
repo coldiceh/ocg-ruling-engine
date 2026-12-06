@@ -1,0 +1,71 @@
+{
+  "id": "15260",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐伙伴危机帮手(36415522)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15260&request_locale=ja",
+  "ruling": "官方 15260：和对方怪兽战斗的攻击宣言时发动「娱乐伙伴危机帮手」②（那次战斗发生的对自己的战斗伤害变成 0）并适用后，在那个战斗步骤发生了战斗卷回：攻击怪兽改为攻击另一只怪兽或者改为直接攻击、继续攻击的场合，『那次战斗发生的对自己的战斗伤害变成 0』仍然适用；因卷回而中止攻击的场合，这个效果不再适用。",
+  "before": "修前：对方怪兽攻击自己的怪兽时发动②，之后自己用「强制脱出装置」让那只怪兽回到手卡发生卷回，对方改为直接攻击、或者改为攻击自己另一只怪兽，引擎都让自己受到战斗伤害。",
+  "change": "「娱乐伙伴危机帮手」脚本 c36415522.lua 第 76–92 行：『对自己的战斗伤害变成 0』的适用条件是『发动时记下的自己那只怪兽仍是攻击怪兽或攻击对象』。卷回后自己那只怪兽已经不在战斗中，条件就不成立了。改为记下发动时的攻击怪兽和它的攻击宣言次数，条件是『现在的攻击怪兽还是它、而且还是那一次攻击』：卷回后重选攻击对象或改为直接攻击都不算新的攻击宣言，所以仍然适用；中止攻击后换别的怪兽攻击（或者它再次宣言攻击）就不适用。",
+  "files": [
+    "c36415522.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "change.json",
+      "after": "change.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "own-attack.json",
+      "after": "own-attack.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

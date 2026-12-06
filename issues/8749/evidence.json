@@ -1,0 +1,81 @@
+{
+  "id": "8749",
+  "kind": "official-qa",
+  "cards": [
+    "暗黑女武神(83269557)",
+    "超二重召唤(95750695)",
+    "超合魔兽 拉普提诺斯(64463828)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8749&request_locale=ja",
+  "ruling": "官方 8749：靠「超二重召唤」或「超合魔兽 拉普提诺斯」的效果当作再 1 次召唤的状态、得到效果的「暗黑女武神」身上放有魔力指示物时，「超二重召唤」等离开场上、暗黑女武神变回当作通常怪兽使用的场合，放着的魔力指示物被取除。之后通过再度召唤等让它再次得到效果的场合，可以用它自己的效果再放置魔力指示物。",
+  "before": "修前：暗黑女武神变回通常怪兽后，魔力指示物仍然留在它身上；之后再度召唤、重新得到效果时，『只有 1 次可以放置魔力指示物』仍被当作已经用过，不能再放。",
+  "change": "「暗黑女武神」脚本 c83269557.lua：指示物的许可只写成『处于再度召唤状态时可以放置』（第 3 行），状态结束时并不会去掉已有的指示物；『只有 1 次可以放置』写成不随回合重置的 1 次限制（第 20–21 行），状态结束后也不会恢复。新增一个调整时执行的处理（第 38 行起）：这张卡表侧表示、又不处于再度召唤状态（当作通常怪兽）时，去掉身上的魔力指示物，并把放置效果的 1 次限制恢复。",
+  "files": [
+    "c83269557.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "counter-64463828-True.json",
+      "after": "counter-64463828-True.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

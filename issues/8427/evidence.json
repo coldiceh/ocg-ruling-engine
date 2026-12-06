@@ -1,0 +1,46 @@
+{
+  "id": "8427",
+  "kind": "official-qa",
+  "cards": [
+    "龙之斗志(95697223)",
+    "精神操作(37520316)",
+    "银龙的轰咆(87025064)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8427&request_locale=ja",
+  "ruling": "官方 8427：用「精神操作」的效果取得控制权的怪兽适用『这个效果取得控制权的怪兽不能攻击宣言，不能解放』，不能攻击。所以提问的情况下（自己回合的主要阶段 1，对方用「银龙的轰咆」特殊召唤了「青眼白龙」，同一个主要阶段 1 自己用「精神操作」取得了它的控制权），不能以这只「青眼白龙」为对象发动「龙之斗志」（『以这个回合特殊召唤的自己场上 1 只龙族怪兽为对象才能发动，这个回合，那只怪兽在同 1 次战斗阶段中在通常攻击外加上可以作出最多有对方场上这个回合特殊召唤的怪兽数量的攻击』）。",
+  "before": "修前：引擎允许以用「精神操作」取得的「青眼白龙」为对象发动「龙之斗志」（只是战斗阶段它仍不能攻击）。",
+  "change": "「龙之斗志」脚本 c95697223.lua 第 12–15 行：对象的条件只看『表侧表示、龙族、这个回合特殊召唤』，没有排除不能攻击的怪兽。加上条件：没有受到『不能攻击』『不能宣言攻击』的效果（不要求攻击表示，守备表示的怪兽之后变成攻击表示仍可以攻击）。",
+  "files": [
+    "c95697223.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

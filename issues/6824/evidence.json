@@ -1,0 +1,36 @@
+{
+  "id": "6824",
+  "kind": "official-qa",
+  "cards": [
+    "邪心英雄 暗黑地魔(58332301)",
+    "合成魔兽 加泽特(8794435)",
+    "巨岩龙(71544954)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6824&request_locale=ja",
+  "ruling": "官方 6824：「邪心英雄 暗黑地魔」的攻击力是融合素材怪兽卡上记载的原本攻击力的合计，参照的是怪兽送去墓地时的数值。以「合成魔兽 加泽特」和「巨岩龙」为融合素材融合召唤「邪心英雄 暗黑地魔」时，送去墓地的「合成魔兽 加泽特」和「巨岩龙」的原本攻击力当作 0，所以融合召唤的「邪心英雄 暗黑地魔」攻击力是 0。",
+  "before": "修前：用场上原本攻击力被自身效果定为 700 的「巨岩龙」等作素材融合召唤，「邪心英雄 暗黑地魔」的攻击力按场上的原本攻击力计算（例如 700），不是 0。",
+  "change": "「邪心英雄 暗黑地魔」脚本 c58332301.lua 第 36 行：确定素材时（素材还在场上）读的是素材在场上的原本攻击力（GetBaseAttack），会算进「合成魔兽 加泽特」「巨岩龙」这类靠自身效果在场上决定的原本攻击力。改成读卡上记载的原本攻击力（GetTextAttack），记载为「?」的按 0 计算（第 36–37 行），也就是送去墓地时的数值。",
+  "files": [
+    "c58332301.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+ "qa_id": 21740,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     1761063,
+     1784619
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 59604521,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     1761063,
+     1784619
+    ],
+    "hand": [
+     50426119
+    ],
+    "grave": [
+     32295838,
+     36211150
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 50426119,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32295838,
+       "from": "grave"
+      },
+      {
+       "card": 36211150,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "choose_zone",
+    "before_step": 2,
+    "note": "P1 picks the zone for Degrade Buster, after the cost banish"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 59604521,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 32295838,
+   "fields": {
+    "from": {
+     "player": 1,
+     "location": "grave"
+    },
+    "to": {
+     "location": "removed"
+    },
+    "reason": [
+     "spsummon"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 36211150,
+   "fields": {
+    "from": {
+     "player": 1,
+     "location": "grave"
+    },
+    "to": {
+     "location": "removed"
+    },
+    "reason": [
+     "spsummon"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "snapshot": "choose_zone",
+   "card": 32295838,
+   "player": 1,
+   "location": "removed",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "snapshot": "choose_zone",
+   "card": 36211150,
+   "player": 1,
+   "location": "removed",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "snapshot": "choose_zone",
+   "card": 50426119,
+   "player": 1,
+   "location": "hand",
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 2,
+   "match": {
+    "kind": "select_place",
+    "player": 1
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 50426119,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "spsummoned",
+   "present": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_order",
+   "first": {
+    "event": "spsummoned"
+   },
+   "then": {
+    "event": "damage",
+    "fields": {
+     "player": 1,
+     "value": 400
+    }
+   }
+  },
+  {
+   "type": "lp",
+   "snapshot": "choose_zone",
+   "player": 1,
+   "value": 8000
+  },
+  {
+   "type": "lp",
+   "player": 1,
+   "value": 7600
+  }
+ ]
+}

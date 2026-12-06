@@ -1,0 +1,44 @@
+{
+  "id": "13093",
+  "kind": "official-qa",
+  "cards": [
+    "No.62 银河眼光子龙皇(31801517)",
+    "银河眼光子龙(93717133)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13093&request_locale=ja",
+  "ruling": "官方 13093：把「银河眼光子龙」作为素材的「No.62 银河眼光子龙皇」在自己回合的准备阶段中被对方卡的效果破坏的场合，那个准备阶段不算作第 1 次（之后第 2 次的自己准备阶段才回到场上，攻击力变成 2 倍）。如果是在自己回合的抽卡阶段被破坏，那个回合的准备阶段就是第 1 次。",
+  "before": "修前：在自己准备阶段被破坏时，那个准备阶段也被算作第 1 次，下一个自己的准备阶段就回到场上了，早了一个回合。",
+  "change": "「No.62 银河眼光子龙皇」脚本 c31801517.lua：计数用的效果登记后，在同一个准备阶段里就开始计数。在第 70–72 行（自己准备阶段中被破坏的场合）记下这个回合，第 83–85 行的计数条件跳过这个回合的准备阶段。在抽卡阶段被破坏时照常从这个回合的准备阶段开始算（对照 draw.json，分支 b2 仍一致）。",
+  "files": [
+    "c31801517.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

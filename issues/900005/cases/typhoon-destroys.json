@@ -1,0 +1,119 @@
+{
+ "qa_id": 900005,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     549481,
+     549481,
+     549481,
+     549481
+    ],
+    "hand": [
+     5318639
+    ],
+    "grave": [
+     95136979
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     549481,
+     549481,
+     549481,
+     549481
+    ],
+    "szone": [
+     {
+      "code": 4206964,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 5318639
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 4206964
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 95136979,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_option",
+    "choose": {
+     "option": 1190
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 4206964,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "chaining_count",
+   "card": 95136979,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 95136979,
+   "player": 0,
+   "location": "hand",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+--- a/c57288708.lua
++++ b/c57288708.lua
+@@ -56,7 +56,9 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_TOGRAVE,g,g:GetCount(),0,0)
+ end
+ function c57288708.tgop(e,tp,eg,ep,ev,re,r,rp)
+-	local g=eg:Filter(c57288708.tgfilter,nil):Filter(Card.IsRelateToEffect,nil,e)
++	--the monsters were chosen when this effect was activated: they are still sent even if they have been changed to
++	--face-down since then (which clears where they were Special Summoned from)
++	local g=eg:Filter(Card.IsRelateToEffect,nil,e)
+ 	if g:GetCount()>0 then
+ 		Duel.SendtoGrave(g,REASON_EFFECT)
+ 	end

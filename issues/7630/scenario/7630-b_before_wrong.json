@@ -1,0 +1,124 @@
+{
+ "qa_id": 7630,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "fzone": {
+     "code": 99795159,
+     "position": "faceup"
+    },
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 2118022,
+      "position": "facedown_defense"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2468169,
+     2468169,
+     2468169
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 41517789,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "synchro",
+       "from": "extra"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 41517789,
+     "from": "mzone"
+    },
+    "note": "Stellar... attacks"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2118022,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "修前录像用：原引擎在最初选攻击对象时就让星态龙选里侧守备的兵主部（官方不允许）"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 99795159,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "attack",
+   "present": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 1184620,
+   "controller": 0,
+   "location": "mzone",
+   "value": true
+  },
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 2118022,
+   "controller": 0,
+   "location": "mzone",
+   "value": false
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "qa_id": 23605,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 3000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     72714392
+    ],
+    "grave": [],
+    "szone": [
+     {
+      "code": 6351147,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "grave": [
+     80163754,
+     83968380
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 6351147
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 83968380,
+       "controller": 1,
+       "from": "grave",
+       "seq": 1
+      }
+     ]
+    },
+    "note": "post-fix variant: the recorded choice is no longer offered"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 1,
+   "match": {
+    "kind": "select_card",
+    "player": 0
+   }
+  },
+  {
+   "type": "offered_at_step",
+   "step": 1,
+   "card": 83968380,
+   "value": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 1,
+   "card": 80163754,
+   "value": false
+  }
+ ]
+}

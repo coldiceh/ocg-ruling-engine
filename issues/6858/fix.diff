@@ -1,0 +1,22 @@
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -3072,7 +3072,8 @@
+ 			core.attacker->current.reason_player = core.attack_target->current.controler;
+ 			uint32_t dest = LOCATION_GRAVE;
+ 			uint32_t seq = 0;
+-			if((peffect = core.attack_target->is_affected_by_effect(EFFECT_BATTLE_DESTROY_REDIRECT)) && (core.attacker->data.type & TYPE_MONSTER)) {
++			// judged by its current type: a Trap Monster on the field is a monster too
++			if((peffect = core.attack_target->is_affected_by_effect(EFFECT_BATTLE_DESTROY_REDIRECT)) && (core.attacker->get_type() & TYPE_MONSTER)) {
+ 				dest = peffect->get_value(core.attacker);
+ 				seq = dest >> 16;
+ 				dest &= 0xffff;
+@@ -3093,7 +3094,8 @@
+ 			core.attack_target->current.reason_player = core.attacker->current.controler;
+ 			uint32_t dest = LOCATION_GRAVE;
+ 			uint32_t seq = 0;
+-			if((peffect = core.attacker->is_affected_by_effect(EFFECT_BATTLE_DESTROY_REDIRECT)) && (core.attack_target->data.type & TYPE_MONSTER)) {
++			// judged by its current type: a Trap Monster on the field is a monster too
++			if((peffect = core.attacker->is_affected_by_effect(EFFECT_BATTLE_DESTROY_REDIRECT)) && (core.attack_target->get_type() & TYPE_MONSTER)) {
+ 				dest = peffect->get_value(core.attack_target);
+ 				seq = dest >> 16;
+ 				dest &= 0xffff;

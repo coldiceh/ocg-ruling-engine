@@ -1,0 +1,12 @@
+--- a/c13708888.lua
++++ b/c13708888.lua
+@@ -50,6 +50,9 @@
+ end
+ s.dark_calling=true
+ s.material_setcode=0x8
++function s.hero_fusion_check(tp,sg,fc)
++	return sg:IsExists(Card.IsFusionSetCard,1,nil,0x8) or sg:IsExists(s.matfilter1,1,nil)
++end
+ function s.matfilter1(c)
+ 	return aux.IsCodeListed(c,89943723) and c:IsType(TYPE_FUSION)
+ end

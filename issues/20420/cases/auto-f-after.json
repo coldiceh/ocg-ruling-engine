@@ -1,0 +1,148 @@
+{
+ "qa_id": 20420,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "fzone": {
+     "code": 71645242,
+     "position": "faceup"
+    },
+    "hand": [
+     91152256
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 14087893,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 91152256,
+     "controller": 0,
+     "from": "hand",
+     "seq": 0,
+     "cmd": "summon"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 14087893,
+     "controller": 1,
+     "from": "szone",
+     "seq": 0,
+     "desc": 0
+    },
+    "chain_links": 1
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 91152256,
+       "seq": 0,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 71645242,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 14087893,
+   "fields": {
+    "link": 2
+   }
+  },
+  {
+   "type": "card_state",
+   "player": 0,
+   "card": 91152256,
+   "location": "mzone",
+   "field": "position",
+   "value": "facedown_defense"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 71645243,
+   "player": 1,
+   "location": "mzone",
+   "count": 0
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "22127",
+  "kind": "official-qa",
+  "cards": [
+    "方程式运动员白热阶段(5641251)",
+    "方程式运动员 闪光赛道名星GT(37414347)",
+    "方程式运动员 声速侧挂骑手(93449450)",
+    "魔物狩人(1184620)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22127&request_locale=ja",
+  "ruling": "官方 22127：连接怪兽「方程式运动员 闪光赛道名星GT」没有等级。自己的「方程式运动员 闪光赛道名星GT」进行战斗的场合，伤害计算前自己不能发动「方程式运动员白热阶段」②的效果（双方各掷 1 次骰子，自己的数目大的场合那只进行战斗的自己怪兽等级上升 4 星，小的场合那只怪兽破坏）。",
+  "before": "修前：「方程式运动员 闪光赛道名星GT」和对方怪兽战斗时，伤害计算前引擎仍会询问是否发动「方程式运动员白热阶段」②的效果，选发动就会掷骰子。",
+  "change": "「方程式运动员白热阶段」脚本 c5641251.lua 第 55 行：②的发动条件只检查进行战斗的自己怪兽是「方程式运动员」怪兽，没有检查它有没有等级。加上『那只怪兽持有等级』（IsHasLevel：超量·连接怪兽等没有等级的怪兽不符合）。",
+  "files": [
+    "c5641251.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "no-level-probe.json",
+      "after": "no-level-probe-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "93449450.json",
+      "after": "93449450.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "level-probe-control.json",
+      "after": "level-probe-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

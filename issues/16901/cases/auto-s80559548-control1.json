@@ -1,0 +1,136 @@
+{
+ "qa_id": 16901,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "hand": [
+     14087893,
+     38699854,
+     70368879,
+     83764718,
+     80559548
+    ],
+    "mzone": [
+     {
+      "code": 1784619,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 2118022,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 2311603,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 60238002,
+      "seq": 0,
+      "position": "faceup"
+     }
+    ],
+    "grave": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 80559548
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 3
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 1784619
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 80559548,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_attack"
+  },
+  {
+   "type": "event_count",
+   "event": "summoning",
+   "count": 1,
+   "card": 80559548
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 80559548,
+   "value": false
+  }
+ ]
+}

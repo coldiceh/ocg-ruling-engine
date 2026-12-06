@@ -1,0 +1,44 @@
+{
+  "id": "21294",
+  "kind": "official-qa",
+  "cards": [
+    "电子界加速人(89238128)",
+    "电容跟踪杀人蝎(29716911)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21294&request_locale=ja",
+  "ruling": "官方 21294：额外怪兽区域的「电子界加速人」所连接的「电容跟踪杀人蝎」宣言直接攻击时，因为它已经宣言了直接攻击，不能作为「电子界加速人」的『这个回合，那只怪兽在同 1 次战斗阶段中可以向怪兽作最多 2 次攻击』效果的对象；但可以作为『那只怪兽的攻击力直到回合结束时上升 2000』效果的对象。",
+  "before": "修前：「电容跟踪杀人蝎」宣言直接攻击时，「电子界加速人」的『向怪兽作最多 2 次攻击』效果也可以以它为对象发动。",
+  "change": "脚本 c89238128.lua 第 71 行的对象条件没有排除正在直接攻击、或这个回合已经直接攻击过的怪兽。加上这两项排除。",
+  "files": [
+    "c89238128.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

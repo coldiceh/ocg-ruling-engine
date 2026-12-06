@@ -1,0 +1,26 @@
+{
+  "case_before": "veiler-then-activate.json",
+  "case_after": "veiler-then-activate.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "action_mismatch",
+    "verdict": "NOT_REPLAYED",
+    "responses": 22,
+    "reproduced_script_error": false,
+    "yrp_sha256": "2f29e0d6b6983dda162c2183669612b7963b52cf83752a37753338c7f0be6a5a",
+    "lua_sha256": "3cd94ee6ef8b70ae8ef12d69de7e1497cecfeefa2fa05fc7d5adc89bd0670c63",
+    "log_sha256": "abd49284cb32640ec5c3464b10196769b8a22084f667d5de5780bf8804f618bb",
+    "state_sha256": "529e4446afc6eb4ad38bfb5c4c9db2947cfadaf9deb62f6587a49c295237b919"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 31,
+    "reproduced_script_error": false,
+    "yrp_sha256": "c485a42bba81466fa8e6f8c0fa5373e7b04562970357f9ccc0c542abd72304b4",
+    "lua_sha256": "3cd94ee6ef8b70ae8ef12d69de7e1497cecfeefa2fa05fc7d5adc89bd0670c63",
+    "log_sha256": "03a62d4354e2218dbdae0cdd09b14299a834df82a7118d488a5af27eb5884c30",
+    "state_sha256": "16beb360d5a7462457b9e422b3fac5c3c6aad6638cf27bfcc00c8275b10ffc81"
+  }
+}

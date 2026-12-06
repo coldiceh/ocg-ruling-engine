@@ -1,0 +1,204 @@
+{
+ "qa_id": 16474,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     63730624,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     82732705,
+     15947754
+    ],
+    "grave": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 40640057,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 82732705
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 15947754
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 82732705
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "equipped",
+    "before_step": 7
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 82732705,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 63730624,
+   "player": 0,
+   "location": "szone",
+   "count": 1,
+   "snapshot": "equipped"
+  },
+  {
+   "type": "card_state",
+   "card": 15947754,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": true
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 63730624,
+   "fields": {
+    "to": {
+     "location": "szone"
+    }
+   }
+  },
+  {
+   "type": "card_state",
+   "card": 63730624,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 0,
+    "location": "mzone",
+    "seq": 0,
+    "card": 15947754
+   },
+   "snapshot": "equipped"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 63730624,
+   "fields": {
+    "from": {
+     "location": "szone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "rule"
+    ]
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 63730624,
+   "player": 0,
+   "location": "szone",
+   "count": 0
+  }
+ ],
+ "note": "探测：狼犬从卡组顶里侧装备 63730624 后被技能抽取无效，装备卡是否被规则破坏（16474 原则的推论，官方没逐张讲到）。"
+}

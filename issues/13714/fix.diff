@@ -1,0 +1,11 @@
+--- a/c14005031.lua
++++ b/c14005031.lua
+@@ -68,7 +68,7 @@
+ function c14005031.matop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local tc=c:GetFirstCardTarget()
+-	if tc then
++	if tc and not tc:IsImmuneToEffect(e) then
+ 		Duel.Overlay(tc,Group.FromCards(c))
+ 	end
+ end

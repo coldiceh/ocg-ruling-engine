@@ -1,0 +1,120 @@
+{
+  "id": "9621",
+  "kind": "official-qa",
+  "cards": [
+    "变化气圈鸟(66094973)",
+    "暗黑武装龙(65192027)",
+    "虚无魔人(47084486)",
+    "替罪羊(73915051)",
+    "河伯(90365482)",
+    "扰乱三人组(29843091)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9621&request_locale=ja",
+  "ruling": "官方 9621：「变化气圈鸟」『结束阶段时，这张卡的效果装备的怪兽在对方场上表侧守备表示特殊召唤』这个效果发动后，下面几种情况都什么也不处理，被装备的怪兽继续装备着：(A) 装备的是「暗黑武装龙」这类只能用卡上记载的方法特殊召唤的怪兽，或者是怪兽衍生物；(B) 装备的是「虚无魔人」、灵魂怪兽这类不能特殊召唤的怪兽；(C) 因为「虚无魔人」的效果适用中、这个回合发动过「替罪羊」等原因而不能特殊召唤。",
+  "before": "修前：(A) 装备「暗黑武装龙」或衍生物、(B) 装备「虚无魔人」或灵魂怪兽「河伯」、(C) 这个回合自己发动过「替罪羊」时，结束阶段引擎尝试特殊召唤失败，于是把装备的怪兽送去墓地（衍生物则消失），没有留在装备状态。(C) 中「虚无魔人」在场适用的情况修前已经正确（什么也不处理）。",
+  "change": "「变化气圈鸟」脚本 c66094973.lua 第 108–114 行：结束阶段的处理只用不带卡的 IsPlayerCanSpecialSummon 判断能否特殊召唤，然后直接特殊召唤，失败（返回 0）就把怪兽送去墓地。只能用自身方法特殊召唤、不能特殊召唤的怪兽，场上的衍生物，以及「替罪羊」这种带条件的限制，都不会被那句判断拦下，结果走到了送去墓地。改为先确认被装备的怪兽能被这个效果在对方场上表侧守备表示特殊召唤（第 111 行），不能就什么也不做。能特殊召唤、但对方怪兽区域没有空位而失败时，仍按原来的写法送去墓地（这种情况没有找到官方裁定，未改动）。",
+  "files": [
+    "c66094973.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-d.json",
+      "after": "auto-d.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-f.json",
+      "after": "auto-f.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-d-control1.json",
+      "after": "auto-d-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-f-control1.json",
+      "after": "auto-f-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

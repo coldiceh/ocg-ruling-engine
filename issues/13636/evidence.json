@@ -1,0 +1,54 @@
+{
+  "id": "13636",
+  "kind": "official-qa",
+  "cards": [
+    "技能抽取(82732705)",
+    "旧神 诺登(17412721)",
+    "召唤僧(423585)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13636&request_locale=ja",
+  "ruling": "官方 13636：用「旧神 诺登」的效果从墓地特殊召唤「召唤僧」之后，「技能抽取」发动，「旧神 诺登」在效果被无效的状态下被破坏送去墓地的场合，因为诺登是在效果被「技能抽取」无效的状态下离开场上的，用它的效果特殊召唤的「召唤僧」不会被除外，以效果无效的状态留在场上。（之后「技能抽取」被破坏的场合，「召唤僧」是以效果无效的状态特殊召唤的，仍保持效果无效。）",
+  "before": "修前：上面的情况下诺登被「雷破」破坏送去墓地时，「召唤僧」被除外。",
+  "change": "「旧神 诺登」脚本 c17412721.lua 第 18–22 行：离场时除外那只怪兽的处理在诺登已经到墓地之后才执行，这时它不再受「技能抽取」影响，于是照常除外。改成：在离场前记下它的效果当时是否被无效，被无效的话离场时不除外。",
+  "files": [
+    "c17412721.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

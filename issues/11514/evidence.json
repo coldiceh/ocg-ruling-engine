@@ -1,0 +1,45 @@
+{
+  "id": "11514",
+  "kind": "official-qa",
+  "cards": [
+    "三连星之特利恩(34796454)",
+    "神之宣告(41420027)",
+    "冰霜腕龙(6631034)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11514&request_locale=ja",
+  "ruling": "官方 11514：把「三连星之特利恩」解放进行的上级召唤，被「神之宣告」等效果无效的场合，那个回合的结束阶段，墓地里的「三连星之特利恩」的效果（作为上级召唤的解放送去墓地的回合的结束阶段，可以从墓地特殊召唤）不能发动。",
+  "before": "修前：解放「三连星之特利恩」进行的上级召唤被「神之宣告」无效后，到了结束阶段，引擎仍然询问要不要发动「三连星之特利恩」的效果；选是就会从墓地特殊召唤。",
+  "change": "「三连星之特利恩」脚本 c34796454.lua 第 7、13 行：原来在『这张卡送去墓地时，原因是召唤的解放』就登记结束阶段的特殊召唤效果，解放发生在上级召唤被无效之前，所以召唤被无效也照样登记。改成在『作为召唤的素材』这个时点登记（第 7 行），这个时点只在上级召唤成功后才会发生；同时确认这张卡还在墓地（第 13 行）。",
+  "files": [
+    "c34796454.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "review-no-trigger.json",
+      "after": "review-no-trigger-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-control-trigger-offered.json",
+      "after": "review-control-trigger-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

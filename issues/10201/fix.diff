@@ -1,0 +1,11 @@
+--- a/c3492538.lua
++++ b/c3492538.lua
+@@ -38,7 +38,7 @@
+ end
+ function c3492538.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if e:GetHandler():IsRelateToEffect(e) and tc:IsRelateToEffect(e) and tc:IsFaceup() then
++	if e:GetHandler():IsRelateToEffect(e) and tc:IsRelateToEffect(e) and tc:IsFaceup() and tc:IsRace(RACE_INSECT) then
+ 		Duel.Equip(tp,e:GetHandler(),tc)
+ 	end
+ end

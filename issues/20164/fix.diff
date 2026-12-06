@@ -1,0 +1,13 @@
+--- a/c87460579.lua
++++ b/c87460579.lua
+@@ -28,6 +28,10 @@
+ 	local e4=e3:Clone()
+ 	e4:SetCode(EVENT_BE_BATTLE_TARGET)
+ 	c:RegisterEffect(e4)
++	--a set "Flower Cardian" monster that is attacked is flipped face-up before damage calculation: ② applies from then
++	local e8=e3:Clone()
++	e8:SetCode(EVENT_BATTLE_CONFIRM)
++	c:RegisterEffect(e8)
+ 	local e6=Effect.CreateEffect(c)
+ 	e6:SetType(EFFECT_TYPE_FIELD)
+ 	e6:SetCode(EFFECT_DISABLE)

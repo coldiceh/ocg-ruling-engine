@@ -1,0 +1,13 @@
+--- a/c94365540.lua
++++ b/c94365540.lua
+@@ -51,8 +51,9 @@
+ function c94365540.spcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local zone=0
+ 	local lg=Duel.GetMatchingGroup(c94365540.lkfilter,tp,0,LOCATION_MZONE,nil)
++	--only Link Monsters that were already on the field count, not ones summoned together with eg (official Q&A 9922)
+ 	for tc in aux.Next(lg) do
+-		zone=bit.bor(zone,tc:GetLinkedZone(tp))
++		if not eg:IsContains(tc) then zone=bit.bor(zone,tc:GetLinkedZone(tp)) end
+ 	end
+ 	return not eg:IsContains(e:GetHandler()) and eg:IsExists(c94365540.cfilter,1,nil,tp,zone)
+ end

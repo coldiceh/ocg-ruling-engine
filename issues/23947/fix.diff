@@ -1,0 +1,19 @@
+--- a/c43331750.lua
++++ b/c43331750.lua
+@@ -29,7 +29,15 @@
+ 	local te,ceg,cep,cev,cre,cr,crp=g:GetFirst():CheckActivateEffect(true,true,true)
+ 	e:SetProperty(te:GetProperty())
+ 	local tg=te:GetTarget()
+-	if tg then tg(e,tp,ceg,cep,cev,cre,cr,crp,1) end
++	if tg then
++		--only the effect of that card is applied, without the conditions of that card's own activation: a limit on
++		--responding to it (such as the one of "Super Polymerization") set by its target is not applied to this card
++		local set_chain_limit=Duel.SetChainLimit
++		Duel.SetChainLimit=aux.NULL
++		local ok,err=pcall(tg,e,tp,ceg,cep,cev,cre,cr,crp,1)
++		Duel.SetChainLimit=set_chain_limit
++		if not ok then error(err,0) end
++	end
+ 	Duel.ClearOperationInfo(0)
+ 	Duel.SetOperationInfo(0,CATEGORY_REMOVE,g,1,0,0)
+ end

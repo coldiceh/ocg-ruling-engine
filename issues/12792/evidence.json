@@ -1,0 +1,45 @@
+{
+  "id": "12792",
+  "kind": "official-qa",
+  "cards": [
+    "星态龙(41517789)",
+    "古怪少年(16825874)",
+    "激流葬(53582587)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12792&request_locale=ja",
+  "ruling": "官方 12792：用「古怪少年」和手卡的怪兽作为同调素材同调召唤成功的「星态龙」，它『这张卡同调召唤成功时，魔法·陷阱·效果怪兽的效果不能发动』的效果被「古怪少年」的效果无效。所以像提问那样，在「星态龙」同调召唤成功的时点可以发动「激流葬」等。",
+  "before": "修前：用「古怪少年」作为素材同调召唤「星态龙」成功时，对方不能发动「激流葬」。",
+  "change": "引擎处理同调召唤成功时，先执行「星态龙」自己『召唤成功时双方不能发动』（把这次连锁锁住到结束），之后才执行「古怪少年」『作为同调素材的场合，那只同调怪兽的效果无效』，所以锁已经生效。官方的处理是这个效果被「古怪少年」无效。改法（「星态龙」脚本 c41517789.lua）：召唤成功时的处理改用新函数（第 22 行、第 55–61 行）：锁住连锁的条件改为『这张卡没有被无效时才禁止发动』，这样同一时刻被「古怪少年」无效后，双方可以发动效果。原来的函数不再使用（留在原处，没有删除）。",
+  "files": [
+    "c41517789.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "ordinary-no-chain.json",
+      "after": "ordinary-no-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

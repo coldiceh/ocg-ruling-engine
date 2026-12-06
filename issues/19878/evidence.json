@@ -1,0 +1,45 @@
+{
+  "id": "19878",
+  "kind": "official-qa",
+  "cards": [
+    "星际仙踪-尾声(12385638)",
+    "禁忌的圣枪(27243130)",
+    "星际仙踪-格琳德尔(67050396)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19878&request_locale=ja",
+  "ruling": "官方 19878：「星际仙踪-尾声」的『自己的「星际仙踪」怪兽战斗破坏的怪兽不送去墓地而回到持有者卡组』效果，不是场上的怪兽受到的效果。因此自己的「星际仙踪」怪兽或被战斗破坏的对方怪兽受到「禁忌的圣枪」的效果、不受陷阱卡效果影响的状态下，『战斗破坏的怪兽不送去墓地而回到持有者卡组』的处理也照常适用。",
+  "before": "修前：「禁忌的圣枪」适用于自己的「星际仙踪-格琳德尔」时，它战斗破坏的对方怪兽送去了墓地，没有回到卡组（圣枪适用于被破坏的对方怪兽的情况是正确的）。",
+  "change": "「星际仙踪-尾声」脚本 c12385638.lua 第 12–13 行：这个效果在引擎里是作用在自己的「星际仙踪」怪兽身上的场上效果，那只怪兽不受陷阱卡效果影响时就不适用。给这个效果加上『无视效果免疫』的标记，表示它不是怪兽受到的效果。",
+  "files": [
+    "c12385638.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

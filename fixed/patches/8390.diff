@@ -1,0 +1,11 @@
+--- a/c12197543.lua
++++ b/c12197543.lua
+@@ -10,7 +10,7 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c12197543.condition(e,tp,eg,ep,ev,re,r,rp)
+-	return ep~=tp and r==REASON_RULE
++	return ep~=tp and r==REASON_RULE and eg:GetFirst():IsLocation(LOCATION_HAND)
+ end
+ function c12197543.dfilter(c)
+ 	return c:IsType(TYPE_SPELL+TYPE_TRAP)

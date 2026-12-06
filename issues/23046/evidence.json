@@ -1,0 +1,93 @@
+{
+  "id": "23046",
+  "kind": "official-qa",
+  "cards": [
+    "凶饿毒融合龙(41209827)",
+    "时间魔导士(26273196)",
+    "风魔女-水晶钟(25793414)",
+    "霸王眷龙 凶饿毒(43387895)",
+    "凶饿蛊龙(93729065)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23046&request_locale=ja",
+  "ruling": "官方 23046：已融合召唤的「凶饿毒融合龙」发动效果取得了「时间魔导士」的效果的场合，可以发动取得的①（1 回合 1 次，这张卡是已融合召唤的场合才能发动：进行 1 次投掷硬币，猜里表；猜中的场合场上的怪兽全部破坏，对方受到表侧表示破坏的怪兽的原本攻击力合计一半的伤害；猜错的场合场上的怪兽全部破坏，自己受到那个数值的伤害）。已融合召唤的「霸王眷龙 凶饿毒」「凶饿蛊龙」「风魔女-水晶钟」取得「时间魔导士」的效果的场合也一样。",
+  "before": "修前：这些怪兽取得「时间魔导士」的效果后，①不出现在可发动的选项里。",
+  "change": "「时间魔导士」脚本 c26273196.lua 的①的发动条件只看一个标记（第 32–37 行），这个标记由另一个效果在这张卡本身被融合召唤成功时登记。别的怪兽之后才复制到这些效果，召唤早已结束，不会登记标记，所以复制来的①永远不能发动。改成：有这个标记，或者持有这个效果的怪兽是融合召唤的，都可以发动。「时间魔导士」自己在场上时，融合召唤的话一定有标记，行为不变。",
+  "files": [
+    "c26273196.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-d.json",
+      "after": "auto-d-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-d-control1.json",
+      "after": "auto-d-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

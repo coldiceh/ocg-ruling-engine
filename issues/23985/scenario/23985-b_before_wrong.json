@@ -1,0 +1,153 @@
+{
+ "qa_id": 23985,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 6351147,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 23924608,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 41587307,
+      "position": "facedown"
+     }
+    ],
+    "grave": [
+     23924608,
+     83968380
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_m2"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 6351147,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 23924608,
+       "controller": 1,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 41587307,
+       "controller": 1,
+       "from": "szone"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "card": 23924608,
+     "from": "szone",
+     "cmd": "activate"
+    },
+    "note": "证据：进行过战斗阶段后，自己盖着的沙尘本身不能直接发动"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 6351147,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "phase",
+   "value": "main2"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "card": 23924608,
+   "controller": 1,
+   "location": "grave",
+   "value": false
+  },
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "card": 83968380,
+   "controller": 1,
+   "location": "grave",
+   "value": true
+  }
+ ]
+}

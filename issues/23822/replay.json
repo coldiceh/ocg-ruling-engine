@@ -1,0 +1,26 @@
+{
+  "case_before": "review-C-darkstorm-2-and-1.json",
+  "case_after": "review-C-darkstorm-2-and-1.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 20,
+    "reproduced_script_error": false,
+    "yrp_sha256": "5f7463a4f8ea06f3a62a33392c4aed7ba63af81401a28317b428768f1d472851",
+    "lua_sha256": "9cc80a2af39f98cdbf5a659130224f841a98a9d90b015a39af0ce526727ee6bf",
+    "log_sha256": "9453ec134d1c6ef87d35c3156db81250abf537265562e2afdec292412259e59c",
+    "state_sha256": "a9590cd1dcfe1f3975fe2d55b90bd59014c13f8d404ae2f65517b2fff7f3d20b"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 20,
+    "reproduced_script_error": false,
+    "yrp_sha256": "7b3ffb54e953d9b12b78caedeaa5c500c8f50fb15acc42c7d1ad13bafd08d3b7",
+    "lua_sha256": "9cc80a2af39f98cdbf5a659130224f841a98a9d90b015a39af0ce526727ee6bf",
+    "log_sha256": "caa46cfafbda2eac6122b1e4ccab8118a9ece136bae3032e810b3ba4daf8a434",
+    "state_sha256": "61c42d281ddf92e8b2e0ebb48d5018d2a1416c177d81706cb6e2618fbe4ca774"
+  }
+}

@@ -1,0 +1,173 @@
+{
+ "qa_id": 278,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "extra": [
+     298846
+    ],
+    "fzone": {
+     "code": 35371948,
+     "position": "faceup"
+    },
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 86750474,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     }
+    ],
+    "hand": [
+     53129443
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 1,
+      "code": 96540,
+      "position": "facedown"
+     },
+     {
+      "seq": 3,
+      "code": 313513,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 53129443,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 298846,
+       "from": "extra"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 5
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 53129443,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 86750474,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 86750474,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 298846,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 35371948,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 96540,
+   "player": 1,
+   "location": "szone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 313513,
+   "player": 1,
+   "location": "szone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "lp",
+   "player": 1,
+   "value": 7600
+  }
+ ]
+}

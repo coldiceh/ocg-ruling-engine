@@ -1,0 +1,390 @@
+{
+ "qa_id": 9547,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "deck": [
+     1184620,
+     13039848,
+     91152256
+    ],
+    "mzone": [
+     {
+      "code": 69247929,
+      "seq": 3,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 14759024,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 70095154,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     89631139,
+     32999573
+    ],
+    "extra": [
+     73964868
+    ]
+   },
+   {
+    "lp": 8000,
+    "deck": [
+     1184620,
+     13039848,
+     91152256
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 73964868,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 14759024
+      },
+      {
+       "card": 70095154
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 32999573,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 73964868,
+     "from": "mzone"
+    },
+    "chain_links": 1
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 14759024,
+       "from": "overlay"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 69247929,
+       "from": "mzone"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 6,
+    "player": 0,
+    "target": {
+     "card": 32999573
+    },
+    "decision_kind": "effect_yn",
+    "until": "chain_end"
+   }
+  ],
+  "snapshots": [
+   {
+    "name": "before_stars",
+    "before_step": 5
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 14759024,
+   "fields": {
+    "from": {
+     "location": "mzone",
+     "player": 0
+    },
+    "to": {
+     "location": "overlay",
+     "player": 0
+    },
+    "reason": [
+     "material",
+     "xyz"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 70095154,
+   "fields": {
+    "from": {
+     "location": "mzone",
+     "player": 0
+    },
+    "to": {
+     "location": "overlay",
+     "player": 0
+    },
+    "reason": [
+     "material",
+     "xyz"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 73964868,
+   "fields": {
+    "from": {
+     "location": "extra",
+     "player": 0
+    },
+    "to": {
+     "location": "mzone",
+     "player": 0
+    },
+    "reason": [
+     "spsummon"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 32999573,
+   "fields": {
+    "player": 0,
+    "link": 1,
+    "activated_from": {
+     "location": "szone"
+    }
+   },
+   "turn": 1,
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 32999573,
+   "player": 0,
+   "location": "szone",
+   "field": "position",
+   "value": "faceup",
+   "snapshot": "before_stars",
+   "seq": 5
+  },
+  {
+   "type": "card_state",
+   "card": 73964868,
+   "player": 0,
+   "location": "mzone",
+   "field": "overlay",
+   "value": [
+    {
+     "card": 14759024,
+     "name": "星圣·氐宿四"
+    },
+    {
+     "card": 70095154,
+     "name": "电子龙"
+    }
+   ],
+   "snapshot": "before_stars"
+  },
+  {
+   "type": "card_count",
+   "card": 89631139,
+   "player": 0,
+   "location": "hand",
+   "count": 1,
+   "snapshot": "before_stars"
+  },
+  {
+   "type": "card_count",
+   "card": 46986414,
+   "player": 0,
+   "location": "hand",
+   "count": 0,
+   "snapshot": "before_stars"
+  },
+  {
+   "type": "decision_at_step",
+   "step": 5,
+   "match": {
+    "chain_links": 1,
+    "after_chain_end": false
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 73964868,
+   "fields": {
+    "player": 0,
+    "link": 2,
+    "activated_from": {
+     "location": "mzone"
+    }
+   },
+   "turn": 1,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 69247929,
+   "fields": {
+    "from": {
+     "location": "mzone",
+     "player": 0
+    },
+    "to": {
+     "location": "hand",
+     "player": 0
+    },
+    "reason": [
+     "effect"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 69247929,
+   "player": 0,
+   "location": "hand",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 14759024,
+   "fields": {
+    "from": {
+     "location": "overlay",
+     "player": 0
+    },
+    "to": {
+     "location": "grave",
+     "player": 0
+    },
+    "reason": [
+     "cost"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 89631139,
+   "player": 0,
+   "location": "hand",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 73964868,
+   "player": 0,
+   "location": "mzone",
+   "field": "overlay",
+   "value": [
+    {
+     "card": 70095154,
+     "name": "电子龙"
+    }
+   ]
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "move",
+    "card": 14759024,
+    "fields": {
+     "from": {
+      "location": "overlay"
+     },
+     "to": {
+      "location": "grave"
+     }
+    }
+   },
+   "then": {
+    "event": "chain_solved",
+    "fields": {
+     "link": 1
+    }
+   }
+  }
+ ]
+}

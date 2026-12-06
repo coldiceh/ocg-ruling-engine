@@ -1,0 +1,39 @@
+{
+  "id": "18146",
+  "kind": "official-qa",
+  "cards": [
+    "无形噬体·暴食(34522216)",
+    "英雄假面(75141056)",
+    "元素英雄 次新宇侠(69884162)",
+    "无形噬体·色欲(70917315)",
+    "雷破(4178474)",
+    "无形噬体·虚饰(69072185)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18146&request_locale=ja",
+  "ruling": "官方 18146：「无形噬体·虚饰」的灵摆效果（自己场上有「无形噬体」怪兽存在的限度内，「无形噬体」卡以外的送去双方墓地的卡不去墓地而除外）适用中，「无形噬体·色欲」因「英雄假面」的效果在场上当作「元素英雄 次新宇侠」使用，但被「雷破」破坏、以表侧表示加入额外卡组时是作为「无形噬体·色欲」加入的，所以不会被「无形噬体·虚饰」的灵摆效果除外。",
+  "before": "修前：被改名为「元素英雄 次新宇侠」的「无形噬体·色欲」被破坏时，引擎按它在场上的卡名判断为非「无形噬体」卡，把它除外了。",
+  "change": "「无形噬体·虚饰」脚本 c69072185.lua 第 57–59 行（修后行号）：判断要不要除外时只看卡现在的卡名（场上被改名后的卡名）。在场上被改名的怪兽离场时是以原本的卡加入墓地或额外卡组的；加上条件：原本就是「无形噬体」卡的也不除外。现在的卡名是「无形噬体」的情况不变。",
+  "files": [
+    "c69072185.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

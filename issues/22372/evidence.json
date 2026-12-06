@@ -1,0 +1,74 @@
+{
+  "id": "22372",
+  "kind": "official-qa",
+  "cards": [
+    "阎魔的裁决(32120116)",
+    "灰流丽(14558127)",
+    "星辰的刺毒(80208225)",
+    "星辰的裂角(69932023)",
+    "星辰的吼炎(5431722)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22372&request_locale=ja",
+  "ruling": "官方 22372：对方发动「阎魔的裁决」（①：对方特殊召唤怪兽成功时才能发动，把那只怪兽破坏；之后可以适用：●从自己墓地把 5 只不死族怪兽除外，从手卡·卡组把 1 只 7 星以上的不死族怪兽特殊召唤）时，自己可以连锁发动「灰流丽」；对方墓地的不死族怪兽在 4 只以下时也可以。「星辰的刺毒」「星辰的裂角」「星辰的吼炎」也一样，●的效果不能适用时也能被「灰流丽」连锁。",
+  "before": "修前：对方墓地没有不死族怪兽时发动「阎魔的裁决」，「灰流丽」不能连锁（不在可以发动的选项里）。",
+  "change": "「阎魔的裁决」脚本 c32120116.lua 发动时只说明了效果包含『破坏』，没说明还包含『从手卡·卡组特殊召唤』；「灰流丽」是看对方效果的说明里有没有『从卡组特殊召唤』来决定能不能发动的。改法：发动时把『从手卡·卡组特殊召唤 1 只』也写进说明（第 19–20 行），不论之后能不能适用。",
+  "files": [
+    "c32120116.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

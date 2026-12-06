@@ -1,0 +1,35 @@
+{
+  "id": "8406",
+  "kind": "official-qa",
+  "cards": [
+    "巨脑怪(17313545)",
+    "幻惑之卷物(10352095)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8406&request_locale=ja",
+  "ruling": "官方 8406：「巨脑怪」的效果，只要确定被战斗破坏的对方怪兽是光属性，就可以在伤害步骤结束时发动。所以被「幻惑之卷物」等当作光属性的怪兽被破坏时，也可以发动再攻击 1 次的效果；即使它送去墓地后不再当作光属性，「巨脑怪」仍然可以再攻击 1 次。",
+  "before": "修前：「巨脑怪」战斗破坏了被「幻惑之卷物」变成光属性的怪兽（原本不是光属性），伤害步骤结束时再攻击的效果不能发动。",
+  "change": "脚本 c17313545.lua 第 24–26 行在怪兽已经送去墓地之后才查它的属性，那时「幻惑之卷物」的效果已经不在它身上。改成被破坏的怪兽不在场上时，按它在场上时的属性判断。",
+  "files": [
+    "c17313545.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

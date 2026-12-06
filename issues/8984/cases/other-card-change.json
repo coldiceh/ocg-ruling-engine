@@ -1,0 +1,167 @@
+{
+ "qa_id": 8984,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 26082117,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     63485233
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 63485233
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26082117,
+       "controller": 0,
+       "from": "mzone",
+       "seq": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_option",
+    "choose": {
+     "option": 1015763729
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 26082117,
+     "desc": 417313872
+    }
+   },
+   {
+    "player": 0,
+    "decision": "announce_number",
+    "choose": {
+     "value": 6
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "changer",
+    "before_step": 4
+   },
+   {
+    "name": "magician",
+    "before_step": 6
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 63485233,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 26082117,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 26082117,
+   "player": 0,
+   "location": "mzone",
+   "field": "level",
+   "value": 3,
+   "snapshot": "changer"
+  },
+  {
+   "type": "card_state",
+   "card": 26082117,
+   "player": 0,
+   "location": "mzone",
+   "field": "level",
+   "value": 6,
+   "snapshot": "magician"
+  },
+  {
+   "type": "card_state",
+   "card": 26082117,
+   "player": 0,
+   "location": "mzone",
+   "field": "level",
+   "value": 3
+  }
+ ]
+}

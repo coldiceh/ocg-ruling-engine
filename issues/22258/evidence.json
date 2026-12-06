@@ -1,0 +1,84 @@
+{
+  "id": "22258",
+  "kind": "official-qa",
+  "cards": [
+    "蔷薇刻印(45247637)",
+    "强制转移(31036355)",
+    "吸血鬼领主(53839837)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22258&request_locale=ja",
+  "ruling": "官方 22258：用「蔷薇刻印」以对方场上的「吸血鬼领主」为对象发动，靠①『得到装备怪兽的控制权』拿到了它；之后「强制转移」把它的控制权换回了对方。这种情况下，到自己（刻印控制者）的结束阶段，②『这张卡的①的效果直到下次的自己准备阶段无效』仍然发动、适用。之后这个无效到期、①再次适用时，并不会因此重新得到装备怪兽的控制权。",
+  "before": "修前：到下次的自己准备阶段，②的无效一结束，引擎就把「吸血鬼领主」的控制权又给了刻印的控制者，等于让①压过了之后才适用的「强制转移」。",
+  "change": "内核规定：一个持续效果的条件从不成立变成成立时，算作重新开始适用，拿一个新的时间戳（effect.cpp 的 effect::is_available）；决定控制者时以时间戳最新的『得到控制权』效果为准（card.cpp 的 refresh_control_status）。「蔷薇刻印」的②在脚本里是用①的条件（c45247637.lua 的 ctcon：带着②留下的标记时条件不成立）来表示『①暂时无效』的，所以无效一结束，①就被当成新开始适用的效果，时间戳比「强制转移」还新，控制权又回来了。而被别的卡真正无效（例如「魔法偏转器」）的效果，无效结束时引擎本来就沿用原来的时间戳。改法：新加一个效果属性 EFFECT_FLAG2_NEGATION_CONDITION（effect.h、constant.lua），意思是『这个效果的条件只表示它暂时被无效』；带这个属性的效果在条件再次成立时沿用原来的时间戳，和无效结束的效果一样（effect::is_available 里多判断一处）。「蔷薇刻印」的①带上这个属性（c45247637.lua）。这处改动还会影响哪些卡：只影响在脚本里带上这个属性的效果，目前只有「蔷薇刻印」的①；其他卡的条件（例如『只要自己场上有某某怪兽存在』这类真正的条件）仍按原来的规则，条件成立时算新开始适用。依据是官方 22258 本身：无效结束后①再次适用，但不压过在它之后适用的控制权变更。",
+  "files": [
+    "c45247637.lua",
+    "constant.lua",
+    "effect.cpp",
+    "effect.h"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-two-cycles.json",
+      "after": "adj-two-cycles.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-opp-swap-back.json",
+      "after": "adj-opp-swap-back.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-deflector-after-swap.json",
+      "after": "adj-deflector-after-swap.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-deflector-only.json",
+      "after": "adj-deflector-only.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

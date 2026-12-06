@@ -1,0 +1,13 @@
+--- a/card.cpp
++++ b/card.cpp
+@@ -1068,6 +1068,10 @@
+ uint32_t card::get_mat_level(card* pcard, uint32_t level_effect_code, uint32_t allow_effect_code) {
+ 	if((data.type & (TYPE_XYZ | TYPE_LINK)) || (status & STATUS_NO_LEVEL))
+ 		return get_mat_level_from_effect(pcard, allow_effect_code);
++	// a Level imposed for this material check ("the other materials are treated as Level 1") takes priority over
++	// the material's own "can be treated as Level N" effect
++	if(assume_type == ASSUME_LEVEL)
++		return assume_value;
+ 	auto lv = get_mat_level_from_effect(pcard, level_effect_code);
+ 	if(lv)
+ 		return lv;

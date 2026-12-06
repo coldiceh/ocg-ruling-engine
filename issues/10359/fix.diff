@@ -1,0 +1,21 @@
+--- a/c54297661.lua
++++ b/c54297661.lua
+@@ -47,7 +47,7 @@
+ end
+ function c54297661.filter(c,tp)
+ 	return c:IsFaceup()
+-		and Duel.IsPlayerCanSpecialSummonMonster(tp,54297661,0,TYPES_EFFECT_TRAP_MONSTER,c:GetAttack(),c:GetDefense(),4,RACE_SPELLCASTER,ATTRIBUTE_DARK,POS_FACEUP_ATTACK)
++		and Duel.IsPlayerCanSpecialSummonMonster(tp,54297661,0,TYPES_EFFECT_TRAP_MONSTER,c:GetAttack(),c:GetAttack(),4,RACE_SPELLCASTER,ATTRIBUTE_DARK,POS_FACEUP_ATTACK)
+ end
+ function c54297661.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(1-tp) and c54297661.filter(chkc,tp) end
+@@ -63,7 +63,8 @@
+ 	local tc=Duel.GetFirstTarget()
+ 	if not (c:IsRelateToEffect(e) and tc:IsRelateToEffect(e) and tc:IsFaceup()) then return end
+ 	local atk=tc:GetAttack()
+-	local def=tc:GetDefense()
++	--both the ATK and the DEF become the same value as the target's ATK when this effect resolves
++	local def=atk
+ 	if not Duel.IsPlayerCanSpecialSummonMonster(tp,54297661,0,TYPES_EFFECT_TRAP_MONSTER,atk,def,4,RACE_SPELLCASTER,ATTRIBUTE_DARK,POS_FACEUP_ATTACK) then return end
+ 	c:AddMonsterAttribute(TYPE_EFFECT+TYPE_TRAP)
+ 	if Duel.SpecialSummonStep(c,SUMMON_VALUE_SELF,tp,tp,true,false,POS_FACEUP_ATTACK) then

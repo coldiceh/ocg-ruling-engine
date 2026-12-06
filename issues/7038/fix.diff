@@ -1,0 +1,12 @@
+--- a/card.cpp
++++ b/card.cpp
+@@ -2292,6 +2292,9 @@
+ 	filter_effect(EFFECT_LEAVE_FIELD_REDIRECT, &es);
+ 	for(effect_set::size_type i = 0; i < es.size(); ++i) {
+ 		effect* peffect = es[i];
++		// an effect this card gained by copying (e.g. by "Phantom of Chaos") stops applying as it leaves the field
++		if(peffect->is_flag(EFFECT_FLAG_COPY) && peffect->get_handler() == this)
++			continue;
+ 		redirect = peffect->get_value(this, 0);
+ 		if((redirect & LOCATION_HAND) && !is_affected_by_effect(EFFECT_CANNOT_TO_HAND) && pduel->game_field->is_player_can_send_to_hand(es[i]->get_handler_player(), this))
+ 			redirects |= redirect;

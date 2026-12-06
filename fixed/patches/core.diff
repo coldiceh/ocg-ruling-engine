@@ -1,0 +1,502 @@
+diff -ruN -x .git -x '*.o' ./card.cpp ./card.cpp
+--- ./card.cpp	2026-11-26 20:08:48.647855556 -0500
++++ ./card.cpp	2026-11-26 20:09:31.540089332 -0500
+@@ -744,10 +744,36 @@
+ 	if (current.location != LOCATION_MZONE || get_status(STATUS_SUMMONING | STATUS_SPSUMMON_STEP))
+ 		return ret;
+ 	if (temp.attack != -1) {
++		// Referred to again while this card's ATK/DEF is being calculated (prevent recursion).
++		// While its EFFECT_FLAG2_WICKED effects (applied after all other effects) are being evaluated,
++		// another monster whose ATK/DEF refers to this card sees this card's value before they are applied again:
++		// the value calculated with the monsters in between at their partially calculated values,
++		// not the partial value before the Wicked effects. A direct self-reference still gets the partial value.
++		if (atkdef_wicked && !atkdef_recalc && pduel->game_field->core.atkdef_calc_card != this) {
++			const int32_t sv_atk = temp.attack, sv_def = temp.defense;
++			const uint8_t sv_wicked = atkdef_wicked;
++			temp.attack = -1;
++			temp.defense = -1;
++			atkdef_wicked = 0;
++			atkdef_recalc = 1;
++			ret = calc_atk_def();
++			atkdef_recalc = 0;
++			atkdef_wicked = sv_wicked;
++			temp.attack = sv_atk;
++			temp.defense = sv_def;
++			return ret;
++		}
+ 		ret.first = temp.attack;
+ 		ret.second = temp.defense;
+ 		return ret;
+ 	}
++	return calc_atk_def();
++}
++std::pair<int32_t, int32_t> card::calc_atk_def() {
++	std::pair<int32_t, int32_t> ret;
++	card*& calc_card = pduel->game_field->core.atkdef_calc_card;
++	card* const sv_calc_card = calc_card;
++	calc_card = this;
+ 	int32_t atk = -1, def = -1;
+ 	int32_t up_atk = 0, upc_atk = 0;
+ 	int32_t up_def = 0, upc_def = 0;
+@@ -915,6 +941,8 @@
+ 	if (swap_final)
+ 		std::swap(temp.attack, temp.defense);
+ 	// The Wicked
++	const uint8_t sv_wicked = atkdef_wicked;
++	atkdef_wicked = 1;
+ 	for (effect_set::size_type i = 0; i < effects_atk_wicked.size(); ++i) {
+ 		atk = effects_atk_wicked[i]->get_value(this);
+ 		if (atk < 0)
+@@ -927,6 +955,7 @@
+ 			def = 0;
+ 		temp.defense = def;
+ 	}
++	atkdef_wicked = sv_wicked;
+ 	// Gradius' Option
+ 	for (effect_set::size_type i = 0; i < effects_atk_option.size(); ++i) {
+ 		atk = effects_atk_option[i]->get_value(this);
+@@ -944,6 +973,7 @@
+ 	ret.second = temp.defense;
+ 	temp.attack = -1;
+ 	temp.defense = -1;
++	calc_card = sv_calc_card;
+ 	return ret;
+ }
+ int32_t card::get_base_attack() {
+@@ -1611,6 +1641,17 @@
+ 			}
+ 		}
+ 	}
++	// During an Xyz Summon procedure the summoning player decides the stacking order:
++	// materials picked in that procedure are attached in the order they were picked,
++	// after any card that was not picked there (those keep the usual order).
++	if(pduel->game_field->core.xyz_proc_target == this) {
++		const uint32_t base = pduel->game_field->core.xyz_proc_stamp_base;
++		std::stable_sort(cv.begin(), cv.end(), [base](card* c1, card* c2) {
++			const uint32_t k1 = (c1->select_stamp > base) ? c1->select_stamp : 0;
++			const uint32_t k2 = (c2->select_stamp > base) ? c2->select_stamp : 0;
++			return k1 < k2;
++		});
++	}
+ 	for(auto& pcard : cv) {
+ 		if(pcard->overlay_target == this)
+ 			continue;
+@@ -4012,12 +4053,18 @@
+ 	}
+ 	return mask;
+ }
++// Card.IsCanTurnSet: may this card be chosen for, or count toward, an effect of playerid that turns it face-down?
++// Rules (Link, Token, already face-down) and restrictions on Setting decide this: field effects such as
++// "monsters cannot be Set" and player effects such as "your opponent cannot Set cards".
++// An EFFECT_CANNOT_TURN_SET that only protects this card (single, equip, target or Xyz-material effect,
++// "this face-up card cannot be changed to face-down") does not stop such an effect from being activated or
++// this card from being chosen; it only stops the change itself (field::change_position).
+ int32_t card::is_capable_turn_set(uint8_t playerid) {
+ 	if(data.type & (TYPE_LINK | TYPE_TOKEN))
+ 		return FALSE;
+ 	if(is_position(POS_FACEDOWN))
+ 		return FALSE;
+-	if(is_affected_by_effect(EFFECT_CANNOT_TURN_SET))
++	if(find_effect(pduel->game_field->effects.aura_effect, EFFECT_CANNOT_TURN_SET, default_aura_filter))
+ 		return FALSE;
+ 	if(pduel->game_field->is_player_affected_by_effect(playerid, EFFECT_CANNOT_TURN_SET))
+ 		return FALSE;
+diff -ruN -x .git -x '*.o' ./card.h ./card.h
+--- ./card.h	2026-11-26 20:08:48.647855556 -0500
++++ ./card.h	2026-11-26 20:09:31.540551363 -0500
+@@ -164,6 +164,7 @@
+ 	sendto_param_t sendto_param;
+ 	uint32_t release_param{};
+ 	uint32_t sum_param{};
++	uint32_t select_stamp{};	//order in which a player picked this card (see field::stamp_selected_card)
+ 	uint32_t position_param{};
+ 	uint32_t spsummon_param{};
+ 	uint32_t to_field_param{};
+@@ -189,6 +190,8 @@
+ 	uint16_t spsummon_counter[2]{};
+ 	uint8_t assume_type{};
+ 	uint32_t assume_value{};
++	uint8_t atkdef_wicked{};	// nonzero while this card's EFFECT_FLAG2_WICKED ATK/DEF effects are being evaluated
++	uint8_t atkdef_recalc{};	// nonzero while this card's ATK/DEF is recalculated for another monster referring to it
+ 	card* equiping_target{};
+ 	card* pre_equip_target{};
+ 	card* overlay_target{};
+@@ -249,6 +252,7 @@
+ 	uint32_t get_link_type();
+ 	std::pair<int32_t, int32_t> get_base_atk_def();
+ 	std::pair<int32_t, int32_t> get_atk_def();
++	std::pair<int32_t, int32_t> calc_atk_def();
+ 	int32_t get_base_attack();
+ 	int32_t get_attack();
+ 	int32_t get_base_defense();
+diff -ruN -x .git -x '*.o' ./field.cpp ./field.cpp
+--- ./field.cpp	2026-11-26 20:08:48.647855556 -0500
++++ ./field.cpp	2026-11-26 20:09:31.540748905 -0500
+@@ -2175,6 +2175,35 @@
+ 	}
+ 	return adjusted;
+ }
++// the EFFECT_TO_GRAVE_REDIRECT_CB applying to pcard; one given by EFFECT_TYPE_GRANT stops applying together with
++// the granting effect (e.g. the granting card leaves the field in the same move as pcard)
++effect* field::get_tograve_redirect_cb(card* pcard) {
++	effect_set eset;
++	pcard->filter_effect(EFFECT_TO_GRAVE_REDIRECT_CB, &eset, FALSE);
++	for(auto& peffect : eset) {
++		bool applies = true;
++		for(auto& eit : effects.grant_effect) {
++			auto git = eit.second.find(pcard);
++			if(git != eit.second.end() && git->second == peffect) {
++				applies = eit.first->is_available();
++				break;
++			}
++		}
++		if(applies)
++			return peffect;
++	}
++	return nullptr;
++}
++// Equip Cards in the Spell & Trap Zone of pcard's controller whose equip target leaves the field in this move:
++// the rule sends them to the GY, so their zones become available to pcard
++void field::get_lost_target_equips(card* pcard, const card_set& moving, card_set* equips) {
++	uint8_t p = pcard->current.controler;
++	for(int32_t i = 0; i < 5; ++i) {
++		card* equipc = player[p].list_szone[i];
++		if(equipc && equipc->equiping_target && moving.count(equipc->equiping_target) && !moving.count(equipc))
++			equips->insert(equipc);
++	}
++}
+ void field::add_unique_card(card* pcard) {
+ 	uint8_t con = pcard->current.controler;
+ 	if(pcard->unique_pos[0])
+diff -ruN -x .git -x '*.o' ./field.h ./field.h
+--- ./field.h	2026-11-26 20:08:48.647855556 -0500
++++ ./field.h	2026-11-26 20:09:31.540971422 -0500
+@@ -278,6 +278,7 @@
+ 	effect* reason_effect{ nullptr };
+ 	uint8_t reason_player{ PLAYER_NONE };
+ 	card* summoning_card{ nullptr };
++	card* atkdef_calc_card{ nullptr };	// innermost card whose ATK/DEF is being calculated (card::calc_atk_def)
+ 	uint8_t summon_depth{ 0 };
+ 	uint8_t summon_cancelable{ FALSE };
+ 	card* attacker{ nullptr };
+@@ -297,11 +298,15 @@
+ 	card* limit_link_card{ nullptr };
+ 	int32_t limit_link_minc{ 0 };
+ 	int32_t limit_link_maxc{ 0 };
++	uint32_t select_stamp{ 0 };
++	card* xyz_proc_target{ nullptr };
++	uint32_t xyz_proc_stamp_base{ 0 };
+ 	uint8_t not_material{ FALSE };
+ 	uint8_t attack_cancelable{ FALSE };
+ 	uint8_t attack_rollback{ FALSE };
+ 	uint8_t effect_damage_step{ 0 };
+ 	int32_t battle_damage[2]{};
++	uint8_t battle_damage_fixed[2]{};
+ 	int32_t summon_count[2]{};
+ 	uint8_t extra_summon[2]{};
+ 	int32_t spe_effect[2]{};
+@@ -448,6 +453,8 @@
+ 	void adjust_self_destroy_set();
+ 	void erase_grant_effect(effect* peffect);
+ 	int32_t adjust_grant_effect();
++	effect* get_tograve_redirect_cb(card* pcard);
++	void get_lost_target_equips(card* pcard, const card_set& moving, card_set* equips);
+ 	void add_unique_card(card* pcard);
+ 	void remove_unique_card(card* pcard);
+ 	effect* check_unique_onfield(card* pcard, uint8_t controler, uint8_t location, card* icard = nullptr);
+@@ -629,6 +636,7 @@
+ 	int32_t rock_paper_scissors(uint16_t step, uint8_t repeat);
+ 
+ 	bool check_response(size_t vector_size, int32_t min_len, int32_t max_len) const;
++	void stamp_selected_card(card* pcard);
+ 	int32_t select_battle_command(uint16_t step, uint8_t playerid);
+ 	int32_t select_idle_command(uint16_t step, uint8_t playerid);
+ 	int32_t select_effect_yes_no(uint16_t step, uint8_t playerid, uint32_t description, card* pcard);
+diff -ruN -x .git -x '*.o' ./operations.cpp ./operations.cpp
+--- ./operations.cpp	2026-11-26 20:08:48.649179922 -0500
++++ ./operations.cpp	2026-11-26 20:09:31.541385330 -0500
+@@ -457,6 +457,9 @@
+ 		returns.ivalue[0] = amount;
+ 		if(amount <= 0)
+ 			return TRUE;
++		// battle damage whose value was fixed by EFFECT_CHANGE_BATTLE_DAMAGE ("the battle damage becomes N"):
++		// EFFECT_CHANGE_DAMAGE can still reduce it to 0, but cannot change it to another value
++		const bool fixed_battle_damage = (reason == REASON_BATTLE) && !reason_effect && core.battle_damage_fixed[playerid];
+ 		if(!(reason & REASON_RDAMAGE)) {
+ 			filter_player_effect(playerid, EFFECT_REVERSE_DAMAGE, &eset);
+ 			for(effect_set::size_type i = 0; i < eset.size(); ++i) {
+@@ -498,6 +501,10 @@
+ 			returns.ivalue[0] = val;
+ 			if(val == 0)
+ 				return TRUE;
++			if(fixed_battle_damage) {
++				val = amount;
++				returns.ivalue[0] = val;
++			}
+ 		}
+ 		eset.clear();
+ 		filter_player_effect(playerid, EFFECT_REPLACE_DAMAGE, &eset);
+@@ -2733,6 +2740,10 @@
+ 			core.units.begin()->step = 19;
+ 			return FALSE;
+ 		}
++		// The player performing an Xyz Summon decides the order in which its materials are stacked:
++		// cards picked from here on are attached in the order they were picked (card::xyz_overlay).
++		core.xyz_proc_target = (peffect->value == SUMMON_TYPE_XYZ) ? target : nullptr;
++		core.xyz_proc_stamp_base = core.select_stamp;
+ 		returns.ivalue[0] = TRUE;
+ 		if(peffect->target) {
+ 			pduel->lua->add_param(target, PARAM_TYPE_CARD);
+@@ -2764,6 +2775,7 @@
+ 	}
+ 	case 2: {
+ 		if(!returns.ivalue[0]) {
++			core.xyz_proc_target = nullptr;
+ 			core.units.begin()->step = 17;
+ 			return FALSE;
+ 		}
+@@ -2825,6 +2837,7 @@
+ 		return FALSE;
+ 	}
+ 	case 4: {
++		core.xyz_proc_target = nullptr;
+ 		if(core.limit_syn) {
+ 			pduel->delete_group(core.limit_syn);
+ 			core.limit_syn = 0;
+@@ -4027,7 +4040,7 @@
+ 			redirect = 0;
+ 			redirect_seq = 0;
+ 			check_cb = 0;
+-			if((dest & LOCATION_GRAVE) && pcard->is_affected_by_effect(EFFECT_TO_GRAVE_REDIRECT_CB))
++			if((dest & LOCATION_GRAVE) && get_tograve_redirect_cb(pcard))
+ 				check_cb = 1;
+ 			if((pcard->current.location & LOCATION_ONFIELD) && !pcard->is_status(STATUS_SUMMON_DISABLED) && !pcard->is_status(STATUS_ACTIVATE_DISABLED)) {
+ 				redirect = pcard->leave_field_redirect(pcard->current.reason);
+@@ -4071,6 +4084,9 @@
+ 		param->cv.assign(targets->container.begin(), targets->container.end());
+ 		if(param->cv.size() > 1)
+ 			std::sort(param->cv.begin(), param->cv.end(), card::card_operation_sort);
++		// cards that may be placed in the Spell & Trap Zone instead of the GY go after the rest of this move,
++		// so the zones freed by the cards leaving together with them can be used
++		std::stable_partition(param->cv.begin(), param->cv.end(), [](card* pcard) { return !((pcard->sendto_param.playerid >> 4) & 0x1); });
+ 		if(core.global_flag & GLOBALFLAG_DECK_REVERSE_CHECK) {
+ 			for(auto& pcard : param->cv) {
+ 				if(pcard->current.location == LOCATION_DECK)
+@@ -4090,7 +4106,7 @@
+ 		param->predirect = 0;
+ 		uint32_t check_cb = pcard->sendto_param.playerid >> 4;
+ 		if(check_cb)
+-			param->predirect = pcard->is_affected_by_effect(EFFECT_TO_GRAVE_REDIRECT_CB);
++			param->predirect = get_tograve_redirect_cb(pcard);
+ 		pcard->enable_field_effect(false);
+ 		if(pcard->data.type & TYPE_TOKEN) {
+ 			pduel->write_buffer8(MSG_MOVE);
+@@ -4120,16 +4136,37 @@
+ 			core.units.begin()->step = 4;
+ 			return FALSE;
+ 		}
+-		if(param->predirect && get_useable_count(pcard, pcard->current.controler, LOCATION_SZONE, pcard->current.controler, LOCATION_REASON_TOFIELD) > 0)
++		bool cb_zone = false;
++		if(param->predirect) {
++			if(get_useable_count(pcard, pcard->current.controler, LOCATION_SZONE, pcard->current.controler, LOCATION_REASON_TOFIELD) > 0)
++				cb_zone = true;
++			else {
++				card_set equips;
++				get_lost_target_equips(pcard, param->targets->container, &equips);
++				cb_zone = !equips.empty();
++			}
++		}
++		if(cb_zone)
+ 			add_process(PROCESSOR_SELECT_EFFECTYN, 0, 0, (group*)pcard, pcard->current.controler, 97);
+ 		else
+ 			returns.ivalue[0] = 0;
+ 		return FALSE;
+ 	}
+ 	case 6: {
+-		if(returns.ivalue[0])
+-			return FALSE;
+ 		exargs* param = (exargs*)targets;
++		if(returns.ivalue[0]) {
++			// no zone is free yet: the Equip Cards losing their equip target in this move go to the GY first
++			card* pcard = *param->cvit;
++			if(get_useable_count(pcard, pcard->current.controler, LOCATION_SZONE, pcard->current.controler, LOCATION_REASON_TOFIELD) <= 0) {
++				card_set equips;
++				get_lost_target_equips(pcard, param->targets->container, &equips);
++				for(auto& equipc : equips)
++					equipc->unequip();
++				if(!equips.empty())
++					destroy(equips, 0, REASON_RULE + REASON_LOST_TARGET, PLAYER_NONE);
++			}
++			return FALSE;
++		}
+ 		card* pcard = *param->cvit;
+ 		uint8_t oloc = pcard->current.location;
+ 		uint8_t playerid = pcard->sendto_param.playerid & 0x7;
+@@ -4189,7 +4226,12 @@
+ 		exargs* param = (exargs*)targets;
+ 		card* pcard = *param->cvit;
+ 		uint32_t flag;
+-		get_useable_count(pcard, pcard->current.controler, LOCATION_SZONE, pcard->current.controler, LOCATION_REASON_TOFIELD, 0xff, &flag);
++		if(get_useable_count(pcard, pcard->current.controler, LOCATION_SZONE, pcard->current.controler, LOCATION_REASON_TOFIELD, 0xff, &flag) <= 0) {
++			// no zone could be freed after all: the card goes to its destination as usual
++			returns.ivalue[0] = 0;
++			core.units.begin()->step = 5;
++			return FALSE;
++		}
+ 		flag = ((flag << 8) & 0xff00) | 0xffffe0ff;
+ 		pduel->write_buffer8(MSG_HINT);
+ 		pduel->write_buffer8(HINT_SELECTMSG);
+@@ -4211,7 +4253,12 @@
+ 			pcard->overlay_target->xyz_remove(pcard);
+ 		}
+ 		move_card(pcard->current.controler, pcard, LOCATION_SZONE, seq);
+-		pcard->current.position = POS_FACEUP;
++		// a redirect effect whose value contains POS_FACEDOWN Sets the card instead of placing it face-up
++		if(param->predirect->get_value(pcard) & POS_FACEDOWN) {
++			pcard->current.position = POS_FACEDOWN;
++			pcard->set_status(STATUS_SET_TURN, TRUE);
++		} else
++			pcard->current.position = POS_FACEUP;
+ 		pduel->write_buffer32(pcard->get_public_info_location());
+ 		pduel->write_buffer32(pcard->current.reason);
+ 		pcard->set_status(STATUS_LEAVE_CONFIRMED, FALSE);
+@@ -4260,7 +4307,8 @@
+ 			}
+ 		}
+ 		for(auto& pcard : param->targets->container) {
+-			if(!(pcard->data.type & TYPE_TOKEN))
++			// a card Set by a redirect stays like any other Set card (its effects are enabled when it is turned face-up)
++			if(!(pcard->data.type & TYPE_TOKEN) && !(pcard->current.location == LOCATION_SZONE && pcard->is_position(POS_FACEDOWN)))
+ 				pcard->enable_field_effect(true);
+ 			uint8_t nloc = pcard->current.location;
+ 			if(nloc == LOCATION_HAND)
+@@ -4976,8 +5024,15 @@
+ 			}
+ 			bool trapmonster = false;
+ 			if((opos & POS_FACEUP) && (npos & POS_FACEDOWN)) {
+-				if(pcard->get_type() & TYPE_TRAPMONSTER)
++				if(pcard->get_type() & TYPE_TRAPMONSTER) {
+ 					trapmonster = true;
++					// a Trap Monster changed to face-down is set in the Spell & Trap Zone, i.e. it leaves the Monster Zone
++					// instead of staying there face-down: an effect it activated that is already negated stays negated,
++					// as when a negated monster leaves the field, so RESET_TURN_SET does not end the chain negation
++					auto rg = pcard->single_effect.equal_range(EFFECT_DISABLE_CHAIN);
++					for(; rg.first != rg.second; ++rg.first)
++						rg.first->second->reset_flag &= ~RESET_TURN_SET;
++				}
+ 				if(pcard->status & (STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED))
+ 					pcard->set_status(STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED, FALSE);
+ 				pcard->set_status(STATUS_FLIP_SUMMONING, FALSE);
+diff -ruN -x .git -x '*.o' ./playerop.cpp ./playerop.cpp
+--- ./playerop.cpp	2026-11-26 20:08:48.649179922 -0500
++++ ./playerop.cpp	2026-11-26 20:09:31.541850085 -0500
+@@ -28,6 +28,13 @@
+ 	}
+ 	return true;
+ }
++// Remember the order in which the player picks cards. A card keeps the stamp of its first pick
++// since the current Xyz Summon procedure began (core.xyz_proc_stamp_base), so a later prompt that
++// lists an already chosen material again does not move it; see card::xyz_overlay.
++void field::stamp_selected_card(card* pcard) {
++	if(pcard->select_stamp <= core.xyz_proc_stamp_base)
++		pcard->select_stamp = ++core.select_stamp;
++}
+ int32_t field::select_battle_command(uint16_t step, uint8_t playerid) {
+ 	if(step == 0) {
+ 		pduel->write_buffer8(MSG_SELECT_BATTLECMD);
+@@ -278,6 +285,8 @@
+ 			pduel->write_buffer8(MSG_RETRY);
+ 			return FALSE;
+ 		}
++		for(int32_t i = 0; i < returns.bvalue[0]; ++i)
++			stamp_selected_card(core.select_cards[returns.bvalue[i + 1]]);
+ 		return TRUE;
+ 	}
+ }
+@@ -327,6 +336,11 @@
+ 			pduel->write_buffer8(MSG_RETRY);
+ 			return FALSE;
+ 		}
++		const uint8_t index = returns.bvalue[1];
++		if(index < core.select_cards.size())
++			stamp_selected_card(core.select_cards[index]);
++		else
++			core.unselect_cards[index - core.select_cards.size()]->select_stamp = 0;
+ 		return TRUE;
+ 	}
+ }
+diff -ruN -x .git -x '*.o' ./processor.cpp ./processor.cpp
+--- ./processor.cpp	2026-11-26 20:08:48.651314073 -0500
++++ ./processor.cpp	2026-11-26 20:09:31.542199771 -0500
+@@ -2787,6 +2787,13 @@
+ 	case 12: {
+ 		// answer of "replay or not"
+ 		if(returns.ivalue[0]) {
++			// a direct attack was declared: it stays declared after the replay changes the target, so the
++			// effects that allow attacking monsters several times / all monsters no longer apply this turn,
++			// as after a direct attack that is not replayed (record it like steps 11 and 13 do)
++			if(!core.attack_target) {
++				core.attacker->announced_cards.addcard(core.attack_target);
++				attack_all_target_check();
++			}
+ 			core.units.begin()->arg1 = TRUE;
+ 			core.units.begin()->arg3 = FALSE;
+ 			core.units.begin()->step = 3;
+@@ -2803,6 +2810,11 @@
+ 		core.chain_attack = FALSE;
+ 		core.units.begin()->step = -1;
+ 		reset_phase(PHASE_DAMAGE);
++		// the attack ended without a damage step (cancelled / negated / no replay):
++		// clear it before this adjust, so effects that apply only while a monster is attacking
++		// (conditions on Duel.GetAttacker / GetAttackTarget) stop applying now, not one adjust later
++		core.attacker = 0;
++		core.attack_target = 0;
+ 		adjust_all();
+ 		return FALSE;
+ 	}
+@@ -3248,6 +3260,11 @@
+ 		infos.phase = PHASE_BATTLE_STEP;
+ 		pduel->write_buffer8(MSG_DAMAGE_STEP_END);
+ 		reset_phase(PHASE_DAMAGE);
++		if(!core.effect_damage_step) {
++			// the attack is over: clear it before this adjust (see case 13)
++			core.attacker = 0;
++			core.attack_target = 0;
++		}
+ 		adjust_all();
+ 		if(core.effect_damage_step)
+ 			return TRUE;
+@@ -3374,6 +3391,7 @@
+ 	uint8_t bd[2] = {FALSE, FALSE};
+ 	bool pierce = false;
+ 	core.battle_damage[0] = core.battle_damage[1] = 0;
++	core.battle_damage_fixed[0] = core.battle_damage_fixed[1] = FALSE;
+ 	if(core.attacker->is_position(POS_FACEUP_DEFENSE)) {
+ 		effect* defattack = core.attacker->is_affected_by_effect(EFFECT_DEFENSE_ATTACK);
+ 		if(defattack && defattack->get_value(core.attacker))
+@@ -3532,8 +3550,11 @@
+ 							core.battle_damage[p] *= 2;
+ 						if(half_dam)
+ 							core.battle_damage[p] /= 2;
+-						if(dam_value >= 0 && core.battle_damage[p] > 0)
++						if(dam_value >= 0 && core.battle_damage[p] > 0) {
+ 							core.battle_damage[p] = dam_value;
++							if(dam_value > 0)
++								core.battle_damage_fixed[p] = TRUE;
++						}
+ 					}
+ 					if(core.attacker->is_affected_by_effect(EFFECT_NO_BATTLE_DAMAGE)
+ 						|| core.attack_target->is_affected_by_effect(EFFECT_AVOID_BATTLE_DAMAGE, core.attacker)
+@@ -3658,8 +3679,11 @@
+ 				core.battle_damage[p] *= 2;
+ 			if(half_dam)
+ 				core.battle_damage[p] /= 2;
+-			if(dam_value >= 0 && core.battle_damage[p] > 0)
++			if(dam_value >= 0 && core.battle_damage[p] > 0) {
+ 				core.battle_damage[p] = dam_value;
++				if(dam_value > 0)
++					core.battle_damage_fixed[p] = TRUE;
++			}
+ 		}
+ 		if(reason_card->is_affected_by_effect(EFFECT_NO_BATTLE_DAMAGE)
+ 			|| dam_card && dam_card->is_affected_by_effect(EFFECT_AVOID_BATTLE_DAMAGE, reason_card)

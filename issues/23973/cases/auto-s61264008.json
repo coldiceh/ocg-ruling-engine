@@ -1,0 +1,175 @@
+{
+ "qa_id": 23973,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "grave": [
+     39910367
+    ],
+    "mzone": [],
+    "hand": [
+     61264008
+    ],
+    "szone": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 10333641,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     39910367
+    ],
+    "szone": []
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 10333641
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 39910367
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 39910367,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 61264008
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 39910367
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 10333641,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 39910367,
+   "fields": {
+    "to": {
+     "location": "removed"
+    }
+   }
+  },
+  {
+   "type": "chaining_count",
+   "card": 61264008,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 39910367,
+   "fields": {
+    "from": {
+     "location": "szone"
+    },
+    "to": {
+     "location": "removed"
+    },
+    "reason": [
+     "effect",
+     "redirect"
+    ]
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 39910367,
+   "player": 0,
+   "location": "removed",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "qa_id": 20796,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 21686473,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 94004268,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 21686473
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 94004268
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": false,
+     "card": 21686473
+    },
+    "at": "before_damage_calc"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 21686473,
+   "player": 0,
+   "count": 0
+  },
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 21686473,
+   "location": "mzone",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 94004268,
+   "location": "mzone",
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "damage",
+   "count": 0,
+   "fields": {
+    "player": 0
+   }
+  }
+ ]
+}

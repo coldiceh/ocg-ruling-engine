@@ -1,0 +1,187 @@
+{
+ "id": "R03",
+ "title": "无限泡影适用后被送去墓地的三眼怪",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     81439173,
+     70781052
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     6368038
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 26202165,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     10045474
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 81439173,
+     "from": "hand",
+     "desc": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 10045474,
+     "from": "hand",
+     "desc": 0
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26202165,
+       "from": "mzone",
+       "seq": 2
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 6368038,
+       "from": "deck"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 70781052,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_tribute",
+    "choose": {
+     "cards": [
+      {
+       "card": 26202165,
+       "from": "mzone",
+       "seq": 2
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 40640057,
+       "from": "deck"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "card_count",
+   "card": 40640057,
+   "player": 0,
+   "location": "hand",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "chain_disabled",
+   "present": false
+  },
+  {
+   "type": "card_count",
+   "card": 26202165,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "b536944b1d77e4049feb2777d38fa39e0cf9f4a3d8d8b26e4becd1c17d20eb35"
+}

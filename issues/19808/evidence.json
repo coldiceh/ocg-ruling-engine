@@ -1,0 +1,46 @@
+{
+  "id": "19808",
+  "kind": "official-qa",
+  "cards": [
+    "魔界大道具「逃命马车」(86578200)",
+    "魔界剧团-莽撞新人(51028231)",
+    "月之书(14087893)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19808&request_locale=ja",
+  "ruling": "官方 19808：发动「魔界大道具「逃命马车」」『1 回合 1 次，以自己场上 1 只「魔界剧团」怪兽为对象才能发动。直到对方回合结束时，对方不能把那只怪兽作为效果的对象』的效果，以表侧表示的「魔界剧团-莽撞新人」为对象；对此连锁发动「月之书」，对象怪兽变成里侧守备表示的场合，『直到对方回合结束时，对方不能把那只怪兽作为效果的对象』照常适用。之后那只怪兽反转变成表侧表示的场合，这个效果也一直适用到对方回合结束时。",
+  "before": "修前：对象怪兽被「月之书」变成里侧守备表示后，「逃命马车」的效果处理了，但到了对方回合，对方发动「强制脱出装置」时仍能选这只里侧的怪兽作为对象。",
+  "change": "「魔界大道具「逃命马车」」脚本 c86578200.lua 第 59–62 行：给对象怪兽的『不会成为对方效果的对象』带着『只在场上这个范围内生效』的标记。引擎规定带这个标记的单体效果在卡里侧表示时不生效，所以对象怪兽在里侧期间不受保护。去掉这个标记，让它成为普通的单体效果：里侧表示时也生效；离开场上等情况照旧由重置条件清除。",
+  "files": [
+    "c86578200.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

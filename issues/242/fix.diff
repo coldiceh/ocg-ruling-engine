@@ -1,0 +1,10 @@
+--- a/c79205581.lua
++++ b/c79205581.lua
+@@ -28,5 +28,7 @@
+ 	Duel.SendtoGrave(g,REASON_COST)
+ end
+ function c79205581.operation(e,tp,eg,ep,ev,re,r,rp)
++	local ph=Duel.GetCurrentPhase()
++	if ph==PHASE_DAMAGE or ph==PHASE_DAMAGE_CAL then return end
+ 	Duel.SkipPhase(Duel.GetTurnPlayer(),PHASE_BATTLE,RESET_PHASE+PHASE_BATTLE_STEP,1)
+ end

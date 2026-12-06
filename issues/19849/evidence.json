@@ -1,0 +1,44 @@
+{
+  "id": "19849",
+  "kind": "official-qa",
+  "cards": [
+    "命运英雄 炸药人(37780349)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19849&request_locale=ja",
+  "ruling": "官方 19849：自己会受到战斗伤害的场合，在那一次伤害计算时，自己可以把手卡 2 张「命运英雄 炸药人」的①（怪兽进行战斗的伤害计算时把这张卡从手卡丢弃才能发动，那次战斗发生的对自己的战斗伤害变成 0，双方玩家受到 1000 伤害）连锁发动。这个场合，连锁 2 的炸药人照常处理；连锁 1 的炸药人处理时，『对自己的战斗伤害变成 0』已经不能适用，所以『双方玩家受到 1000 伤害』也不适用（结果双方各受 1000 伤害）。",
+  "before": "修前：对方的「青眼白龙」直接攻击，伤害计算时自己从手卡连锁发动 2 张「命运英雄 炸药人」的①，两次处理都给双方各 1000 伤害，结果双方基本分各变成 6000。",
+  "change": "「命运英雄 炸药人」脚本 c37780349.lua 第 38–51 行：①处理时不看对自己的战斗伤害是否已经变成 0，每次都给双方 1000 伤害。在第 39–40 行加一句：处理时如果自己已经受到『战斗伤害变成 0』的效果（例如后发的另一张炸药人已经处理完），这次就什么都不做。",
+  "files": [
+    "c37780349.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

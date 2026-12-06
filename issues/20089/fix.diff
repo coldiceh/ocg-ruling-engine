@@ -1,0 +1,28 @@
+--- a/c78765160.lua
++++ b/c78765160.lua
+@@ -15,6 +15,7 @@
+ 	e3:SetRange(LOCATION_SZONE)
+ 	e3:SetCountLimit(1,EFFECT_COUNT_CODE_SINGLE)
+ 	e3:SetCost(c78765160.damcost)
++	e3:SetTarget(c78765160.damtg)
+ 	e3:SetOperation(c78765160.damop)
+ 	c:RegisterEffect(e3)
+ 	--to deck
+@@ -39,6 +40,17 @@
+ 	local g=Duel.SelectMatchingCard(tp,c78765160.cfilter,tp,LOCATION_MZONE,0,1,1,nil)
+ 	Duel.Remove(g,POS_FACEUP,REASON_COST)
+ end
++function c78765160.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
++	if chk==0 then return not c78765160.nodamage(tp) end
++end
++--all damage this player would take is already 0 (e.g. "One Day of Peace"): this effect would change nothing
++function c78765160.nodamage(tp)
++	if not Duel.IsPlayerAffectedByEffect(tp,EFFECT_NO_EFFECT_DAMAGE) then return false end
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(tp,EFFECT_CHANGE_DAMAGE)}) do
++		if te:GetValue()==0 then return true end
++	end
++	return false
++end
+ function c78765160.damop(e,tp,eg,ep,ev,re,r,rp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)

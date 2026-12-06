@@ -1,0 +1,35 @@
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -1804,6 +1804,17 @@
+ 		return FALSE;
+ 	}
+ 	case 8: {
++		// a Normal Summon by Chain Link 1 (solve_chain step 10): after the Tributes, the rest of it is done after the chain as before
++		if(core.units.begin()->arg3 == 1) {
++			core.units.begin()->arg3 = 2;
++			core.summon_reserved = *core.units.begin();
++			core.summoning_card = target;
++			return TRUE;
++		}
++		if(core.units.begin()->arg3 == 2) {
++			core.units.begin()->arg3 = 0;
++			break_effect();
++		}
+ 		uint8_t targetplayer = sumplayer;
+ 		uint8_t positions = POS_FACEUP_ATTACK;
+ 		if(is_player_affected_by_effect(sumplayer, EFFECT_DIVINE_LIGHT))
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -4553,6 +4553,12 @@
+ 			for(auto& ch_lim : core.chain_limit)
+ 				luaL_unref(pduel->lua->lua_state, LUA_REGISTRYINDEX, ch_lim.function);
+ 			core.chain_limit.clear();
++			// a Normal Summon by Chain Link 1 is done during its resolution: its Tributes are chosen before the resolved Spells/Traps leave the field (official Q&A 16359)
++			if(core.summoning_card && core.summon_reserved.type == PROCESSOR_SUMMON_RULE && core.summoning_card->current.location != LOCATION_MZONE) {
++				core.summon_reserved.arg3 = 1;
++				core.subunits.push_back(core.summon_reserved);
++				core.summoning_card = 0;
++			}
+ 			return FALSE;
+ 		}
+ 		if(core.summoning_card)

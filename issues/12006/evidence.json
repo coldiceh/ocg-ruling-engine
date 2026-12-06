@@ -1,0 +1,62 @@
+{
+  "id": "12006",
+  "kind": "official-qa",
+  "cards": [
+    "光道魔术师 丽拉(22624373)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12006&request_locale=ja",
+  "ruling": "官方 12006：对「光道魔术师 丽拉」『自己主要阶段以对方场上 1 张魔法·陷阱卡为对象才能发动。自己场上的表侧攻击表示的这张卡变成守备表示，作为对象的对方的卡破坏。这个效果发动后，直到下次的自己回合结束时这张卡不能把表示形式变更』的效果连锁发动「月之书」，把「光道魔术师 丽拉」变成里侧守备表示的场合，这个回合它不能反转召唤（『直到下次的自己回合结束时这张卡不能把表示形式变更』适用）。另外，效果处理时「光道魔术师 丽拉」没有变成守备表示，或者没能破坏魔法·陷阱卡的场合，『直到下次的自己回合结束时这张卡不能把表示形式变更』也适用。",
+  "before": "修前：「光道魔术师 丽拉」的效果被连锁「月之书」变成里侧后，处理时它不是表侧攻击表示，引擎就什么也不做，也不加『不能变更表示形式』；当回合以及下一个自己的回合都能反转召唤它。",
+  "change": "「光道魔术师 丽拉」脚本 c22624373.lua 第 43–55 行：只有处理时这张卡仍是表侧攻击表示，才把它变成守备、破坏对象，并加上『不能变更表示形式』。改成：变守备和破坏照旧只在表侧攻击表示时进行；『不能变更表示形式』只要这张卡还和这个效果有联系（还在场上）就加上，不论它有没有变成守备、有没有破坏。",
+  "files": [
+    "c22624373.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c-after.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

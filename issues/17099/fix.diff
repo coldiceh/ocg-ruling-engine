@@ -1,0 +1,11 @@
+--- a/c13760677.lua
++++ b/c13760677.lua
+@@ -33,7 +33,7 @@
+ end
+ function c13760677.indtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+-	Duel.SetTargetCard(eg)
++	Duel.SetTargetCard(eg:Filter(c13760677.cfilter,nil,nil,tp))
+ end
+ function c13760677.indop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

@@ -1,0 +1,110 @@
+{
+ "qa_id": 14049,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 92246806,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 92246806
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": true
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event",
+   "event": "attack",
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 89631139,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "damage",
+   "count": 1,
+   "fields": {
+    "player": 1,
+    "value": 900
+   }
+  }
+ ]
+}

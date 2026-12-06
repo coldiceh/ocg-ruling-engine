@@ -1,0 +1,15 @@
+--- a/c17313545.lua
++++ b/c17313545.lua
+@@ -22,8 +22,11 @@
+ end
+ function c17313545.atcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	local bc=c:GetBattleTarget()
++	--the Attribute the destroyed monster had on the field counts, not what it is after leaving
++	local att=bc:IsLocation(LOCATION_MZONE) and bc:GetAttribute() or bc:GetPreviousAttributeOnField()
+ 	return aux.bdcon(e,tp,eg,ep,ev,re,r,rp) and c:IsChainAttackable()
+-		and c:GetBattleTarget():IsAttribute(ATTRIBUTE_LIGHT)
++		and bit.band(att,ATTRIBUTE_LIGHT)~=0
+ end
+ function c17313545.atop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.ChainAttack()

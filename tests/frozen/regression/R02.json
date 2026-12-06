@@ -1,0 +1,90 @@
+{
+ "id": "R02",
+ "title": "大宇宙适用中，主要阶段的禁忌的一滴",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     24299458,
+     89631139
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 30241314,
+      "position": "faceup"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 26202165,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [
+   {
+    "after": 0,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "activate",
+     "card": 24299458
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "card_count",
+   "card": 30241314,
+   "player": 0,
+   "location": "szone",
+   "position": "faceup",
+   "count": 1
+  },
+  {
+   "type": "probe_same_card",
+   "index": 0,
+   "kind": "idle",
+   "player": 0,
+   "cmd": "sset"
+  }
+ ],
+ "expected_log_sha256": "40cdf3e8119cf8023372a58e9ca0eccab17cb9bc13ba44f607fdfdd0fca9cfff"
+}

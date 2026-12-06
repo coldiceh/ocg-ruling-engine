@@ -1,0 +1,63 @@
+{
+  "id": "9125",
+  "kind": "official-qa",
+  "cards": [
+    "核心再炼成(8057630)",
+    "宫廷的规矩(9995766)",
+    "核成过量体(14309486)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9125&request_locale=ja",
+  "ruling": "官方 9125：「核心再炼成」的效果特殊召唤的「核成过量体」在自己的结束阶段被破坏，这时自己的魔法与陷阱区域有表侧表示的「宫廷的规矩」。过量体被破坏时，核心再炼成『那只怪兽破坏时这张卡破坏』的处理适用，但因为「宫廷的规矩」②不会被破坏，表侧表示留在魔法与陷阱区域。之后，核心再炼成『自己的结束阶段时那只怪兽被破坏时，这张卡的控制者受到那只怪兽的攻击力数值的伤害』的效果在场上发动，受到过量体攻击力数值 1900 的伤害。",
+  "before": "修前：引擎在『那只怪兽被破坏』的持续处理里先直接给 1900 伤害、再破坏这张卡（被宫廷的规矩挡住）。最终结果（留在场上、受到 1900）一致，但伤害不是发动的效果，少了这一次在场上的发动（也就不能被连锁或无效）。",
+  "change": "脚本 c8057630.lua：『那只怪兽被破坏』的持续处理（desop2）在自己的结束阶段改成先破坏这张卡；这张卡仍表侧留在魔法与陷阱区域时，对它发出一个自定义事件（EVENT_CUSTOM+8057630，带上伤害数值），由新加的诱发效果（单体、必发、只在魔法与陷阱区域适用）在场上发动，处理时给这张卡的控制者那只怪兽攻击力数值的伤害；这张卡已经不在场上时（通常情况：和那只怪兽一起被破坏），照原来直接给伤害、不发动。不是自己的结束阶段时照原来只破坏这张卡。没有改内核和公用函数。",
+  "files": [
+    "c8057630.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "protected-damage-activated.json",
+      "after": "protected-damage-activated.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-no-protection.json",
+      "after": "adj-no-protection.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-protected-main-phase.json",
+      "after": "adj-protected-main-phase.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-card-leaves-first.json",
+      "after": "adj-card-leaves-first.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

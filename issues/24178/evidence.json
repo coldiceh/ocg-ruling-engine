@@ -1,0 +1,36 @@
+{
+  "id": "24178",
+  "kind": "official-qa",
+  "cards": [
+    "千查万别(24207889)",
+    "救祓少女·马尔法(37343995)",
+    "救祓少女·埃莉丝(16474916)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24178&request_locale=ja",
+  "ruling": "官方 24178：「千查万别」①（只要这张卡在魔法与陷阱区域存在，双方场上同一种族的怪兽各只能有 1 只表侧表示存在）适用中，自己怪兽区域没有怪兽时，可以发动「救祓少女·马尔法」①（自己场上没有怪兽或者只有超量怪兽的场合才能发动：手卡的这张卡特殊召唤，从卡组把 1 只「救祓少女·埃莉丝」特殊召唤）。这时只进行『手卡的这张卡特殊召唤』就结束，不进行『从卡组把「救祓少女·埃莉丝」特殊召唤』（两只都是魔法师族）。",
+  "before": "修前：两只都被特殊召唤，之后规则处理再让玩家把其中 1 只送去墓地。",
+  "change": "「救祓少女·马尔法」脚本 c37343995.lua 第 74–82 行的处理用逐只特殊召唤（SpecialSummonStep）先放上自身、再放上「埃莉丝」，最后一起完成。完成以前，先放上场的「马尔法」在场上查询里还看不到，「千查万别」判断『自己场上有没有同种族的表侧怪兽』时看不到它，于是允许「埃莉丝」特殊召唤。改成（第 57–62 行加过滤条件，第 75、77 行使用）：从卡组特殊召唤是在这张卡特殊召唤之后进行的，「千查万别」适用中时，和这张卡同种族的怪兽不能再从卡组特殊召唤，这时只特殊召唤这张卡就结束；两只都能特殊召唤时，仍和以前一样作为同一次特殊召唤一起完成。",
+  "files": [
+    "c37343995.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

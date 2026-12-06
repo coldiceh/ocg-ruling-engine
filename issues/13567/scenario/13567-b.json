@@ -1,0 +1,170 @@
+{
+ "qa_id": 13567,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "hand": [
+     14745409,
+     25067275
+    ],
+    "grave": [
+     14745409,
+     40619825
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 14745409,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 25067275,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 40619825,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 3
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_order",
+   "cards": [
+    14745409,
+    25067275
+   ]
+  },
+  {
+   "type": "card_count",
+   "card": 14745409,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 5,
+   "card": 14745409,
+   "location": "grave",
+   "controller": 0,
+   "value": false
+  },
+  {
+   "type": "offered_at_step",
+   "step": 5,
+   "card": 40619825,
+   "location": "grave",
+   "controller": 0,
+   "value": true
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "8360",
+  "kind": "official-qa",
+  "cards": [
+    "防霸龙 日球层龙(51043053)",
+    "神龙骑士 闪耀(1639384)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8360&request_locale=ja",
+  "ruling": "官方 8360：「防霸龙 日球层龙」的效果不是由怪兽接受的效果。对方场上只有表侧表示的「防霸龙 日球层龙」、自己手卡在 4 张以下，它『对方手卡是 4 张以下而自己场上的怪兽只有这张卡的场合，对方不能攻击宣言』正在适用时，即使自己的「神龙骑士 闪耀」以自身为对象发动效果、处于『不受这张卡以外的效果影响』的状态，也不能用它攻击宣言。",
+  "before": "修前：「神龙骑士 闪耀」以自身为对象发动效果后，引擎允许它在「防霸龙 日球层龙」的效果适用中攻击宣言。",
+  "change": "「防霸龙 日球层龙」脚本 c51043053.lua 第 4–11 行：『对方不能攻击宣言』写成作用于对方怪兽区域怪兽的场地效果，于是会被『不受其他效果影响』的怪兽挡掉。官方说这不是怪兽接受的效果，给它加上 EFFECT_FLAG_IGNORE_IMMUNE（第 7 行），不受对象怪兽免疫的影响。其他很多『不能攻击宣言』的卡本来就带有这个属性。",
+  "files": [
+    "c51043053.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

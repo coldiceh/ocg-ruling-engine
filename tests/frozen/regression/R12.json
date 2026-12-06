@@ -1,0 +1,192 @@
+{
+ "id": "R12",
+ "title": "增殖的G适用中，一次灵摆召唤两只怪兽",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     81439173,
+     16178681,
+     46986414
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     6368038
+    ],
+    "pzone": [
+     {
+      "code": 94415058
+     },
+     {
+      "code": 20409757
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     23434538
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     40640057,
+     40640057,
+     40640057
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 81439173,
+     "from": "hand",
+     "desc": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 23434538,
+     "from": "hand",
+     "desc": 374952608
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 6368038,
+       "from": "deck"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 94415058,
+     "from": "szone",
+     "seq": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 16178681,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 46986414,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "draw_count",
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 16178681,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 46986414,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "ac30558e938648b0e58ed4f2e79a2e8196b5ee20dd7badd22d09c2940d72f08e"
+}

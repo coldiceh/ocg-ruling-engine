@@ -1,0 +1,245 @@
+{
+ "qa_id": 13178,
+ "note": "官方局面，按真实回合：P1 先攻第1回合从手卡盖放地中族的决战；第2回合 P0 从手卡发动灯光舞台，再发动②以盖着的决战为对象，P1 连锁发动决战（选④），处理后决战自己盖回；之后检查灯光舞台②处理时是否把决战当对象、第2回合结束阶段决战是否被送去墓地。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "hand": [
+     35371948
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "hand": [
+     74640994
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 74640994
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 35371948
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 35371948,
+     "desc": 565951169
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 74640994
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 74640994
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_option",
+    "choose": {
+     "option": 1194255907
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 9,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 74640994,
+     "cmd": "chain"
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "set",
+   "card": 74640994,
+   "turn": 1,
+   "fields": {
+    "position": "facedown"
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 35371948,
+   "turn": 2,
+   "fields": {
+    "link": 1,
+    "desc": 565951169
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 74640994,
+   "turn": 2,
+   "fields": {
+    "link": 2
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "pos_change",
+   "card": 74640994,
+   "turn": 2,
+   "fields": {
+    "position": "facedown",
+    "from_position": "faceup"
+   },
+   "count": 1,
+   "after": {
+    "event": "chaining",
+    "card": 74640994
+   },
+   "before": {
+    "event": "chain_solving",
+    "fields": {
+     "link": 1
+    },
+    "nth": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "phase",
+   "turn": 2,
+   "fields": {
+    "phase": "end"
+   },
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "card_target",
+   "count": 1,
+   "fields": {
+    "b": {
+     "player": 1,
+     "location": "szone",
+     "seq": 0
+    }
+   },
+   "after": {
+    "event": "chain_solving",
+    "fields": {
+     "link": 1
+    },
+    "nth": 1
+   },
+   "before": {
+    "event": "chain_end",
+    "nth": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 74640994,
+   "turn": 2,
+   "phase": "end",
+   "fields": {
+    "to": {
+     "player": 1,
+     "location": "grave"
+    }
+   },
+   "count": 1
+  },
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  },
+  {
+   "type": "card_count",
+   "card": 74640994,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+--- a/script/c39987164.lua
++++ b/script/c39987164.lua
+@@ -75,8 +75,10 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,e:GetLabelObject(),1,0,0)
+ end
+ function c39987164.desop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
+ 	local dt=e:GetLabelObject()
+-	if dt:IsRelateToBattle() then
++	if c:IsRelateToEffect(e) and dt:IsRelateToBattle()
++		and c:GetEquipGroup():IsExists(c39987164.desfilter,1,nil,dt:GetAttribute()) then
+ 		Duel.Destroy(dt,REASON_EFFECT)
+ 	end
+ end

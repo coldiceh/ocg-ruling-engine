@@ -1,0 +1,28 @@
+--- a/c37343995.lua
++++ b/c37343995.lua
+@@ -54,6 +54,12 @@
+ function c37343995.spfilter(c,e,tp)
+ 	return c:IsCode(16474916) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ end
++--the summon from the Deck comes after this card's summon: under "Sensor Banbetsu" this card already counts as a face-up
++--monster of its Type there, although it is only placed by SpecialSummonStep and field checks do not see it yet
++function c37343995.spfilter2(c,e,tp,mc)
++	return c37343995.spfilter(c,e,tp)
++		and not (Duel.IsPlayerAffectedByEffect(tp,24207889) and mc:IsFaceup() and c:IsRace(mc:GetRace()))
++end
+ function c37343995.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local c=e:GetHandler()
+ 	if chk==0 then return not Duel.IsPlayerAffectedByEffect(tp,59822133)
+@@ -65,9 +71,10 @@
+ function c37343995.spop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	if not c:IsRelateToEffect(e) then return end
+-	if Duel.SpecialSummonStep(c,0,tp,tp,false,false,POS_FACEUP) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and not Duel.IsPlayerAffectedByEffect(tp,59822133) then
++	if Duel.SpecialSummonStep(c,0,tp,tp,false,false,POS_FACEUP) and Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and not Duel.IsPlayerAffectedByEffect(tp,59822133)
++		and Duel.IsExistingMatchingCard(c37343995.spfilter2,tp,LOCATION_DECK,0,1,nil,e,tp,c) then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+-		local g=Duel.SelectMatchingCard(tp,c37343995.spfilter,tp,LOCATION_DECK,0,1,1,nil,e,tp)
++		local g=Duel.SelectMatchingCard(tp,c37343995.spfilter2,tp,LOCATION_DECK,0,1,1,nil,e,tp,c)
+ 		if g:GetCount()>0 then
+ 			Duel.SpecialSummonStep(g:GetFirst(),0,tp,tp,false,false,POS_FACEUP)
+ 		end

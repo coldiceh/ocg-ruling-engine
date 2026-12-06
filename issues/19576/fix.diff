@@ -1,0 +1,132 @@
+--- a/c29838323.lua
++++ b/c29838323.lua
+@@ -23,25 +23,25 @@
+ 	e2:SetOperation(c29838323.thop)
+ 	c:RegisterEffect(e2)
+ end
+-function c29838323.desfilter(c)
+-	return c:IsFaceup()
++function c29838323.desfilter(c,tp)
++	return c:IsFaceup() and Duel.GetMZoneCount(tp,c)>0
+ end
+ function c29838323.spfilter(c,e,tp)
+ 	return c:IsSetCard(0xea) and c:IsType(TYPE_TUNER) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ end
+ function c29838323.sptg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+-	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c29838323.desfilter(chkc) end
++	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c29838323.desfilter(chkc,tp) end
+ 	if chk==0 then
+ 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+ 		if ft<-1 then return false end
+ 		local loc=LOCATION_ONFIELD
+ 		if ft==0 then loc=LOCATION_MZONE end
+ 		e:SetLabel(loc)
+-		return Duel.IsExistingTarget(c29838323.desfilter,tp,loc,0,1,nil)
++		return Duel.IsExistingTarget(c29838323.desfilter,tp,loc,0,1,nil,tp)
+ 			and Duel.IsExistingMatchingCard(c29838323.spfilter,tp,LOCATION_DECK,0,1,nil,e,tp)
+ 	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+-	local g=Duel.SelectTarget(tp,c29838323.desfilter,tp,e:GetLabel(),0,1,1,nil)
++	local g=Duel.SelectTarget(tp,c29838323.desfilter,tp,e:GetLabel(),0,1,1,nil,tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_DECK)
+ end
+--- a/c55326322.lua
++++ b/c55326322.lua
+@@ -21,25 +21,25 @@
+ 	e2:SetOperation(c55326322.tkop)
+ 	c:RegisterEffect(e2)
+ end
+-function c55326322.desfilter(c)
+-	return c:IsFaceup()
++function c55326322.desfilter(c,tp)
++	return c:IsFaceup() and Duel.GetMZoneCount(tp,c)>0
+ end
+ function c55326322.spfilter(c,e,tp)
+ 	return c:IsSetCard(0xea) and c:IsType(TYPE_TUNER) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ end
+ function c55326322.sptg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+-	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c55326322.desfilter(chkc) end
++	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c55326322.desfilter(chkc,tp) end
+ 	if chk==0 then
+ 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+ 		if ft<-1 then return false end
+ 		local loc=LOCATION_ONFIELD
+ 		if ft==0 then loc=LOCATION_MZONE end
+ 		e:SetLabel(loc)
+-		return Duel.IsExistingTarget(c55326322.desfilter,tp,loc,0,1,nil)
++		return Duel.IsExistingTarget(c55326322.desfilter,tp,loc,0,1,nil,tp)
+ 			and Duel.IsExistingMatchingCard(c55326322.spfilter,tp,LOCATION_DECK,0,1,nil,e,tp)
+ 	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+-	local g=Duel.SelectTarget(tp,c55326322.desfilter,tp,e:GetLabel(),0,1,1,nil)
++	local g=Duel.SelectTarget(tp,c55326322.desfilter,tp,e:GetLabel(),0,1,1,nil,tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_DECK)
+ end
+--- a/c56049970.lua
++++ b/c56049970.lua
+@@ -23,25 +23,25 @@
+ 	e2:SetOperation(c56049970.spop2)
+ 	c:RegisterEffect(e2)
+ end
+-function c56049970.desfilter(c)
+-	return c:IsFaceup()
++function c56049970.desfilter(c,tp)
++	return c:IsFaceup() and Duel.GetMZoneCount(tp,c)>0
+ end
+ function c56049970.spfilter1(c,e,tp)
+ 	return c:IsSetCard(0xea) and c:IsType(TYPE_TUNER) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ end
+ function c56049970.sptg1(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+-	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c56049970.desfilter(chkc) end
++	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c56049970.desfilter(chkc,tp) end
+ 	if chk==0 then
+ 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+ 		if ft<-1 then return false end
+ 		local loc=LOCATION_ONFIELD
+ 		if ft==0 then loc=LOCATION_MZONE end
+ 		e:SetLabel(loc)
+-		return Duel.IsExistingTarget(c56049970.desfilter,tp,loc,0,1,nil)
++		return Duel.IsExistingTarget(c56049970.desfilter,tp,loc,0,1,nil,tp)
+ 			and Duel.IsExistingMatchingCard(c56049970.spfilter1,tp,LOCATION_DECK,0,1,nil,e,tp)
+ 	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+-	local g=Duel.SelectTarget(tp,c56049970.desfilter,tp,e:GetLabel(),0,1,1,nil)
++	local g=Duel.SelectTarget(tp,c56049970.desfilter,tp,e:GetLabel(),0,1,1,nil,tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_DECK)
+ end
+--- a/c83443619.lua
++++ b/c83443619.lua
+@@ -23,25 +23,25 @@
+ 	e2:SetOperation(c83443619.thop)
+ 	c:RegisterEffect(e2)
+ end
+-function c83443619.desfilter(c)
+-	return c:IsFaceup()
++function c83443619.desfilter(c,tp)
++	return c:IsFaceup() and Duel.GetMZoneCount(tp,c)>0
+ end
+ function c83443619.spfilter(c,e,tp)
+ 	return c:IsSetCard(0xea) and c:IsType(TYPE_TUNER) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ end
+ function c83443619.sptg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+-	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c83443619.desfilter(chkc) end
++	if chkc then return chkc:IsLocation(e:GetLabel()) and chkc:IsControler(tp) and c83443619.desfilter(chkc,tp) end
+ 	if chk==0 then
+ 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+ 		if ft<-1 then return false end
+ 		local loc=LOCATION_ONFIELD
+ 		if ft==0 then loc=LOCATION_MZONE end
+ 		e:SetLabel(loc)
+-		return Duel.IsExistingTarget(c83443619.desfilter,tp,loc,0,1,nil)
++		return Duel.IsExistingTarget(c83443619.desfilter,tp,loc,0,1,nil,tp)
+ 			and Duel.IsExistingMatchingCard(c83443619.spfilter,tp,LOCATION_DECK,0,1,nil,e,tp)
+ 	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+-	local g=Duel.SelectTarget(tp,c83443619.desfilter,tp,e:GetLabel(),0,1,1,nil)
++	local g=Duel.SelectTarget(tp,c83443619.desfilter,tp,e:GetLabel(),0,1,1,nil,tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_DECK)
+ end

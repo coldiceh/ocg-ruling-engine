@@ -1,0 +1,47 @@
+{
+  "id": "15211",
+  "kind": "official-qa",
+  "cards": [
+    "光与暗之龙(47297616)",
+    "妖仙大旋风(79861914)",
+    "深渊鳞甲-蛟龙(72932673)",
+    "黑羽-精锐之泽费洛斯(14785765)",
+    "妖仙兽 镰贰太刀(92246806)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15211&request_locale=ja",
+  "ruling": "官方 15211：「妖仙大旋风」的①（自己场上表侧表示的「妖仙兽」怪兽回到手卡时，让对方场上1张卡回到手卡）的发动被「光与暗之龙」的效果无效，或者效果被「深渊鳞甲-蛟龙」的效果无效时，都算没有适用①，所以在自己的结束阶段「妖仙大旋风」会因②被破坏。提问本身说明了：「光与暗之龙」能把这个永续魔法在场上发动的效果无效。",
+  "before": "修前：「妖仙大旋风」在场上发动①时，对方场上的「光与暗之龙」不会发动无效效果；①照常处理，「妖仙大旋风」在结束阶段也不会被破坏。",
+  "change": "「光与暗之龙」脚本 c47297616.lua 第 43 行：只在『卡的发动』或怪兽效果的发动时才发动无效效果，没有包括场上魔法·陷阱卡的效果的发动。按官方这道问答的提问（光与暗之龙把妖仙大旋风①的发动无效），改成魔法·陷阱卡的效果的发动也会被无效。",
+  "files": [
+    "c47297616.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "light-dark-negates-whirlwind.json",
+      "after": "light-dark-negates-whirlwind.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "activation-negated-conditional.json",
+      "after": "activation-negated-conditional.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

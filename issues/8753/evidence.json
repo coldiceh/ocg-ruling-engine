@@ -1,0 +1,45 @@
+{
+  "id": "8753",
+  "kind": "official-qa",
+  "cards": [
+    "阴影鬼火(70546737)",
+    "最终突击命令(52503575)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8753&request_locale=ja",
+  "ruling": "官方 8753：「阴影鬼火」的『场上表侧攻击表示存在的这张卡被战斗破坏送去墓地时，把破坏这张卡的怪兽破坏』效果，只要「阴影鬼火」自己是以表侧攻击表示进行伤害计算、并因那次战斗被破坏送去墓地，就会发动。所以「最终突击命令」适用中，里侧守备表示的「阴影鬼火」被攻击、反转后以表侧攻击表示进行伤害计算而被战斗破坏的场合，这个效果发动。",
+  "before": "修前：「最终突击命令」表侧存在，自己里侧守备表示的「阴影鬼火」被对方「青眼白龙」攻击，翻开后变成表侧攻击表示进行伤害计算并被战斗破坏，但效果没有发动，「青眼白龙」没有被破坏。",
+  "change": "「阴影鬼火」脚本 c70546737.lua 第 49–53 行：发动条件看的是『战斗中的表示形式』（GetBattlePosition）。内核在伤害步骤开始、攻击对象翻开之前就记下了这个值，所以记成了里侧守备，之后翻开并被「最终突击命令」变成攻击表示也不会更新。第 51–52 行改成看这张卡被破坏离场时的表示形式（IsPreviousPosition，也就是伤害计算时的表示形式）是不是表侧攻击表示。引擎里条件相同的「朱罗纪迅猛龙」(59312550) 也是这样检查的。",
+  "files": [
+    "c70546737.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

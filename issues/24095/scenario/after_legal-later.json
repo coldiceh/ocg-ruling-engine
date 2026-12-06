@@ -1,0 +1,273 @@
+{
+ "qa_id": 24095,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 313,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     98076754
+    ],
+    "extra_faceup": [
+     20773176,
+     21495657,
+     22617205,
+     23166823,
+     57777714,
+     58016954,
+     58990362,
+     84388461,
+     95401059,
+     96223501
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     15025844
+    ],
+    "grave": [
+     46986414
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 89631139,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 98076754
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 98076754
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 98076754
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "set",
+   "card": 98076754,
+   "turn": 1,
+   "fields": {
+    "position": "facedown"
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 98076754,
+   "turn": 3,
+   "fields": {
+    "link": 1
+   },
+   "count": 2
+  },
+  {
+   "type": "chaining_count",
+   "player": 0,
+   "card": 98076754,
+   "count": 2
+  },
+  {
+   "type": "card_count",
+   "card": 20773176,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 21495657,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 22617205,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 23166823,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 57777714,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 58016954,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 58990362,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 84388461,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 95401059,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 96223501,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 89631139,
+   "fields": {
+    "to": {
+     "player": 1,
+     "location": "deck"
+    },
+    "reason": [
+     "effect"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 15025844,
+   "fields": {
+    "to": {
+     "player": 1,
+     "location": "deck"
+    },
+    "reason": [
+     "effect"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 46986414,
+   "fields": {
+    "to": {
+     "player": 1,
+     "location": "deck"
+    },
+    "reason": [
+     "effect"
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "chain_end"
+   },
+   "then": {
+    "event": "move",
+    "card": 98076754,
+    "fields": {
+     "reason": [
+      "cost"
+     ]
+    }
+   }
+  }
+ ]
+}

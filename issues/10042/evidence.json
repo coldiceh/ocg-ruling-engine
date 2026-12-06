@@ -1,0 +1,37 @@
+{
+  "id": "10042",
+  "kind": "official-qa",
+  "cards": [
+    "机关傀儡-暗影触摸者(34620088)",
+    "神之宣告(41420027)",
+    "机关傀儡-磁力人偶(39806198)",
+    "No.15 机关傀儡-巨人杀手(88120966)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10042&request_locale=ja",
+  "ruling": "官方 10042：用「机关傀儡-暗影触摸者」和「机关傀儡-磁力人偶」作为素材超量召唤「No.15 机关傀儡-巨人杀手」，这次超量召唤被「神之宣告」无效的场合，「机关傀儡-暗影触摸者」不适用『成为超量素材的这张卡被送去墓地的场合，不去墓地从游戏中除外』，不除外，送去墓地。",
+  "before": "修前：超量召唤被「神之宣告」无效后，「机关傀儡-暗影触摸者」被除外了。",
+  "change": "「机关傀儡-暗影触摸者」脚本 c34620088.lua 用一个全局效果实现『成为超量素材的这张卡送去墓地时改为除外』：超量素材区里的这张卡送去墓地时一律改为除外（第 27 行）。召唤被无效时，超量怪兽先离场，素材随后被送去墓地，这时它们还在那只怪兽的素材区里，于是也被改为除外。按官方的处理，被无效的超量召唤的素材不算『成为超量素材』。改法：加一个判断（第 32–38 行）：素材所属的超量怪兽已经不在怪兽区、而且引擎记录的『之前的位置』不是怪兽区时（引擎对召唤被无效的怪兽不保留在场上的记录），不改为除外。",
+  "files": [
+    "c34620088.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+--- a/c60226558.lua
++++ b/c60226558.lua
+@@ -67,7 +67,6 @@
+ function c60226558.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then
+ 		local ec=e:GetHandler():GetEquipTarget()
+-		if ec:IsControler(1-tp) then return false end
+ 		local chkf=tp
+ 		local mg1=Duel.GetFusionMaterial(tp)
+ 		local res=Duel.IsExistingMatchingCard(c60226558.filter2,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg1,ec,nil,chkf)
+@@ -87,7 +86,7 @@
+ function c60226558.spop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local ec=c:GetEquipTarget()
+-	if ec:IsControler(1-tp) or ec:IsImmuneToEffect(e) then return end
++	if ec:IsImmuneToEffect(e) then return end
+ 	local chkf=tp
+ 	local mg1=Duel.GetFusionMaterial(tp):Filter(c60226558.filter1,nil,e)
+ 	local sg1=Duel.GetMatchingGroup(c60226558.filter2,tp,LOCATION_EXTRA,0,nil,e,tp,mg1,ec,nil,chkf)
+--- a/procedure.lua
++++ b/procedure.lua
+@@ -1382,7 +1382,9 @@
+ 					exg=Duel.GetMatchingGroup(Auxiliary.FShaddollExFilter,tp,0,LOCATION_MZONE,mg,c,attr,fe)
+ 				end
+ 				if gc then
+-					if not mg:IsContains(gc) then return false end
++					if not mg:IsContains(gc) then
++						return exg~=nil and exg:IsContains(gc) and mg:IsExists(Auxiliary.FShaddollSpFilter2,1,nil,c,tp,gc,attr,chkf)
++					end
+ 					return Auxiliary.FShaddollSpFilter1(gc,c,tp,mg,exg,attr,chkf)
+ 				end
+ 				return mg:IsExists(Auxiliary.FShaddollSpFilter1,1,nil,c,tp,mg,exg,attr,chkf)
+@@ -1399,6 +1401,15 @@
+ 					exg=Duel.GetMatchingGroup(Auxiliary.FShaddollExFilter,tp,0,LOCATION_MZONE,mg,c,attr,fe)
+ 				end
+ 				local g=nil
++				if gc and not mg:IsContains(gc) and exg and exg:IsContains(gc) then
++					fc:RemoveCounter(tp,0x16,3,REASON_EFFECT)
++					g=Group.FromCards(gc)
++					Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FMATERIAL)
++					local sg=mg:FilterSelect(tp,Auxiliary.FShaddollSpFilter2,1,1,nil,c,tp,gc,attr,chkf)
++					g:Merge(sg)
++					Duel.SetFusionMaterial(g)
++					return
++				end
+ 				if gc then
+ 					g=Group.FromCards(gc)
+ 					mg:RemoveCard(gc)

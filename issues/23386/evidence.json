@@ -1,0 +1,47 @@
+{
+  "id": "23386",
+  "kind": "official-qa",
+  "cards": [
+    "特许权的契约书类(33814281)",
+    "DDD 疾风大王 决策亚历山大(6766208)",
+    "天龙雪狱(20899496)",
+    "DDD 疾风王 亚历山大(987311)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23386&request_locale=ja",
+  "ruling": "官方 23386：自己场上有「特许权的契约书类」和「DDD 疾风大王 决策亚历山大」（同调）。对方发动「天龙雪狱」，从自己墓地把「DDD 疾风王 亚历山大」（同调）在对方场上特殊召唤，再把自己场上的「决策亚历山大」和对方场上的「疾风王 亚历山大」除外。这时可以发动「特许权的契约书类」①（和自己场上的「DDD」怪兽相同种类的怪兽由对方特殊召唤的场合才能发动：给与对方 1000 伤害，这个回合对方不能把和那些特殊召唤的怪兽相同种类的怪兽特殊召唤），处理也会适用：对方特殊召唤了和自己场上「DDD」相同种类的怪兽的话，到发动时那些怪兽已不在场上也能发动，处理时不在场上也照样适用。",
+  "before": "修前：能发动并给与伤害，但处理时自己场上已没有同调的「DDD」，『对方不能把同调怪兽特殊召唤』没有适用。",
+  "change": "「特许权的契约书类」脚本 c33814281.lua 的发动条件（特殊召唤的时点检查，之后不再检查）和处理（第 62 行起）各自检查『自己场上有没有相同种类的表侧「DDD」怪兽』，处理时「DDD」已被除外就找不到，限制没有适用。改成：发动条件检查时记下符合条件的种类（第 38–49 行），处理时按记下的种类找对方特殊召唤的那些怪兽（第 50–52 行的过滤和第 62 行），不再看处理时场上有没有「DDD」。",
+  "files": [
+    "c33814281.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

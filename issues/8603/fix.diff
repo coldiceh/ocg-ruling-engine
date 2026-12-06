@@ -1,0 +1,17 @@
+--- a/c68005187.lua
++++ b/c68005187.lua
+@@ -11,7 +11,13 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c68005187.filter(c)
+-	return not (c:IsHasEffect(EFFECT_UNRELEASABLE_SUM) and c:IsHasEffect(EFFECT_UNRELEASABLE_NONSUM))
++	if not c:IsHasEffect(EFFECT_UNRELEASABLE_NONSUM) then return true end
++	local eset={c:IsHasEffect(EFFECT_UNRELEASABLE_SUM)}
++	if #eset==0 then return true end
++	for _,te in ipairs(eset) do
++		if type(te:GetValue())~="function" then return false end
++	end
++	return true
+ end
+ function c68005187.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetCurrentPhase()~=PHASE_MAIN2 end

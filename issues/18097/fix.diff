@@ -1,0 +1,13 @@
+--- a/c23160024.lua
++++ b/c23160024.lua
+@@ -39,7 +39,9 @@
+ 	return c:IsPreviousSetCard(0xe0) and c:IsReason(REASON_RELEASE) and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousControler(tp)
+ end
+ function c23160024.drcon(e,tp,eg,ep,ev,re,r,rp)
+-	return eg:IsExists(c23160024.cfilter,1,nil,tp)
++	--while the player cannot draw (e.g. by the opponent's Temple Guardian), the effect is not applied and does not
++	--use up one of its 2 applications this turn
++	return eg:IsExists(c23160024.cfilter,1,nil,tp) and Duel.IsPlayerCanDraw(tp)
+ end
+ function c23160024.drop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_CARD,0,e:GetHandler():GetCode())

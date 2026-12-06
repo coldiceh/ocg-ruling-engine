@@ -1,0 +1,13 @@
+--- a/c94016752.lua
++++ b/c94016752.lua
+@@ -35,8 +35,9 @@
+ 		Duel.Hint(HINT_SELECTMSG,1-tp,HINTMSG_TOGRAVE)
+ 		local sg=g:Select(1-tp,1,1,nil)
+ 		Duel.HintSelection(sg)
+-		local code=sg:GetFirst():GetCode()
++		local tc=sg:GetFirst()
+ 		if Duel.SendtoGrave(sg,REASON_RULE,1-tp)~=0 then
++			local code=tc:GetCode()
+ 			local e1=Effect.CreateEffect(e:GetHandler())
+ 			e1:SetType(EFFECT_TYPE_FIELD)
+ 			e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)

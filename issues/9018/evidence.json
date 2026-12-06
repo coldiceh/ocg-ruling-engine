@@ -1,0 +1,35 @@
+{
+  "id": "9018",
+  "kind": "official-qa",
+  "cards": [
+    "狱火帝皇(19847532)",
+    "非常食(53046408)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9018&request_locale=ja",
+  "ruling": "官方 9018：从自己墓地把 5 只炎属性怪兽除外，发动了「狱火帝皇」『上级召唤时，从自己墓地把最多 5 只炎属性怪兽除外才能发动：把除外数量的场上的魔法·陷阱卡破坏』。对方连锁发动「非常食」，把场上 2 张魔法·陷阱卡送去墓地，场上的魔法·陷阱卡只剩 3 张。像这样不能破坏和除外数量相同张数的魔法·陷阱卡时，「狱火帝皇」的效果不适用，场上的魔法·陷阱卡 1 张也不破坏。",
+  "before": "修前：效果处理时场上的魔法·陷阱卡不足 5 张，引擎仍让玩家把剩下的 3 张全部选上破坏。",
+  "change": "「狱火帝皇」脚本 c19847532.lua 效果处理（原文件第 41–47 行）直接从场上选『除外数量』张魔法·陷阱卡破坏，张数不够时引擎会把能选的都选上。改成处理时先数场上的魔法·陷阱卡，比除外的数量少就什么都不做（改后第 43–44 行）。",
+  "files": [
+    "c19847532.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+ "qa_id": 23505,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     59080,
+     96540,
+     191749,
+     313513,
+     2118022
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 2311603,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 81210420,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 83968380,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2118022,
+     2118022,
+     2118022
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 1149109,
+      "position": "faceup"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 1184620
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2311603,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 83968380,
+     "from": "szone"
+    },
+    "at": "attack_declaration",
+    "note": "对方战斗阶段的攻击宣言时窗口（发动无关的强欲之瓶，证明窗口存在）"
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 81210420,
+     "from": "szone"
+    },
+    "note": "修后：在强欲之瓶之后再连锁发动魔术礼帽（修前引擎不给这个选项）"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2311603,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "魔术礼帽处理：选自己的怪兽"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 96540,
+       "controller": 0,
+       "from": "deck"
+      },
+      {
+       "card": 191749,
+       "controller": 0,
+       "from": "deck"
+      }
+     ]
+    },
+    "note": "从卡组选2张魔法"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 3
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "yesno",
+    "choose": {
+     "answer": false
+    },
+    "note": "攻击对象变化后对方选择不再攻击（战斗卷回）"
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 0,
+    "decision_kind": "chain",
+    "at": "attack_declaration",
+    "target": {
+     "card": 81210420,
+     "cmd": "chain"
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 83968380,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 1149109,
+   "player": 1,
+   "location": "szone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  }
+ ]
+}

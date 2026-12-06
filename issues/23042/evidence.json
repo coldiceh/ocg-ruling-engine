@@ -1,0 +1,53 @@
+{
+  "id": "23042",
+  "kind": "official-qa",
+  "cards": [
+    "超重禽属 鸡蛇矿(94395649)",
+    "DNA改造手术(74701381)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23042&request_locale=ja",
+  "ruling": "官方 23042：除非「超重禽属 鸡蛇矿」受「DNA改造手术」等其他卡的效果影响、卡名·种族·属性·等级中有哪一项已经改变，否则发动它的②（从卡组把 1 只 4 星以下的兽族·兽战士族·鸟兽族怪兽除外才能发动；直到结束阶段，这张卡当作和除外的怪兽同名卡使用，变成相同种族·属性·等级）时，不能从卡组把「超重禽属 鸡蛇矿」除外。",
+  "before": "修前：没有任何改变的「超重禽属 鸡蛇矿」发动②时，可以选卡组里的「超重禽属 鸡蛇矿」除外。",
+  "change": "「超重禽属 鸡蛇矿」脚本 c94395649.lua 的代价只看等级和种族，不管除外的怪兽会不会让这张卡有任何改变。改法：代价不能选『卡名、种族、属性、等级都和这张卡现在一样』的怪兽（第 50–60 行）；这张卡被别的效果改过其中哪一项时照样可以选。",
+  "files": [
+    "c94395649.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

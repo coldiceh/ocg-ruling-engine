@@ -1,0 +1,13 @@
+--- a/c62125438.lua
++++ b/c62125438.lua
+@@ -23,7 +23,9 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c62125438.filter(c,tp)
+-	return c:IsSetCard(0x1017) and c:IsType(TYPE_MONSTER) and c:IsControler(tp) and c:IsLocation(LOCATION_GRAVE)
++	--it must be a "Synchron" monster in the GY and, if it was used as material from the field, also there
++	return c:IsSetCard(0x1017) and (not c:IsPreviousLocation(LOCATION_ONFIELD) or c:IsPreviousSetCard(0x1017))
++		and c:IsType(TYPE_MONSTER) and c:IsControler(tp) and c:IsLocation(LOCATION_GRAVE)
+ end
+ function c62125438.spcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c62125438.filter,1,nil,tp) and r==REASON_SYNCHRO and re:GetHandler():IsRace(RACE_WARRIOR+RACE_MACHINE)

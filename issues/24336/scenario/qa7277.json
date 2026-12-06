@@ -1,0 +1,263 @@
+{
+ "qa_id": 7277,
+ "note": "相邻官方题 7277（同卡别的问答，真实回合）：第1回合P1盖放虫惑的落穴；第2回合P0用荒野盗龙+魔物狩人超量召唤剑击指挥，发动①（取除荒野盗龙作代价，以P1的兵主部为对象），P1连锁虫惑的落穴。官方：①的处理被无效，但剑击指挥的代替破坏效果没有被无效，被虫惑的落穴破坏时可以取除1个素材代替，剑击指挥留在场上。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2311603,
+     32864,
+     2118022,
+     1784619,
+     1184620
+    ],
+    "mzone": [
+     {
+      "code": 1784619,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 1184620,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "extra": [
+     25341652
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2311603,
+     32864,
+     1184620,
+     1784619,
+     2118022
+    ],
+    "mzone": [
+     {
+      "code": 2118022,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     29616929
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 29616929
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 25341652
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1784619,
+       "controller": 0
+      },
+      {
+       "card": 1184620,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 25341652
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1784619,
+       "from": "overlay",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2118022,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 29616929,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 25341652,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "overlay",
+       "controller": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 11,
+    "player": 0,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 25341652
+    },
+    "note": "虫惑的落穴处理（无效①并破坏剑击指挥）时，P0是否收到剑击指挥的代替破坏询问"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "spsummoning",
+   "card": 25341652,
+   "turn": 2,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 25341652,
+   "turn": 2,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 29616929,
+   "turn": 2,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chain_disabled",
+   "turn": 2,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  },
+  {
+   "type": "card_count",
+   "card": 25341652,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 1184620,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 2118022,
+   "player": 1,
+   "location": "mzone",
+   "field": "position",
+   "value": "faceup_attack"
+  }
+ ]
+}

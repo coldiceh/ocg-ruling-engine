@@ -1,0 +1,119 @@
+{
+ "qa_id": 23215,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": true,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     3635138,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     3635138
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     73642296
+    ],
+    "mzone": [
+     {
+      "code": 4042268,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 4042268
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 3635138,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 73642296,
+     "from": "hand"
+    },
+    "chain_links": 1
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 3635138,
+   "count": 1,
+   "before": {
+    "step": 3
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "match": {
+    "player": 1,
+    "kind": "chain",
+    "chain_links": 1
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 3635138,
+   "player": 0,
+   "location": "grave",
+   "count": 0
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "card": 73642296,
+   "value": true
+  }
+ ]
+}

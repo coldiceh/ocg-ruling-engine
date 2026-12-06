@@ -1,0 +1,196 @@
+{
+ "qa_id": 7956,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 32339440,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 10719350,
+      "seq": 3,
+      "position": "faceup"
+     }
+    ],
+    "hand": [
+     55599882,
+     55713623
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     70095154,
+     1184620
+    ],
+    "mzone": [
+     {
+      "code": 70095154,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     70095154
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 55599882
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32339440
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 32339440
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 70095154
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 55713623
+    },
+    "at": "before_damage_calc"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 70095154
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 55599882,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 55713623,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1,
+   "fields": {
+    "attacker_atk": 1900,
+    "target_atk": 1050
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 70095154,
+   "player": 1,
+   "location": "removed",
+   "count": 0
+  },
+  {
+   "type": "card_count",
+   "card": 70095154,
+   "player": 1,
+   "location": "grave",
+   "count": 2
+  }
+ ]
+}

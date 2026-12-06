@@ -1,0 +1,262 @@
+{
+ "qa_id": 24346,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     86120751,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 91152256,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 55550921,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 32274490,
+      "seq": 2,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 84288367,
+      "seq": 3,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     4392470
+    ],
+    "szone": [],
+    "grave": [],
+    "extra": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 15270885,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "fzone": {
+     "code": 7293697,
+     "position": "faceup"
+    },
+    "hand": [
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 84288367,
+     "desc": 1348613872
+    }
+   },
+   {
+    "player": 1,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 7293697,
+     "answer": true
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 15270885
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 86120751,
+       "from": "deck",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 4392470,
+       "from": "hand",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_tribute",
+    "choose": {
+     "cards": [
+      {
+       "card": 91152256,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 84288367
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 15270885,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "removed"
+    }
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 1,
+   "match": {
+    "kind": "effect_yn",
+    "player": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 15270885,
+   "fields": {
+    "from": {
+     "location": "removed"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "summoning",
+   "count": 1,
+   "card": 4392470
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "move",
+    "card": 15270885,
+    "fields": {
+     "from": {
+      "location": "removed"
+     },
+     "to": {
+      "location": "mzone"
+     }
+    }
+   },
+   "then": {
+    "event": "summoning",
+    "card": 4392470
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 91152256,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    }
+   }
+  }
+ ]
+}

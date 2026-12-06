@@ -1,0 +1,63 @@
+{
+  "id": "24034",
+  "kind": "official-qa",
+  "cards": [
+    "炼狱的泛烂(34822850)",
+    "狱火机·洪水(34446231)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24034&request_locale=ja",
+  "ruling": "官方 24034：自己「炼狱的泛烂」③（自己场上的「狱火机」怪兽之中，等级最高的怪兽以外的「狱火机」怪兽，对方怪兽不能选为攻击对象，对方不能作为效果的对象）适用中，自己怪兽区域有没有等级的连接怪兽「狱火机·洪水」。不管自己场上有没有别的「狱火机」怪兽，对方怪兽都不能把「狱火机·洪水」选为攻击对象（不受魔法卡效果影响的对方怪兽可以选它），对方也不能把它作为效果的对象。",
+  "before": "修前：自己场上只有「狱火机·洪水」这一只「狱火机」怪兽时，对方仍可以把它作为效果的对象（例：「强制脱出装置」）；不能选为攻击对象这一点修前已经正确。",
+  "change": "「炼狱的泛烂」脚本 c34822850.lua 里，『不能选为攻击对象』的条件（第 67–70 行）写了『没有等级的「狱火机」怪兽一律适用』，『不能作为效果对象』的条件（第 71–74 行）漏了这一句，只看场上有没有等级更高的「狱火机」怪兽；「狱火机·洪水」的等级按 0 算，场上没有别的「狱火机」时就不受保护。第 73 行照攻击对象那条补上『没有等级的一律适用』。",
+  "files": [
+    "c34822850.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-d-after.json",
+      "after": "auto-d-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

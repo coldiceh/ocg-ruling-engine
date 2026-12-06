@@ -1,0 +1,15 @@
+--- a/c15452043.lua
++++ b/c15452043.lua
+@@ -11,10 +11,11 @@
+ 	e2:SetCode(EVENT_SPSUMMON_SUCCESS)
+ 	c:RegisterEffect(e2)
+ 	--addown
++	local custom_code=aux.RegisterMergedDelayedEvent_ToSingleCard(c,15452043,EVENT_SPSUMMON_SUCCESS)
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetDescription(aux.Stringid(15452043,1))
+ 	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F)
+-	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e3:SetCode(custom_code)
+ 	e3:SetRange(LOCATION_MZONE)
+ 	e3:SetCondition(c15452043.condition)
+ 	e3:SetOperation(c15452043.operation)

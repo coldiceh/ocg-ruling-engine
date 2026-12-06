@@ -1,0 +1,116 @@
+--- a/src/core/card.h
++++ b/src/core/card.h
+@@ -164,6 +164,7 @@
+ 	sendto_param_t sendto_param;
+ 	uint32_t release_param{};
+ 	uint32_t sum_param{};
++	uint32_t select_stamp{};	//order in which a player picked this card (see field::stamp_selected_card)
+ 	uint32_t position_param{};
+ 	uint32_t spsummon_param{};
+ 	uint32_t to_field_param{};
+--- a/src/core/field.h
++++ b/src/core/field.h
+@@ -297,6 +297,9 @@
+ 	card* limit_link_card{ nullptr };
+ 	int32_t limit_link_minc{ 0 };
+ 	int32_t limit_link_maxc{ 0 };
++	uint32_t select_stamp{ 0 };
++	card* xyz_proc_target{ nullptr };
++	uint32_t xyz_proc_stamp_base{ 0 };
+ 	uint8_t not_material{ FALSE };
+ 	uint8_t attack_cancelable{ FALSE };
+ 	uint8_t attack_rollback{ FALSE };
+@@ -629,6 +632,7 @@
+ 	int32_t rock_paper_scissors(uint16_t step, uint8_t repeat);
+ 
+ 	bool check_response(size_t vector_size, int32_t min_len, int32_t max_len) const;
++	void stamp_selected_card(card* pcard);
+ 	int32_t select_battle_command(uint16_t step, uint8_t playerid);
+ 	int32_t select_idle_command(uint16_t step, uint8_t playerid);
+ 	int32_t select_effect_yes_no(uint16_t step, uint8_t playerid, uint32_t description, card* pcard);
+--- a/src/core/card.cpp
++++ b/src/core/card.cpp
+@@ -1611,6 +1611,17 @@
+ 			}
+ 		}
+ 	}
++	// During an Xyz Summon procedure the summoning player decides the stacking order:
++	// materials picked in that procedure are attached in the order they were picked,
++	// after any card that was not picked there (those keep the usual order).
++	if(pduel->game_field->core.xyz_proc_target == this) {
++		const uint32_t base = pduel->game_field->core.xyz_proc_stamp_base;
++		std::stable_sort(cv.begin(), cv.end(), [base](card* c1, card* c2) {
++			const uint32_t k1 = (c1->select_stamp > base) ? c1->select_stamp : 0;
++			const uint32_t k2 = (c2->select_stamp > base) ? c2->select_stamp : 0;
++			return k1 < k2;
++		});
++	}
+ 	for(auto& pcard : cv) {
+ 		if(pcard->overlay_target == this)
+ 			continue;
+--- a/src/core/playerop.cpp
++++ b/src/core/playerop.cpp
+@@ -28,6 +28,13 @@
+ 	}
+ 	return true;
+ }
++// Remember the order in which the player picks cards. A card keeps the stamp of its first pick
++// since the current Xyz Summon procedure began (core.xyz_proc_stamp_base), so a later prompt that
++// lists an already chosen material again does not move it; see card::xyz_overlay.
++void field::stamp_selected_card(card* pcard) {
++	if(pcard->select_stamp <= core.xyz_proc_stamp_base)
++		pcard->select_stamp = ++core.select_stamp;
++}
+ int32_t field::select_battle_command(uint16_t step, uint8_t playerid) {
+ 	if(step == 0) {
+ 		pduel->write_buffer8(MSG_SELECT_BATTLECMD);
+@@ -278,6 +285,8 @@
+ 			pduel->write_buffer8(MSG_RETRY);
+ 			return FALSE;
+ 		}
++		for(int32_t i = 0; i < returns.bvalue[0]; ++i)
++			stamp_selected_card(core.select_cards[returns.bvalue[i + 1]]);
+ 		return TRUE;
+ 	}
+ }
+@@ -327,6 +336,11 @@
+ 			pduel->write_buffer8(MSG_RETRY);
+ 			return FALSE;
+ 		}
++		const uint8_t index = returns.bvalue[1];
++		if(index < core.select_cards.size())
++			stamp_selected_card(core.select_cards[index]);
++		else
++			core.unselect_cards[index - core.select_cards.size()]->select_stamp = 0;
+ 		return TRUE;
+ 	}
+ }
+--- a/src/core/operations.cpp
++++ b/src/core/operations.cpp
+@@ -2733,6 +2733,10 @@
+ 			core.units.begin()->step = 19;
+ 			return FALSE;
+ 		}
++		// The player performing an Xyz Summon decides the order in which its materials are stacked:
++		// cards picked from here on are attached in the order they were picked (card::xyz_overlay).
++		core.xyz_proc_target = (peffect->value == SUMMON_TYPE_XYZ) ? target : nullptr;
++		core.xyz_proc_stamp_base = core.select_stamp;
+ 		returns.ivalue[0] = TRUE;
+ 		if(peffect->target) {
+ 			pduel->lua->add_param(target, PARAM_TYPE_CARD);
+@@ -2764,6 +2768,7 @@
+ 	}
+ 	case 2: {
+ 		if(!returns.ivalue[0]) {
++			core.xyz_proc_target = nullptr;
+ 			core.units.begin()->step = 17;
+ 			return FALSE;
+ 		}
+@@ -2825,6 +2830,7 @@
+ 		return FALSE;
+ 	}
+ 	case 4: {
++		core.xyz_proc_target = nullptr;
+ 		if(core.limit_syn) {
+ 			pduel->delete_group(core.limit_syn);
+ 			core.limit_syn = 0;

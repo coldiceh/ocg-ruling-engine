@@ -1,0 +1,110 @@
+--- a/c23160024.lua
++++ b/c23160024.lua
+@@ -22,7 +22,8 @@
+ 	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 	e4:SetRange(LOCATION_FZONE)
+ 	e4:SetCode(EVENT_RELEASE)
+-	e4:SetProperty(EFFECT_FLAG_DELAY)
++	--released during a Normal Summon (e.g. as a Tribute): draw when the summon succeeds or after the chain that negated it
++	e4:SetProperty(EFFECT_FLAG_DELAY,EFFECT_FLAG2_DELAY_DURING_SUMMON)
+ 	e4:SetCountLimit(2)
+ 	e4:SetCondition(c23160024.drcon)
+ 	e4:SetOperation(c23160024.drop)
+@@ -39,7 +40,9 @@
+ 	return c:IsPreviousSetCard(0xe0) and c:IsReason(REASON_RELEASE) and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousControler(tp)
+ end
+ function c23160024.drcon(e,tp,eg,ep,ev,re,r,rp)
+-	return eg:IsExists(c23160024.cfilter,1,nil,tp)
++	--while the player cannot draw (e.g. by the opponent's Temple Guardian), the effect is not applied and does not
++	--use up one of its 2 applications this turn
++	return eg:IsExists(c23160024.cfilter,1,nil,tp) and Duel.IsPlayerCanDraw(tp)
+ end
+ function c23160024.drop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_CARD,0,e:GetHandler():GetCode())
+--- a/constant.lua
++++ b/constant.lua
+@@ -323,6 +323,7 @@
+ EFFECT_FLAG_DAMAGE_STEP		=0x4000		--可以在伤害步骤发动
+ EFFECT_FLAG_DAMAGE_CAL		=0x8000		--可以在伤害计算时发动
+ EFFECT_FLAG_DELAY			=0x10000	--場合型誘發效果、用於永續效果的EFFECT_TYPE_CONTINUOUS
++EFFECT_FLAG2_DELAY_DURING_SUMMON	=0x00100000	--（第二标记字）带EFFECT_FLAG_DELAY的永续处理在通常召唤（含上级召唤）进行中被触发时也延后：召唤成功时、或无效召唤的连锁处理完后才适用（如「无形阵·假面」）
+ EFFECT_FLAG_SINGLE_RANGE	=0x20000	--只对自己有效
+ EFFECT_FLAG_UNCOPYABLE		=0x40000	--不能复制的原始效果（效果外文本）
+ EFFECT_FLAG_OATH			=0x80000	--誓约效果
+--- a/effect.h
++++ b/effect.h
+@@ -182,6 +182,10 @@
+ 
+ constexpr uint32_t EFFECT_TYPES_TRIGGER_LIKE = EFFECT_TYPE_ACTIVATE | EFFECT_TYPE_TRIGGER_O | EFFECT_TYPE_TRIGGER_F | EFFECT_TYPE_QUICK_O | EFFECT_TYPE_QUICK_F;
+ constexpr uint32_t EFFECT_TYPES_CHAIN_LINK = EFFECT_TYPES_TRIGGER_LIKE | EFFECT_TYPE_FLIP | EFFECT_TYPE_IGNITION;
++// added by this fixed engine (second flag word): a delayed continuous effect (EFFECT_TYPE_CONTINUOUS + EFFECT_FLAG_DELAY) that
++// also waits while a Normal Summon (including a Tribute Summon) is in progress: raised during the summon procedure (e.g. by the
++// Tribute), it is applied when the summon succeeds, or after the chain that negated it has resolved
++constexpr uint64_t EFFECT_FLAG2_DELAY_DURING_SUMMON = 0x00100000;
+ 
+ //========== Flags ==========
+ enum effect_flag : uint64_t {
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -1451,6 +1451,21 @@
+ 	}
+ 	return TRUE;
+ }
++// EFFECT_FLAG2_DELAY_DURING_SUMMON: apply the delayed continuous effects that waited for the Normal Summon in progress (as solve_chain does after a chain link)
++static void apply_delayed_continuous_after_summon(field* pfield) {
++	auto& core = pfield->core;
++	if(core.chain_solving || core.conti_solving)
++		return;
++	if(core.delayed_continuous_tp.size()) {
++		core.conti_player = pfield->infos.turn_player;
++		core.sub_solving_continuous.splice(core.sub_solving_continuous.end(), core.delayed_continuous_tp, core.delayed_continuous_tp.begin());
++		pfield->add_process(PROCESSOR_SOLVE_CONTINUOUS, 0, 0, 0, 0, 0);
++	} else if(core.delayed_continuous_ntp.size()) {
++		core.conti_player = 1 - pfield->infos.turn_player;
++		core.sub_solving_continuous.splice(core.sub_solving_continuous.end(), core.delayed_continuous_ntp, core.delayed_continuous_ntp.begin());
++		pfield->add_process(PROCESSOR_SOLVE_CONTINUOUS, 0, 0, 0, 0, 0);
++	}
++}
+ int32_t field::summon(uint16_t step, uint8_t sumplayer, card* target, effect* proc, uint8_t ignore_count, uint8_t min_tribute, uint32_t zone, uint32_t action_type) {
+ 	switch(step) {
+ 	case 0: {
+@@ -1927,6 +1942,8 @@
+ 		}
+ 		core.is_gemini_summoning = false;
+ 		core.is_summon_negated = false;
++		// EFFECT_FLAG2_DELAY_DURING_SUMMON: the summon ended without succeeding (e.g. negated), apply what waited for it
++		apply_delayed_continuous_after_summon(this);
+ 		add_process(PROCESSOR_POINT_EVENT, 0, 0, 0, FALSE, 0);
+ 		return TRUE;
+ 	}
+@@ -1952,6 +1969,8 @@
+ 	}
+ 	case 16: {
+ 		pduel->write_buffer8(MSG_SUMMONED);
++		// EFFECT_FLAG2_DELAY_DURING_SUMMON: the Normal Summon succeeded, apply what waited for it (official Q&A 18090)
++		apply_delayed_continuous_after_summon(this);
+ 		adjust_instant();
+ 		if(target->material_cards.size()) {
+ 			for(auto& mcard : target->material_cards)
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -1849,7 +1849,8 @@
+ 				newchain.disable_player = PLAYER_NONE;
+ 				newchain.disable_reason = 0;
+ 				newchain.flag = 0;
+-				if(peffect->is_flag(EFFECT_FLAG_DELAY) && (core.chain_solving || core.conti_solving)) {
++				// EFFECT_FLAG2_DELAY_DURING_SUMMON: the delayed continuous effect also waits while a Normal Summon is in progress
++				if(peffect->is_flag(EFFECT_FLAG_DELAY) && (core.chain_solving || core.conti_solving || (core.summon_depth && (peffect->flag[1] & EFFECT_FLAG2_DELAY_DURING_SUMMON)))) {
+ 					if(owner_player == infos.turn_player)
+ 						core.delayed_continuous_tp.push_back(newchain);
+ 					else
+@@ -2013,7 +2014,8 @@
+ 			newchain.disable_player = PLAYER_NONE;
+ 			newchain.disable_reason = 0;
+ 			newchain.flag = 0;
+-			if(peffect->is_flag(EFFECT_FLAG_DELAY) && (core.chain_solving || core.conti_solving)) {
++			// EFFECT_FLAG2_DELAY_DURING_SUMMON: the delayed continuous effect also waits while a Normal Summon is in progress
++			if(peffect->is_flag(EFFECT_FLAG_DELAY) && (core.chain_solving || core.conti_solving || (core.summon_depth && (peffect->flag[1] & EFFECT_FLAG2_DELAY_DURING_SUMMON)))) {
+ 				if(owner_player == infos.turn_player)
+ 					core.delayed_continuous_tp.push_back(newchain);
+ 				else

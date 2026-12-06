@@ -1,0 +1,58 @@
+{
+  "id": "18350",
+  "kind": "official-qa",
+  "cards": [
+    "狱火机·贝尔芬格(96055137)",
+    "狱火机十进管(58446973)",
+    "狱火机·拿玛(14799437)",
+    "狱火机·莉莉丝(23440231)",
+    "狱火机·提耶拉(82734805)",
+    "因菲尔诺(74823665)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18350&request_locale=ja",
+  "ruling": "官方 18350：自己怪兽区域有表侧表示的「狱火机·贝尔芬格」和 2 只「狱火机十进管」，两只十进管分别靠自身①（召唤·特殊召唤成功的场合才能发动：从卡组把十进管以外的 1 只「狱火机」怪兽送去墓地，这张卡的等级上升那只怪兽的等级数值，当作和那只怪兽同名的卡使用，得到相同效果）当作「狱火机·拿玛」「狱火机·莉莉丝」使用。用这 3 只为素材融合召唤「狱火机·提耶拉」的场合，2 只十进管分别以场上适用的卡名「拿玛」「莉莉丝」作为融合素材，但作为融合素材的怪兽的种类只有「贝尔芬格」和「十进管」2 种。素材的种类不满 3 种，所以融合召唤成功的「提耶拉」①（这张卡融合召唤成功时才能发动：按作为融合素材的怪兽的种类适用以下效果）本身就不能发动。",
+  "before": "修前：按素材当时的卡名算成 3 种，可以发动①，双方各把额外卡组 3 张卡送去墓地。",
+  "change": "「狱火机·提耶拉」脚本 c82734805.lua 的素材检查（第 23–28 行）按素材当时的卡名（Card.GetCode）统计种类，当作别的卡使用的「十进管」被算成「拿玛」「莉莉丝」。改成按原本的卡名（Card.GetOriginalCode）统计。",
+  "files": [
+    "c82734805.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-direct.json",
+      "after": "auto-b-direct.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

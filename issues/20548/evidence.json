@@ -1,0 +1,52 @@
+{
+  "id": "20548",
+  "kind": "official-qa",
+  "cards": [
+    "真龙剑皇 卓辉星·拼图(21377582)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20548&request_locale=ja",
+  "ruling": "官方 20548：「真龙剑皇 卓辉星·拼图」上级召唤时解放 2 只怪兽、以里侧守备表示盖放，之后它反转变成表侧表示的场合，它仍作为上级召唤的卡处理：①（这张卡不受和为这张卡的上级召唤而解放的卡原本种类（怪兽·魔法·陷阱）相同的卡的效果影响）适用，变成不受怪兽的效果影响；②（上级召唤的这张卡存在的场合，1 回合 1 次，把自己墓地 1 张永续魔法·永续陷阱卡除外，以这张卡以外的场上 1 张卡为对象才能发动：那张卡破坏）也可以发动。另外，官方问答 11352 说：已经表侧上级召唤的这张卡被翻成里侧后再回到表侧时，①不再适用；只有上级召唤时就以里侧盖放、之后变成表侧的情况，才继续当作解放了那些卡上级召唤。",
+  "before": "修前：解放 2 只怪兽上级盖放的真龙剑皇被反转成表侧之后，①没有适用，仍会被怪兽的效果（题包局面里是「流氓佣兵部队」）破坏。",
+  "change": "「真龙剑皇 卓辉星·拼图」脚本 c21377582.lua 只在『通常召唤成功』时（第 18–25 行、第 56 行起的登记函数）给自己加上①的效果抗性，上级盖放没有召唤成功这一步，所以反转后没有抗性。改成另加一个『这张卡反转时』的处理（第 26 行后新增），用同样的条件和登记函数加上抗性；为了和问答 11352 一致，登记时同时记下『这张卡已经以表侧表示在场过』（翻成里侧也保留，离开场上才清除），反转时只有还没有这个记号的（也就是上级盖放后第一次变成表侧的）才加上抗性。",
+  "files": [
+    "c21377582.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

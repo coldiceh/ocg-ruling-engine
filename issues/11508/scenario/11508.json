@@ -1,0 +1,174 @@
+{
+ "qa_id": 11508,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 1184620,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 2118022,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 97170107,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      },
+      "overlay": [
+       6400512,
+       4920010
+      ]
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "hand": [
+     102380
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 102380,
+     "from": "hand"
+    },
+    "note": "对方解放我方2只怪兽，把熔岩魔神特殊召唤到我方场上"
+   },
+   {
+    "player": 1,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "controller": 0,
+       "from": "mzone"
+      },
+      {
+       "card": 2118022,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    },
+    "note": "修后多出的一步：我方发动光辉精灵（录像里能看到真的发动）"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 6400512
+      }
+     ]
+    },
+    "note": "代价：取除1个超量素材（突击兵）"
+   }
+  ],
+  "probes": [
+   {
+    "after": 4,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 97170107
+    },
+    "note": "对方把熔岩魔神特殊召唤到我方场上时，光辉精灵能否发动"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event",
+   "event": "spsummoning",
+   "card": 102380,
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 102380,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 1184620,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 2118022,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  }
+ ]
+}

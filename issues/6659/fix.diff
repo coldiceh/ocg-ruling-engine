@@ -1,0 +1,20 @@
+--- a/c73828446.lua
++++ b/c73828446.lua
+@@ -71,13 +71,15 @@
+ function c73828446.rmtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local bc=eg:GetFirst():GetBattleTarget()
+ 	e:SetLabelObject(bc)
+-	if chk==0 then return bc:IsAbleToRemove()
++	--the destroyed card must be a monster card (a Trap Monster in the GY is a Trap Card)
++	if chk==0 then return bc:IsType(TYPE_MONSTER) and bc:IsAbleToRemove()
+ 		and Duel.IsExistingMatchingCard(Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,1,bc) end
+ 	Duel.SetOperationInfo(0,CATEGORY_REMOVE,bc,1,bc:GetControler(),LOCATION_GRAVE)
+ end
+ function c73828446.rmop(e,tp,eg,ep,ev,re,r,rp)
+ 	local bc=e:GetLabelObject()
+-	if bc:IsAbleToRemove() then
++	--the destroyed monster must still be in the GY (or face-up in the Extra Deck); if it left (e.g. Special Summoned), nothing is banished
++	if bc:IsLocation(LOCATION_GRAVE+LOCATION_EXTRA) and bc:IsAbleToRemove() then
+ 		local g=Duel.GetMatchingGroup(Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,bc)
+ 		if g:GetCount()==0 then return end
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)

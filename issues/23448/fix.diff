@@ -1,0 +1,28 @@
+--- a/c31712840.lua
++++ b/c31712840.lua
+@@ -20,10 +20,23 @@
+ function c31712840.spcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c31712840.cfilter,1,e:GetHandler(),tp)
+ end
++function c31712840.costwaived(e,tp)
++	--an effect makes the LP payment for this activation unnecessary: then it can be activated even at 10 LP or less
++	local cost=1000
++	local ce={Duel.IsPlayerAffectedByEffect(tp,EFFECT_LPCOST_CHANGE)}
++	for _,te in ipairs(ce) do
++		local con=te:GetCondition()
++		local val=te:GetValue()
++		if not con or con(te) then
++			cost=val(te,e,tp,cost)
++		end
++	end
++	return cost<=0
++end
+ function c31712840.spcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local lp=Duel.GetLP(tp)
+-	if chk==0 then return Duel.CheckLPCost(tp,lp-10) end
+-	Duel.PayLPCost(tp,lp-10)
++	if chk==0 then return Duel.CheckLPCost(tp,lp-10) or c31712840.costwaived(e,tp) end
++	if lp>10 then Duel.PayLPCost(tp,lp-10) end
+ end
+ function c31712840.spfilter(c,e,tp)
+ 	return c:IsSetCard(0x107f) and c:IsCanBeSpecialSummoned(e,0,tp,false,false,POS_FACEUP)

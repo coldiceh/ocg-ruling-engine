@@ -1,0 +1,54 @@
+{
+  "id": "7463",
+  "kind": "official-qa",
+  "cards": [
+    "真红眼不死龙(5186893)",
+    "DNA改造手术(74701381)",
+    "僵尸带菌者(33420078)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7463&request_locale=ja",
+  "ruling": "官方 7463：「真红眼不死龙」『战斗破坏不死族怪兽送去墓地时，可以把那只怪兽在自己场上特殊召唤』的效果，要被战斗破坏的怪兽在场上是作为不死族存在的、送去墓地的时点也被当作不死族，才能发动。所以原本是不死族、但在场上因「DNA改造手术」等效果变成别的种族的怪兽被「真红眼不死龙」战斗破坏时，即使送去墓地时又是不死族，也不能发动。",
+  "before": "修前：在场上被「DNA改造手术」当作战士族的不死族怪兽被「真红眼不死龙」战斗破坏后，引擎仍然询问是否发动，可以把它特殊召唤。",
+  "change": "「真红眼不死龙」脚本 c5186893.lua 第 45 行：发动条件只看被破坏的怪兽送到墓地之后是不是不死族（墓地里「DNA改造手术」已不再适用）。加上『离开场上之前在场上也是不死族』（GetPreviousRaceOnField）的条件，两个都满足才能发动。",
+  "files": [
+    "c5186893.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "after-probe.json",
+      "after": "after-probe.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "control-probe.json",
+      "after": "control-probe.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

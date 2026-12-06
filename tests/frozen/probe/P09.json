@@ -1,0 +1,130 @@
+{
+ "id": "P09",
+ "title": "攻击宣言时的窗口按时点匹配：神圣防护罩在攻击宣言后的第一个窗口出现并发动（该窗口之前没有时点提示）",
+ "origin": "constructed for the step/probe \"at\" filter after review (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 70095154,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 2971090,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 44095762,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 70095154
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2971090,
+       "controller": 1,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 44095762,
+     "from": "szone"
+    },
+    "at": "attack_declaration"
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 44095762
+    },
+    "at": "attack_declaration"
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present"
+  },
+  {
+   "type": "chaining_count",
+   "card": 44095762,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 70095154,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "c51814685c843e3f60e027fdeec6b45aecf38a7786dd5de098cb033ae16b5624",
+ "note": "核心写出 MSG_ATTACK 后立即进入攻击宣言时的窗口（EVENT_ATTACK_ANNOUNCE），这个窗口前没有 HINT_EVENT；编号 24 的提示只在之后第二个自由连锁窗口前出现。适配器在 MSG_ATTACK 时把时点设为 attack_declaration，24 的窗口也算 attack_declaration。神圣防护罩只在第一个窗口出现：带 at 的探测为出现，带 at 的步骤在该窗口发动。"
+}

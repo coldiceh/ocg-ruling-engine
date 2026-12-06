@@ -1,0 +1,230 @@
+{
+ "qa_id": 21319,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 30907810,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "advance",
+       "from": "hand"
+      }
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 67901914,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 93356623,
+      "position": "facedown"
+     },
+     {
+      "seq": 2,
+      "code": 36261276,
+      "position": "facedown"
+     },
+     {
+      "seq": 3,
+      "code": 83968380,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 67901914,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 30907810,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 93356623,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "controller": 1,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 36261276,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 30907810,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 36261276,
+     "from": "grave"
+    },
+    "note": "结束阶段：亚空间物质传送装置的效果使萨米尔回到场上"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 12,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 30907810
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 67901914,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 93356623,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 36261276,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 30907810,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "8002",
+  "kind": "official-qa",
+  "cards": [
+    "毛绒动物·企鹅(13241004)",
+    "魔玩具圣域(74839123)",
+    "元素英雄 绝对零度侠(40854197)",
+    "元素英雄 天空侠(40044918)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8002&request_locale=ja",
+  "ruling": "官方 8002：自己的「魔玩具圣域」适用中（自己场上的融合怪兽全部也当作「魔玩具」怪兽使用），用「融合」以「元素英雄 天空侠」和「毛绒动物·企鹅」为素材融合召唤「元素英雄 绝对零度侠」。企鹅是作为额外卡组的「元素英雄 绝对零度侠」融合召唤的素材送去墓地的，不算『成为「魔玩具」融合怪兽的融合召唤的素材送去墓地』，所以企鹅②的效果不能发动。（融合召唤成功的「元素英雄 绝对零度侠」在场上受「魔玩具圣域」影响，也当作「魔玩具」怪兽使用。）",
+  "before": "修前：上面的情况下，融合召唤后引擎询问是否发动「毛绒动物·企鹅」②，发动后抽 2 张、丢 1 张。",
+  "change": "「毛绒动物·企鹅」脚本 c13241004.lua 第 45 行：②的发动条件看的是融合怪兽现在的系列（IsSetCard），它出场后受「魔玩具圣域」影响带上了「魔玩具」，于是被当成了「魔玩具」融合怪兽。改成看融合怪兽卡本身的系列（IsOriginalSetCard），也就是它在额外卡组时是不是「魔玩具」融合怪兽。",
+  "files": [
+    "c13241004.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "penguin-not-offered.json",
+      "after": "penguin-not-offered-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

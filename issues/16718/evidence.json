@@ -1,0 +1,130 @@
+{
+  "id": "16718",
+  "kind": "official-qa",
+  "cards": [
+    "掷骰战斗(88482761)",
+    "死灵守卫者(4906301)",
+    "疾行机人 三目骰子(27660735)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16718&request_locale=ja",
+  "ruling": "官方 16718：这个回合已经发动过墓地的「死灵守卫者」或「疾行机人 三目骰子」等的效果（『这个回合，对方怪兽的攻击只有 1 次无效』）时，如果这个回合最初进行的攻击是「掷骰战斗」②『对方战斗步骤，把墓地的这张卡除外，以自己和对方场上的表侧攻击表示的同调怪兽各 1 只为对象才能发动。那只对方的表侧攻击表示怪兽向那只自己怪兽攻击，进行伤害计算』的处理带来的攻击，那么「疾行机人 三目骰子」等的效果适用，这次攻击被无效，不进行「掷骰战斗」效果的伤害计算。通常「掷骰战斗」的处理进行伤害计算时会进入伤害步骤，但这个场合攻击被无效，不进入伤害步骤，仍然停在战斗步骤。",
+  "before": "修前：「掷骰战斗」让对方怪兽进行的攻击照常进入伤害步骤、进行伤害计算（局面里造成 100 战斗伤害），「死灵守卫者」「疾行机人 三目骰子」的『无效 1 次攻击』没有起作用，留到之后对方宣言的攻击才用掉。",
+  "change": "引擎在「掷骰战斗」让怪兽不经攻击宣言进行攻击时，也会检查「死灵守卫者」和「疾行机人 三目骰子」已经发动的效果。每个效果只无效一次攻击。这次攻击被无效时，仍计入攻击次数，停在战斗步骤，没有伤害计算。引擎先告诉客户端是哪只怪兽向哪个对象攻击，再通知攻击已被无效，让录像能够正常播放。",
+  "files": [
+    "c27660735.lua",
+    "c4906301.lua",
+    "constant.lua",
+    "effect.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "off-later-attack.json",
+      "after": "off-later-attack.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-gardna-used-first.json",
+      "after": "adj-gardna-used-first.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-declared-then-gardna.json",
+      "after": "adj-declared-then-gardna.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-hero-barrier.json",
+      "after": "adj-hero-barrier.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "client-compatibility",
+      "before": "client-compat-gardna.json",
+      "after": "client-compat-gardna.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "client-compatibility",
+      "before": "client-compat-tri-eyed.json",
+      "after": "client-compat-tri-eyed.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

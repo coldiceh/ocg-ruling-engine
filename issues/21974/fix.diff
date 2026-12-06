@@ -1,0 +1,26 @@
+--- a/c39732186.lua
++++ b/c39732186.lua
+@@ -52,11 +52,19 @@
+ 		Duel.SendtoHand(bc,nil,REASON_EFFECT)
+ 	end
+ end
++function c39732186.bdfilter(c,tp,ec)
++	--an opponent's monster destroyed by battle with a Cyberse monster of this player other than this card;
++	--that Cyberse monster may have been destroyed in the same battle
++	local bc=c:GetBattleTarget()
++	if not (c:IsLocation(LOCATION_GRAVE) and c:IsReason(REASON_BATTLE) and c:IsPreviousControler(1-tp) and bc and bc~=ec) then return false end
++	if bc:IsRelateToBattle() then
++		return bc:IsControler(tp) and bc:IsRace(RACE_CYBERSE)
++	else
++		return bc:IsPreviousControler(tp) and bit.band(bc:GetPreviousRaceOnField(),RACE_CYBERSE)~=0
++	end
++end
+ function c39732186.thcon2(e,tp,eg,ep,ev,re,r,rp)
+-	local tc=eg:GetFirst()
+-	local bc=tc:GetBattleTarget()
+-	return eg:GetCount()==1	and tc:IsLocation(LOCATION_GRAVE) and tc:IsReason(REASON_BATTLE)
+-		and bc:IsRelateToBattle() and bc:IsControler(tp) and bc:IsRace(RACE_CYBERSE)
++	return eg:IsExists(c39732186.bdfilter,1,nil,tp,e:GetHandler())
+ end
+ function c39732186.cfilter(c,tp)
+ 	return c:IsAbleToRemoveAsCost() and Duel.IsExistingTarget(c39732186.thfilter,tp,LOCATION_GRAVE,0,1,c)

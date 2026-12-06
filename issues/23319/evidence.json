@@ -1,0 +1,46 @@
+{
+  "id": "23319",
+  "kind": "official-qa",
+  "cards": [
+    "救祓少女·吉卜利娜(5530780)",
+    "炎王神兽 大鹏不死鸟(23015896)",
+    "月之书(14087893)",
+    "破坏疗药(18739764)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23319&request_locale=ja",
+  "ruling": "官方 23319：「炎王神兽 大鹏不死鸟」用自己的效果从墓地特殊召唤后发动『把这张卡以外的场上怪兽全部破坏』的效果，对方连锁以它为对象发动「破坏疗药」。这个效果是在『从墓地特殊召唤』的状态下发动的，所以持有『不会被从墓地特殊召唤的怪兽发动的效果破坏』效果的「救祓少女·吉卜利娜」不会被破坏。效果处理时「大鹏不死鸟」是否还在怪兽区域、是否还处于从墓地特殊召唤的状态，处理都一样。",
+  "before": "修前：「大鹏不死鸟」的效果发动后，连锁「月之书」把它变成里侧表示，处理时「救祓少女·吉卜利娜」被破坏了。",
+  "change": "脚本 c5530780.lua 第 93–95 行在效果处理时才查发动效果的怪兽是不是『从墓地特殊召唤』；怪兽被变成里侧后这个记录已经清掉。改成在每个效果发动时记下当时发动的卡是否从墓地特殊召唤，判断时用发动时的记录。",
+  "files": [
+    "c5530780.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "control-spell-destroys.json",
+      "after": "control-spell-destroys.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

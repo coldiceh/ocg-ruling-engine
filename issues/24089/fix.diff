@@ -1,0 +1,52 @@
+--- a/field.h
++++ b/field.h
+@@ -339,6 +339,7 @@
+ 	uint8_t flip_delayed{ FALSE };
+ 	uint8_t damage_calculated{ FALSE };
+ 	uint8_t hand_adjusted{ FALSE };
++	uint8_t hand_adjust_chain{ 0 };	// End Phase after the hand size discard: 1 = the next chain may use its triggers, 2 = no more triggers this End Phase
+ 	uint8_t summon_state_count[2]{};
+ 	uint8_t normalsummon_state_count[2]{};
+ 	uint8_t flipsummon_state_count[2]{};
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -1268,6 +1268,14 @@
+ 		return FALSE;
+ 	}
+ 	case 22: {
++		// effects can be activated only in the chain right after the first discard for the hand size limit: a card
++		// discarded again in the same End Phase (the hand grew again during that chain) cannot activate its effects
++		if(core.hand_adjusted) {
++			core.new_fchain.clear();
++			core.new_ochain.clear();
++			core.hand_adjust_chain = 2;
++		} else
++			core.hand_adjust_chain = 1;
+ 		core.hand_adjusted = TRUE;
+ 		add_process(PROCESSOR_POINT_EVENT, 0, 0, 0, 0, 0);
+ 		core.units.begin()->step = -1;
+@@ -1296,6 +1304,16 @@
+ 	case 0: {
+ 		core.select_chains.clear();
+ 		core.point_event.splice(core.point_event.end(), core.instant_event);
++		// End Phase after the hand size discard: effects can be activated only in the chain right after that discard;
++		// effects whose conditions were met later (e.g. during that chain) cannot be activated (officials 24089, 22996)
++		if(core.hand_adjusted && infos.phase == PHASE_END && core.hand_adjust_chain) {
++			if(core.hand_adjust_chain == 1)
++				core.hand_adjust_chain = 2;
++			else {
++				core.new_fchain.clear();
++				core.new_ochain.clear();
++			}
++		}
+ 		if(skip_trigger) {
+ 			core.units.begin()->step = 7;
+ 			return FALSE;
+@@ -3773,6 +3791,7 @@
+ 		infos.phase = PHASE_DRAW;
+ 		core.phase_action = FALSE;
+ 		core.hand_adjusted = FALSE;
++		core.hand_adjust_chain = 0;
+ 		raise_event(nullptr, EVENT_PHASE_START + PHASE_DRAW, 0, 0, 0, turn_player, 0);
+ 		process_instant_event();
+ 		adjust_all();

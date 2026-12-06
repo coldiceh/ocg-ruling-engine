@@ -1,0 +1,132 @@
+{
+ "qa_id": 23773,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 14,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 96637156,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 46247282,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 3,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 96637156,
+     "desc": 1546194496,
+     "seq": 0,
+     "nth": 0
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 96637156,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "toss_dice",
+   "count": 1,
+   "fields": {
+    "results": [
+     2
+    ]
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 96637156,
+   "player": 1,
+   "location": "mzone",
+   "field": "seq",
+   "value": 3
+  },
+  {
+   "type": "card_state",
+   "card": 96637156,
+   "player": 1,
+   "location": "mzone",
+   "field": "overlay",
+   "value": [
+    {
+     "card": 1184620,
+     "name": "魔物狩人"
+    }
+   ]
+  }
+ ]
+}

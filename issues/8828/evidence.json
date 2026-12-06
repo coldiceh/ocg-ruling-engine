@@ -1,0 +1,53 @@
+{
+  "id": "8828",
+  "kind": "official-qa",
+  "cards": [
+    "相克之魔术师(71692913)",
+    "击灭龙 暗黑武装(78144171)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8828&request_locale=ja",
+  "ruling": "官方 8828：「击灭龙 暗黑武装」『也能在自己场上的 5 星以上的龙族·暗属性怪兽上面重叠来超量召唤』的方法，也是把那只 5 星以上的龙族·暗属性怪兽作为超量素材的超量召唤。所以，适用了「相克之魔术师」灵摆效果（①：1 回合 1 次，以自己场上 1 只超量怪兽为对象才能发动：这个回合那只超量怪兽可以作为和那个阶级相同数值的等级的怪兽来成为超量召唤的素材）、可以作为 7 星怪兽成为超量召唤素材的「击灭龙 暗黑武装」（在额外怪兽区域），可以用这个方法在它上面重叠，把额外卡组的「击灭龙 暗黑武装」特殊召唤（自己墓地的暗属性怪兽只有 5 只的场合）。",
+  "before": "修前：相克之魔术师的效果适用后，额外卡组的击灭龙仍不能用这个方法重叠在场上的击灭龙上面超量召唤（召唤的选项不出现）。",
+  "change": "「击灭龙 暗黑武装」脚本 c78144171.lua 第 18–21 行（这个方法的素材条件）只看怪兽本身的等级（5 星以上），超量怪兽没有等级，没看『作为超量素材时当作几星』。改成：等级 5 星以上，或者作为这张卡的超量素材时可以当作 5 星以上的怪兽（新增函数 c78144171.xyzlvabove5，用卡片作为超量素材的等级判断）。",
+  "files": [
+    "c78144171.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "summon-on-top.json",
+      "after": "summon-on-top.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

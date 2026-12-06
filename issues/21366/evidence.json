@@ -1,0 +1,36 @@
+{
+  "id": "21366",
+  "kind": "official-qa",
+  "cards": [
+    "秘旋谍装备-绝地胜机(37433748)",
+    "秘旋谍-花公子(41091257)",
+    "敌人操纵器(98045062)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21366&request_locale=ja",
+  "ruling": "官方 21366：自己怪兽区域有「秘旋谍装备-绝地胜机」和「秘旋谍-花公子」。在怪兽区域发动「秘旋谍装备-绝地胜机」把自身当作装备卡使用装备的①效果、以「秘旋谍-花公子」为对象，对方连锁发动「敌人操纵器」使「秘旋谍装备-绝地胜机」的控制权转移给对方的场合，处理时『当作装备卡使用装备』的处理不适用，它就那样留在怪兽区域。",
+  "before": "修前：「秘旋谍装备-绝地胜机」的控制权已经转移给对方后，引擎仍然把它当作装备卡装备给了自己的「秘旋谍-花公子」（从对方的怪兽区域移到了自己的魔法与陷阱区域）。",
+  "change": "「秘旋谍装备-绝地胜机」脚本 c37433748.lua 第 27–28 行（修后行号）：在怪兽区域发动的场合，处理时只检查了它是不是里侧表示，没有检查控制权。加上『控制权已经在对方』时也不处理、留在原地。",
+  "files": [
+    "c37433748.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

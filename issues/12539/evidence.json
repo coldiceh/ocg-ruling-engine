@@ -1,0 +1,46 @@
+{
+  "id": "12539",
+  "kind": "official-qa",
+  "cards": [
+    "次元流浪士(62107612)",
+    "银河眼光子龙(93717133)",
+    "混沌幻影(30312361)",
+    "英雄假面(75141056)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12539&request_locale=ja",
+  "ruling": "官方 12539：得到「银河眼光子龙」卡名和效果的「混沌幻影」在战斗步骤中发动效果而被除外的场合，除外的时点卡名变回「混沌幻影」，所以「次元流浪士」不能发动。另外，被「英雄假面」当作「元素英雄」怪兽的「银河眼光子龙」发动效果而被除外的场合，在场上发动效果时的卡名不是「银河眼光子龙」而是那只「元素英雄」怪兽的卡名，所以「次元流浪士」也不能发动。",
+  "before": "修前：前一种情况是对的（不能发动）；后一种情况，被「英雄假面」改了卡名的「银河眼光子龙」发动效果、和对方怪兽一起除外后，手卡的「次元流浪士」能发动，给了对方 3000 伤害。",
+  "change": "「次元流浪士」脚本 c62107612.lua 只看发动效果的那张卡现在（已除外）的卡名；「英雄假面」的改名在它离场时就结束了，于是它又成了「银河眼光子龙」。改法：再要求它在场上（发动效果的地方）时的卡名也是「银河眼光子龙」，已经离场的就看它离场前在场上的卡名（第 17–26 行）。",
+  "files": [
+    "c62107612.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

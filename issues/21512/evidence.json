@@ -1,0 +1,44 @@
+{
+  "id": "21512",
+  "kind": "official-qa",
+  "cards": [
+    "廷达魔三角之猎犬(31759689)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21512&request_locale=ja",
+  "ruling": "官方 21512：「廷达魔三角之猎犬」的①（这张卡反转的场合，以这张卡以外的场上 1 只表侧表示怪兽为对象才能发动；这张卡的攻击力上升对象怪兽的原本攻击力数值，那之后对象怪兽变成里侧守备表示），即使猎犬自身是被攻击而反转的，只要它被那次战斗破坏，就不能发动。",
+  "before": "修前：对方里侧守备的「廷达魔三角之猎犬」被自己的「青眼白龙」攻击翻开并被战斗破坏，伤害计算后引擎仍询问是否发动①，发动后青眼白龙变成里侧守备表示。",
+  "change": "「廷达魔三角之猎犬」脚本 c31759689.lua：①没有任何发动条件。伤害步骤中反转的怪兽，反转诱发要等伤害计算后才发动，这时猎犬已经确定被战斗破坏。加上发动条件『这张卡没有被战斗破坏』（第 33–36 行、第 9 行），并给①加上 EFFECT_FLAG_ACTIVATE_CONDITION（第 8 行），让引擎在伤害计算后真正发动时再检查一次这个条件（反转的那一刻它还没被破坏，只在那时检查是不够的）。没有被战斗破坏的时候照常可以发动。",
+  "files": [
+    "c31759689.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

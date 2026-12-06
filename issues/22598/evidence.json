@@ -1,0 +1,45 @@
+{
+  "id": "22598",
+  "kind": "official-qa",
+  "cards": [
+    "魂之造型家(19307353)",
+    "隆隆隆石人-黄金形态(2948263)",
+    "失落守护者(45871897)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22598&request_locale=ja",
+  "ruling": "官方 22598：发动「魂之造型家」的①效果时，不能把攻击力或守备力是「？」的怪兽解放作为代价。",
+  "before": "修前：场上的「隆隆隆石人-黄金形态」（原本攻击力「？」）、「失落守护者」（原本守备力「？」）都能被选为解放的代价，并按『？算 0』去卡组检索。",
+  "change": "脚本 c19307353.lua 第 17 行的代价条件只查怪兽当前的攻击力·守备力不小于 0；卡面写「？」的怪兽在场上当前数值是 0 以上，所以通过了。加上卡面原本的攻击力和守备力都不是「？」的要求。",
+  "files": [
+    "c19307353.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "question-mark.json",
+      "after": "question-mark.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+--- a/c46186135.lua
++++ b/c46186135.lua
+@@ -58,8 +58,10 @@
+ 	e5:SetOperation(s.thop)
+ 	c:RegisterEffect(e5)
+ end
+-function s.fusfilter(c)
++--the cards removed by this procedure are fusion materials
++function s.fusfilter(c,fc)
+ 	return c:IsCode(19959563,57774843) and c:IsAbleToRemoveAsCost()
++		and c:IsCanBeFusionMaterial(fc,SUMMON_TYPE_SPECIAL)
+ end
+ function s.fselect(g,tp,sc)
+ 	return g:GetClassCount(Card.GetCode)==2 and Duel.GetLocationCountFromEx(tp,tp,g,sc)>0
+@@ -68,11 +70,11 @@
+ function s.spcon(e,c)
+ 	if c==nil then return true end
+ 	local tp=c:GetControler()
+-	local g=Duel.GetMatchingGroup(s.fusfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,0,nil)
++	local g=Duel.GetMatchingGroup(s.fusfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,0,nil,c)
+ 	return g:CheckSubGroup(s.fselect,2,2,tp,c)
+ end
+ function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk,c)
+-	local g=Duel.GetMatchingGroup(s.fusfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,0,nil)
++	local g=Duel.GetMatchingGroup(s.fusfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,0,nil,c)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+ 	local sg=g:SelectSubGroup(tp,s.fselect,true,2,2,tp,c)
+ 	if sg then
+--- a/c48658295.lua
++++ b/c48658295.lua
+@@ -52,8 +52,10 @@
+ function s.splimit(e,se,sp,st)
+ 	return not e:GetHandler():IsLocation(LOCATION_EXTRA)
+ end
+-function s.fusfilter(c)
++--the cards removed by this procedure are fusion materials
++function s.fusfilter(c,fc)
+ 	return c:IsSetCard(0x133) and c:IsType(TYPE_MONSTER) and c:IsAbleToRemoveAsCost()
++		and c:IsCanBeFusionMaterial(fc,SUMMON_TYPE_SPECIAL)
+ end
+ function s.fselect(g)
+ 	return g:GetClassCount(Card.GetLevel)==2 and aux.SameValueCheck(g,Card.GetFusionAttribute) and g:IsExists(Card.IsLocation,1,nil,LOCATION_ONFIELD) and g:IsExists(Card.IsLocation,1,nil,LOCATION_GRAVE)
+@@ -61,12 +63,12 @@
+ function s.spcon(e,c)
+ 	if c==nil then return true end
+ 	local tp=c:GetControler()
+-	local fg=Duel.GetMatchingGroup(s.fusfilter,tp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil)
++	local fg=Duel.GetMatchingGroup(s.fusfilter,tp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil,c)
+ 	return fg:CheckSubGroup(s.fselect,2,2)
+ end
+ function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk,c)
+ 	local cp=c:GetControler()
+-	local g=Duel.GetMatchingGroup(s.fusfilter,cp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil)
++	local g=Duel.GetMatchingGroup(s.fusfilter,cp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil,c)
+ 	Duel.Hint(HINT_SELECTMSG,cp,HINTMSG_REMOVE)
+ 	local sg=g:SelectSubGroup(cp,s.fselect,true,2,2)
+ 	if sg then
+--- a/c84544192.lua
++++ b/c84544192.lua
+@@ -58,8 +58,10 @@
+ 		end
+ 	end
+ end
+-function s.cfilter(c)
++--the cards removed by this procedure are fusion materials
++function s.cfilter(c,fc)
+ 	return c:IsType(TYPE_MONSTER) and c:IsFusionSetCard(0x2034,0x1034) and c:IsAbleToRemoveAsCost()
++		and c:IsCanBeFusionMaterial(fc,SUMMON_TYPE_SPECIAL)
+ end
+ function s.cfilter1(c,g)
+ 	return c:IsFusionSetCard(0x2034) and g:FilterCount(s.cfilter2,c)>=7
+@@ -71,11 +73,11 @@
+ 	if c==nil then return true end
+ 	local tp=c:GetControler()
+ 	if Duel.GetFlagEffect(tp,id)==0 then return false end
+-	local g=Duel.GetMatchingGroup(s.cfilter,tp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil)
++	local g=Duel.GetMatchingGroup(s.cfilter,tp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil,c)
+ 	return g:IsExists(s.cfilter1,1,nil,g)
+ end
+ function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk,c)
+-	local g=Duel.GetMatchingGroup(s.cfilter,tp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil)
++	local g=Duel.GetMatchingGroup(s.cfilter,tp,LOCATION_ONFIELD+LOCATION_GRAVE,0,nil,c)
+ 	local sg=Group.CreateGroup()
+ 	local cg=g:Filter(s.cfilter1,nil,g)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)

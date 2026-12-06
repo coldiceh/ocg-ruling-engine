@@ -1,0 +1,294 @@
+--- a/c12989604.lua
++++ b/c12989604.lua
+@@ -18,6 +18,12 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,0,0)
+ end
+ function c12989604.activate(e,tp,eg,ep,ev,re,r,rp)
++	--official 24346: the monster is chosen and summoned right after this chain link, once cards banished until then (e.g. by "Perfect World Toon World") have returned
++	local ex=Effect.CreateEffect(e:GetHandler())
++	ex:SetOperation(c12989604.activate2)
++	Duel.ReserveSummonOperation(ex,tp)
++end
++function c12989604.activate2(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+ 	local g=Duel.SelectMatchingCard(tp,c12989604.filter,tp,LOCATION_EXTRA,0,1,1,nil)
+ 	local tc=g:GetFirst()
+--- a/c5253985.lua
++++ b/c5253985.lua
+@@ -37,7 +37,13 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_SUMMON,nil,1,0,0)
+ end
+ function c5253985.sumop(e,tp,eg,ep,ev,re,r,rp)
+-	local c=e:GetHandler()
++	--official 24346: the monster is chosen and summoned right after this chain link, once cards banished until then (e.g. by "Perfect World Toon World") have returned
++	local ex=Effect.CreateEffect(e:GetHandler())
++	ex:SetOperation(c5253985.sumop2)
++	Duel.ReserveSummonOperation(ex,tp)
++end
++function c5253985.sumop2(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetOwner()
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SUMMON)
+ 	local tc=Duel.SelectMatchingCard(tp,c5253985.sumfilter,tp,LOCATION_HAND,0,1,1,nil,c):GetFirst()
+ 	if tc then
+@@ -75,7 +81,13 @@
+ 	local tc=eg:GetFirst()
+ 	local g=tc:GetMaterial()
+ 	if g and g:IsExists(c5253985.cfilter,1,nil,tp) then
+-		Duel.AddCustomActivityCounter(5253985,ACTIVITY_CHAIN,c5253985.chainfilter)
++		--count every activation from now on, including one whose activation is negated afterwards
++		local e4=Effect.CreateEffect(c)
++		e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++		e4:SetCode(EVENT_CHAINING)
++		e4:SetOperation(c5253985.countop)
++		e4:SetReset(RESET_PHASE+PHASE_END,2)
++		Duel.RegisterEffect(e4,tp)
+ 		--activate limit
+ 		local e3=Effect.CreateEffect(c)
+ 		e3:SetType(EFFECT_TYPE_FIELD)
+@@ -97,9 +109,14 @@
+ function c5253985.chainfilter(re,tp,cid)
+ 	return re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsRace(RACE_DIVINE)
+ end
++function c5253985.countop(e,tp,eg,ep,ev,re,r,rp)
++	if rp==tp and not (re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsRace(RACE_DIVINE)) then
++		Duel.RegisterFlagEffect(tp,5253985,RESET_PHASE+PHASE_END,0,1)
++	end
++end
+ function c5253985.actcon(e)
+ 	local tp=e:GetHandlerPlayer()
+-	return Duel.GetCustomActivityCount(5253985,tp,ACTIVITY_CHAIN)~=0
++	return Duel.GetFlagEffect(tp,5253985)~=0
+ end
+ function c5253985.aclimit(e,re,tp)
+ 	return not (re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsRace(RACE_DIVINE))
+--- a/c65741786.lua
++++ b/c65741786.lua
+@@ -36,6 +36,15 @@
+ function c65741786.lkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	if c:IsControler(1-tp) or not c:IsRelateToEffect(e) or c:IsFacedown() then return end
++	--official 24346: the monster is chosen and summoned right after this chain link, once cards banished until then (e.g. by "Perfect World Toon World") have returned
++	local ex=Effect.CreateEffect(c)
++	ex:SetLabel(c:GetFieldID())
++	ex:SetOperation(c65741786.lkop2)
++	Duel.ReserveSummonOperation(ex,tp)
++end
++function c65741786.lkop2(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetOwner()
++	if c:GetFieldID()~=e:GetLabel() or not c:IsLocation(LOCATION_MZONE) or c:IsControler(1-tp) or c:IsFacedown() then return end
+ 	local g=Duel.GetMatchingGroup(Card.IsLinkSummonable,tp,LOCATION_EXTRA,0,nil,nil,c)
+ 	if g:GetCount()>0 then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+--- a/c82159583.lua
++++ b/c82159583.lua
+@@ -133,6 +133,12 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_SUMMON,nil,1,0,0)
+ end
+ function s.sumop(e,tp,eg,ep,ev,re,r,rp)
++	--official 24346: the monster is chosen and summoned right after this chain link, once cards banished until then (e.g. by "Perfect World Toon World") have returned
++	local ex=Effect.CreateEffect(e:GetHandler())
++	ex:SetOperation(s.sumop2)
++	Duel.ReserveSummonOperation(ex,tp)
++end
++function s.sumop2(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SUMMON)
+ 	local g=Duel.SelectMatchingCard(tp,s.sumfilter,tp,LOCATION_HAND,0,1,1,nil)
+ 	local tc=g:GetFirst()
+--- a/effect.h
++++ b/effect.h
+@@ -493,6 +493,8 @@
+ #define EFFECT_MUST_BE_XMATERIAL		317
+ #define EFFECT_MUST_BE_LMATERIAL		318
+ #define EFFECT_SPSUMMON_PROC_G			320
++// official 24346: marks the operation reserved by Duel.ReserveSummonOperation, run after the chain link; summons in it are performed at once
++constexpr uint64_t EFFECT_FLAG2_SUMMON_AFTER_CHAIN = 0x00010000;
+ #define EFFECT_SPSUMMON_COUNT_LIMIT		330
+ #define EFFECT_LEFT_SPSUMMON_COUNT		331
+ #define EFFECT_CANNOT_SELECT_BATTLE_TARGET	332
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -279,6 +279,11 @@
+ 		return 1;
+ 	});
+ }
++// official 24346: inside the operation reserved by Duel.ReserveSummonOperation (already after the chain link) a summon is performed at once
++static bool is_summon_after_chain(duel* pduel) {
++	effect* peffect = pduel->game_field->core.reason_effect;
++	return peffect && (peffect->flag[1] & EFFECT_FLAG2_SUMMON_AFTER_CHAIN);
++}
+ int32_t scriptlib::duel_summon(lua_State *L) {
+ 	check_action_permission(L);
+ 	check_param_count(L, 4);
+@@ -303,14 +308,15 @@
+ 	if(lua_gettop(L) >= 6)
+ 		zone = (uint32_t)lua_tointeger(L, 6);
+ 	pduel->game_field->core.summon_cancelable = FALSE;
+-	if(pduel->game_field->core.current_chain.size()) {
++	// performed at once inside an operation reserved with Duel.ReserveSummonOperation (official 24346)
++	if(pduel->game_field->core.current_chain.size() && !is_summon_after_chain(pduel)) {
+ 		pduel->game_field->summon(playerid, pcard, peffect, ignore_count, min_tribute, zone, SUMMON_IN_CHAIN);
+ 		pduel->game_field->core.summon_reserved = pduel->game_field->core.subunits.back();
+ 		pduel->game_field->core.subunits.pop_back();
+ 		pduel->game_field->core.summoning_card = pcard;
+ 	}
+ 	else {
+-		pduel->game_field->summon(playerid, pcard, peffect, ignore_count, min_tribute, zone, SUMMON_IN_IDLE);
++		pduel->game_field->summon(playerid, pcard, peffect, ignore_count, min_tribute, zone, is_summon_after_chain(pduel) ? SUMMON_IN_CHAIN : SUMMON_IN_IDLE);
+ 	}
+ 	return lua_yield(L, 0);
+ }
+@@ -329,17 +335,41 @@
+ 	if(lua_gettop(L) >= 3)
+ 		sumtype = (uint32_t)lua_tointeger(L, 3);
+ 	pduel->game_field->core.summon_cancelable = FALSE;
+-	if(pduel->game_field->core.current_chain.size()) {
++	// performed at once inside an operation reserved with Duel.ReserveSummonOperation (official 24346)
++	if(pduel->game_field->core.current_chain.size() && !is_summon_after_chain(pduel)) {
+ 		pduel->game_field->special_summon_rule(playerid, pcard, sumtype, SUMMON_IN_CHAIN);
+ 		pduel->game_field->core.summon_reserved = pduel->game_field->core.subunits.back();
+ 		pduel->game_field->core.subunits.pop_back();
+ 		pduel->game_field->core.summoning_card = pcard;
+ 	}
+ 	else {
+-		pduel->game_field->special_summon_rule(playerid, pcard, sumtype, SUMMON_IN_IDLE);
++		pduel->game_field->special_summon_rule(playerid, pcard, sumtype, is_summon_after_chain(pduel) ? SUMMON_IN_CHAIN : SUMMON_IN_IDLE);
+ 	}
+ 	return lua_yield(L, 0);
+ }
++// official 24346: Duel.ReserveSummonOperation(e,tp) runs e's operation (choose, then summon) after the chain link, where a summon by an effect is performed
++int32_t scriptlib::duel_reserve_summon_operation(lua_State *L) {
++	check_action_permission(L);
++	check_param_count(L, 2);
++	check_param(L, PARAM_TYPE_EFFECT, 1);
++	effect* peffect = *(effect**)lua_touserdata(L, 1);
++	int32_t playerid = (int32_t)lua_tointeger(L, 2);
++	duel* pduel = peffect->pduel;
++	field* pfield = pduel->game_field;
++	card* owner = peffect->owner;
++	if((playerid != 0 && playerid != 1) || !peffect->operation || !owner
++			|| !pfield->core.current_chain.size() || pfield->core.summoning_card) {
++		lua_pushboolean(L, 0);
++		return 1;
++	}
++	peffect->flag[1] |= EFFECT_FLAG2_SUMMON_AFTER_CHAIN;
++	pfield->add_process(PROCESSOR_SPSUMMON_RULE, 40, peffect, (group*)owner, playerid, 0, SUMMON_IN_CHAIN);
++	pfield->core.summon_reserved = pfield->core.subunits.back();
++	pfield->core.subunits.pop_back();
++	pfield->core.summoning_card = owner;
++	lua_pushboolean(L, 1);
++	return 1;
++}
+ int32_t scriptlib::duel_synchro_summon(lua_State *L) {
+ 	check_action_permission(L);
+ 	check_param_count(L, 3);
+@@ -376,14 +406,15 @@
+ 	pduel->game_field->core.limit_syn_minc = minc;
+ 	pduel->game_field->core.limit_syn_maxc = maxc;
+ 	pduel->game_field->core.summon_cancelable = FALSE;
+-	if(pduel->game_field->core.current_chain.size()) {
++	// performed at once inside an operation reserved with Duel.ReserveSummonOperation (official 24346)
++	if(pduel->game_field->core.current_chain.size() && !is_summon_after_chain(pduel)) {
+ 		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_SYNCHRO, SUMMON_IN_CHAIN);
+ 		pduel->game_field->core.summon_reserved = pduel->game_field->core.subunits.back();
+ 		pduel->game_field->core.subunits.pop_back();
+ 		pduel->game_field->core.summoning_card = pcard;
+ 	}
+ 	else {
+-		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_SYNCHRO, SUMMON_IN_IDLE);
++		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_SYNCHRO, is_summon_after_chain(pduel) ? SUMMON_IN_CHAIN : SUMMON_IN_IDLE);
+ 	}
+ 	return lua_yield(L, 0);
+ }
+@@ -415,14 +446,15 @@
+ 	pduel->game_field->core.limit_xyz_minc = minc;
+ 	pduel->game_field->core.limit_xyz_maxc = maxc;
+ 	pduel->game_field->core.summon_cancelable = FALSE;
+-	if(pduel->game_field->core.current_chain.size()) {
++	// performed at once inside an operation reserved with Duel.ReserveSummonOperation (official 24346)
++	if(pduel->game_field->core.current_chain.size() && !is_summon_after_chain(pduel)) {
+ 		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_XYZ, SUMMON_IN_CHAIN);
+ 		pduel->game_field->core.summon_reserved = pduel->game_field->core.subunits.back();
+ 		pduel->game_field->core.subunits.pop_back();
+ 		pduel->game_field->core.summoning_card = pcard;
+ 	}
+ 	else {
+-		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_XYZ, SUMMON_IN_IDLE);
++		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_XYZ, is_summon_after_chain(pduel) ? SUMMON_IN_CHAIN : SUMMON_IN_IDLE);
+ 	}
+ 	return lua_yield(L, 0);
+ }
+@@ -462,14 +494,15 @@
+ 	pduel->game_field->core.limit_link_minc = minc;
+ 	pduel->game_field->core.limit_link_maxc = maxc;
+ 	pduel->game_field->core.summon_cancelable = FALSE;
+-	if(pduel->game_field->core.current_chain.size()) {
++	// performed at once inside an operation reserved with Duel.ReserveSummonOperation (official 24346)
++	if(pduel->game_field->core.current_chain.size() && !is_summon_after_chain(pduel)) {
+ 		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_LINK, SUMMON_IN_CHAIN);
+ 		pduel->game_field->core.summon_reserved = pduel->game_field->core.subunits.back();
+ 		pduel->game_field->core.subunits.pop_back();
+ 		pduel->game_field->core.summoning_card = pcard;
+ 	}
+ 	else {
+-		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_LINK, SUMMON_IN_IDLE);
++		pduel->game_field->special_summon_rule(playerid, pcard, SUMMON_TYPE_LINK, is_summon_after_chain(pduel) ? SUMMON_IN_CHAIN : SUMMON_IN_IDLE);
+ 	}
+ 	return lua_yield(L, 0);
+ }
+@@ -497,14 +530,15 @@
+ 	if(lua_gettop(L) >= 6)
+ 		zone = (uint32_t)lua_tointeger(L, 6);
+ 	pduel->game_field->core.summon_cancelable = FALSE;
+-	if(pduel->game_field->core.current_chain.size()) {
++	// performed at once inside an operation reserved with Duel.ReserveSummonOperation (official 24346)
++	if(pduel->game_field->core.current_chain.size() && !is_summon_after_chain(pduel)) {
+ 		pduel->game_field->mset(playerid, pcard, peffect, ignore_count, min_tribute, zone, SUMMON_IN_CHAIN);
+ 		pduel->game_field->core.summon_reserved = pduel->game_field->core.subunits.back();
+ 		pduel->game_field->core.subunits.pop_back();
+ 		pduel->game_field->core.summoning_card = pcard;
+ 	}
+ 	else {
+-		pduel->game_field->mset(playerid, pcard, peffect, ignore_count, min_tribute, zone, SUMMON_IN_IDLE);
++		pduel->game_field->mset(playerid, pcard, peffect, ignore_count, min_tribute, zone, is_summon_after_chain(pduel) ? SUMMON_IN_CHAIN : SUMMON_IN_IDLE);
+ 	}
+ 	return lua_yield(L, 0);
+ }
+@@ -4868,6 +4902,8 @@
+ 	{ "GetOperatedGroup", scriptlib::duel_get_operated_group },
+ 	{ "Summon", scriptlib::duel_summon },
+ 	{ "SpecialSummonRule", scriptlib::duel_special_summon_rule },
++	// official 24346: Duel.ReserveSummonOperation
++	{ "ReserveSummonOperation", scriptlib::duel_reserve_summon_operation },
+ 	{ "SynchroSummon", scriptlib::duel_synchro_summon },
+ 	{ "XyzSummon", scriptlib::duel_xyz_summon },
+ 	{ "LinkSummon", scriptlib::duel_link_summon },
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -3210,6 +3210,16 @@
+ 		}
+ 		return TRUE;
+ 	}
++	// official 24346: run the operation reserved by Duel.ReserveSummonOperation (libduel.cpp) after the chain link
++	case 40: {
++		effect* peffect = core.units.begin()->peffect;
++		core.sub_solving_event.push_back(nil_event);
++		add_process(PROCESSOR_EXECUTE_OPERATION, 0, peffect, 0, sumplayer, 0);
++		return FALSE;
++	}
++	case 41: {
++		return TRUE;
++	}
+ 	}
+ 	return TRUE;
+ }
+--- a/scriptlib.h
++++ b/scriptlib.h
+@@ -430,6 +430,8 @@
+ 	static int32_t duel_sendto_grave(lua_State *L);
+ 	static int32_t duel_summon(lua_State *L);
+ 	static int32_t duel_special_summon_rule(lua_State *L);
++	// official 24346: choose and perform a summon after the chain link, once the cards banished until then have returned
++	static int32_t duel_reserve_summon_operation(lua_State *L);
+ 	static int32_t duel_synchro_summon(lua_State *L);
+ 	static int32_t duel_xyz_summon(lua_State *L);
+ 	static int32_t duel_link_summon(lua_State *L);

@@ -1,0 +1,88 @@
+{
+ "id": "P01",
+ "title": "一般响应窗口的负例：对方只有通常怪兽时，手卡的效果遮蒙者",
+ "origin": "constructed for replay-rule and probe coverage (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "hand": [
+     91152256
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "hand": [
+     97268402
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 91152256
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 97268402
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "probe_window",
+   "index": 0,
+   "kind": "chain",
+   "contains_target": false
+  }
+ ],
+ "expected_log_sha256": "d1c1ebf41d95074fe48c6bba23871de47970e27a1315c66d8253cc17249a9afb"
+}

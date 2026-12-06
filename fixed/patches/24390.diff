@@ -1,0 +1,18 @@
+--- a/script/c100268010.lua
++++ b/script/c100268010.lua
+@@ -111,8 +111,13 @@
+ end
+ function s.openwin()
+ 	if Duel.GetCurrentChain()==0 then
+-		s.era=s.era+1
+-		s.visible=s.era
++		--draws outside a chain that happen before the same trigger window (e.g. two "each time" draws for one summon)
++		--share one era; the RESET_CHAIN flag is cleared when that window closes or the chain built there ends
++		if Duel.GetFlagEffect(0,id+o)==0 then
++			Duel.RegisterFlagEffect(0,id+o,RESET_CHAIN,0,1)
++			s.era=s.era+1
++			s.visible=s.era
++		end
+ 	elseif Duel.GetFlagEffect(0,id)==0 then
+ 		Duel.RegisterFlagEffect(0,id,RESET_CHAIN,0,1)
+ 		s.era=s.era+1

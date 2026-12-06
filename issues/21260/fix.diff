@@ -1,0 +1,11 @@
+--- a/c79176962.lua
++++ b/c79176962.lua
+@@ -40,6 +40,8 @@
+ function c79176962.thop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local cg=c:GetColumnGroup()
++	--this card itself is returned too when its control has moved to the opponent
++	cg:AddCard(c)
+ 	if c:IsRelateToEffect(e) and c:IsFaceup() then
+ 		local g=Duel.GetMatchingGroup(c79176962.thfilter,tp,0,LOCATION_ONFIELD,nil,cg)
+ 		if g:GetCount()>0 then

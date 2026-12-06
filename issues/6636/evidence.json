@@ -1,0 +1,62 @@
+{
+  "id": "6636",
+  "kind": "official-qa",
+  "cards": [
+    "混沌幻影(30312361)",
+    "方界胤 毗贾姆(15610297)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6636&request_locale=ja",
+  "ruling": "官方 6636：用自身效果得到「方界胤 毗贾姆」卡名、攻击力和怪兽效果的「混沌幻影」和对方怪兽战斗的场合，可以发动得到的②（伤害步骤结束时：把怪兽区域的这张卡当作永续魔法卡在自己的魔法与陷阱区域表侧表示放置，给那只对方怪兽放置 1 个方界指示物，有方界指示物的怪兽不能攻击、效果无效化）。这时「混沌幻影」当作永续魔法卡在魔法与陷阱区域表侧表示放置，但它已经没有得到的效果，所以「混沌幻影」这张卡马上送去墓地；放置方界指示物的处理照常适用，之后对方怪兽仍然不能攻击、效果无效化（不会因为「混沌幻影」送去墓地而取除指示物或恢复）。",
+  "before": "修前：「混沌幻影」作为永续魔法卡一直留在魔法与陷阱区域，没有送去墓地；方界指示物和不能攻击、效果无效化是对的。",
+  "change": "「方界胤 毗贾姆」脚本 c15610297.lua 的②总是把这张卡当作永续魔法卡留在魔法与陷阱区域，没有区分发动它的是不是只靠复制得到这个效果的卡。改法：效果处理的最后，如果这个效果是复制得到的、那张卡又在魔法与陷阱区域，就按规则把它送去墓地（第 66–70 行）；方界指示物的处理在这之前照常进行。",
+  "files": [
+    "c15610297.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

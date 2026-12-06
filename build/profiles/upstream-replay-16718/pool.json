@@ -1,0 +1,19 @@
+{
+ "schema": "ocg-repro-pool/v1",
+ "script_layers": {
+  "888": [],
+  "prerelease": []
+ },
+ "scripts_888_not_copied": [],
+ "card_layers": {
+  "prerelease": [],
+  "prerelease_update": []
+ },
+ "prerelease_databases": {
+  "release": [],
+  "update": []
+ },
+ "twins": {},
+ "twins_ambiguous": {},
+ "script_dir_sha256": "aba59ec1846af0405927b48c74f72746938fc2c4cd73deb433725c590bdd73ef"
+}

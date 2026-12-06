@@ -1,0 +1,358 @@
+{
+  "id": "24100",
+  "kind": "official-qa",
+  "cards": [
+    "精神操作(37520316)",
+    "强制转移(31036355)",
+    "魔法师猿(31975743)",
+    "天魔之声选器-『异响鸣琴』(39210885)",
+    "地狱的傀儡魔人(71564150)",
+    "慧炎星-扈三雀(20265095)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24100&request_locale=ja",
+  "ruling": "官方 24100：用「精神操作」等效果得到对方表侧表示怪兽的控制权后，那只怪兽变成里侧守备表示的场合，『直到结束阶段得到控制权』仍然适用，但附带的『不能攻击宣言、不能解放』不再适用（可以解放，之后变成攻击表示的话也可以攻击宣言）。用精神操作得到里侧守备表示怪兽的控制权的场合，附带的限制仍然适用。名单里「强制转移」「魔法师猿」的『不能变更表示形式』、「天魔之声选器-『异响鸣琴』」的『不能攻击宣言』、「地狱的傀儡魔人」的『不能发动效果、不能解放和作为同调素材』同样处理：控制权变更后变成里侧守备表示的话不再适用。",
+  "before": "修前：用强制转移、魔法师猿、异响鸣琴、地狱的傀儡魔人得到控制权的怪兽，之后被「月之书」变成里侧守备表示，附带的限制仍然适用（不能反转召唤、反转后不能攻击、不能解放等）。",
+  "change": "四张卡给怪兽附带限制时的重置条件不含『变成里侧』：c31036355.lua 第 38 行、c31975743.lua 第 52 行原来只到回合结束（没有任何随卡变动的重置），c39210885.lua 第 59 行、c71564150.lua 第 37 行特意去掉了 RESET_TURN_SET。都改成标准重置（RESETS_STANDARD）加回合结束。地狱的傀儡魔人的另外三条限制是从这一条复制的，跟着一起改。本来就是里侧时附带的限制，登记后不会再发生『变成里侧』，照样适用，和官方一致。（第二版补上）名单里的「慧炎星-扈三雀」：c20265095.lua 第 63 行附带的『不能攻击宣言』同样去掉了『变成里侧』重置，改成标准重置（RESETS_STANDARD）加回合结束。",
+  "files": [
+    "c20265095.lua",
+    "c31036355.lua",
+    "c31975743.lua",
+    "c39210885.lua",
+    "c71564150.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-s31036355.json",
+      "after": "auto-s31036355.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s31975743.json",
+      "after": "auto-s31975743.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s39210885.json",
+      "after": "auto-s39210885.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s71564150.json",
+      "after": "auto-s71564150.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "fire-fist-flip.json",
+      "after": "fire-fist-flip.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s31036355-control1.json",
+      "after": "auto-s31036355-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s31036355-control2.json",
+      "after": "auto-s31036355-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s31975743-control1.json",
+      "after": "auto-s31975743-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s31975743-control2.json",
+      "after": "auto-s31975743-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s39210885-control1.json",
+      "after": "auto-s39210885-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s39210885-control2.json",
+      "after": "auto-s39210885-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s71564150-control1.json",
+      "after": "auto-s71564150-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s71564150-control2.json",
+      "after": "auto-s71564150-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "enemy-controller-comparison.json",
+      "after": "enemy-controller-comparison.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "fire-fist-no-flip.json",
+      "after": "fire-fist-no-flip.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a2-adjacent.json",
+      "after": "auto-a2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s12632096-adjacent.json",
+      "after": "auto-s12632096-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s13291886-adjacent.json",
+      "after": "auto-s13291886-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s17679043-adjacent.json",
+      "after": "auto-s17679043-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s18963306-adjacent.json",
+      "after": "auto-s18963306-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s21281085-adjacent.json",
+      "after": "auto-s21281085-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s21846145-adjacent.json",
+      "after": "auto-s21846145-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s31833038-adjacent.json",
+      "after": "auto-s31833038-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s36898537-adjacent.json",
+      "after": "auto-s36898537-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s39373426-adjacent.json",
+      "after": "auto-s39373426-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s49941059-adjacent.json",
+      "after": "auto-s49941059-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s52430902-adjacent.json",
+      "after": "auto-s52430902-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s53008933-adjacent.json",
+      "after": "auto-s53008933-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s55125728-adjacent.json",
+      "after": "auto-s55125728-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s60619435-adjacent.json",
+      "after": "auto-s60619435-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s88083109-adjacent.json",
+      "after": "auto-s88083109-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s99666430-adjacent.json",
+      "after": "auto-s99666430-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "fire-fist-facedown-taken-then-flipped.json",
+      "after": "fire-fist-facedown-taken-then-flipped.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "fire-fist-control-returns.json",
+      "after": "fire-fist-control-returns.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

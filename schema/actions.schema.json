@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ocg-repro-actions/v1",
+  "title": "Ordered decisions to replay, plus probes",
+  "description": "setup: the decisions that build the situation, consumed in order (replay rules in docs/ENGINE_INTERFACE.md). probes: what the question actually asks; a probe records whether target is offered to player in the observation interval after setup step `after`. answers: exact answers to single decisions of the replay, bound by decision index, in the engine's own terms (option ids, \"pass\", or a declaration); they are what a caller sends back after being shown a decision. ask_optional: stop at a window that offers its player something once the setup steps are used up, instead of passing it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "setup",
+    "probes"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "ocg-repro-actions/v1"
+      ]
+    },
+    "setup": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "probes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/probe"
+      }
+    },
+    "answers": {
+      "type": "array",
+      "maxItems": 400,
+      "description": "Answers bound to decisions by index (decisions[].decision.index of an earlier replay of the same scenario and choices). An answered decision is not matched against setup steps. A replay is deterministic, so the choices of a whole replay sent back as answers give the same duel.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decision",
+          "choice"
+        ],
+        "properties": {
+          "decision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "choice": {
+            "anyOf": [
+              {
+                "const": "pass"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 60,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              {
+                "type": "object"
+              }
+            ],
+            "description": "option ids of that decision; \"pass\" for a window nobody has to answer; or {\"finish\":true} / {\"cancel\":true} / {\"order\":[...]} / {\"counts\":[...]} / {\"value\":n}"
+          }
+        }
+      }
+    },
+    "ask_optional": {
+      "type": "boolean",
+      "description": "true: once the setup steps are used up, a window nobody has to answer that offers its player an activation ends the replay there (completion.kind = choice_window, result.pending) instead of being passed. Answer it (\"pass\" or an option id) to go on."
+    },
+    "ask_optional_from": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "with ask_optional: windows before this decision index are passed as usual"
+    }
+  },
+  "$defs": {
+    "code": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "from": {
+      "enum": [
+        "hand",
+        "deck",
+        "grave",
+        "removed",
+        "extra",
+        "mzone",
+        "szone",
+        "fzone",
+        "pzone",
+        "overlay"
+      ]
+    },
+    "card_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card"
+      ],
+      "properties": {
+        "card": {
+          "$ref": "#/$defs/code"
+        },
+        "controller": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/from"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      }
+    },
+    "choose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cmd": {
+          "enum": [
+            "activate",
+            "summon",
+            "spsummon",
+            "repos",
+            "mset",
+            "sset",
+            "attack",
+            "to_bp",
+            "to_m2",
+            "to_ep",
+            "shuffle",
+            "chain"
+          ]
+        },
+        "card": {
+          "$ref": "#/$defs/code"
+        },
+        "controller": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/from"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "desc": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Effect description id (aux.Stringid(code, n) = code*16+n); 0 when the script sets none."
+        },
+        "cards": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/card_ref"
+          }
+        },
+        "cancel": {
+          "type": "boolean"
+        },
+        "answer": {
+          "type": "boolean"
+        },
+        "option": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Option description id offered by SELECT_OPTION."
+        },
+        "place": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "player",
+            "zone",
+            "seq"
+          ],
+          "properties": {
+            "player": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "zone": {
+              "enum": [
+                "mzone",
+                "szone"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            }
+          }
+        },
+        "position": {
+          "enum": [
+            "faceup_attack",
+            "facedown_attack",
+            "faceup_defense",
+            "facedown_defense"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "counts": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          }
+        },
+        "order": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 19
+          }
+        },
+        "finish": {
+          "type": "boolean",
+          "description": "select_unselect: finish selecting (only when the engine allows finishing)."
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "player",
+        "decision",
+        "choose"
+      ],
+      "properties": {
+        "player": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "decision": {
+          "enum": [
+            "idle",
+            "battle",
+            "chain",
+            "effect_yn",
+            "yesno",
+            "select_option",
+            "select_card",
+            "select_tribute",
+            "select_unselect",
+            "select_sum",
+            "select_place",
+            "select_disfield",
+            "select_position",
+            "select_counter",
+            "sort_card",
+            "announce_race",
+            "announce_attrib",
+            "announce_card",
+            "announce_number",
+            "rps"
+          ]
+        },
+        "choose": {
+          "$ref": "#/$defs/choose"
+        },
+        "at": {
+          "enum": [
+            "attack_declaration",
+            "damage_step_start",
+            "before_damage_calc",
+            "damage_calc",
+            "after_damage_calc",
+            "damage_step_end"
+          ],
+          "description": "Only decisions taken at this battle timing (the core's HINT_EVENT before the window; decision.timing.at). During the battle and damage steps a decision's phase stays at the last announced phase."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "after",
+        "player",
+        "decision_kind",
+        "target"
+      ],
+      "properties": {
+        "after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80,
+          "description": "Number of setup steps executed before the interval opens (0 = from the start)."
+        },
+        "player": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "decision_kind": {
+          "enum": [
+            "idle",
+            "battle",
+            "chain",
+            "effect_yn",
+            "yesno"
+          ]
+        },
+        "until": {
+          "enum": [
+            "chain_end"
+          ],
+          "description": "yesno/effect_yn inquiries only: keep observing after `after`, across later explicit setup choices, until an actual chain_end after observed chain activity. Absence requires that chain_end and, if `at` is specified, evidence that the requested battle timing was reached within the interval. Stopping or consuming setup does not close it. A question that lists the target is the result at once (present), with or without that chain_end, and the replay may end at it: the plan need not answer the question it asks about (2026-12-04)."
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "A card's option (card required), or a phase command of an action window without a card (to_bp / to_m2 / to_ep: whether the player may move on to that phase; review 2026-12-02).",
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "card"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "cmd"
+              ],
+              "properties": {
+                "cmd": {
+                  "enum": [
+                    "to_bp",
+                    "to_m2",
+                    "to_ep"
+                  ]
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cmd": {
+              "enum": [
+                "activate",
+                "summon",
+                "spsummon",
+                "repos",
+                "mset",
+                "sset",
+                "attack",
+                "chain",
+                "to_bp",
+                "to_m2",
+                "to_ep"
+              ]
+            },
+            "card": {
+              "$ref": "#/$defs/code"
+            },
+            "controller": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "from": {
+              "$ref": "#/$defs/from"
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "desc": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          }
+        },
+        "at": {
+          "enum": [
+            "attack_declaration",
+            "damage_step_start",
+            "before_damage_calc",
+            "damage_calc",
+            "after_damage_calc",
+            "damage_step_end"
+          ],
+          "description": "Only decisions taken at this battle timing (the core's HINT_EVENT before the window; decision.timing.at). During the battle and damage steps a decision's phase stays at the last announced phase."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}

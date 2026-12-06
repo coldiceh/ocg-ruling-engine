@@ -1,0 +1,15 @@
+--- a/c67901914.lua
++++ b/c67901914.lua
+@@ -28,7 +28,11 @@
+ 	end
+ end
+ function c67901914.filter(c)
+-	return c:IsFaceup() and c:IsSetCard(0x108) and c:GetFlagEffect(67901914)==0
++	--a monster that has actually attacked directly this turn, or is attacking directly right now, cannot be chosen;
++	--a direct attack that was redirected to a monster by a replay does not count
++	local ph=Duel.GetCurrentPhase()
++	return c:IsFaceup() and c:IsSetCard(0x108) and not c:IsDirectAttacked()
++		and not ((ph==PHASE_BATTLE_STEP or ph==PHASE_DAMAGE or ph==PHASE_DAMAGE_CAL) and c==Duel.GetAttacker() and Duel.GetAttackTarget()==nil)
+ end
+ function c67901914.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c67901914.filter(chkc) end

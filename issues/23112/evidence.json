@@ -1,0 +1,44 @@
+{
+  "id": "23112",
+  "kind": "official-qa",
+  "cards": [
+    "电子光虫-电阻水黾(19301729)",
+    "激流葬(53582587)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23112&request_locale=ja",
+  "ruling": "官方 23112：自己的昆虫族·3 星怪兽召唤成功时，用连锁 1 发动手卡「电子光虫-电阻水黾」的效果（『这张卡从手卡特殊召唤。那之后，可以让这张卡和那只怪兽的等级变成 5 或 7』），对方用连锁 2 发动「激流葬」。处理时先由「激流葬」把召唤的昆虫族·3 星怪兽破坏，然后「电子光虫-电阻水黾」特殊召唤自己。这时召唤的那只怪兽已经不存在，所以『那之后，让这张卡和那只怪兽的等级变成 5 或 7』的处理不进行。",
+  "before": "修前：召唤的昆虫族怪兽已被「激流葬」破坏，引擎在「电子光虫-电阻水黾」特殊召唤后仍询问是否改等级，选择后把「电子光虫-电阻水黾」自己的等级变成 5 或 7。",
+  "change": "「电子光虫-电阻水黾」脚本 c19301729.lua 第 59–62 行：只要自己特殊召唤成功就询问是否改等级，召唤的那只怪兽不在了就只改自己的。改成那只怪兽仍在场（和这个效果的联系还在）时才询问并把两只的等级一起改；不在时这一步整个不进行。",
+  "files": [
+    "c19301729.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

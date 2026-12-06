@@ -1,0 +1,44 @@
+{
+  "id": "12462",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "十二兽 猪弓(74393852)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12462&request_locale=ja",
+  "ruling": "官方 12462：自己的「大宇宙」适用中，持有 12 个以上超量素材的「十二兽 猪弓」攻击、给与对方战斗伤害时，也可以发动它的③效果（把对方手卡·场上的卡全部送去墓地，那之后这张卡变成守备表示）。这时那些卡因为「大宇宙」不去墓地而是除外，『那之后，这张卡变成守备表示』的处理不适用，「十二兽 猪弓」保持表侧攻击表示。",
+  "before": "修前：「大宇宙」适用中处理这个效果时，对方手卡和场上的卡全部被除外了，引擎仍然把「十二兽 猪弓」变成了守备表示。",
+  "change": "「十二兽 猪弓」脚本 c74393852.lua 第 67–68 行（修后行号）：只要有卡被移动过就进行『变成守备表示』，被「大宇宙」除外也算在内。改成至少有 1 张卡确实送去了墓地才变成守备表示（衍生物送去墓地后会消失、不留在墓地，仍算送去墓地）。",
+  "files": [
+    "c74393852.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

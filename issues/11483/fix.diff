@@ -1,0 +1,12 @@
+--- a/c90951921.lua
++++ b/c90951921.lua
+@@ -14,7 +14,8 @@
+ 	Duel.AddCustomActivityCounter(90951921,ACTIVITY_SPSUMMON,c90951921.counterfilter)
+ end
+ function c90951921.counterfilter(c)
+-	return c:IsSetCard(0x70)
++	--a monster Special Summoned face-down is not a "Chronomaly" monster
++	return c:IsSetCard(0x70) and c:IsFaceup()
+ end
+ function c90951921.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetCustomActivityCount(90951921,tp,ACTIVITY_SPSUMMON)==0 end

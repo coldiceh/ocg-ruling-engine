@@ -1,0 +1,35 @@
+{
+  "id": "23513",
+  "kind": "official-qa",
+  "cards": [
+    "烈风帝 莱扎(69327790)",
+    "亡龙之战栗-死欲龙(5560911)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23513&request_locale=ja",
+  "ruling": "官方 23513：怪兽区域有一只「亡龙之战栗-死欲龙」，它是用自己的效果特殊召唤的，适用着『从场上离开的场合回到卡组最下面』，原本持有者是对方。自己发动上级召唤的「烈风帝 莱扎」①，以这只死欲龙和对方墓地 1 张卡为对象（回到卡组最上面）。处理时，死欲龙回到对方卡组最下面，墓地那张卡回到对方卡组最上面。像这样同时回到卡组的卡全部是回到卡组最上面或最下面的场合，不洗卡组。",
+  "before": "修前：死欲龙先按自身的效果回到卡组最下面、墓地那张回到最上面，但之后引擎仍让玩家为这两张选先后顺序，再把其中一张（可以是死欲龙）挪到卡组最上面，结果死欲龙跑到了最上面。",
+  "change": "「烈风帝 莱扎」脚本 c69327790.lua 第 80–89 行：两张卡回到同一个卡组时，默认它们都在卡组最上面，就让玩家选顺序并用 MoveSequence 把其中一张挪到最上面；没考虑到其中一张因为别的效果改为回到了卡组最下面。改成只有两张都确实是卡组最上面的 2 张时才选顺序（第 85 行加条件，判断在第 104 行起）。",
+  "files": [
+    "c69327790.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "both-top-order.json",
+      "after": "both-top-order.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "6878",
+  "kind": "official-qa",
+  "cards": [
+    "嵌合要塞龙(79229522)",
+    "宏观宇宙(30241314)",
+    "人造人-念力震慑者(77585513)",
+    "电子龙(70095154)",
+    "机关炮装甲车(2311603)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6878&request_locale=ja",
+  "ruling": "官方 6878：「宏观宇宙」的效果被「人造人-念力震慑者」的效果无效的状况下，那只「人造人-念力震慑者」被送去墓地的场合，仍会被「宏观宇宙」的效果除外。所以「宏观宇宙」和「人造人-念力震慑者」都在场上表侧表示存在时，不能把这只「人造人-念力震慑者」送去墓地来从额外卡组特殊召唤「嵌合要塞龙」。",
+  "before": "修前：自己场上有「电子龙」「人造人-念力震慑者」，魔法与陷阱区域有被念力震慑者无效的「宏观宇宙」时，可以把这两只送去墓地特殊召唤「嵌合要塞龙」；实际执行时两只都被除外，召唤照样成功。",
+  "change": "内核 card.cpp：判断『能否作为代价送去墓地』（is_capable_cost_to_grave）时，只看当前生效的『送去墓地的卡改为…』效果；而真正移动卡片时（field::send_to）会先让移动中的卡自己的场上效果失效再决定去向，所以只被这张卡无效的「宏观宇宙」会重新适用，两处不一致。改成：新增 is_grave_redirect_freed_by_leaving()（card.cpp 第 2346 行起，声明在 card.h 第 326 行）——这张卡在场上，且某个『送去墓地的卡改为…』的场上效果只是因为这张卡自己的场上无效效果才失效时，视为这张卡送不到墓地；在 is_capable_cost_to_grave 里调用（第 3919–3920 行）。",
+  "files": [
+    "card.cpp",
+    "card.h"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "review-jinzo-negates-still-cannot.json",
+      "after": "review-jinzo-negates-still-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-control-jinzo-no-macro-cosmos.json",
+      "after": "review-control-jinzo-no-macro-cosmos.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-control-no-macro-cosmos.json",
+      "after": "review-control-no-macro-cosmos.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-macro-cosmos-cannot.json",
+      "after": "review-macro-cosmos-cannot.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

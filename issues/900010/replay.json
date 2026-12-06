@@ -1,0 +1,26 @@
+{
+  "case_before": "cost-takes-equip.json",
+  "case_after": "cost-takes-equip.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "engine_error",
+    "verdict": "NOT_REPLAYED",
+    "responses": 26,
+    "reproduced_script_error": true,
+    "yrp_sha256": "27e41f10a7513c5e49d99313ecd980b988bc56209d11825cf29d56868958730a",
+    "lua_sha256": "af046c0375df628ce52606533e8eecf65a596234029967395e20dec5dc028fcf",
+    "log_sha256": "85369d9e5a4bc136e16bbfcb495ffe10aa6802dbc9e8168b8b9846a405b20d1b",
+    "state_sha256": "26166d7727e3a11220e5dedd19f01d2cb18b09e36c49b10d5603f6568606ccd9"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 28,
+    "reproduced_script_error": false,
+    "yrp_sha256": "5694492fbaa472e6b3a9abeef94bf546a0828617302a52f90860bda8e2db92e7",
+    "lua_sha256": "af046c0375df628ce52606533e8eecf65a596234029967395e20dec5dc028fcf",
+    "log_sha256": "44ad8be7c7d48914783d8ab3f78f6492fd6562638336fd130b57f584af656096",
+    "state_sha256": "083a032b0627a6c6670ef04e4f192d9d0481648afa379a8e15db647279aa8611"
+  }
+}

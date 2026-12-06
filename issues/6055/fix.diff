@@ -1,0 +1,14 @@
+--- a/card.cpp
++++ b/card.cpp
+@@ -891,7 +891,10 @@
+ 			temp.defense = 0;
+ 	}
+ 	for (effect_set::size_type i = 0; i < effects_repeat_update_atk.size(); ++i) {
+-		temp.attack += effects_repeat_update_atk[i]->get_value(this);
++		if (!rev)
++			temp.attack += effects_repeat_update_atk[i]->get_value(this);
++		else
++			temp.attack -= effects_repeat_update_atk[i]->get_value(this);
+ 		if (temp.attack < 0)
+ 			temp.attack = 0;
+ 	}

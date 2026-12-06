@@ -1,0 +1,10 @@
+--- a/c7394770.lua
++++ b/c7394770.lua
+@@ -13,7 +13,6 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_CONTINUOUS+EFFECT_TYPE_SINGLE)
+ 	e2:SetCode(EVENT_LEAVE_FIELD)
+-	e2:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+ 	e2:SetOperation(c7394770.desop)
+ 	c:RegisterEffect(e2)
+ 	--atk

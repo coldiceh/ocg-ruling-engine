@@ -1,0 +1,26 @@
+{
+  "case_before": "ccarayhua-later-flipped-destroyed.json",
+  "case_after": "ccarayhua-later-flipped-destroyed.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 11,
+    "reproduced_script_error": false,
+    "yrp_sha256": "6e4c384e9041911c9754ab16cd21efc0ecee68979e98aa05f4d034c8f6d06e31",
+    "lua_sha256": "ad2ff79c3371caba0238735c48ad62a12f97a75ba9de787e2437bbfaed21aa26",
+    "log_sha256": "b91dbce889d514bef661012936a61b1e114483dd4af7840a9073f8719b281cc3",
+    "state_sha256": "8b710d4e6cab3eaa85d30c3d3ae721b4128d1311c3eb496fa1aad6fdb95bb22b"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 9,
+    "reproduced_script_error": false,
+    "yrp_sha256": "a3d6aa7ac8106e891bf43d6392db9c8da49a70fc291b3f88aa8ff88f90d08108",
+    "lua_sha256": "ad2ff79c3371caba0238735c48ad62a12f97a75ba9de787e2437bbfaed21aa26",
+    "log_sha256": "a63f306c1640aa3faf3b7d1bda0ba9d82397c41546beccd2746e42ace9f47d9f",
+    "state_sha256": "bf19b844981ee73407e6f269769e3afa8f37f7fcfbc4a2de1b51536c47148c70"
+  }
+}

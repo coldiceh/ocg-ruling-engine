@@ -1,0 +1,155 @@
+{
+ "id": "R28",
+ "title": "P21 的“是否改变效果？”（一掷乾坤，核心发 SELECT_EFFECTYN）由写成 yesno 并点名卡的步骤回答：是/否步骤两种问法都能答，日志与 P21 相同",
+ "origin": "2026-12-04: which of the two prompt forms a question takes is the card script's (or the core's) choice; a plan cannot tell, and a step that named the other form was a mismatch",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     57916305
+    ],
+    "deck": [
+     6071005,
+     13179332,
+     756652,
+     1761063,
+     1184620
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 73090586,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 57916305,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "yesno",
+    "choose": {
+     "answer": false,
+     "card": 73090586
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 6071005,
+       "from": "deck"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 1,
+    "decision_kind": "yesno",
+    "target": {
+     "card": 73090586,
+     "desc": 1169449377
+    },
+    "until": "chain_end"
+   },
+   {
+    "after": 2,
+    "player": 1,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 73090586,
+     "desc": 1169449377
+    },
+    "until": "chain_end"
+   },
+   {
+    "after": 2,
+    "player": 1,
+    "decision_kind": "yesno",
+    "target": {
+     "card": 73090586,
+     "desc": 1169449378
+    },
+    "until": "chain_end"
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present",
+   "card_level_only": false
+  },
+  {
+   "type": "probe",
+   "index": 1,
+   "result": "present",
+   "card_level_only": false
+  },
+  {
+   "type": "probe",
+   "index": 2,
+   "result": "absent"
+  },
+  {
+   "type": "probe_window",
+   "index": 0,
+   "kind": "effect_yn",
+   "contains_target": true
+  }
+ ],
+ "expected_log_sha256": "040e5603c72c6651e9e57400c2feb515530a70f8f10f4fae8276a22bfc119f06"
+}

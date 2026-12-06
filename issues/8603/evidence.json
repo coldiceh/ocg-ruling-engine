@@ -1,0 +1,93 @@
+{
+  "id": "8603",
+  "kind": "official-qa",
+  "cards": [
+    "灵魂交错(68005187)",
+    "拉的使徒(74875003)",
+    "欧贝利斯克之巨神兵(10000000)",
+    "诅咒之龙(28279543)",
+    "魔物狩人(1184620)",
+    "魔族之链(50078509)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8603&request_locale=ja",
+  "ruling": "官方 8603：对方以自己场上表侧表示的「拉的使徒」为对象发动了「灵魂交错」。「拉的使徒」有『这张卡不能为「奥西里斯之天空龙」「欧贝利斯克之巨神兵」「拉之翼神龙」的上级召唤以外而解放』的效果，所以即使「灵魂交错」的效果适用，对方也只能为这三只神的上级召唤解放它，不能为了别的目的解放。提问的前提就是：「灵魂交错」可以以效果没有被无效的「拉的使徒」为对象发动。",
+  "before": "修前：「灵魂交错」选对象时不会列出效果没有被无效的「拉的使徒」；对方场上只有「拉的使徒」时，「灵魂交错」连发动都不能。只有先用别的卡把「拉的使徒」的效果无效、再以它为对象，才能摆出官方提问里的局面。",
+  "change": "「灵魂交错」脚本 c68005187.lua 第 13 行的对象条件：怪兽只要同时带有『不能为上级召唤而解放』和『不能为上级召唤以外而解放』两种效果就不能成为对象，本意是排除完全不能解放的怪兽。但「拉的使徒」的『不能为上级召唤而解放』是有条件的（为三只神上级召唤时可以解放），也被一起排除了。改成：带有『不能为上级召唤以外而解放』、并且『不能为上级召唤而解放』是对所有召唤都成立的（不是按被召唤的怪兽判断的），才不能成为对象；有条件的照常可以成为对象。之后能不能解放，仍由「拉的使徒」自己的效果判断，没有改。",
+  "files": [
+    "c68005187.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-direct.json",
+      "after": "auto-direct.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "direct-god.json",
+      "after": "direct-god.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "direct-ordinary.json",
+      "after": "direct-ordinary.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "kept_negated.json",
+      "after": "kept_negated.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

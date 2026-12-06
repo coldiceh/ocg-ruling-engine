@@ -1,0 +1,199 @@
+{
+ "qa_id": 24426,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "grave": [
+     97077563
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 14554127,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 14087893,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 25789292,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 14554127,
+     "from": "szone",
+     "seq": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 14554127,
+     "from": "mzone"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 14087893,
+     "from": "szone",
+     "seq": 0
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 14554127,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 25789292,
+     "from": "szone",
+     "seq": 1
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 14554127,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 14554127,
+   "player": 0,
+   "count": 2
+  },
+  {
+   "type": "chaining_count",
+   "card": 14087893,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 25789292,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 7200
+  },
+  {
+   "type": "card_count",
+   "card": 14554127,
+   "player": 0,
+   "location": "szone",
+   "position": "facedown",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_match",
+   "event": "chain_disabled",
+   "fields": {
+    "link": 1
+   },
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 97077563,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "fix_note": "copy for the fixed engine: the last 3 setup step(s) answered prompts of the chain link 1 resolution that the fixed engine no longer asks (the effect is negated, as the official answer says); scenario, evidence and assertions unchanged"
+}

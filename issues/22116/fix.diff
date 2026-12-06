@@ -1,0 +1,14 @@
+--- a/c13482075.lua
++++ b/c13482075.lua
+@@ -58,7 +58,10 @@
+ 	end
+ end
+ function c13482075.atkcon(e,tp,eg,ep,ev,re,r,rp)
+-	return e:GetHandler():IsReason(REASON_RITUAL)
++	local c=e:GetHandler()
++	--a monster sent to the GY instead of being Tributed that is banished instead (e.g. by Macro Cosmos)
++	--was not banished for the Ritual Summon
++	return c:IsReason(REASON_RITUAL) and (e:GetCode()==EVENT_RELEASE or not c:IsReason(REASON_REDIRECT))
+ end
+ function c13482075.atkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(Card.IsFaceup,tp,0,LOCATION_MZONE,nil)

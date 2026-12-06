@@ -1,0 +1,244 @@
+--- a/c12451640.lua
++++ b/c12451640.lua
+@@ -19,7 +19,7 @@
+ 	e1:SetCountLimit(1)
+ 	e1:SetTarget(c12451640.thtg1)
+ 	e1:SetOperation(c12451640.thop1)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetDescription(aux.Stringid(12451640,1))
+--- a/c16404809.lua
++++ b/c16404809.lua
+@@ -21,7 +21,7 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c16404809.sumsuc(e,tp,eg,ep,ev,re,r,rp)
+-	e:GetHandler():RegisterFlagEffect(16404809,RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END,0,1)
++	e:GetHandler():RegisterFlagEffect(16404809,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ end
+ function c16404809.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():GetFlagEffect(16404809)~=0
+--- a/c19182751.lua
++++ b/c19182751.lua
+@@ -18,7 +18,7 @@
+ 	e1:SetCountLimit(1)
+ 	e1:SetTarget(c19182751.target)
+ 	e1:SetOperation(c19182751.operation)
+-	e1:SetReset(RESET_EVENT+0x16c0000+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c19182751.filter(c)
+--- a/c25244515.lua
++++ b/c25244515.lua
+@@ -35,7 +35,7 @@
+ 	local tc=Duel.GetAttacker()
+ 	if tc:IsControler(1-tp) then tc=Duel.GetAttackTarget() end
+ 	e:SetLabelObject(tc)
+-	return tc and tc:IsSetCard(0xb3) and tc:IsRelateToBattle() and Duel.GetAttackTarget()~=nil
++	return tc and tc:IsFaceup() and tc:IsSetCard(0xb3) and tc:IsRelateToBattle() and Duel.GetAttackTarget()~=nil
+ end
+ function c25244515.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsDiscardable() end
+@@ -83,7 +83,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c25244515.rettg)
+ 	e1:SetOperation(c25244515.retop)
+-	e1:SetReset(RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ end
+ function c25244515.rettg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c28630501.lua
++++ b/c28630501.lua
+@@ -74,7 +74,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c28630501.rettg)
+ 	e1:SetOperation(c28630501.retop)
+-	e1:SetReset(RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ end
+ function c28630501.rettg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c32918479.lua
++++ b/c32918479.lua
+@@ -23,6 +23,24 @@
+ 	local e4=e2:Clone()
+ 	e4:SetCode(EVENT_SPSUMMON_SUCCESS)
+ 	c:RegisterEffect(e4)
++	--a face-down special summon does not raise this card's own summon event: register from a global effect
++	if not c32918479.global_check then
++		c32918479.global_check=true
++		local ge1=Effect.CreateEffect(c)
++		ge1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++		ge1:SetCode(EVENT_SPSUMMON_SUCCESS)
++		ge1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++		ge1:SetOperation(c32918479.fdregop)
++		Duel.RegisterEffect(ge1,0)
++	end
++end
++function c32918479.fdregop(e,tp,eg,ep,ev,re,r,rp)
++	for tc in aux.Next(eg) do
++		if tc:GetOriginalCode()==32918479 and tc:IsFacedown() then
++			--only for the turn it was special summoned (it may stay face-down past this End Phase)
++			c32918479.regcard(tc,RESET_PHASE+PHASE_END)
++		end
++	end
+ end
+ function c32918479.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return ep~=tp and Duel.GetAttackTarget()==nil
+@@ -38,7 +56,9 @@
+ 	Duel.Draw(p,d,REASON_EFFECT)
+ end
+ function c32918479.regop(e,tp,eg,ep,ev,re,r,rp)
+-	local c=e:GetHandler()
++	c32918479.regcard(e:GetHandler())
++end
++function c32918479.regcard(c,extra_reset)
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetDescription(aux.Stringid(32918479,1))
+ 	e1:SetCategory(CATEGORY_TOGRAVE)
+@@ -48,7 +68,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c32918479.tgtg)
+ 	e1:SetOperation(c32918479.tgop)
+-	e1:SetReset(RESET_EVENT+0xc6c0000)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+0xc000000+(extra_reset or 0))
+ 	c:RegisterEffect(e1)
+ end
+ function c32918479.tgtg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c43436049.lua
++++ b/c43436049.lua
+@@ -19,7 +19,7 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c43436049.sumsuc(e,tp,eg,ep,ev,re,r,rp)
+-	e:GetHandler():RegisterFlagEffect(43436049,RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END,0,1)
++	e:GetHandler():RegisterFlagEffect(43436049,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ end
+ function c43436049.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():GetFlagEffect(43436049)>0
+--- a/c58981727.lua
++++ b/c58981727.lua
+@@ -86,7 +86,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c58981727.rettg)
+ 	e1:SetOperation(c58981727.retop)
+-	e1:SetReset(RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ end
+ function c58981727.rettg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c64681432.lua
++++ b/c64681432.lua
+@@ -64,10 +64,10 @@
+ 	end
+ end
+ function c64681432.tgreg1(e,tp,eg,ep,ev,re,r,rp)
+-	e:GetHandler():RegisterFlagEffect(64681432,RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END,0,1)
++	e:GetHandler():RegisterFlagEffect(64681432,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ end
+ function c64681432.tgreg2(e,tp,eg,ep,ev,re,r,rp)
+-	e:GetHandler():RegisterFlagEffect(64681432,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END,0,1)
++	e:GetHandler():RegisterFlagEffect(64681432,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ end
+ function c64681432.tgcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():GetFlagEffect(64681432)~=0
+--- a/c65247798.lua
++++ b/c65247798.lua
+@@ -77,7 +77,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c65247798.rettg)
+ 	e1:SetOperation(c65247798.retop)
+-	e1:SetReset(RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ end
+ function c65247798.rettg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c67310848.lua
++++ b/c67310848.lua
+@@ -19,7 +19,7 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c67310848.sumsuc(e,tp,eg,ep,ev,re,r,rp)
+-	e:GetHandler():RegisterFlagEffect(67310848,RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END,0,1)
++	e:GetHandler():RegisterFlagEffect(67310848,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ end
+ function c67310848.thcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():GetFlagEffect(67310848)~=0
+--- a/c72708264.lua
++++ b/c72708264.lua
+@@ -10,9 +10,25 @@
+ 	e1:SetCost(c72708264.copycost)
+ 	e1:SetOperation(c72708264.copyop)
+ 	c:RegisterEffect(e1)
++	--a summoned monster that was turned face-down no longer counts as summoned this turn
++	if not c72708264.global_check then
++		c72708264.global_check=true
++		local ge1=Effect.CreateEffect(c)
++		ge1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++		ge1:SetCode(EVENT_CHANGE_POS)
++		ge1:SetOperation(c72708264.checkop)
++		Duel.RegisterEffect(ge1,0)
++	end
++end
++function c72708264.checkop(e,tp,eg,ep,ev,re,r,rp)
++	for tc in aux.Next(eg) do
++		if tc:GetOriginalCode()==72708264 and tc:IsFacedown() then
++			tc:RegisterFlagEffect(72708264,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END,0,1)
++		end
++	end
+ end
+ function c72708264.copycon(e,tp,eg,ep,ev,re,r,rp)
+-	return e:GetHandler():IsStatus(STATUS_SUMMON_TURN+STATUS_SPSUMMON_TURN)
++	return e:GetHandler():IsStatus(STATUS_SUMMON_TURN+STATUS_SPSUMMON_TURN) and e:GetHandler():GetFlagEffect(72708264)==0
+ end
+ function c72708264.costfilter(c)
+ 	return c:IsSetCard(0x99) and c:IsType(TYPE_MONSTER) and c:IsAbleToGraveAsCost()
+--- a/c82293134.lua
++++ b/c82293134.lua
+@@ -21,10 +21,19 @@
+ 	e2:SetTarget(c82293134.thtg)
+ 	e2:SetOperation(c82293134.thop)
+ 	c:RegisterEffect(e2)
++	--summoned this turn and stayed face-up on the field since then
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e3:SetCode(EVENT_SUMMON_SUCCESS)
++	e3:SetOperation(c82293134.regop)
++	c:RegisterEffect(e3)
++end
++function c82293134.regop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetHandler():RegisterFlagEffect(82293134,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ end
+ function c82293134.descon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	return c:IsSummonType(SUMMON_TYPE_NORMAL) and c:GetTurnID()==Duel.GetTurnCount()
++	return c:IsSummonType(SUMMON_TYPE_NORMAL) and c:GetTurnID()==Duel.GetTurnCount() and c:GetFlagEffect(82293134)~=0
+ end
+ function c82293134.destg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+--- a/c85970321.lua
++++ b/c85970321.lua
+@@ -81,7 +81,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c85970321.rettg)
+ 	e1:SetOperation(c85970321.retop)
+-	e1:SetReset(RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ end
+ function c85970321.rettg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c92246806.lua
++++ b/c92246806.lua
+@@ -61,7 +61,7 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetTarget(c92246806.rettg)
+ 	e1:SetOperation(c92246806.retop)
+-	e1:SetReset(RESET_EVENT+0x1ec0000+RESET_PHASE+PHASE_END)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ end
+ function c92246806.rettg(e,tp,eg,ep,ev,re,r,rp,chk)

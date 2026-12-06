@@ -1,0 +1,35 @@
+{
+  "id": "10348",
+  "kind": "official-qa",
+  "cards": [
+    "堕落(32919136)",
+    "真红眼钢炎龙(44405066)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10348&request_locale=ja",
+  "ruling": "官方 10348：自己发动「堕落」，以对方怪兽区域的「真红眼钢炎龙」为对象。这种情况下，「真红眼钢炎龙」装备了「堕落」、控制权已经转移，所以它的②『持有超量素材的这张卡在怪兽区域存在期间，每次对方发动魔法·陷阱·怪兽的效果，给与对方 500 伤害』不适用（也就是自己和对方都不受 500 伤害）。",
+  "before": "修前：堕落处理完后，发动堕落的玩家（新的控制者）反而受到了 500 伤害。",
+  "change": "脚本 c44405066.lua（真红眼钢炎龙）：②在连锁处理完成时（EVENT_CHAIN_SOLVED）按『发动的玩家是这张卡当前控制者的对方』给伤害（原文件第 50–57 行的 damcon / damop）。堕落这类装备魔法夺取控制权，靠的是装备卡上『控制权归装备卡的控制者』的持续效果（EFFECT_SET_CONTROL），内核要到之后的例行调整才真正换控制者；所以处理完成那一刻钢炎龙还算原来那一方的，伤害给了发动堕落的玩家。改成：给伤害前先做一次调整（Duel.AdjustAll），发动的玩家已经成了这张卡的控制者就不给伤害；伤害对象按调整后的控制者来算（damop 改 1 行、新增 5 行）。",
+  "files": [
+    "c44405066.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

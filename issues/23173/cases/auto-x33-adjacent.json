@@ -1,0 +1,281 @@
+{
+ "qa_id": 23173,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 1,
+      "position": "facedown"
+     },
+     {
+      "code": 83968380,
+      "seq": 2,
+      "position": "facedown"
+     },
+     {
+      "code": 10813327,
+      "seq": 3,
+      "position": "facedown"
+     },
+     {
+      "code": 65305978,
+      "seq": 4,
+      "position": "faceup"
+     }
+    ],
+    "mzone": [
+     {
+      "code": 23015896,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 2526224,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "extra": [
+     64182380
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 77751766,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 5318639,
+      "seq": 1,
+      "position": "facedown"
+     },
+     {
+      "code": 97077563,
+      "seq": 2,
+      "position": "facedown"
+     }
+    ],
+    "grave": [
+     1184620
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 83968380,
+     "seq": 1
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 77751766
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 83968380,
+     "seq": 2
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 97077563
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 65305978,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 64182380,
+       "from": "extra",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 23015896,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 0
+      },
+      {
+       "card": 2526224,
+       "from": "mzone",
+       "seq": 1,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 65305978,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "spsummoning",
+   "count": 1,
+   "card": 64182380
+  },
+  {
+   "type": "card_count",
+   "card": 64182380,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 23015896,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "overlay"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 2526224,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "overlay"
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "chaining_count",
+   "card": 77751766,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 77751766,
+   "player": 1,
+   "location": "szone",
+   "field": "counters",
+   "value": [
+    {
+     "type": 109,
+     "count": 5,
+     "name": "祝台指示物"
+    }
+   ]
+  }
+ ]
+}

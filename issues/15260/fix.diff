@@ -1,0 +1,28 @@
+--- a/c36415522.lua
++++ b/c36415522.lua
+@@ -74,6 +74,7 @@
+ function c36415522.atkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=e:GetLabelObject()
+ 	if tc:IsRelateToBattle() then
++		local a=Duel.GetAttacker()
+ 		local e1=Effect.CreateEffect(e:GetHandler())
+ 		e1:SetType(EFFECT_TYPE_FIELD)
+ 		e1:SetCode(EFFECT_AVOID_BATTLE_DAMAGE)
+@@ -82,11 +83,14 @@
+ 		e1:SetValue(1)
+ 		e1:SetCondition(c36415522.damcon)
+ 		e1:SetReset(RESET_PHASE+PHASE_DAMAGE_CAL)
+-		e1:SetLabelObject(tc)
++		e1:SetLabelObject(a)
++		e1:SetLabel(a:GetFieldID(),a:GetAttackAnnouncedCount())
+ 		Duel.RegisterEffect(e1,tp)
+ 	end
+ end
+ function c36415522.damcon(e)
+-	local tc=e:GetLabelObject()
+-	return tc==Duel.GetAttacker() or tc==Duel.GetAttackTarget()
++	--that battle is this attack of the attacker, also when a replay changes the attack target or makes it a direct attack
++	local a=e:GetLabelObject()
++	local fid,ct=e:GetLabel()
++	return Duel.GetAttacker()==a and a:GetFieldID()==fid and a:GetAttackAnnouncedCount()==ct
+ end

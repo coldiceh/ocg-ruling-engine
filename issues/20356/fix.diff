@@ -1,0 +1,17 @@
+--- a/c88851326.lua
++++ b/c88851326.lua
+@@ -59,8 +59,13 @@
+ 		Duel.RegisterEffect(ge1,0)
+ 	end
+ end
++--only Sets made while this card's effect is applied count
++function c88851326.cfilter(c)
++	return c:IsFaceup() and c:IsCode(88851326) and not c:IsDisabled()
++end
+ function c88851326.checkop(e,tp,eg,ep,ev,re,r,rp)
+-	if eg:IsExists(Card.IsPreviousLocation,1,nil,LOCATION_HAND) then
++	if eg:IsExists(Card.IsPreviousLocation,1,nil,LOCATION_HAND)
++		and Duel.IsExistingMatchingCard(c88851326.cfilter,0,LOCATION_SZONE,LOCATION_SZONE,1,nil) then
+ 		Duel.RegisterFlagEffect(rp,88851326,RESET_PHASE+PHASE_END,0,1)
+ 	end
+ end

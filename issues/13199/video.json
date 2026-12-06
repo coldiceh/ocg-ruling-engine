@@ -1,0 +1,66 @@
+{
+ "id": "13199",
+ "before": {
+  "engine_profile": "legacy",
+  "source_yrp_sha256": "83dc2dedd283131e0a53b8a3b2fbe100ebb3df06734c3c304ce7543aa615747e",
+  "source_lua_sha256": "b130ec6690312e2c7cb29a31726eb858b9314073b875267487301068f5cfbf5e",
+  "gif_start_seconds": 10.0,
+  "gif_length_seconds": 7.04,
+  "files": {
+   "before.mp4": {
+    "sha256": "975864e30b26cdf2c8ae45466277c7137c23999ec315da2d5fb1cf387afe92f4",
+    "bytes": 1070231
+   },
+   "before.gif": {
+    "sha256": "5dfbeab314cd80ced868bd09a0037353de174b4f9ad883ca1acb892bb4d50d05",
+    "bytes": 564776
+   }
+  },
+  "recorded_sha256": {
+   "client": "ebaf517084da242445efa50db4c46c3df00734cb730b3fff2be466617e210972",
+   "card_database": "ff10122aacffb77224310245b790ac59bc404f20111a5d76f8889da05ec55ec2",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "ccd1e4cc00d83e4b6b1589129d3a4736d342d786b20d5860a7f5f917f96310ff"
+  },
+  "base_revisions": {
+   "core": "6a56aa0",
+   "scripts": "7aaa890",
+   "database": "2ec5397"
+  },
+  "gif_source_file": "before.mp4",
+  "gif_source_length_seconds": 7.0,
+  "gif_playback_rate": 1
+ },
+ "after": {
+  "engine_profile": "legacy",
+  "source_yrp_sha256": "f2218a730fbfa8ee92ea9339a408e8056e466291246d304971c33526505ae23c",
+  "source_lua_sha256": "b130ec6690312e2c7cb29a31726eb858b9314073b875267487301068f5cfbf5e",
+  "gif_start_seconds": 7.0,
+  "gif_length_seconds": 7.04,
+  "files": {
+   "after.mp4": {
+    "sha256": "5601879528117e52ea337287ce425031f587d0948dc24e8eea25431f5ed09455",
+    "bytes": 847898
+   },
+   "after.gif": {
+    "sha256": "39eceb6101bcb948820ec519ceb6e1fbf4a5c09f0f225d4604d924802e62e07f",
+    "bytes": 734050
+   }
+  },
+  "patch_sha256": "e3560406ba70c948839ec3df28e689667575fc4cfe61005c87ef046b8809f0ec",
+  "recorded_sha256": {
+   "client": "ebaf517084da242445efa50db4c46c3df00734cb730b3fff2be466617e210972",
+   "card_database": "ff10122aacffb77224310245b790ac59bc404f20111a5d76f8889da05ec55ec2",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "ffb84ed9eb5fe2d8bb948a145c9de87b70f77c2dcba51dbe2db6790eb47e0261"
+  },
+  "base_revisions": {
+   "core": "6a56aa0",
+   "scripts": "7aaa890",
+   "database": "2ec5397"
+  },
+  "gif_source_file": "after.mp4",
+  "gif_source_length_seconds": 7.0,
+  "gif_playback_rate": 1
+ }
+}

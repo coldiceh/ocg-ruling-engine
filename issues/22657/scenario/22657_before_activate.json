@@ -1,0 +1,196 @@
+{
+ "qa_id": 22657,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 61320914,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 26302522,
+      "position": "facedown_defense"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 61320914
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26302522,
+       "controller": 1,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    },
+    "note": "zone for Blast Sphere as an equip card"
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 26302522,
+     "from": "szone",
+     "desc": 420840353
+    },
+    "note": "turn 3 standby: Blast Sphere (2), mandatory"
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    },
+    "note": "the wrong operation: the old engine asks P0 whether to activate Vision HERO Minimum Ray (1) from the GY; answer yes (activate it) although it was destroyed simultaneously with the damage"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 2
+     }
+    },
+    "note": "Minimum Ray (1) resolves: placed in P0's S/T zone as a Continuous Trap"
+   }
+  ],
+  "probes": [
+   {
+    "after": 7,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 61320914
+    },
+    "note": "turn 3 standby: Blast Sphere (2) destroys Vision HERO and damages P0; is Vision HERO (1) (from the GY) offered?"
+   }
+  ],
+  "snapshots": [
+   {
+    "name": "before_minray",
+    "before_step": 7
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 26302522,
+   "player": 1,
+   "count": 2
+  },
+  {
+   "type": "event",
+   "event": "equip",
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 61320914,
+   "player": 0,
+   "location": "grave",
+   "count": 1,
+   "snapshot": "before_minray"
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 6800
+  },
+  {
+   "type": "chaining_count",
+   "card": 61320914,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 61320914,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ],
+ "case_id": "22657_before_activate",
+ "note": "before-fix replay copy of 22657.json: identical board/steps 0-6, plus step 7 where P0 actually activates Minimum Ray (1) from the GY in the window the old engine wrongly offers; the GY card_count evidence is moved to a snapshot taken before that step. Assertion unchanged."
+}

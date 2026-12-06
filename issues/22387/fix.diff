@@ -1,0 +1,11 @@
+--- a/c73192600.lua
++++ b/c73192600.lua
+@@ -26,6 +26,8 @@
+ function c73192600.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local g=Duel.GetMatchingGroup(c73192600.tdfilter,tp,LOCATION_MZONE+LOCATION_GRAVE,LOCATION_MZONE+LOCATION_GRAVE,nil)
++	--it also returns the monsters in the GYs: under "Necrovalley" the whole effect is negated if there are any
++	if aux.NecroValleyNegateCheck(g) then return end
+ 	if g:GetCount()>0 then
+ 		Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
+ 	end

@@ -1,0 +1,106 @@
+--- a/c83241722.lua
++++ b/c83241722.lua
+@@ -11,6 +11,8 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 	e1:SetCode(EVENT_TOSS_DICE_NEGATE)
++	--re-roll: decided before the other effects reacting to the same toss, whoever controls them (they then react to the new toss)
++	e1:SetProperty(0,EFFECT_FLAG2_RETOSS)
+ 	e1:SetCondition(c83241722.coincon)
+ 	e1:SetOperation(c83241722.coinop)
+ 	e1:SetReset(RESET_PHASE+PHASE_END)
+--- a/constant.lua
++++ b/constant.lua
+@@ -917,3 +917,4 @@
+ FLAG_ID_ALLURE_QUEEN	=4
+ FLAG_ID_ARCANA_COIN     =5
+ FLAG_ID_REVERSAL_OF_FATE=36690018
++EFFECT_FLAG2_RETOSS			=0x10000000	--重新掷骰子（如「反转骰子」）的EVENT_TOSS_DICE_NEGATE持续处理：不论控制者，先于同一次掷骰的其他处理决定；重掷的场合，其他处理只对新掷出的结果适用
+--- a/effect.h
++++ b/effect.h
+@@ -231,6 +231,10 @@
+ 	return static_cast<effect_flag>(static_cast<uint64_t>(flag1) | static_cast<uint64_t>(flag2));
+ }
+ constexpr uint64_t INTERNAL_FLAGS = EFFECT_FLAG_INITIAL | EFFECT_FLAG_COPY | EFFECT_FLAG_FUNC_VALUE | EFFECT_FLAG_COUNT_LIMIT | EFFECT_FLAG_FIELD_ONLY | EFFECT_FLAG_ABSOLUTE_TARGET;
++// added by this fixed engine (second flag word, a high bit): a continuous effect reacting to EVENT_TOSS_DICE_NEGATE that tosses
++// the dice again from the start ("re-roll"). It is decided before the other effects reacting to the same toss, whoever controls
++// it; if it tosses again, the other effects react only to the new toss (the ones still pending for the old toss are not applied)
++constexpr uint64_t EFFECT_FLAG2_RETOSS = 0x10000000;
+ 
+ //Category
+ enum effect_category : uint64_t {
+--- a/field.h
++++ b/field.h
+@@ -663,6 +663,7 @@
+ #define CHAIN_ACTIVATING		0x10
+ #define CHAIN_HAND_TRIGGER		0x20
+ #define CHAIN_FORCED			0x40
++#define CHAIN_SUPERSEDED		0x80	// a continuous effect reacting to a dice toss that was tossed again (EFFECT_FLAG2_RETOSS): not applied
+ #define CHAININFO_CHAIN_COUNT			0x01
+ #define CHAININFO_TRIGGERING_EFFECT		0x02
+ #define CHAININFO_TRIGGERING_PLAYER		0x04
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -6546,6 +6546,18 @@
+ 					pduel->write_buffer8(core.dice_result[count1 + i]);
+ 				}
+ 			}
++			// tossed again from the start by an effect reacting to an earlier toss (EFFECT_FLAG2_RETOSS, it is being applied, the
++			// front of the list): the effects still pending for the earlier toss react to this new toss instead, not to the old one
++			if(core.solving_continuous.size() && core.solving_continuous.front().evt.event_code == EVENT_TOSS_DICE_NEGATE
++					&& core.solving_continuous.front().triggering_effect
++					&& (core.solving_continuous.front().triggering_effect->flag[1] & EFFECT_FLAG2_RETOSS)) {
++				for(auto cit = std::next(core.solving_continuous.begin()); cit != core.solving_continuous.end(); ++cit)
++					if(cit->evt.event_code == EVENT_TOSS_DICE_NEGATE)
++						cit->flag |= CHAIN_SUPERSEDED;
++				for(auto& ch : core.sub_solving_continuous)
++					if(ch.evt.event_code == EVENT_TOSS_DICE_NEGATE)
++						ch.flag |= CHAIN_SUPERSEDED;
++			}
+ 			raise_event(nullptr, EVENT_TOSS_DICE_NEGATE, reason_effect, 0, reason_player, playerid, count1 + (count2 << 16));
+ 			process_instant_event();
+ 		} else {
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -1828,6 +1828,7 @@
+ 	chain newchain;
+ 	chain_list tp;
+ 	chain_list ntp;
++	chain_list first;	// EFFECT_FLAG2_RETOSS: decided before the others reacting to the same event, whoever controls it
+ 	for(const auto& ev : core.queue_event) {
+ 		//continuous events
+ 		auto pr = effects.continuous_effect.equal_range(ev.event_code);
+@@ -1855,7 +1856,9 @@
+ 					else
+ 						core.delayed_continuous_ntp.push_back(newchain);
+ 				} else {
+-					if(owner_player == infos.turn_player)
++					if(peffect->flag[1] & EFFECT_FLAG2_RETOSS)
++						first.push_back(newchain);
++					else if(owner_player == infos.turn_player)
+ 						tp.push_back(newchain);
+ 					else
+ 						ntp.push_back(newchain);
+@@ -1944,6 +1947,10 @@
+ 				core.delayed_quick_tmp.emplace(peffect, ev);
+ 		}
+ 	}
++	while(first.size()) {
++		core.sub_solving_continuous.splice(core.sub_solving_continuous.end(), first, first.begin());
++		add_process(PROCESSOR_SOLVE_CONTINUOUS, 0, 0, 0, 0, 0);
++	}
+ 	while(tp.size()) {
+ 		core.sub_solving_continuous.splice(core.sub_solving_continuous.end(), tp, tp.begin());
+ 		add_process(PROCESSOR_SOLVE_CONTINUOUS, 0, 0, 0, 0, 0);
+@@ -4314,6 +4321,11 @@
+ 	case 0: {
+ 		core.solving_continuous.splice(core.solving_continuous.begin(), core.sub_solving_continuous);
+ 		auto& clit = core.solving_continuous.front();
++		if(clit.flag & CHAIN_SUPERSEDED) {
++			// it reacted to a dice toss that was tossed again from the start: it reacts to the new toss instead
++			core.solving_continuous.pop_front();
++			return TRUE;
++		}
+ 		effect* peffect = clit.triggering_effect;
+ 		uint8_t triggering_player = clit.triggering_player;
+ 		if(!peffect->check_count_limit(triggering_player)) {

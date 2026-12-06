@@ -1,0 +1,11 @@
+--- a/c47297616.lua
++++ b/c47297616.lua
+@@ -40,7 +40,7 @@
+ 	c:RegisterEffect(e4)
+ end
+ function c47297616.codisable(e,tp,eg,ep,ev,re,r,rp)
+-	return (re:IsHasType(EFFECT_TYPE_ACTIVATE) or re:IsActiveType(TYPE_MONSTER))
++	return (re:IsHasType(EFFECT_TYPE_ACTIVATE) or re:IsActiveType(TYPE_MONSTER+TYPE_SPELL+TYPE_TRAP))
+ 		and not e:GetHandler():IsStatus(STATUS_CHAINING)
+ end
+ function c47297616.tgdisable(e,tp,eg,ep,ev,re,r,rp,chk)

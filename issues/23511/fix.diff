@@ -1,0 +1,20 @@
+--- a/c84211599.lua
++++ b/c84211599.lua
+@@ -92,7 +92,17 @@
+ 	e1:SetValue(c84211599.damval)
+ 	e1:SetReset(RESET_PHASE+PHASE_END)
+ 	Duel.RegisterEffect(e1,tp)
++	--battle damage: halved as a battle damage change, so it does not stack with other "battle damage is halved" effects
++	local e2=Effect.CreateEffect(e:GetHandler())
++	e2:SetType(EFFECT_TYPE_FIELD)
++	e2:SetCode(EFFECT_CHANGE_BATTLE_DAMAGE)
++	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	e2:SetTargetRange(0,1)
++	e2:SetValue(HALF_DAMAGE)
++	e2:SetReset(RESET_PHASE+PHASE_END)
++	Duel.RegisterEffect(e2,tp)
+ end
+ function c84211599.damval(e,re,val,r,rp,rc)
++	if r&REASON_BATTLE~=0 then return val end
+ 	return math.floor(val/2)
+ end

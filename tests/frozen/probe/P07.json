@@ -1,0 +1,157 @@
+{
+ "id": "P07",
+ "title": "setup 一步列出 3 张卡、引擎逐张询问（select_unselect）：按列出的顺序逐张选完，引擎在选满后自行结束选择",
+ "origin": "engine regression; scenario taken from a stage-2 plan (cards only, no question text)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2020,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [],
+    "deck": [
+     22734799,
+     1761063,
+     1184620,
+     549481,
+     46986414
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 10158145,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 13179332,
+      "position": "faceup_defense"
+     },
+     {
+      "seq": 2,
+      "code": 756652,
+      "position": "faceup_defense"
+     }
+    ],
+    "fzone": {
+     "code": 65861210,
+     "position": "faceup"
+    }
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [],
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 65861210,
+     "from": "szone",
+     "desc": 1053779360
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 10158145,
+       "from": "mzone",
+       "controller": 0
+      },
+      {
+       "card": 13179332,
+       "from": "mzone",
+       "controller": 0
+      },
+      {
+       "card": 756652,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 22734799,
+       "from": "deck",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 0,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "card": 65861210,
+     "cmd": "activate",
+     "desc": 1053779360
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present"
+  }
+ ],
+ "expected_log_sha256": "8fc076fd3f1d2caf6b03b04afd5ef6f983d88a9aeaab143f13a07ead64b39002"
+}

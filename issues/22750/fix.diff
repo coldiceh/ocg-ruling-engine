@@ -1,0 +1,10 @@
+--- a/c52502677.lua
++++ b/c52502677.lua
+@@ -48,6 +48,7 @@
+ 	e1:SetValue(code)
+ 	c:RegisterEffect(e1)
+ 	local e2=e1:Clone()
++	e2:SetProperty(0)
+ 	e2:SetCode(EFFECT_CHANGE_LEVEL)
+ 	e2:SetValue(lv)
+ 	c:RegisterEffect(e2)

@@ -1,0 +1,120 @@
+{
+  "qa_id": 23985,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 0,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "szone": [
+          {
+            "seq": 0,
+            "code": 6351147,
+            "position": "facedown"
+          }
+        ],
+        "mzone": [
+          {
+            "code": 1184620,
+            "seq": 2,
+            "position": "faceup_attack"
+          }
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "szone": [],
+        "grave": [
+          15693423,
+          83968380
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "to_bp"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "battle",
+        "choose": {
+          "cmd": "to_m2"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "chain",
+        "choose": {
+          "card": 6351147,
+          "from": "szone"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 83968380,
+              "from": "grave",
+              "controller": 1
+            }
+          ]
+        }
+      }
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {
+      "type": "chaining_count",
+      "card": 6351147,
+      "player": 0,
+      "count": 1
+    },
+    {
+      "type": "decision_at_step",
+      "step": 2,
+      "match": {
+        "player": 0,
+        "timing": {
+          "id": 25
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "type": "offered_at_step",
+      "step": 3,
+      "card": 15693423,
+      "value": false
+    },
+    {
+      "type": "offered_at_step",
+      "step": 3,
+      "card": 83968380,
+      "value": true
+    }
+  ]
+}

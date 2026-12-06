@@ -1,0 +1,241 @@
+{
+  "id": "12645",
+  "kind": "official-qa",
+  "cards": [
+    "代价降低(23265313)",
+    "垃圾收集员(11801343)",
+    "备份秘书(63528891)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12645&request_locale=ja",
+  "ruling": "官方 12645：自己发动的「代价降低」（丢弃 1 张手卡才能发动。这个回合，自己手卡的怪兽的等级下降 2 星）适用的回合，只要自己卡组里有和『回到手卡的怪兽』相同等级而卡名不同的电子界族怪兽，就可以发动「垃圾收集员」的怪兽效果（以这张卡以外的自己场上 1 只电子界族怪兽为对象，那只怪兽回到手卡，和回到手卡的怪兽相同等级而卡名不同的 1 只电子界族怪兽从卡组特殊召唤）。例如以 3 星的「备份秘书」为对象发动时，回到手卡的「备份秘书」等级下降 2 星变成 1 星，所以自己卡组里没有 1 星电子界族怪兽的话，就不能发动「垃圾收集员」的效果。",
+  "before": "修前：「垃圾收集员」发动时按对象在场上的等级（「备份秘书」3 星）找卡组里的电子界族怪兽，所以「代价降低」适用中、卡组只有 3 星的异名电子界族怪兽时也能发动；处理时「备份秘书」回到手卡变成 1 星，结果什么也特殊召唤不出来。",
+  "change": "「垃圾收集员」在发动时检查目标回到持有者手卡后的等级，再判断卡组中有没有等级相同、卡名不同的电子界族怪兽。「代价降低」对加入手卡的怪兽生效。「传说之都 亚特兰蒂斯」的降星同时作用于场上和手卡中的水属性怪兽，也要计入。只在场上适用的等级变化不会带回手卡。效果处理时按目标实际回手后的等级选择要特殊召唤的怪兽。发动时也检查对象回手后使用的卡名，并排除代币、原本为陷阱的卡以及融合、同调、超量、连接怪兽。",
+  "files": [
+    "c11801343.lua",
+    "c23265313.lua",
+    "constant.lua",
+    "utility.lua",
+    "libeffect.cpp",
+    "scriptlib.h",
+    "c295517.lua",
+    "c38391684.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "song-deck3-activate-and-summon.json",
+      "after": "song-deck3-activate-and-summon.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "song-deck2-only-cannot-activate.json",
+      "after": "song-deck2-only-cannot-activate.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "song-and-cost-down-deck1-summon.json",
+      "after": "song-and-cost-down-deck1-summon.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "song-and-cost-down-deck2-only-cannot.json",
+      "after": "song-and-cost-down-deck2-only-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "tide-deck3-activate-and-summon.json",
+      "after": "tide-deck3-activate-and-summon.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "tide-deck1-only-cannot.json",
+      "after": "tide-deck1-only-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-field-only-song-62706865.json",
+      "after": "rv-field-only-song-62706865.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "ocean-only2-menu.json",
+      "after": "ocean-only2-menu.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "ocean-only2-resolve.json",
+      "after": "ocean-only2-resolve.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "ocean-only3-menu.json",
+      "after": "ocean-only3-menu.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "no-cost-down-level3.json",
+      "after": "no-cost-down-level3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "no-cost-down-level1-only.json",
+      "after": "no-cost-down-level1-only.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "cost-down-ended.json",
+      "after": "cost-down-ended.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-song-on-own-side-deck3.json",
+      "after": "adj-song-on-own-side-deck3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-tide-on-other-monster-deck3.json",
+      "after": "adj-tide-on-other-monster-deck3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-cost-down-deck1-and-3.json",
+      "after": "adj-cost-down-deck1-and-3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-mischief-unnamed-unchanged.json",
+      "after": "adj-mischief-unnamed-unchanged.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rv-cross1-no-cost-down-level3.json",
+      "after": "rv-cross1-no-cost-down-level3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rv-cross2-no-cost-down-level1-only.json",
+      "after": "rv-cross2-no-cost-down-level1-only.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rv-cross3-cost-down-ended.json",
+      "after": "rv-cross3-cost-down-ended.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rv-field-only-song-24154052.json",
+      "after": "rv-field-only-song-24154052.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

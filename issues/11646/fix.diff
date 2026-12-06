@@ -1,0 +1,22 @@
+--- a/c15744417.lua
++++ b/c15744417.lua
+@@ -18,6 +18,8 @@
+ function c15744417.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local d1,d2,d3=Duel.TossDice(tp,3)
++	--if this card is no longer face-up in the Monster Zone, only the dice are rolled
++	if not (c:IsRelateToEffect(e) and c:IsFaceup()) then return end
+ 	local atk=(d1+d2+d3)*100
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+@@ -45,8 +47,10 @@
+ 	if not res12 and not res34 and not res56 then return end
+ 	Duel.BreakEffect()
+ 	if res12 then
++		--once applied, it stays even if this card's effects are negated afterwards (unlike the ATK/DEF increase)
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
++		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 		e1:SetCode(EFFECT_INDESTRUCTABLE_BATTLE)
+ 		e1:SetValue(1)
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,2)

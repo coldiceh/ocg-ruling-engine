@@ -1,0 +1,10 @@
+--- a/c1149109.lua
++++ b/c1149109.lua
+@@ -21,6 +21,7 @@
+ 	e3:SetRange(LOCATION_SZONE)
+ 	e3:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+ 	e3:SetTargetRange(LOCATION_DECK,LOCATION_DECK)
++	e3:SetTarget(aux.TargetBoolFunction(Card.IsType,TYPE_MONSTER))
+ 	c:RegisterEffect(e3)
+ end
+ function c1149109.target(e,tp,eg,ep,ev,re,r,rp,chk)

@@ -1,0 +1,12 @@
+--- a/c10000000.lua
++++ b/c10000000.lua
+@@ -83,7 +83,8 @@
+ end
+ function c10000000.tgop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if c:IsRelateToEffect(e) and c:IsFaceup() then
++	--it is sent to the GY even if it was changed to face-down in response
++	if c:IsRelateToEffect(e) then
+ 		Duel.SendtoGrave(c,REASON_EFFECT)
+ 	end
+ end

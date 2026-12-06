@@ -1,0 +1,45 @@
+{
+  "id": "7973",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "王宫的铁壁(30459350)",
+    "陷阱吞噬者(13821299)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7973&request_locale=ja",
+  "ruling": "官方 7973：「大宇宙」和「王宫的铁壁」的效果都适用时，把「王宫的铁壁」送去墓地的场合，「大宇宙」的效果对它适用，它不能送去墓地，所以不能把「王宫的铁壁」送去墓地来特殊召唤「陷阱吞噬者」。另外，两者都适用时，可以把「大宇宙」送去墓地来特殊召唤「陷阱吞噬者」。",
+  "before": "修前：对方场上「大宇宙」和「王宫的铁壁」都适用时，「陷阱吞噬者」的特殊召唤手续里仍然可以选「王宫的铁壁」；选了之后「王宫的铁壁」被除外，「陷阱吞噬者」照样特殊召唤成功。",
+  "change": "「王宫的铁壁」脚本 c30459350.lua 第 15–31 行（新增）：引擎判断一张卡能不能作为代价送去墓地时，「王宫的铁壁」自己的『卡不能除外』仍在保护它，所以判断为能送去墓地；但官方的处理是它被送去墓地时自己的效果已经保护不了它，会被「大宇宙」除外。给「王宫的铁壁」加一个效果：有『送去墓地的卡改为除外』的效果作用于它时，它不能作为代价送去墓地。",
+  "files": [
+    "c30459350.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

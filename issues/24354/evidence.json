@@ -1,0 +1,46 @@
+{
+  "id": "24354",
+  "kind": "official-qa",
+  "cards": [
+    "码丽丝<王后>红心加密(21848500)",
+    "看透心灵之眼(34298391)",
+    "完美世界 卡通世界(7293697)",
+    "卡通双生精灵(42386471)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24354&request_locale=ja",
+  "ruling": "官方 24354：已经宣言「码丽丝<王后>红心加密」发动的「看透心灵之眼」②（这张卡表侧表示存在期间，直到回合结束时，原本卡名和宣言的卡相同的卡发动的效果无效化）适用中，连接端有对方卡通怪兽的「码丽丝<王后>红心加密」发动了①（这张卡所连接区有怪兽存在的场合，这个发动和这个效果不会被无效化）。处理时对方适用「完美世界 卡通世界」③把那只卡通怪兽（直到效果处理后）除外，「红心加密」的连接端不再有怪兽的场合，发动的①会被无效。",
+  "before": "修前：「完美世界 卡通世界」③除外卡通怪兽后，「红心加密」①仍然不被无效，照常处理（除外状态的卡回到卡组、场上 1 张卡除外）。",
+  "change": "「码丽丝<王后>红心加密」脚本 c21848500.lua 用『调整时（EVENT_ADJUST）检查连接端，给①加上或去掉“不能被无效”的属性』来实现括号里的条件。「完美世界 卡通世界」③在效果处理时除外卡通怪兽之后、「看透心灵之眼」做无效检查之前，没有经过调整，属性还停在“不能被无效”。第 29–32 行把同一个检查再挂在『有卡移动时』（EVENT_MOVE），连接端的怪兽一离开就立刻去掉这个属性。原来的调整时检查不变。",
+  "files": [
+    "c21848500.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

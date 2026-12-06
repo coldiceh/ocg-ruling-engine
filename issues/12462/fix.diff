@@ -1,0 +1,18 @@
+--- a/c74393852.lua
++++ b/c74393852.lua
+@@ -61,11 +61,14 @@
+ 	Duel.Hint(HINT_OPSELECTED,1-tp,e:GetDescription())
+ 	Duel.SetOperationInfo(0,CATEGORY_TOGRAVE,g,g:GetCount(),0,0)
+ end
++function c74393852.gyfilter(c)
++	return c:IsLocation(LOCATION_GRAVE) or c:IsType(TYPE_TOKEN)
++end
+ function c74393852.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetFieldGroup(tp,0,LOCATION_HAND+LOCATION_ONFIELD)
+ 	Duel.SendtoGrave(g,REASON_EFFECT)
+ 	local og=Duel.GetOperatedGroup()
+-	if og:GetCount()>0 then
++	if og:IsExists(c74393852.gyfilter,1,nil) then
+ 		Duel.BreakEffect()
+ 		local c=e:GetHandler()
+ 		if c:IsRelateToEffect(e) and c:IsFaceup() then

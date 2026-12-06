@@ -1,0 +1,112 @@
+--- a/c63571750.lua
++++ b/c63571750.lua
+@@ -11,7 +11,8 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c63571750.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return e:GetHandler():IsAbleToDeck() end
++	--only when this card itself is activated: effects that apply a Normal Trap's effect (without activating that card) cannot use it
++	if chk==0 then return e:GetHandler():IsAbleToDeck() and e:IsCostChecked() end
+ 	Duel.SetOperationInfo(0,CATEGORY_TODECK,e:GetHandler(),1,0,0)
+ end
+ function c63571750.activate(e,tp,eg,ep,ev,re,r,rp)
+@@ -26,7 +27,8 @@
+ 	e1:SetDescription(aux.Stringid(63571750,0))
+ 	e1:SetCategory(CATEGORY_TOHAND)
+ 	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
+-	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)
++	-- Rule (Q&A 6147): this effect is left on the card by its resolution; using it is not an activation of the card
++	e1:SetProperty(EFFECT_FLAG_CARD_TARGET,EFFECT_FLAG2_LINGERING)
+ 	e1:SetCode(EVENT_DRAW)
+ 	e1:SetTarget(c63571750.thtg)
+ 	e1:SetOperation(c63571750.thop)
+--- a/c77585513.lua
++++ b/c77585513.lua
+@@ -4,7 +4,8 @@
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_CANNOT_TRIGGER)
+-	e1:SetProperty(EFFECT_FLAG_SET_AVAILABLE)
++	-- Rule (Q&A 6147): "Traps cannot be activated" does not stop an effect a Trap left on itself when it resolved earlier
++	e1:SetProperty(EFFECT_FLAG_SET_AVAILABLE,EFFECT_FLAG2_ALLOW_LINGERING)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetTargetRange(LOCATION_HAND+LOCATION_SZONE,LOCATION_HAND+LOCATION_SZONE)
+ 	e1:SetCondition(c77585513.condition1)
+--- a/constant.lua
++++ b/constant.lua
+@@ -343,9 +343,11 @@
+ EFFECT_FLAG_FUSION_SUMMON	=0x400000000	--
+ 
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
++EFFECT_FLAG2_SUMMON_SELF			=0x20000000	--从手卡发动、通常召唤（上级召唤）这张卡自身的诱发效果：和特殊召唤自身的同样算作“手卡发动、让自身召唤的诱发效果”（同一连锁只能发动 1 个）
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
++EFFECT_FLAG2_MZONE_IN_ORDER			=0x40000000	--必须按固定顺序使用主要怪兽区域（如“从可用的最左边的格子起依次使用”）的EFFECT_MUST_USE_MZONE：几只怪兽能否一起出场取决于放置顺序
+ 
+ --========== Codes ==========	--对永续性效果表示效果类型(EFFECT开头)，对诱发型效果表示触发效果的事件/时点(EVENT开头)
+ EFFECT_IMMUNE_EFFECT			=1		--效果免疫
+@@ -355,6 +357,9 @@
+ EFFECT_CANNOT_CHANGE_CONTROL	=5		--不能改变控制权
+ EFFECT_CANNOT_ACTIVATE			=6		--玩家不能发动效果
+ EFFECT_CANNOT_TRIGGER			=7		--卡不能发动效果
++-- Rule (Q&A 6147): an effect a card left on itself when it resolved earlier, and the "cannot be activated" restrictions that do not stop it
++EFFECT_FLAG2_LINGERING			=0x00004000	--（第二组效果属性）卡在之前的处理中给自己留下的效果（如「王家的财宝」的“抽到这张卡时”）：用它不算发动这张卡
++EFFECT_FLAG2_ALLOW_LINGERING	=0x00002000	--（第二组效果属性，用在EFFECT_CANNOT_TRIGGER上）这个“不能发动”只限制发动这张卡和它本来的效果，挡不住带EFFECT_FLAG2_LINGERING的效果
+ EFFECT_DISABLE_EFFECT			=8		--效果无效（聖杯）
+ EFFECT_DISABLE_CHAIN			=9		--在連鎖串中無效(processor.cpp)
+ EFFECT_DISABLE_TRAPMONSTER		=10		--陷阱怪兽无效
+@@ -616,6 +621,7 @@
+ EFFECT_CHANGE_CARD_TYPE			=379	--改变卡片种类
+ EFFECT_OPPO_SELECT_SPSUMMON_ZONE	=380	--特殊召唤到的区域改为对手选择
+ EFFECT_SYNCHRO_MATERIAL_REQUIRE	=381	--同调素材必须包含特定卡
++EFFECT_CANNOT_ATTACK_MONSTER	=900	--不能攻击X（value(e,c)为真的怪兽；攻击宣言后对象变成X也会引起战斗卷回，和“不能选为攻击对象”不同）
+ EFFECT_FLAG_EFFECT				=0x20000000	--标记类效果，即RegisterFlagEffect()创建的效果
+ 
+ --下面是诱发效果的诱发事件、时点 （如果是TYPE_SINGLE则自己发生以下事件后触发，如果TYPE_FIELD则场上任何卡发生以下事件都触发）
+@@ -917,3 +923,4 @@
+ FLAG_ID_ALLURE_QUEEN	=4
+ FLAG_ID_ARCANA_COIN     =5
+ FLAG_ID_REVERSAL_OF_FATE=36690018
++EFFECT_FLAG2_RETOSS			=0x10000000	--重新掷骰子（如「反转骰子」）的EVENT_TOSS_DICE_NEGATE持续处理：不论控制者，先于同一次掷骰的其他处理决定；重掷的场合，其他处理只对新掷出的结果适用
+--- a/effect.cpp
++++ b/effect.cpp
+@@ -239,6 +239,15 @@
+ 	pduel->game_field->restore_lp_cost();
+ 	return available;
+ }
++// Rule (Q&A 6147): true if every "cannot be activated" restriction on the card (EFFECT_CANNOT_TRIGGER) allows effects left by its earlier resolution
++static bool lingering_allowed(card* pcard) {
++	effect_set eset;
++	pcard->filter_effect(EFFECT_CANNOT_TRIGGER, &eset, FALSE);
++	for(auto& peffect : eset)
++		if(!(peffect->flag[1] & EFFECT_FLAG2_ALLOW_LINGERING))
++			return false;
++	return true;
++}
+ // check if an EFFECT_TYPE_ACTIONS effect can be activated
+ // for triggering effects, it checks EFFECT_FLAG_DAMAGE_STEP, EFFECT_FLAG_SET_AVAILABLE
+ int32_t effect::is_activateable(uint8_t playerid, const tevent& e, int32_t neglect_cond, int32_t neglect_cost, int32_t neglect_target, int32_t neglect_loc, int32_t neglect_faceup) {
+@@ -332,7 +341,8 @@
+ 				return FALSE;
+ 			if(phandler->is_status(STATUS_FORBIDDEN))
+ 				return FALSE;
+-			if(phandler->is_affected_by_effect(EFFECT_CANNOT_TRIGGER))
++			// Rule (Q&A 6147): an effect left by the earlier resolution of its card is not an activation of that card: only restrictions without EFFECT_FLAG2_ALLOW_LINGERING stop it
++			if(phandler->is_affected_by_effect(EFFECT_CANNOT_TRIGGER) && !((flag[1] & EFFECT_FLAG2_LINGERING) && lingering_allowed(phandler)))
+ 				return FALSE;
+ 		} else {
+ 			card* phandler = get_handler();
+--- a/effect.h
++++ b/effect.h
+@@ -284,6 +284,10 @@
+ #define EFFECT_CANNOT_CHANGE_CONTROL	5	//
+ #define EFFECT_CANNOT_ACTIVATE			6	//
+ #define EFFECT_CANNOT_TRIGGER			7	//
++// Rule (Q&A 6147): second flag word: an effect a card left on itself when it resolved earlier (e.g. "when you draw this card"); using it is not an activation of that card, so a "cannot be activated" restriction with EFFECT_FLAG2_ALLOW_LINGERING does not stop it
++constexpr uint64_t EFFECT_FLAG2_LINGERING = 0x00004000;
++// Rule (Q&A 6147): second flag word, on an EFFECT_CANNOT_TRIGGER effect: it restricts activating the card and its own effects, not EFFECT_FLAG2_LINGERING effects
++constexpr uint64_t EFFECT_FLAG2_ALLOW_LINGERING = 0x00002000;
+ #define EFFECT_DISABLE_EFFECT			8	//
+ #define EFFECT_DISABLE_CHAIN			9	//
+ #define EFFECT_DISABLE_TRAPMONSTER		10	//

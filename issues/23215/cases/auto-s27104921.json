@@ -1,0 +1,165 @@
+{
+ "qa_id": 23215,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "extra": [
+     31833038
+    ],
+    "mzone": [
+     {
+      "code": 70095154,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 2618725,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 53481938,
+      "seq": 2,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 95440946,
+      "seq": 3,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 27104921,
+      "position": "faceup",
+      "counters": [
+       {
+        "type": "0x61",
+        "count": 1
+       }
+      ],
+      "seq": 0
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     73642296
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 31833038
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 70095154
+      },
+      {
+       "card": 2618725
+      },
+      {
+       "card": 53481938
+      },
+      {
+       "card": 95440946
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 5
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 27104921,
+     "answer": true
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    },
+    "chain_links": 1
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 27104921,
+   "count": 1,
+   "before": {
+    "step": 4
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "player": 1,
+    "kind": "chain",
+    "chain_links": 1
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 73642296,
+   "value": true
+  }
+ ]
+}

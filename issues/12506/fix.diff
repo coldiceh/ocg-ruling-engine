@@ -1,0 +1,41 @@
+--- a/c97077563.lua
++++ b/c97077563.lua
+@@ -54,15 +54,34 @@
+ 	Duel.SpecialSummonComplete()
+ end
+ function c97077563.checkop(e,tp,eg,ep,ev,re,r,rp)
+-	if e:GetHandler():IsDisabled() then
++	local c=e:GetHandler()
++	if c:IsDisabled() then
+ 		e:SetLabel(1)
+ 	else e:SetLabel(0) end
++	--copies of this card that leave the field at the same time destroy their monsters at the same time (see desop)
++	if not c97077563.leaving then
++		c97077563.leaving=Group.CreateGroup()
++		c97077563.leaving:KeepAlive()
++	end
++	if e:GetLabel()==0 then
++		c97077563.leaving:AddCard(c)
++	else
++		c97077563.leaving:RemoveCard(c)
++	end
+ end
+ function c97077563.desop(e,tp,eg,ep,ev,re,r,rp)
+ 	if e:GetLabelObject():GetLabel()~=0 then return end
+-	local tc=e:GetHandler():GetFirstCardTarget()
+-	if tc and tc:IsLocation(LOCATION_MZONE) then
+-		Duel.Destroy(tc,REASON_EFFECT)
++	local lg=c97077563.leaving
++	if not lg or not lg:IsContains(e:GetHandler()) then return end --already done together with another copy
++	--the copies recorded by checkop that are off the field now are the ones leaving together with this one
++	local dg=Group.CreateGroup()
++	for lc in aux.Next(lg:Filter(aux.NOT(Card.IsOnField),nil)) do
++		lg:RemoveCard(lc)
++		local tc=lc:GetFirstCardTarget()
++		if tc and tc:IsLocation(LOCATION_MZONE) then dg:AddCard(tc) end
++	end
++	if dg:GetCount()>0 then
++		Duel.Destroy(dg,REASON_EFFECT)
+ 	end
+ end
+ function c97077563.descon2(e,tp,eg,ep,ev,re,r,rp)

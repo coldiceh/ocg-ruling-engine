@@ -1,0 +1,165 @@
+{
+ "qa_id": 12006,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 22624373,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     19523799
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 13758665,
+      "seq": 0,
+      "position": "faceup"
+     },
+     {
+      "code": 14087893,
+      "seq": 1,
+      "position": "facedown"
+     },
+     {
+      "code": 5318639,
+      "seq": 2,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 19523799
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 14087893
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 22624373,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "repos",
+     "card": 22624373
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "kind": "idle",
+    "player": 0
+   }
+  },
+  {
+   "type": "chaining_count",
+   "card": 19523799,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "pos_change",
+   "count": 1,
+   "card": 22624373,
+   "fields": {
+    "position": "facedown_defense"
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 22624373,
+   "value": true,
+   "cmd": "repos"
+  },
+  {
+   "type": "event_count",
+   "event": "flipsummoning",
+   "count": 1,
+   "card": 22624373
+  }
+ ]
+}

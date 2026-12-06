@@ -1,0 +1,101 @@
+--- a/src/core/field.h
++++ b/src/core/field.h
+@@ -320,6 +320,7 @@
+ 	int32_t limit_link_maxc{ 0 };
+ 	uint32_t select_stamp{ 0 };
+ 	card* xyz_proc_target{ nullptr };
++	uint8_t xyz_proc_player{ PLAYER_NONE };
+ 	uint32_t xyz_proc_stamp_base{ 0 };
+ 	uint8_t not_material{ FALSE };
+ 	uint8_t attack_cancelable{ FALSE };
+@@ -862,6 +863,7 @@
+ #define PROCESSOR_DISCARD_HAND	150
+ #define PROCESSOR_DISCARD_DECK	151
+ #define PROCESSOR_SORT_DECK		152
++#define PROCESSOR_SORT_XYZ_MATERIAL	153
+ #define PROCESSOR_REMOVE_OVERLAY		160
+ 
+ //#define PROCESSOR_SORT_CHAIN		21
+--- a/src/core/libduel.cpp
++++ b/src/core/libduel.cpp
+@@ -3842,15 +3842,25 @@
+ 		pgroup = *(group**) lua_touserdata(L, 2);
+ 	} else
+ 		return luaL_error(L, "Parameter %d should be \"Card\" or \"Group\".", 2);
+-	if(pcard) {
+-		card_set cset{ pcard };
+-		target->xyz_overlay(cset);
+-	} else
++	field* pfield = target->pduel->game_field;
++	bool adjust = lua_gettop(L) < 3 || lua_toboolean(L, 3);
++	// An effect can supply a complete material group before the Xyz procedure starts.
++	// Let the summoning player order it if the procedure did not collect all the picks.
++	if(pgroup && pgroup->container.size() > 1 && pgroup->container.size() <= UINT8_MAX
++			&& target == pfield->core.xyz_proc_target && pgroup->container == target->material_cards
++			&& std::any_of(pgroup->container.begin(), pgroup->container.end(), [pfield](card* c) {
++				return c->select_stamp <= pfield->core.xyz_proc_stamp_base;
++			})) {
++		group* materials = target->pduel->new_group(pgroup->container);
++		materials->is_readonly = GTYPE_READ_ONLY;
++		pfield->add_process(PROCESSOR_SORT_XYZ_MATERIAL, 0, nullptr, materials,
++				pfield->core.xyz_proc_player, adjust, 0, 0, target);
++		return lua_yield(L, 0);
++	}
++	if(pcard)
++		target->xyz_overlay(card_set{pcard});
++	else
+ 		target->xyz_overlay(pgroup->container);
+-	uint32_t adjust = TRUE;
+-	if(lua_gettop(L) > 2) {
+-		adjust = lua_toboolean(L, 3);
+-	}
+ 	if(adjust)
+ 		target->pduel->game_field->adjust_all();
+ 	return lua_yield(L, 0);
+--- a/src/core/operations.cpp
++++ b/src/core/operations.cpp
+@@ -2897,6 +2897,7 @@
+ 		// cards picked from here on are attached in the order they were picked (card::xyz_overlay).
+ 		core.xyz_proc_target = (peffect->value == SUMMON_TYPE_XYZ) ? target : nullptr;
+ 		core.xyz_proc_stamp_base = core.select_stamp;
++		core.xyz_proc_player = sumplayer;
+ 		returns.ivalue[0] = TRUE;
+ 		if(peffect->target) {
+ 			pduel->lua->add_param(target, PARAM_TYPE_CARD);
+--- a/src/core/processor.cpp
++++ b/src/core/processor.cpp
+@@ -660,6 +660,34 @@
+ 			core.units.pop_front();
+ 		} else {
+ 			++it->step;
++		}
++		return pduel->buffer_size();
++	}
++	case PROCESSOR_SORT_XYZ_MATERIAL: {
++		if(it->step == 0) {
++			const card_set& materials = it->ptarget->container;
++			core.select_cards.assign(materials.begin(), materials.end());
++			std::sort(core.select_cards.begin(), core.select_cards.end(), card::card_operation_sort);
++			pduel->write_buffer8(MSG_HINT);
++			pduel->write_buffer8(HINT_SELECTMSG);
++			pduel->write_buffer8(it->arg1);
++			pduel->write_buffer32(513); // Xyz Materials
++			add_process(PROCESSOR_SORT_CARD, 0, nullptr, nullptr, it->arg1, 0);
++			++it->step;
++		} else {
++			if(returns.bvalue[0] != 0xff) {
++				// MSG_SORT_CARD returns each displayed card's position in the chosen order.
++				uint32_t first = core.select_stamp + 1;
++				for(size_t i = 0; i < core.select_cards.size(); ++i)
++					core.select_cards[i]->select_stamp = first + returns.bvalue[i];
++				core.select_stamp += static_cast<uint32_t>(core.select_cards.size());
++			}
++			auto* target = static_cast<card*>(it->ptr1);
++			target->xyz_overlay(it->ptarget->container);
++			pduel->delete_group(it->ptarget);
++			if(it->arg2)
++				adjust_all();
++			core.units.pop_front();
+ 		}
+ 		return pduel->buffer_size();
+ 	}

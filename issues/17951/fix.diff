@@ -1,0 +1,12 @@
+--- a/c62541668.lua
++++ b/c62541668.lua
+@@ -45,7 +45,8 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_REMOVE,g,g:GetCount(),0,0)
+ end
+ function c62541668.matfilter(c)
+-	return c:IsLocation(LOCATION_REMOVED) and c:IsCanOverlay()
++	--only monster cards: a Trap Card that was Special Summoned as a monster is a Trap Card again once banished
++	return c:IsLocation(LOCATION_REMOVED) and c:IsType(TYPE_MONSTER) and c:IsCanOverlay()
+ end
+ function c62541668.rmop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

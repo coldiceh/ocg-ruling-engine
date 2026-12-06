@@ -1,0 +1,155 @@
+{
+ "qa_id": 15899,
+ "note": "官方局面（同样，复核时补）：代价取除魔物狩人、保留No.69作素材，以对方同名沌徽为对象处理完后，同一回合不应再有得到的效果（No.69和另1个素材仍在，对方沌徽仍在场）。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 11522979,
+      "seq": 2,
+      "position": "faceup_attack",
+      "overlay": [
+       2407234,
+       1184620,
+       1784619
+      ]
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 11522979,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 11522979,
+     "controller": 0,
+     "desc": 184367665
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "overlay"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 11522979,
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "activate",
+     "card": 11522979,
+     "controller": 0
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 11522979,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chain_solved",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 11522979,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 8000
+  },
+  {
+   "type": "card_state",
+   "card": 11522979,
+   "player": 0,
+   "location": "mzone",
+   "field": "overlay",
+   "value": [
+    {
+     "card": 2407234,
+     "name": "No.69 纹章神 盾徽"
+    },
+    {
+     "card": 1784619,
+     "name": "荒野盗龙"
+    }
+   ]
+  },
+  {
+   "type": "card_count",
+   "card": 11522979,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

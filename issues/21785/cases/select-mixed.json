@@ -1,0 +1,136 @@
+{
+ "qa_id": 21785,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     32864
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 32864,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 40640057,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 1,
+      "code": 85555787,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [],
+    "deck": [
+     2118022,
+     2311603,
+     2468169,
+     2483611,
+     1761063,
+     1784619
+    ]
+   }
+  ],
+  "first_turn_attack": false
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 85555787
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32864
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2468169
+      },
+      {
+       "card": 1761063
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_state",
+   "player": 0,
+   "card": 40640057,
+   "location": "mzone",
+   "field": "attack",
+   "value": 300
+  },
+  {
+   "type": "card_state",
+   "player": 0,
+   "card": 40640057,
+   "location": "mzone",
+   "field": "attribute",
+   "value": 32
+  },
+  {
+   "type": "chaining_count",
+   "card": 85555787,
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 40640057,
+   "value": false
+  },
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 32864,
+   "value": true
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+--- a/c88610708.lua
++++ b/c88610708.lua
+@@ -26,6 +26,8 @@
+ 	local e4=Effect.CreateEffect(c)
+ 	e4:SetType(EFFECT_TYPE_EQUIP)
+ 	e4:SetCode(EFFECT_AVOID_BATTLE_DAMAGE)
++	--an effect on the player's battle damage, not one the equipped monster receives: it applies even when that monster is unaffected
++	e4:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+ 	e4:SetCondition(c88610708.damcon)
+ 	e4:SetValue(1)
+ 	c:RegisterEffect(e4)

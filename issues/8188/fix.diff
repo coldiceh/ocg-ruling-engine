@@ -1,0 +1,89 @@
+--- a/c34029630.lua
++++ b/c34029630.lua
+@@ -83,5 +83,7 @@
+ 	Duel.SelectTarget(tp,c34029630.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,1,e:GetHandler())
+ end
+ function c34029630.descon(e)
+-	return e:GetHandler():GetCounter(0x1)==0
++	local c=e:GetHandler()
++	--counters removed because this card's effects were negated were not removed while ② applied (official 8188)
++	return c:GetCounter(0x1)==0 and not c:IsCounterRemovedByNegation(0x1)
+ end
+--- a/card.cpp
++++ b/card.cpp
+@@ -2129,6 +2129,8 @@
+ 		if(id & (RESET_TODECK | RESET_TOHAND | RESET_TOGRAVE | RESET_REMOVE | RESET_TEMP_REMOVE
+ 			| RESET_OVERLAY | RESET_MSCHANGE | RESET_TOFIELD  | RESET_TURN_SET)) {
+ 			counters.clear();
++			// a new card on the field: no counter of it was removed by negation (official 8188)
++			counters_removed_by_negation.clear();
+ 		}
+ 		if(id & (RESET_TODECK | RESET_TOHAND | RESET_TOGRAVE | RESET_REMOVE | RESET_TEMP_REMOVE
+ 			| RESET_LEAVE | RESET_TOFIELD | RESET_TURN_SET | RESET_CONTROL)) {
+@@ -2154,6 +2156,8 @@
+ 				pduel->write_buffer8(current.location);
+ 				pduel->write_buffer8(current.sequence);
+ 				pduel->write_buffer16(cmit->second);
++				// noted for Card.IsCounterRemovedByNegation (official 8188)
++				counters_removed_by_negation.insert(cmit->first);
+ 				cmit = counters.erase(cmit);
+ 			}
+ 		}
+@@ -2365,6 +2369,9 @@
+ 		}
+ 	}
+ 	cmit->second += pcount;
++	// a counter of this type placed again: the earlier removal by negation no longer matters (official 8188)
++	if(pcount)
++		counters_removed_by_negation.erase(cttype);
+ 	pduel->write_buffer8(MSG_ADD_COUNTER);
+ 	pduel->write_buffer16(cttype);
+ 	pduel->write_buffer8(current.controler);
+--- a/card.h
++++ b/card.h
+@@ -194,6 +194,8 @@
+ 	card* overlay_target{};
+ 	relation_map relations;
+ 	counter_map counters;
++	// counter types removed from this card because its effects were negated (RESET_DISABLE), none of them placed again since (official 8188)
++	std::set<uint16_t> counters_removed_by_negation;
+ 	effect_count indestructable_effects;
+ 	attacker_map announced_cards;
+ 	attacker_map attacked_cards;
+--- a/libcard.cpp
++++ b/libcard.cpp
+@@ -3003,6 +3003,16 @@
+ 		lua_pushinteger(L, pcard->get_counter(countertype));
+ 	return 1;
+ }
++// added by this fixed engine: this card's counters of the type were removed because its effects were negated, and none of that
++// type has been placed on it since (a "when all counters are removed" effect did not apply while they were removed; official 8188)
++int32_t scriptlib::card_is_counter_removed_by_negation(lua_State *L) {
++	check_param_count(L, 2);
++	check_param(L, PARAM_TYPE_CARD, 1);
++	card* pcard = *(card**) lua_touserdata(L, 1);
++	uint16_t countertype = (uint16_t)lua_tointeger(L, 2);
++	lua_pushboolean(L, pcard->counters_removed_by_negation.count(countertype) > 0);
++	return 1;
++}
+ int32_t scriptlib::card_enable_counter_permit(lua_State *L) {
+ 	check_param_count(L, 2);
+ 	card* pcard = *(card**) lua_touserdata(L, 1);
+@@ -3686,6 +3696,7 @@
+ 	{ "AddCounter", scriptlib::card_add_counter },
+ 	{ "RemoveCounter", scriptlib::card_remove_counter },
+ 	{ "GetCounter", scriptlib::card_get_counter },
++	{ "IsCounterRemovedByNegation", scriptlib::card_is_counter_removed_by_negation },
+ 	{ "EnableCounterPermit", scriptlib::card_enable_counter_permit },
+ 	{ "SetCounterLimit", scriptlib::card_set_counter_limit },
+ 	{ "IsCanChangePosition", scriptlib::card_is_can_change_position },
+--- a/scriptlib.h
++++ b/scriptlib.h
+@@ -281,6 +281,7 @@
+ 	static int32_t card_add_counter(lua_State *L);
+ 	static int32_t card_remove_counter(lua_State *L);
+ 	static int32_t card_get_counter(lua_State *L);
++	static int32_t card_is_counter_removed_by_negation(lua_State *L);
+ 	static int32_t card_enable_counter_permit(lua_State *L);
+ 	static int32_t card_set_counter_limit(lua_State *L);
+ 	static int32_t card_is_can_change_position(lua_State *L);

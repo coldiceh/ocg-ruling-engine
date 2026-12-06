@@ -1,0 +1,53 @@
+{
+  "id": "20968",
+  "kind": "official-qa",
+  "cards": [
+    "白鳝(32825095)",
+    "技能抽取(82732705)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20968&request_locale=ja",
+  "ruling": "官方 20968：「技能抽取」适用中召唤成功的「白鳝」，即使这个回合之后「技能抽取」不再适用，也不能用『①：这张卡召唤成功的回合，这张卡可以直接攻击』的效果直接攻击。反过来，「白鳝」召唤成功之后才发动「技能抽取」、它的效果被无效的场合，这个回合它仍然可以用这个效果直接攻击。",
+  "before": "修前：两种情况都和官方相反。对方的「技能抽取」表侧表示时召唤「白鳝」，再用「旋风」破坏「技能抽取」，进入战斗阶段时「白鳝」可以直接攻击；对方「技能抽取」盖着时召唤「白鳝」，对方随即发动「技能抽取」，进入战斗阶段时「白鳝」不能直接攻击，只能攻击对方的怪兽。",
+  "change": "「白鳝」脚本 c32825095.lua 第 20–25 行：召唤成功时不管自身效果是否被无效，都会给自己加上“可以直接攻击”；而加上的这个效果之后又会被无效。改成：召唤成功时自身效果已被无效就不加；加上之后设为不会被无效，这个回合内一直有效。",
+  "files": [
+    "c32825095.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

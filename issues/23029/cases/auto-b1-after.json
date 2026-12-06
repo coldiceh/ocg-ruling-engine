@@ -1,0 +1,211 @@
+{
+ "qa_id": 23029,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     43413875,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 42291297,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     89818984,
+     16024176,
+     43413875,
+     16802689
+    ],
+    "hand": [
+     16780318
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     24508238
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 16780318
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 24508238
+    },
+    "chain_links": 1
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 16802689
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 42291297,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 16780318,
+   "fields": {
+    "player": 0
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 24508238
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 16802689,
+   "fields": {
+    "from": {
+     "location": "grave"
+    },
+    "to": {
+     "location": "removed"
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 42291297,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "extra"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 0,
+   "card": 89818984,
+   "fields": {
+    "from": {
+     "location": "grave"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 0,
+   "card": 16024176,
+   "fields": {
+    "from": {
+     "location": "grave"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 0,
+   "card": 43413875,
+   "fields": {
+    "from": {
+     "location": "grave"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 0,
+   "card": 16802689,
+   "fields": {
+    "from": {
+     "location": "grave"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  }
+ ]
+}

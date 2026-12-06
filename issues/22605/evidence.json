@@ -1,0 +1,37 @@
+{
+  "id": "22605",
+  "kind": "official-qa",
+  "cards": [
+    "DMZ龙(98371278)",
+    "王宫的敕命(61740673)",
+    "自动手枪弹丸龙(80250185)",
+    "装弹枪管狞猛龙(27548199)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22605&request_locale=ja",
+  "ruling": "官方 22605：用「DMZ龙」①把「自动手枪弹丸龙」当作攻击力上升 500 的装备卡装备给「装弹枪管狞猛龙」之后，对方发动「王宫的敕命」（场上的全部魔法卡的效果无效化），这次攻击力上升不再适用。在这个状态下「装弹枪管狞猛龙」攻击的伤害步骤结束时，墓地的「DMZ龙」②（把那只怪兽的装备卡全部破坏，破坏的场合那只怪兽可以再 1 次继续攻击）仍可以发动。",
+  "before": "修前：「王宫的敕命」适用中，当作装备卡的「自动手枪弹丸龙」给的攻击力上升 500 仍然适用（②的发动和处理原本就一致）。",
+  "change": "「DMZ龙」脚本 c98371278.lua 第 58–59 行：攻击力上升 500 的效果是以「DMZ龙」自己为来源登记在装备卡上的，装备卡（当作装备魔法卡）被「王宫的敕命」无效时它不跟着无效。改成以那张装备卡为来源（和大多数“当作装备卡装备、攻击力上升”的脚本写法一致），装备卡的效果被无效时攻击力上升也不适用。没有「王宫的敕命」时照常上升 500（对照 tail-0.json）。",
+  "files": [
+    "c98371278.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

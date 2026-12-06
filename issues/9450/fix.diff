@@ -1,0 +1,23 @@
+--- a/c82670878.lua
++++ b/c82670878.lua
+@@ -55,8 +55,10 @@
+ end
+ function c82670878.check2(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=eg:GetFirst()
+-	if tc:GetFlagEffect(82670878)~=0 and Duel.GetAttackTarget()~=nil then
++	--a direct attack whose attack is negated is not counted
++	if Duel.GetAttackTarget()==nil and c82670878[1-tc:GetControler()]>0 then
+ 		c82670878[1-tc:GetControler()]=c82670878[1-tc:GetControler()]-1
++		if c82670878[1-tc:GetControler()]==0 then tc:ResetFlagEffect(82670878) end
+ 	end
+ end
+ function c82670878.clear(e,tp,eg,ep,ev,re,r,rp)
+@@ -84,7 +86,7 @@
+ 	local c=e:GetHandler()
+ 	local tc=c82670878[2]
+ 	if c:IsFaceup() and c:IsRelateToEffect(e) then
+-		if tc and tc:GetFlagEffect(82670878) then
++		if tc and tc:GetFlagEffect(82670878)~=0 then
+ 			local e1=Effect.CreateEffect(c)
+ 			e1:SetType(EFFECT_TYPE_SINGLE)
+ 			e1:SetCode(EFFECT_SET_ATTACK_FINAL)

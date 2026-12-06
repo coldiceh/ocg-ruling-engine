@@ -1,0 +1,65 @@
+{
+  "id": "9830",
+  "kind": "official-qa",
+  "cards": [
+    "银岭之巨神(91895091)",
+    "电力军曹(43359262)",
+    "技能抽取(82732705)",
+    "强欲之瓶(83968380)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9830&request_locale=ja",
+  "ruling": "官方 9830：「电力军曹」①的效果（以对方魔法与陷阱区域盖放的 1 张卡为对象发动，『只要这张卡在怪兽区域存在，作为对象的盖放的卡不能发动』）适用后，被「技能抽取」无效的场合，对象卡可以发动。之后「技能抽取」离开场上、「电力军曹」的效果不再被无效时，对象卡再次不能发动。「银岭之巨神」的效果（把 1 个超量素材取除，选择对方魔法与陷阱区域盖放的 1 张卡发动，『选择的卡只要这张卡在场上表侧表示存在不能发动』）也同样处理。",
+  "before": "修前：「银岭之巨神」的效果适用后被「技能抽取」无效，之后「技能抽取」被破坏离开场上，对方仍然可以发动被选择的那张盖放的卡（局面里是「强欲之瓶」）。「电力军曹」修前就是对的。",
+  "change": "「银岭之巨神」脚本 c91895091.lua 第 51 行：效果处理时给自己登记的『被选择的卡不能发动』效果带有 RESET_DISABLE，这张卡的效果一被无效，这个效果就被整个清除，无效结束后也不会恢复。去掉 RESET_DISABLE，和「电力军曹」的写法一致：被无效期间，内核本来就不让被无效的卡的这种效果适用，所以被选择的卡可以发动；无效结束后效果重新适用，又不能发动。",
+  "files": [
+    "c91895091.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b4-after.json",
+      "after": "auto-b4-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

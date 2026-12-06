@@ -1,0 +1,35 @@
+{
+  "id": "21364",
+  "kind": "official-qa",
+  "cards": [
+    "秘旋谍装备-特级臂甲(73828446)",
+    "秘旋谍-花公子(41091257)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21364&request_locale=ja",
+  "ruling": "官方 21364：装备「秘旋谍装备-特级臂甲」的「秘旋谍-花公子」战斗破坏对方的衍生物的场合，被战斗破坏的衍生物在伤害步骤结束时离开场上消失，“把破坏的怪兽除外”无法适用，所以「秘旋谍装备-特级臂甲」②（装备怪兽战斗破坏对方怪兽的场合发动；选对方场上 1 张卡，那张卡和破坏的怪兽除外）不能发动。",
+  "before": "修前：战斗破坏衍生物后仍可以发动「秘旋谍装备-特级臂甲」②，把对方场上的另一张卡除外。",
+  "change": "「秘旋谍装备-特级臂甲」脚本 c73828446.lua 第 68–72 行（②的发动条件）没有排除“被破坏的怪兽已经不能除外”的情况。加上条件：被战斗破坏的对象不是衍生物（离场后消失），也不是已经被除外的怪兽（这一点对应题 21362「次元的裂缝」）。战斗破坏普通怪兽时照常发动（对照 monster-battle.json）。",
+  "files": [
+    "c73828446.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

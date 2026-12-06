@@ -1,0 +1,194 @@
+{
+ "qa_id": 17966,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2311603,
+     2311603,
+     2311603
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 581014,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      },
+      "overlay": [
+       1761063,
+       2468169
+      ]
+     },
+     {
+      "seq": 2,
+      "code": 63767246,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      }
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2311603,
+     2311603,
+     2311603
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 76372778,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      },
+      "overlay": [
+       1184620,
+       1784619
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 76372778,
+     "from": "mzone"
+    },
+    "note": "邪遗式人鱼风灵攻击"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 581014,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "攻击对象：大薰风骑士 翠玉"
+   },
+   {
+    "player": 1,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 76372778,
+     "answer": true
+    },
+    "note": "伤害计算后发动人鱼风灵的效果"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "overlay"
+      }
+     ]
+    },
+    "note": "代价：取除超量素材"
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 63767246,
+     "answer": true
+    },
+    "note": "修前引擎：伤害步骤结束时实际发动No.38③（官方：不能发动）"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 63767246,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "对象：No.38自身（自己场上唯一的超量怪兽）"
+   }
+  ],
+  "probes": [
+   {
+    "after": 5,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 63767246
+    },
+    "note": "翠玉回到额外卡组后，No.38③能否发动"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event",
+   "event": "battle",
+   "present": true
+  },
+  {
+   "type": "chaining_count",
+   "card": 76372778,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 581014,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 63767246,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ],
+ "_note_zh": "修前录像用：与 17966.json 相同的局面、证据、断言和 probe（after 5），只在 setup 末尾加上实际发动 No.38③ 并选对象两步，让错误操作真的发动、选中、结算。修后引擎不再提供该发动，此副本在修后会 NOT_REPLAYED，修后录像直接用原场景。"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "10003",
+  "kind": "official-qa",
+  "cards": [
+    "速射扳机(67526112)",
+    "反大革命(99188141)",
+    "强欲之瓶(83968380)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10003&request_locale=ja",
+  "ruling": "官方 10003：「速射扳机」是把场上作为一组融合素材的 2 只以上怪兽破坏来融合召唤的卡，所以对方发动「速射扳机」时，可以连锁发动「反大革命」（『让场上的卡 2 张以上破坏的效果·魔法·陷阱卡发动时』才能发动）。",
+  "before": "修前：对方场上有一组融合素材并发动「速射扳机」时，自己盖着的「反大革命」不能连锁发动（同一个连锁窗口里「强欲之瓶」可以发动）。",
+  "change": "「速射扳机」脚本 c67526112.lua 第 40–43 行：发动时登记的『破坏』信息没有指出要破坏哪些卡、数量也只写了 1，「反大革命」按这个信息判断『不会破坏场上 2 张以上的卡』。改成把自己场上可以被这张卡破坏的融合素材候选登记为破坏对象、数量 2（一组融合素材至少 2 只）。",
+  "files": [
+    "c67526112.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

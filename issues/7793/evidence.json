@@ -1,0 +1,106 @@
+{
+  "id": "7793",
+  "kind": "official-qa",
+  "cards": [
+    "火车(52512994)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7793&request_locale=ja",
+  "ruling": "官方 7793：场上有融合·同调·超量·连接怪兽时，特殊召唤成功的「火车」的效果也会发动，「火车」以外的双方怪兽回到持有者的卡组，但融合·同调·超量·连接怪兽不是回卡组而是回额外卡组。所以计算『原本种族是不死族的表侧表示怪兽回到卡组』的数量时，不算没有回到卡组的融合·同调·超量·连接怪兽。（一只原本是不死族的表侧怪兽都没有回到卡组的话，「火车」的攻击力结果是 0。）",
+  "before": "修前：回到额外卡组的不死族融合·同调·超量·连接怪兽也被算进去，每只让「火车」的攻击力多 1000。",
+  "change": "「火车」脚本 c52512994.lua 第 43 行：计数的条件是回到『卡组或额外卡组』（LOCATION_DECK+LOCATION_EXTRA）。改成只算回到卡组（LOCATION_DECK）的。",
+  "files": [
+    "c52512994.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b4.json",
+      "after": "auto-b4.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b5.json",
+      "after": "auto-b5.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b5-control1.json",
+      "after": "auto-b5-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

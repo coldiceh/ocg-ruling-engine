@@ -1,0 +1,187 @@
+{
+ "qa_id": 15214,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     20721928,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 28630501,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 79861914,
+      "position": "faceup"
+     },
+     {
+      "seq": 1,
+      "code": 75141056,
+      "position": "facedown"
+     },
+     {
+      "seq": 2,
+      "code": 94192409,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 75141056,
+     "from": "szone",
+     "seq": 1
+    },
+    "note": "英雄假面"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 28630501,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "对象：自己的妖仙兽 镰叁太刀"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 20721928,
+       "from": "deck"
+      }
+     ]
+    },
+    "note": "把元素英雄 电光侠送去墓地"
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 94192409,
+     "from": "szone",
+     "seq": 2
+    },
+    "note": "强制脱出装置"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 28630501,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "让当作电光侠同名卡的镰叁太刀回到手卡"
+   }
+  ],
+  "probes": [
+   {
+    "after": 5,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 79861914
+    },
+    "note": "妖仙大旋风①能否发动"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 75141056,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 20721928,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 94192409,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_match",
+   "event": "move",
+   "fields": {
+    "card": 28630501,
+    "from": {
+     "player": 0,
+     "location": "mzone",
+     "seq": 2,
+     "position": "faceup_attack"
+    }
+   },
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 28630501,
+   "player": 0,
+   "location": "hand",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

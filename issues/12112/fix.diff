@@ -1,0 +1,18 @@
+--- a/c20951752.lua
++++ b/c20951752.lua
+@@ -54,6 +54,15 @@
+ function c20951752.sumcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.CheckReleaseGroup(tp,nil,1,nil) end
+ 	local g=Duel.GetReleaseGroup(tp)
++	--all monsters you control must be Tributed: an opponent's monster can only replace them when you control none
++	local mg=g:Filter(Card.IsControler,nil,tp)
++	if mg:GetCount()>0 then
++		g=mg
++	elseif g:GetCount()>1 then
++		--you control no monsters: only 1 opponent's monster is Tributed instead, chosen by you (official 12112)
++		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)
++		g=g:Select(tp,1,1,nil)
++	end
+ 	local ct=g:FilterCount(Card.IsRace,nil,RACE_FAIRY)
+ 	aux.UseExtraReleaseCount(g,tp)
+ 	Duel.Release(g,REASON_COST)

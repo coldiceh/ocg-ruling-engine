@@ -1,0 +1,45 @@
+{
+  "id": "6826",
+  "kind": "official-qa",
+  "cards": [
+    "邪心英雄 地狱连魔(95943058)",
+    "天罚(49010598)",
+    "邪心英雄 恶刃魔(58554959)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6826&request_locale=ja",
+  "ruling": "官方 6826：以自己场上表侧表示的「邪心英雄 恶刃魔」为对象，把「邪心英雄 地狱连魔」除外发动它的①，对这个发动连锁发动「天罚」让发动无效的场合，①不适用，「邪心英雄 恶刃魔」不能攻击 2 次。但「邪心英雄 地狱连魔」是为了发动自身效果而被除外的，所以发动后第 2 次的自己准备阶段，它的②（攻击表示特殊召唤）照常发动。",
+  "before": "修前：①的发动被「天罚」无效后，第 2 次的自己准备阶段「邪心英雄 地狱连魔」的②不发动，一直留在除外状态。",
+  "change": "「邪心英雄 地狱连魔」脚本 c95943058.lua：②（第 2 次的自己准备阶段特殊召唤）原来是在①处理时才登记的，①的发动被无效就没有登记。按卡文“这张卡为①的效果发动而被除外的场合”，把②的登记挪到①的代价里（第 18–36 行，除外成功后登记），并从①的处理里删掉原来那段。①没有被无效时的结果不变（对照 wrath-false.json）。",
+  "files": [
+    "c95943058.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

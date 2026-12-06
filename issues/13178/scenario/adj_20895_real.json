@@ -1,0 +1,49 @@
+{
+ "qa_id": 20895,
+ "note": "相邻裁定（官方 20895，同卡、同样是对象在连锁上被发动，但发动后留在场上表侧）：P1 第1回合通常召唤暗黑界的尖兵 贝基、盖放暗黑界的洗脑；第2回合 P0 发动灯光舞台②以洗脑为对象，P1 连锁发动洗脑（变成表侧）。官方：锁定和结束阶段的处理都不适用——洗脑能照常发动效果（P0 召唤魔导战士 破坏者、其①诱发时 P1 被提供洗脑的效果），结束阶段洗脑不会被送去墓地。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 1,
+  "players": [
+   {"lp": 8000, "draw_count": 0, "deck": [1184620, 1784619, 2118022, 2311603, 32864], "hand": [35371948, 71413901]},
+   {"lp": 8000, "draw_count": 0, "deck": [1184620, 1784619, 2118022, 2311603, 32864], "hand": [33731070, 10131855, 3134241, 3606209, 1184620]}
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 1, "decision": "idle", "choose": {"cmd": "summon", "card": 33731070}},
+   {"player": 1, "decision": "select_place", "choose": {"place": {"player": 1, "zone": "mzone", "seq": 0}}},
+   {"player": 1, "decision": "idle", "choose": {"cmd": "sset", "card": 10131855}},
+   {"player": 1, "decision": "select_place", "choose": {"place": {"player": 1, "zone": "szone", "seq": 0}}},
+   {"player": 1, "decision": "idle", "choose": {"cmd": "to_ep"}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 35371948}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 35371948, "desc": 565951169}},
+   {"player": 0, "decision": "select_card", "choose": {"cards": [{"card": 10131855}]}},
+   {"player": 1, "decision": "chain", "choose": {"card": 10131855}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "summon", "card": 71413901}},
+   {"player": 0, "decision": "select_place", "choose": {"place": {"player": 0, "zone": "mzone", "seq": 0}}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_ep"}}
+  ],
+  "probes": [
+   {"after": 11, "player": 1, "decision_kind": "chain", "target": {"card": 10131855, "cmd": "chain"}}
+  ]
+ },
+ "evidence": [
+  {"type": "event_count", "event": "set", "card": 10131855, "turn": 1, "fields": {"position": "facedown"}, "count": 1},
+  {"type": "event_count", "event": "chaining", "card": 35371948, "turn": 2, "fields": {"link": 1, "desc": 565951169}, "count": 1},
+  {"type": "event_count", "event": "chaining", "card": 10131855, "turn": 2, "fields": {"link": 2}, "count": 1},
+  {"type": "event_count", "event": "chaining", "card": 71413901, "turn": 2, "count": 1},
+  {"type": "event_count", "event": "phase", "turn": 2, "fields": {"phase": "end"}, "count": 1},
+  {"type": "card_count", "card": 35371948, "player": 0, "location": "szone", "count": 1}
+ ],
+ "assertions": [
+  {"type": "event_count", "event": "card_target", "count": 0,
+   "after": {"event": "chain_solving", "fields": {"link": 1}, "nth": 1}, "before": {"event": "chain_end", "nth": 1}},
+  {"type": "probe_offered", "index": 0, "value": true},
+  {"type": "event_count", "event": "move", "card": 10131855, "turn": 2, "fields": {"to": {"location": "grave"}}, "count": 0},
+  {"type": "card_count", "card": 10131855, "player": 1, "location": "szone", "count": 1},
+  {"type": "card_state", "card": 10131855, "player": 1, "location": "szone", "field": "position", "value": "faceup"}
+ ]
+}

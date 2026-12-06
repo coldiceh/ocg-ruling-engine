@@ -1,0 +1,182 @@
+{
+ "qa_id": 23411,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 10875327,
+      "seq": 0,
+      "position": "facedown_defense"
+     },
+     {
+      "code": 79798060,
+      "seq": 1,
+      "position": "facedown_defense"
+     },
+     {
+      "code": 46263076,
+      "seq": 2,
+      "position": "facedown_defense"
+     }
+    ],
+    "szone": [
+     {
+      "code": 36468556,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "fzone": {
+     "code": 86318356,
+     "position": "faceup"
+    }
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 32864,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 36468556
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 46263076,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 36468556,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 10875327,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "rule"
+    ]
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 79798060,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "rule"
+    ]
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "chaining_count",
+   "card": 10875327,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 79798060,
+   "player": 0,
+   "count": 0
+  },
+  {
+   "type": "card_count",
+   "card": 32864,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 46263076,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 86318356,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  }
+ ]
+}

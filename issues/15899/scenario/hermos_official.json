@@ -1,0 +1,185 @@
+{
+ "qa_id": 15899,
+ "note": "官方局面：赫谟②第1次以墓地同名赫谟为对象处理完；同一回合第2次被选为攻击对象时，②不应再询问。墓地赫谟仍在（第2次本来有合法对象）。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 84565800,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     84565800
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 1784619,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 1184620
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 84565800
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 84565800,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 84565800,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 1784619
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 84565800
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 8,
+    "player": 0,
+    "decision_kind": "chain",
+    "at": "attack_declaration",
+    "target": {
+     "card": 84565800
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "attack",
+   "count": 2
+  },
+  {
+   "type": "chaining_count",
+   "card": 84565800,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "fields": {
+    "cards": [
+     {
+      "player": 0,
+      "location": "grave",
+      "seq": 0
+     }
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 84565800,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

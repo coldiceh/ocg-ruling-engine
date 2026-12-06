@@ -1,0 +1,44 @@
+{
+  "id": "9465",
+  "kind": "official-qa",
+  "cards": [
+    "花札卫-月花见-(33541430)",
+    "灰流丽(14558127)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9465&request_locale=ja",
+  "ruling": "官方 9465：「花札卫-月花见-」①（1 回合 1 次，自己主要阶段：自己从卡组抽 1 张并给双方确认，是「花札卫」怪兽的话可以无视召唤条件特殊召唤，这个效果特殊召唤的怪兽这个回合可以直接攻击；发动这个效果的场合，下次的自己回合的抽卡阶段跳过）里『下次的自己回合的抽卡阶段跳过』是在效果处理时适用的。所以这个效果被对方连锁发动的「灰流丽」无效的场合，下次的自己回合的抽卡阶段不跳过。",
+  "before": "修前：效果被「灰流丽」无效、没有抽卡，下次的自己回合的抽卡阶段仍然被跳过了。",
+  "change": "「花札卫-月花见-」脚本 c33541430.lua 在发动时（支付代价的那一步）就登记了『跳过抽卡阶段』，效果被无效也照样生效。改法：去掉这个代价（原第 14 行），改为在效果处理一开始登记（第 32–33、49 行），效果被无效时就处理不到。",
+  "files": [
+    "c33541430.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

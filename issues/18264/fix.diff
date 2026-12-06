@@ -1,0 +1,12 @@
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -2933,6 +2933,9 @@
+ 	}
+ 	case 26: {
+ 		// Duel.CalculateDamage() goes here
++		// EFFECT_ATTACK_ALL: judged again with the attack target as it is at damage calculation (e.g. a Defense Position
++		// monster changed to Attack Position in the Damage Step: this attack no longer counts as one of those attacks)
++		attack_all_target_check();
+ 		std::pair<int32_t, int32_t> atk_def = core.attacker->get_atk_def();
+ 		uint32_t aa = atk_def.first, ad = atk_def.second;
+ 		uint32_t da = 0, dd = 0;

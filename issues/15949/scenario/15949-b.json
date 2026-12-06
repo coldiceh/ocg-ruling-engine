@@ -1,0 +1,130 @@
+{
+ "qa_id": 15949,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "hand": [
+     46232525,
+     1184620
+    ],
+    "extra": [
+     46354113
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 5851097,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 46232525,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 5851097,
+     "from": "szone"
+    },
+    "note": "Vanity's Emptiness chained to Claw of Hermos"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "hand"
+      }
+     ]
+    },
+    "note": "after fix: Claw of Hermos resolution asks which Warrior to send to the GY"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_order",
+   "cards": [
+    46232525,
+    5851097
+   ]
+  },
+  {
+   "type": "card_count",
+   "card": 5851097,
+   "player": 1,
+   "location": "szone",
+   "position": "faceup",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 1184620,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 46354113,
+   "player": 0,
+   "location": "extra",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 46354113,
+   "player": 0,
+   "location": "mzone",
+   "count": 0
+  }
+ ]
+}

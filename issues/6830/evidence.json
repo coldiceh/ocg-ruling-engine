@@ -1,0 +1,34 @@
+{
+  "id": "6830",
+  "kind": "official-qa",
+  "cards": [
+    "究极封印神 艾克佐迪奥斯(13893596)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6830&request_locale=ja",
+  "ruling": "官方 6830：「究极封印神 艾克佐迪奥斯」用效果把卡从卡组送去墓地之后，即使它一度变成里侧表示，之前用效果送去墓地的卡仍算作『这张卡的效果送去墓地的卡』，之后再变成表侧表示的它的效果让 5 种类「被封印」卡在墓地齐集时，可以决斗胜利。但如果它离开场上（由于自身效果被除外）、之后又被特殊召唤到场上，之前用效果从卡组送去墓地的卡就不再算作『这张卡的效果送去墓地的卡』。",
+  "before": "修前：艾克佐迪奥斯离开场上被除外、再被特殊召唤之后，之前送去墓地的 4 种「被封印」仍被计入，再送去第 5 种就判定决斗胜利。",
+  "change": "「究极封印神 艾克佐迪奥斯」脚本 c13893596.lua 用『送去墓地的卡和这张卡建立关联』来记哪些卡是它送的（原文件第 69 行），这个关联只在墓地那张卡移动时才清除，这张卡离场又回来仍是同一张卡，旧的关联还在。改成送去墓地时，同时在那张卡上记下这张卡这一次在场的编号（只在卡来到或离开某个位置时变化，翻成里侧、改变控制权都不变），计数时（第 60–62 行的条件）只算编号和这张卡现在一致的卡。",
+  "files": [
+    "c13893596.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

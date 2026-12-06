@@ -1,0 +1,45 @@
+{
+  "id": "14782",
+  "kind": "official-qa",
+  "cards": [
+    "暗黑神鸟 斯摩夫(11366199)",
+    "绝对王 背包杰克(60990740)",
+    "活死人的呼声(97077563)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14782&request_locale=ja",
+  "ruling": "官方 14782：「暗黑神鸟 斯摩夫」的效果（对方不能把卡盖放）适用中，不能发动「绝对王 背包杰克」的①效果（对方回合把墓地的这张卡除外才能发动，翻开自己卡组最上面的卡，是通常陷阱卡的话在自己场上盖放，不是的话送去墓地）。另外，对「绝对王 背包杰克」的效果的发动连锁发动「活死人的呼声」把「暗黑神鸟 斯摩夫」特殊召唤的场合，翻开的卡即使是通常陷阱卡也不能盖放，那张卡送去墓地，处理结束。",
+  "before": "修前：「暗黑神鸟 斯摩夫」已经在场、效果适用中时，「绝对王 背包杰克」的①效果仍然可以发动（发动后翻开的卡送去墓地）。",
+  "change": "「暗黑神鸟 斯摩夫」脚本 c11366199.lua 第 27–29 行：『对方不能盖放』的效果（盖放怪兽、盖放魔法·陷阱、变成里侧表示三项共用）带了一个对所有卡都成立的对象条件。引擎判断“这名玩家能不能盖放卡”（不指定是哪张卡）时只认不带对象条件的禁止效果，所以「绝对王 背包杰克」发动前的检查认为可以盖放。去掉这个对象条件：对具体某张卡的判断结果不变（原本就是全部禁止），不指定卡时也正确地判断为不能盖放。",
+  "files": [
+    "c11366199.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+ "qa_id": 16123,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     5556668,
+     67724379,
+     14087893,
+     27243130
+    ],
+    "szone": [
+     {
+      "code": 14057297,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     91152256,
+     91152256,
+     91152256,
+     91152256,
+     91152256,
+     91152256,
+     91152256
+    ],
+    "hand": [
+     87564352,
+     89631139,
+     83764718
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 5556668,
+     "controller": 0,
+     "from": "hand",
+     "seq": 0,
+     "desc": 0,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 87564352,
+       "seq": 0,
+       "from": "hand",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 67724379,
+       "seq": 0,
+       "from": "hand",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 14057297,
+     "controller": 0,
+     "from": "szone",
+     "seq": 0,
+     "desc": 0,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "sort_card",
+    "choose": {
+     "order": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "sort_card",
+    "choose": {
+     "order": [
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "before-return",
+    "before_step": 4
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "kind": "idle",
+    "player": 0
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 5556668,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 87564352,
+   "player": 0,
+   "location": "hand",
+   "count": 1,
+   "snapshot": "before-return"
+  },
+  {
+   "type": "card_count",
+   "card": 67724379,
+   "player": 1,
+   "location": "hand",
+   "count": 1,
+   "snapshot": "before-return"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 67724379,
+   "fields": {
+    "from": {
+     "location": "deck"
+    },
+    "to": {
+     "player": 0,
+     "location": "deck",
+     "seq": 0
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 87564352,
+   "fields": {
+    "from": {
+     "location": "deck"
+    },
+    "to": {
+     "player": 1,
+     "location": "deck",
+     "seq": 0
+    }
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 32864,
+   "player": 0,
+   "location": "hand",
+   "count": 5
+  },
+  {
+   "type": "card_count",
+   "card": 91152256,
+   "player": 1,
+   "location": "hand",
+   "count": 5
+  }
+ ]
+}

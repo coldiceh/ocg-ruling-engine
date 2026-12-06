@@ -1,0 +1,285 @@
+{
+ "qa_id": 18191,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 2830619,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 549481,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 549481,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "extra": [
+     29423048
+    ],
+    "szone": [
+     {
+      "code": 82732705,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     19230407,
+     70368879
+    ],
+    "removed": [
+     {
+      "code": 32864,
+      "position": "faceup"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     24508238
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 29423048
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 549481,
+       "from": "mzone",
+       "seq": 1,
+       "controller": 0
+      },
+      {
+       "card": 549481,
+       "from": "mzone",
+       "seq": 2,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 19230407
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 29423048,
+       "from": "mzone",
+       "seq": 1,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 70368879
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 24508238
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 29423048,
+       "from": "grave",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 29423048,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 82732705
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "self-changed",
+    "before_step": 15
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_state",
+   "card": 29423048,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 1800,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 29423048,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": false,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 29423048,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 29423048,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 1700
+  }
+ ]
+}

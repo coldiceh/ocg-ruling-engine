@@ -1,0 +1,167 @@
+{
+ "qa_id": 19360,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": true,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2009101,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 58820853,
+      "seq": 0,
+      "summon": {
+       "type": "normal",
+       "from": "hand"
+      },
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 5318639,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 98827725,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 5318639,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 98827725,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 58820853
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 98827725,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 6,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 58820853,
+     "from": "mzone"
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 98827725
+  },
+  {
+   "type": "card_count",
+   "card": 98827725,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 0,
+   "card": 58820853
+  }
+ ]
+}

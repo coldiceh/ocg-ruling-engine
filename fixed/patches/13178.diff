@@ -1,0 +1,12 @@
+--- a/c35371948.lua
++++ b/c35371948.lua
+@@ -52,7 +52,8 @@
+ 	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(35371948,2))
+ 	local g=Duel.SelectTarget(tp,c35371948.cfilter,tp,0,LOCATION_SZONE,1,1,e:GetHandler())
+ 	local cid=Duel.GetChainInfo(0,CHAININFO_CHAIN_ID)
+-	g:GetFirst():RegisterFlagEffect(35371949,RESET_EVENT+RESETS_STANDARD+RESET_CHAIN,0,1,cid)
++	--a target activated in this chain and Set again (e.g. Subterror Final Battle) is still the target
++	g:GetFirst():RegisterFlagEffect(35371949,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_CHAIN,0,1,cid)
+ end
+ function c35371948.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

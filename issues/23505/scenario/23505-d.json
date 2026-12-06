@@ -1,0 +1,235 @@
+{
+ "qa_id": 23505,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     59080,
+     96540,
+     191749,
+     313513,
+     2118022
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 50073633,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 2372506,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 83968380,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2118022,
+     2118022,
+     2118022,
+     2118022
+    ],
+    "hand": [
+     55144522
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 1149109,
+      "position": "faceup"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 55144522,
+     "from": "hand"
+    },
+    "note": "对方发动通常魔法"
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 2372506,
+     "from": "szone"
+    },
+    "note": "修后：对强欲之壶连锁发动混沌礼帽（修前引擎不给这个选项）"
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 83968380,
+     "from": "szone"
+    },
+    "note": "再连锁发动无关的强欲之瓶（保留原证据）"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 50073633,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "混沌礼帽处理：选自己的精灵圣贤者"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 96540,
+       "controller": 0,
+       "from": "deck"
+      },
+      {
+       "card": 191749,
+       "controller": 0,
+       "from": "deck"
+      },
+      {
+       "card": 313513,
+       "controller": 0,
+       "from": "deck"
+      }
+     ]
+    },
+    "note": "从卡组选3张卡名不同的魔法"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 3
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 96540,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "强欲之壶的效果被换成破坏对方1只里侧守备怪兽：对方选1只"
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 2372506,
+     "cmd": "chain"
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 55144522,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 83968380,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 1149109,
+   "player": 1,
+   "location": "szone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "22062",
+  "kind": "official-qa",
+  "cards": [
+    "魔妖变生(39753577)",
+    "强制转移(31036355)",
+    "毒之魔妖-束胫(5325155)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22062&request_locale=ja",
+  "ruling": "官方 22062：用「魔妖变生」①（这个效果特殊召唤的怪兽在这个回合不会成为对方的效果的对象）从自己墓地特殊召唤了「毒之魔妖-束胫」的回合，「强制转移」让它的控制权转移给对方。即使控制权转移，不能以它为效果对象的仍是“发动「魔妖变生」的玩家的对方”，不会因为控制权转移而改变：之后对方的效果仍不能以它为对象，发动「魔妖变生」的玩家的效果可以以它为对象。",
+  "before": "修前：控制权转移后反过来了：拿到它的对方可以用效果以它为对象，发动「魔妖变生」的玩家反而不能。",
+  "change": "「魔妖变生」脚本 c39753577.lua 第 51–55 行：给特殊召唤的怪兽加的“不会成为对象”用的是通用判断 aux.tgoval（“和这只怪兽现在的控制者对立的玩家”），控制权一换就跟着换。改成在处理时记下发动的玩家，只排除那个玩家的对方的效果。",
+  "files": [
+    "c39753577.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "original-caster.json",
+      "after": "original-caster.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control3.json",
+      "after": "auto-a-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

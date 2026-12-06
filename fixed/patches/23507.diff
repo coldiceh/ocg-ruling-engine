@@ -1,0 +1,13 @@
+--- a/c23931679.lua
++++ b/c23931679.lua
+@@ -68,7 +68,9 @@
+ end
+ function c23931679.sumlimit(e,c,sump,sumtype,sumpos,targetp)
+ 	if sumpos and bit.band(sumpos,POS_FACEDOWN)>0 then return false end
+-	return c:IsNonAttribute(ATTRIBUTE_WATER) and c23931679[targetp or sump]==1
++	local p=targetp or sump
++	return c:IsNonAttribute(ATTRIBUTE_WATER) and (c23931679[p]==1
++		or Duel.IsExistingMatchingCard(c23931679.wtfilter,p,LOCATION_MZONE,0,1,nil))
+ end
+ function c23931679.wtfilter(c)
+ 	return c:IsNonAttribute(ATTRIBUTE_WATER) and c:IsFaceup()

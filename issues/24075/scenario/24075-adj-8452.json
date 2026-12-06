@@ -1,0 +1,164 @@
+{
+ "qa_id": 24075,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     33453260
+    ],
+    "szone": [
+     {
+      "code": 15259703,
+      "seq": 1,
+      "position": "faceup"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 81612598,
+      "seq": 0,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      }
+     },
+     {
+      "code": 1184620,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "pzone": [
+     {
+      "code": 33256280
+     },
+     null
+    ],
+    "fzone": {
+     "code": 46500985,
+     "position": "faceup"
+    }
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 33453260
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 81612598
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "target",
+    "before_step": 2
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 33453260,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 81612598,
+   "player": 1,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2800,
+   "snapshot": "target"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 81612598,
+   "value": true,
+   "controller": 1,
+   "location": "mzone"
+  },
+  {
+   "type": "card_state",
+   "card": 33453260,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 1,
+    "location": "mzone",
+    "seq": 0,
+    "card": 81612598
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 81612598,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 81612598,
+   "player": 0,
+   "location": "mzone",
+   "count": 0
+  }
+ ]
+}

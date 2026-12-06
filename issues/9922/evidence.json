@@ -1,0 +1,107 @@
+{
+  "id": "9922",
+  "kind": "official-qa",
+  "cards": [
+    "拓扑逻辑轰炸龙(5821478)",
+    "灵魂补充(54447022)",
+    "蜜罐机器人(34472920)",
+    "RAM云雄羊(9190563)",
+    "存档海马(53309998)",
+    "廷达魔三角之底边守卫者(94365540)",
+    "拓扑零日衔尾蛇(66403530)",
+    "拓扑冲击波龙(30064423)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9922&request_locale=ja",
+  "ruling": "官方 9922：『怪兽在连接怪兽所连接区特殊召唤』指的是怪兽特殊召唤到已经在怪兽区域存在的连接怪兽的所连接区。额外怪兽区域有自己的「拓扑逻辑轰炸龙」时，用「灵魂补充」从墓地同时特殊召唤「蜜罐机器人」和「RAM云雄羊」：即使 RAM 云雄羊落在蜜罐机器人的所连接区，只要两只都不是特殊召唤到事先已在场的轰炸龙或其他连接怪兽的所连接区，轰炸龙的①就不发动。「存档海马」、「廷达魔三角之底边守卫者」②、「拓扑零日衔尾蛇」②、「拓扑冲击波龙」同样：即使特殊召唤后包括连接怪兽在内的几只怪兽互相成为连接状态，只要不是特殊召唤到事先已在场的连接怪兽的所连接区，就不能发动。",
+  "before": "修前：上面的情形里，和 RAM 云雄羊一起出场的蜜罐机器人自己的所连接区也被算进去，RAM 云雄羊落在那里，于是这几张卡的效果都会发动（或询问是否发动）。",
+  "change": "拓扑逻辑轰炸龙 c5821478.lua 第 40 行、存档海马 c53309998.lua 第 35 行、拓扑零日衔尾蛇 c66403530.lua 第 70 行、拓扑冲击波龙 c30064423.lua 第 43 行：判定『有怪兽特殊召唤到连接怪兽的所连接区』时用 Duel.GetLinkedZone 取当时场上全部连接怪兽的所连接区，和这次一起特殊召唤的连接怪兽（蜜罐机器人）也被算了进去。改成合并所连接区时跳过这次一起出场的怪兽，只算事先已在场的连接怪兽。",
+  "files": [
+    "c30064423.lua",
+    "c53309998.lua",
+    "c5821478.lua",
+    "c66403530.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-d.json",
+      "after": "auto-d-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-e.json",
+      "after": "auto-e-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-d-control1.json",
+      "after": "auto-d-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-e-control1.json",
+      "after": "auto-e-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

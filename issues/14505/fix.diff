@@ -1,0 +1,46 @@
+--- a/c8529136.lua
++++ b/c8529136.lua
+@@ -62,9 +62,9 @@
+ 		end
+ 		local e5=Effect.CreateEffect(c)
+ 		e5:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+-		e5:SetCode(EVENT_DAMAGE_STEP_END)
++		e5:SetCode(EVENT_BATTLED)
+ 		e5:SetCondition(c8529136.descon)
+-		e5:SetOperation(c8529136.desop)
++		e5:SetOperation(c8529136.desreg)
+ 		e5:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 		tc:RegisterEffect(e5,true)
+ 	end
+@@ -75,7 +75,8 @@
+ 		and e:GetOwnerPlayer()==e:GetHandlerPlayer()
+ end
+ function c8529136.effcon(e)
+-	return e:GetOwnerPlayer()==e:GetHandlerPlayer()
++	--stops applying once the monster becomes unaffected by this effect (e.g. Forbidden Lance applied after this card resolved)
++	return e:GetOwnerPlayer()==e:GetHandlerPlayer() and not e:GetHandler():IsImmuneToEffect(e)
+ end
+ function c8529136.damcon(e)
+ 	return e:GetHandler():GetBattleTarget()~=nil
+@@ -84,8 +85,20 @@
+ 	local tc=e:GetHandler():GetBattleTarget()
+ 	return tc and tc:IsRelateToBattle() and e:GetOwnerPlayer()==tp
+ end
++--the battled monster is noted after damage calculation and destroyed at the end of the Damage Step, also when this monster
++--itself was destroyed by that battle and has already left the field by then
++function c8529136.desreg(e,tp,eg,ep,ev,re,r,rp)
++	local e1=Effect.CreateEffect(e:GetOwner())
++	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e1:SetCode(EVENT_DAMAGE_STEP_END)
++	e1:SetReset(RESET_PHASE+PHASE_DAMAGE)
++	e1:SetLabelObject(e:GetHandler():GetBattleTarget())
++	e1:SetOperation(c8529136.desop)
++	Duel.RegisterEffect(e1,tp)
++end
+ function c8529136.desop(e,tp,eg,ep,ev,re,r,rp)
+-	local tc=e:GetHandler():GetBattleTarget()
++	local tc=e:GetLabelObject()
++	if not tc:IsRelateToBattle() then return end
+ 	Duel.Hint(HINT_CARD,0,8529136)
+ 	Duel.Destroy(tc,REASON_EFFECT)
+ end

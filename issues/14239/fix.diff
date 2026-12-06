@@ -1,0 +1,11 @@
+--- a/c36898537.lua
++++ b/c36898537.lua
+@@ -81,7 +81,7 @@
+ 		and bit.band(e:GetLabelObject():GetLabel(),TYPE_EFFECT)~=0
+ end
+ function c36898537.negfilter(c)
+-	return c:IsFaceup() and not c:IsType(TYPE_NORMAL)
++	return c:IsFaceup() and not c:IsType(TYPE_NORMAL) and not c:IsDisabled()
+ end
+ function c36898537.negtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsOnField() and c36898537.negfilter(chkc) end

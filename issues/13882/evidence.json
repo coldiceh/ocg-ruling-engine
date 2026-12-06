@@ -1,0 +1,35 @@
+{
+  "id": "13882",
+  "kind": "official-qa",
+  "cards": [
+    "角笛粉碎(93396832)",
+    "升天之角笛(98069388)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13882&request_locale=ja",
+  "ruling": "官方 13882：怪兽反转召唤时发动的「升天之角笛」，不是“让怪兽的召唤·特殊召唤无效”的效果，所以这个场合不能对它连锁发动「角笛粉碎」。",
+  "before": "修前：对无效反转召唤的「升天之角笛」，引擎让玩家连锁发动「角笛粉碎」。",
+  "change": "「角笛粉碎」脚本 c93396832.lua 第 13–18 行（发动条件）只看发动的效果是否属于“无效召唤”一类，没有区分它无效的是哪种召唤，所以无效反转召唤的效果也被算进去了。加上条件：无效反转召唤的效果不算。对照：「升天之角笛」无效通常召唤时，照常可以连锁「角笛粉碎」。",
+  "files": [
+    "c93396832.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+--- a/c49032236.lua
++++ b/c49032236.lua
+@@ -35,6 +35,10 @@
+ 		e1:SetCode(EFFECT_IMMUNE_EFFECT)
+ 		e1:SetValue(c49032236.efilter)
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++		-- Rule (Q&A 16112): declare that the monster is now unaffected by every card other than itself (before the immunity, which would refuse it)
++		local e2=e1:Clone()
++		e2:SetCode(EFFECT_UNAFFECTED_BY_OTHER_CARDS)
++		tc:RegisterEffect(e2)
+ 		tc:RegisterEffect(e1)
+ 	end
+ end
+--- a/c89474727.lua
++++ b/c89474727.lua
+@@ -17,6 +17,8 @@
+ 	e2:SetCode(EVENT_FREE_CHAIN)
+ 	e2:SetRange(LOCATION_MZONE)
+ 	e2:SetCountLimit(1)
++	-- Rule (Q&A 16112): cannot be activated while this card is already unaffected by every other card's effect (nothing would change)
++	e2:SetCondition(c89474727.immcon)
+ 	e2:SetCost(c89474727.immcost)
+ 	e2:SetOperation(c89474727.immop)
+ 	c:RegisterEffect(e2)
+@@ -36,6 +38,9 @@
+ function c89474727.cfilter(c)
+ 	return c:IsType(TYPE_SYNCHRO) and c:IsAbleToRemoveAsCost()
+ end
++function c89474727.immcon(e,tp,eg,ep,ev,re,r,rp)
++	return not e:GetHandler():IsHasEffect(EFFECT_UNAFFECTED_BY_OTHER_CARDS)
++end
+ function c89474727.immcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c89474727.cfilter,tp,LOCATION_GRAVE,0,1,nil) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+@@ -50,6 +55,10 @@
+ 		e1:SetCode(EFFECT_IMMUNE_EFFECT)
+ 		e1:SetValue(c89474727.efilter)
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++		-- Rule (Q&A 16112): declare that this card is now unaffected by every other card
++		local e2=e1:Clone()
++		e2:SetCode(EFFECT_UNAFFECTED_BY_OTHER_CARDS)
++		c:RegisterEffect(e2)
+ 		c:RegisterEffect(e1)
+ 	end
+ end
+--- a/constant.lua
++++ b/constant.lua
+@@ -343,12 +343,16 @@
+ EFFECT_FLAG_FUSION_SUMMON	=0x400000000	--
+ 
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
++EFFECT_FLAG2_SUMMON_SELF			=0x20000000	--从手卡发动、通常召唤（上级召唤）这张卡自身的诱发效果：和特殊召唤自身的同样算作“手卡发动、让自身召唤的诱发效果”（同一连锁只能发动 1 个）
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
++EFFECT_FLAG2_MZONE_IN_ORDER			=0x40000000	--必须按固定顺序使用主要怪兽区域（如“从可用的最左边的格子起依次使用”）的EFFECT_MUST_USE_MZONE：几只怪兽能否一起出场取决于放置顺序
+ 
+ --========== Codes ==========	--对永续性效果表示效果类型(EFFECT开头)，对诱发型效果表示触发效果的事件/时点(EVENT开头)
+ EFFECT_IMMUNE_EFFECT			=1		--效果免疫
++-- Rule (Q&A 16112): marks a monster that is unaffected by the effects of every card other than itself (registered with that EFFECT_IMMUNE_EFFECT)
++EFFECT_UNAFFECTED_BY_OTHER_CARDS	=970	--（标记）这只怪兽现在不受自身以外的所有卡的效果影响：和做到这件事的EFFECT_IMMUNE_EFFECT一起登记，期限相同；要给同样免疫的效果据此判断“发动了也不改变什么”
+ EFFECT_DISABLE					=2		--效果无效（技能抽取）
+ EFFECT_CANNOT_DISABLE			=3		--卡的效果不能被无效
+ EFFECT_SET_CONTROL				=4		--设置控制权
+@@ -616,6 +620,7 @@
+ EFFECT_CHANGE_CARD_TYPE			=379	--改变卡片种类
+ EFFECT_OPPO_SELECT_SPSUMMON_ZONE	=380	--特殊召唤到的区域改为对手选择
+ EFFECT_SYNCHRO_MATERIAL_REQUIRE	=381	--同调素材必须包含特定卡
++EFFECT_CANNOT_ATTACK_MONSTER	=900	--不能攻击X（value(e,c)为真的怪兽；攻击宣言后对象变成X也会引起战斗卷回，和“不能选为攻击对象”不同）
+ EFFECT_FLAG_EFFECT				=0x20000000	--标记类效果，即RegisterFlagEffect()创建的效果
+ 
+ --下面是诱发效果的诱发事件、时点 （如果是TYPE_SINGLE则自己发生以下事件后触发，如果TYPE_FIELD则场上任何卡发生以下事件都触发）
+@@ -917,3 +922,4 @@
+ FLAG_ID_ALLURE_QUEEN	=4
+ FLAG_ID_ARCANA_COIN     =5
+ FLAG_ID_REVERSAL_OF_FATE=36690018
++EFFECT_FLAG2_RETOSS			=0x10000000	--重新掷骰子（如「反转骰子」）的EVENT_TOSS_DICE_NEGATE持续处理：不论控制者，先于同一次掷骰的其他处理决定；重掷的场合，其他处理只对新掷出的结果适用

@@ -1,0 +1,37 @@
+{
+  "id": "18276",
+  "kind": "official-qa",
+  "cards": [
+    "无形噬体·虚饰(69072185)",
+    "无形噬体·忧郁(33300669)",
+    "点火骑士·复仇者(23296404)",
+    "黑洞(53129443)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18276&request_locale=ja",
+  "ruling": "官方 18276：自己怪兽区域只有表侧表示的「无形噬体·忧郁」1 只，对方怪兽区域只有表侧表示的「点火骑士·复仇者」1 只，自己的「无形噬体·虚饰」的灵摆效果『自己场上有「无形噬体」怪兽存在的场合，「无形噬体」卡以外的送去双方墓地的卡不去墓地而除外』正在适用。对方发动「黑洞」，两只同时被破坏的场合：「无形噬体·忧郁」被破坏后自己场上就没有「无形噬体」怪兽了，「无形噬体·虚饰」的灵摆效果不再适用。所以「无形噬体·忧郁」表侧加入额外卡组，「点火骑士·复仇者」不除外，照常送去墓地。",
+  "before": "修前：「黑洞」同时破坏两只时，「点火骑士·复仇者」被除外了。",
+  "change": "「无形噬体·虚饰」脚本 c69072185.lua 第 50–53 行：灵摆效果『送去墓地的卡改为除外』的条件只看自己怪兽区域有没有表侧表示的「无形噬体」怪兽。引擎计算这次被破坏的卡去哪里时，正在一起离场的「无形噬体·忧郁」还在怪兽区域，于是条件仍成立。改成只算不在移动中的「无形噬体」怪兽（引擎给正在移动、召唤中的卡去掉『准备就绪』状态）。",
+  "files": [
+    "c69072185.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

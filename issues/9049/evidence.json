@@ -1,0 +1,65 @@
+{
+  "id": "9049",
+  "kind": "official-qa",
+  "cards": [
+    "命运英雄 血魔-D(83965310)",
+    "精神操作(37520316)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9049&request_locale=ja",
+  "ruling": "官方 9049：对方场上表侧表示存在 2 只「命运英雄 血魔-D」，自己发动「精神操作」得到其中 1 只的控制权。这时适用的是留在对方场上的那只的『只要这张卡在场上表侧表示存在，对方场上表侧表示存在的怪兽的效果无效化』；结果，被「精神操作」转移了控制权的那只的效果被无效。",
+  "before": "修前：结果正好反过来——拿到自己场上的那只不被无效，留在对方场上的那只反而被它无效。",
+  "change": "内核：两只血魔-D 换到不同的场上后互相无效对方的怪兽，谁被无效取决于 field.cpp 的 adjust_disable_check_list 先检查哪一只。怪兽被召唤出场时，引擎会先检查新来的这只（card.cpp 的 enable_field_effect），所以已经在适用的那只优先、新来的被无效；但控制权转移时（operations.cpp 的 field::get_control）没有这一步，引擎先检查的是被转移过去的那只的效果影响到的卡（留在对方场上的那只），于是被转移的那只先把它无效了。改法：新加一个单体效果代码 EFFECT_MUTUAL_DISABLE_ORDER（920，effect.h、constant.lua），带这个效果的卡参与这条规则：它的『使效果无效』和另一张带这个效果的卡的『使效果无效』互相无效对方时，已经在适用的那个优先，之后才开始适用的那个被无效。控制权转移的怪兽算重新开始适用：在 get_control 里，如果被转移的怪兽带这个效果、并且另一张带这个效果的卡的『使效果无效』已经在影响它，就把它排在检查队列最前面（和召唤出场时一样先检查它）。「命运英雄 血魔-D」带上这个效果（c83965310.lua，不能被无效、不能被复制）。这处改动还会影响哪些卡：只影响双方都带这个效果、并且是单方面取得控制权的情形，目前只有「命运英雄 血魔-D」对「命运英雄 血魔-D」；两只同时交换控制权（「强制转移」，swap_control）、召唤出场、以及和不带这个效果的卡互相无效的情形都不变。依据是官方 9049：留在原来场上、一直在适用的那只优先。",
+  "files": [
+    "c83965310.lua",
+    "constant.lua",
+    "effect.h",
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "control-one-plasma.json",
+      "after": "control-one-plasma.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-summon-second.json",
+      "after": "adj-summon-second.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-swap.json",
+      "after": "adj-swap.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-return.json",
+      "after": "adj-return.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "21911",
+  "kind": "official-qa",
+  "cards": [
+    "神鬼食人魔(15744417)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21911&request_locale=ja",
+  "ruling": "官方 21911：「神鬼食人魔」的①效果发动后被连锁，处理时它已经不在怪兽区域表侧表示存在的场合，只进行掷骰子的处理；攻击力·守备力上升的处理和各个『●』效果都不适用。",
+  "before": "修前：连锁「强制脱出装置」让「神鬼食人魔」回到手卡后，处理时掷出两个相同点数，仍然适用了对应的『●』效果（抽 2 张）。",
+  "change": "脚本 c15744417.lua 第 20–21 行掷骰子之后没有查这张卡是否还在场上表侧表示，后面的处理照常进行。加上检查：不在场上表侧表示时掷完骰子就结束。",
+  "files": [
+    "c15744417.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "23947",
+  "kind": "official-qa",
+  "cards": [
+    "融合复制(43331750)",
+    "融合(24094653)",
+    "邪心英雄 暗黑地魔(58332301)",
+    "暗黑融合(94820406)",
+    "超融合(48130397)",
+    "真红眼融合(6172122)",
+    "超越融合(76647978)",
+    "究极融合(71143015)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23947&request_locale=ja",
+  "ruling": "官方 23947：「融合复制」（以自己或对方墓地 1 张「融合」通常·速攻魔法卡或「融合」字段的通常·速攻魔法卡为对象才能发动：那张魔法卡除外，适用那张魔法卡发动时的效果）是把别的卡发动时的效果处理当作自身的效果处理来适用，不需要考虑原来那张卡上写的卡的发动·效果的发动的条件。(B) 以「超融合」「超越融合」为对象时，它们写的『对这张卡的发动，魔法·陷阱·怪兽的效果不能发动』是这些卡发动时双方要遵守的条件，用「融合复制」只适用处理时不考虑，所以可以对「融合复制」连锁发动效果。同一问的 (A) 以「真红眼融合」为对象时不用满足它的发动条件、(C) 主要阶段以外也能以「究极融合」为对象发动、(D) 以「暗黑融合」为对象不能融合召唤「邪心英雄 暗黑地魔」。",
+  "before": "修前：「融合复制」以「超融合」或「超越融合」为对象发动时，对方不能对它连锁发动效果。",
+  "change": "「融合复制」脚本 c43331750.lua 发动时会调用对象卡发动时的准备处理（target 函数，第 31–40 行），为之后的处理做准备。「超融合」「超越融合」的这个函数里会设置『对这张卡的发动不能连锁』（Duel.SetChainLimit），被「融合复制」调用时就加到了「融合复制」的发动上。改成：调用对象卡的这个函数期间，暂时让 Duel.SetChainLimit 不起作用（调用结束后恢复，出错也会先恢复），其余的准备处理照常。",
+  "files": [
+    "c43331750.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

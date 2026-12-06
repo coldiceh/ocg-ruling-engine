@@ -1,0 +1,52 @@
+{
+  "id": "20144",
+  "kind": "official-qa",
+  "cards": [
+    "光波分光(98905)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20144&request_locale=ja",
+  "ruling": "官方 20144：「光波分光」从墓地特殊召唤的超量怪兽要放在主要怪兽区域；从额外卡组特殊召唤的同名超量怪兽放在额外怪兽区域或自己的主要怪兽区域。所以两只各自对应的区域有空位、合计能特殊召唤 2 只怪兽时，才可以发动「光波分光」。",
+  "before": "修前：只剩 1 个主要怪兽区域、额外怪兽区域空着时，「光波分光」能发动，但处理时只从墓地特殊召唤 1 只，额外卡组的那只不出场；只剩 1 个可用位置（额外怪兽区域也用不了）时也照样能发动。",
+  "change": "脚本 c98905.lua 第 17–21 行发动时只查『主要怪兽区域有 1 个空位』和『额外卡组那只有 1 个位置可出』，两只可以算在同一个位置上；第 37–39 行处理时又要求第二只出场前主要怪兽区域还有空位，没算额外怪兽区域。改成：发动时要求额外卡组那只可用的位置在 2 个以上（其中 1 个留给墓地那只）；处理时第二只按它实际能用的位置判断。",
+  "files": [
+    "c98905.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

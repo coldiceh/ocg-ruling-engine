@@ -1,0 +1,80 @@
+{
+  "id": "24043",
+  "kind": "official-qa",
+  "cards": [
+    "三叉龙的鼓动(6075533)",
+    "王家长眠之谷(47355498)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24043&request_locale=ja",
+  "ruling": "官方 24043：「王家长眠之谷」②（双方不能把墓地的卡除外，涉及墓地的卡的效果无效化并且不适用）适用时，满足以下条件就能发动「三叉龙的鼓动」：自己场上表侧表示的「冰结界」同调怪兽是 1 种或 2 种、对方场上有 1 张以上的卡；或者是 3 种以上、对方场上或手卡有 1 张以上的卡。处理时：只有 1 种 → 除外对方场上 1 张卡；2 种且对方墓地没有卡 → 除外对方场上 1 张卡；3 种以上且对方墓地没有卡 → 除外对方场上 1 张卡，再随机除外对方 1 张手卡；2 种以上且对方墓地有 1 张以上的卡 → 「三叉龙的鼓动」的效果成为『涉及墓地的卡的效果』而被无效，什么都不处理。",
+  "before": "修前：「冰结界」同调怪兽 2 种以上、对方墓地有卡时，只有『对方墓地 1 张卡除外』这一项因为墓地的卡不能除外而落空，『对方场上 1 张卡除外』（3 种以上时还有手卡）照样处理。",
+  "change": "「三叉龙的鼓动」脚本 c6075533.lua 的效果处理没有考虑「王家长眠之谷」让整个效果无效的情形。第 52 行加一句：种类有 2 种以上时，用通用函数 aux.NecroValleyNegateCheck 检查对方墓地的卡，受「王家长眠之谷」影响就把这个效果无效、不做任何处理（别的卡处理这种情形也是用这个函数）。",
+  "files": [
+    "c6075533.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-f.json",
+      "after": "auto-f-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-f-control1.json",
+      "after": "auto-f-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

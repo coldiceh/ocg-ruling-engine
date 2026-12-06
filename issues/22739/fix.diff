@@ -1,0 +1,24 @@
+--- a/script/c94207108.lua
++++ b/script/c94207108.lua
+@@ -83,7 +83,7 @@
+ 	return
+ 		function (e,tp,eg,ep,ev,re,r,rp)
+ 			local tc=e:GetLabelObject()
+-			if mc:GetFlagEffectLabel(94207108)~=e:GetLabel() or tc:GetFlagEffectLabel(94207108)~=e:GetLabel() then
++			if tc:GetFlagEffectLabel(94207108)~=e:GetLabel() then
+ 				e:Reset()
+ 				return false
+ 			else return true end
+@@ -93,6 +93,12 @@
+ 	return
+ 		function (e,tp,eg,ep,ev,re,r,rp)
+ 			local tc=e:GetLabelObject()
++			if mc:GetFlagEffectLabel(94207108)~=e:GetLabel() then
++				--this card left the field: the summoned monster cannot be equipped and is sent to the GY
++				Duel.SendtoGrave(tc,REASON_RULE)
++				e:Reset()
++				return
++			end
+ 			if not Duel.Equip(tp,tc,mc) then return end
+ 			local e1=Effect.CreateEffect(mc)
+ 			e1:SetType(EFFECT_TYPE_SINGLE)

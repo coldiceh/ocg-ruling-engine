@@ -1,0 +1,35 @@
+{
+  "id": "13807",
+  "kind": "official-qa",
+  "cards": [
+    "极星宝 梅金吉奥德(86827882)",
+    "极星兽 加尔姆(88283496)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13807&request_locale=ja",
+  "ruling": "官方 13807：不能以宣言了直接攻击的怪兽为对象发动「极星宝 梅金吉奥德」。",
+  "before": "修前：自己的「极星兽 加尔姆」宣言直接攻击时，可以以它为对象发动「极星宝 梅金吉奥德」，攻击力·守备力变成两倍后照常直接攻击。",
+  "change": "脚本 c86827882.lua 第 21 行只在伤害步骤把『正在直接攻击的怪兽』排除在对象之外，攻击宣言后的战斗步骤没有排除。改成战斗步骤、伤害步骤、伤害计算时都排除。",
+  "files": [
+    "c86827882.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

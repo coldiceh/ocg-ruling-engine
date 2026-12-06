@@ -1,0 +1,28 @@
+--- a/c18438874.lua
++++ b/c18438874.lua
+@@ -9,7 +9,7 @@
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e1:SetCode(EVENT_FREE_CHAIN)
+ 	e1:SetCountLimit(1,18438874+EFFECT_COUNT_CODE_OATH)
+-	e1:SetCondition(c18438874.condition)
++	e1:SetCondition(c18438874.drcon)
+ 	e1:SetTarget(c18438874.drtg)
+ 	e1:SetOperation(c18438874.drop)
+ 	c:RegisterEffect(e1)
+@@ -42,9 +42,14 @@
+ function c18438874.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.IsExistingMatchingCard(c18438874.cfilter,tp,LOCATION_MZONE,0,1,nil)
+ end
++--the number of monsters in the opponent's GY is a condition for choosing this effect when this card is activated, not a
++--part of the effect: a card that checks this effect for another player (such as "Spell of Mirror") does not recheck it
++function c18438874.drcon(e,tp,eg,ep,ev,re,r,rp)
++	return c18438874.condition(e,tp,eg,ep,ev,re,r,rp)
++		and Duel.IsExistingMatchingCard(Card.IsType,tp,0,LOCATION_GRAVE,1,nil,TYPE_MONSTER)
++end
+ function c18438874.drtg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	local ct=Duel.GetMatchingGroupCount(Card.IsType,tp,0,LOCATION_GRAVE,nil,TYPE_MONSTER)
+-	if chk==0 then return ct>0 and Duel.IsPlayerCanDraw(tp,1) end
++	if chk==0 then return Duel.IsPlayerCanDraw(tp,1) end
+ 	Duel.Hint(HINT_OPSELECTED,1-tp,e:GetDescription())
+ 	Duel.SetTargetPlayer(tp)
+ 	Duel.SetTargetParam(1)

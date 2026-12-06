@@ -1,0 +1,63 @@
+--- a/c84764038.lua
++++ b/c84764038.lua
+@@ -3,7 +3,8 @@
+ 	--self destroy
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+-	e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	--also checked when a card that can no longer be a monster comes back to the Monster Zone for a moment
++	e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE,EFFECT_FLAG2_SELFDES_ON_RETURN)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetCode(EFFECT_SELF_DESTROY)
+ 	e1:SetCondition(c84764038.sdcon)
+--- a/constant.lua
++++ b/constant.lua
+@@ -345,6 +345,7 @@
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
++EFFECT_FLAG2_SELFDES_ON_RETURN		=0x00080000	--EFFECT_SELF_DESTROY：暂时除外的卡回到怪兽区域、但已不能当作怪兽（马上按规则送去墓地）的那一刻也检查一次自坏（如「彼岸的恶鬼 斯卡尔米利奥内」②）
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
+ 
+ --========== Codes ==========	--对永续性效果表示效果类型(EFFECT开头)，对诱发型效果表示触发效果的事件/时点(EVENT开头)
+--- a/effect.h
++++ b/effect.h
+@@ -621,6 +621,9 @@
+ 
+ constexpr int32_t DOUBLE_DAMAGE = INT32_MIN;
+ constexpr int32_t HALF_DAMAGE = INT32_MIN + 1;
++// added by this fixed engine (second flag word): an EFFECT_SELF_DESTROY effect that is also checked at the moment a temporarily
++// banished card comes back to the Monster Zone although it can no longer be a monster, before the rules send it to the GY
++constexpr uint64_t EFFECT_FLAG2_SELFDES_ON_RETURN = 0x00080000;
+ 
+ constexpr uint32_t MAX_PARAMETER = 0xffffU;
+ constexpr uint32_t MAX_XYZ_LEVEL = 0x0fffU;
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -4815,6 +4815,26 @@
+ 		}
+ 		if(enable || ((ret == RETURN_TEMP_REMOVE_TO_FIELD) && target->is_position(POS_FACEUP)))
+ 			target->enable_field_effect(true);
++		// EFFECT_FLAG2_SELFDES_ON_RETURN: while the returned card (no longer a monster) is in the Monster Zone, the self-destroy effects declared with it are checked first (official Q&A 10921)
++		if(ret == RETURN_TEMP_REMOVE_TO_FIELD && target->current.location == LOCATION_MZONE && !(target->data.type & TYPE_MONSTER) && !core.selfdes_disabled) {
++			bool selfdes_pending = !core.self_destroy_set.empty();
++			for(int32_t p = 0; p < 2; ++p) {
++				for(auto& pcard : player[p].list_mzone) {
++					if(!pcard || !pcard->is_position(POS_FACEUP) || pcard->is_status(STATUS_BATTLE_DESTROYED))
++						continue;
++					effect_set eset;
++					pcard->filter_effect(EFFECT_SELF_DESTROY, &eset, FALSE);
++					for(effect_set::size_type i = 0; i < eset.size(); ++i) {
++						if(eset[i]->flag[1] & EFFECT_FLAG2_SELFDES_ON_RETURN) {
++							core.self_destroy_set.insert(pcard);
++							break;
++						}
++					}
++				}
++			}
++			if(!selfdes_pending && !core.self_destroy_set.empty())
++				add_process(PROCESSOR_SELF_DESTROY, 10, 0, 0, 0, 0);
++		}
+ 		if(ret == RETURN_TEMP_REMOVE_TO_FIELD && target->current.location == LOCATION_MZONE && !(target->data.type & TYPE_MONSTER))
+ 			send_to(target, 0, REASON_RULE, PLAYER_NONE, PLAYER_NONE, LOCATION_GRAVE, 0, 0);
+ 		else {

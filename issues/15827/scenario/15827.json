@@ -1,0 +1,200 @@
+{
+ "qa_id": 15827,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 2311603,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 2118022,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 2483611,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 36708764,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 27243130,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 89631139,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 27243130,
+     "from": "szone"
+    },
+    "note": "对方主要阶段结束时，自己发动禁忌的圣枪"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2118022,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "圣枪对象：自己的兵主部"
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 89631139
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2311603,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "攻击自己的机关炮装甲车"
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 36708764,
+     "from": "szone"
+    },
+    "at": "attack_declaration",
+    "note": "攻击宣言时发动轮盘蜘蛛"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2118022,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "骰子3：选圣枪适用中的兵主部转移攻击对象"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 27243130,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 36708764,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_match",
+   "event": "toss_dice",
+   "fields": {
+    "results": [
+     3
+    ]
+   },
+   "present": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 7,
+   "card": 2118022,
+   "controller": 0,
+   "location": "mzone",
+   "value": true
+  },
+  {
+   "type": "event_match",
+   "event": "battle",
+   "fields": {
+    "target": {
+     "player": 0,
+     "location": "mzone",
+     "seq": 2,
+     "position": "faceup_attack"
+    }
+   },
+   "present": true
+  }
+ ]
+}

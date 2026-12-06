@@ -1,0 +1,186 @@
+{
+ "qa_id": 24374,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     10000080,
+     4042268
+    ],
+    "hand": [],
+    "grave": [
+     10086952
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 32864,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 4042268,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 10086952
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 10000080,
+       "from": "deck",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_tribute",
+    "choose": {
+     "cards": [
+      {
+       "card": 89631139,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 1
+      },
+      {
+       "card": 32864,
+       "from": "mzone",
+       "seq": 1,
+       "controller": 1
+      },
+      {
+       "card": 4042268,
+       "from": "mzone",
+       "seq": 2,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 0,
+   "match": {
+    "kind": "idle",
+    "phase": "main1",
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "card": 10086952,
+   "value": true,
+   "cmd": "activate"
+  },
+  {
+   "type": "chaining_count",
+   "card": 10086952,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 10000080,
+   "fields": {
+    "from": {
+     "location": "deck"
+    },
+    "to": {
+     "location": "hand"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 10000080,
+   "fields": {
+    "from": {
+     "location": "hand"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 10000080,
+   "fields": {
+    "from": {
+     "location": "hand"
+    },
+    "to": {
+     "location": "mzone",
+     "player": 1
+    }
+   }
+  }
+ ]
+}

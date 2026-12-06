@@ -1,0 +1,104 @@
+{
+ "id": "P05b",
+ "title": "两个必发诱发同时触发，setup 指定处理顺序",
+ "origin": "constructed for replay-rule and probe coverage (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "hand": [
+     12580477
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     91152256,
+     15025844,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 78010363,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 41952656,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 12580477
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 41952656
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 91152256
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "chaining_order",
+   "cards": [
+    12580477,
+    41952656,
+    78010363
+   ]
+  }
+ ],
+ "expected_log_sha256": "ed10c06d8e0cf6f5510a1aba4c4a6a430113b2cb0dbb02d9533604f7577c2626"
+}

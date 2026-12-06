@@ -1,0 +1,11 @@
+--- a/c62633180.lua
++++ b/c62633180.lua
+@@ -20,7 +20,7 @@
+ end
+ function c62633180.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and Duel.Destroy(tc,REASON_EFFECT)>0 then
++	if tc and tc:IsRelateToEffect(e) and Duel.Destroy(tc,REASON_EFFECT)>0 then
+ 		Duel.BreakEffect()
+ 		Duel.DiscardDeck(1-tp,2,REASON_EFFECT)
+ 	end

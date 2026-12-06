@@ -1,0 +1,62 @@
+{
+  "qa_id": 19273,
+  "note": "相邻裁定（16474 宏大木星补丁的另一边）：官方 19273——宏大木星①装备了对方的幻壳龙之后，魔法抵消器的『场上所有魔法卡的效果无效化』适用，宏大木星攻击力仍是 2500+2000=4500，装备照样保持。被无效的是装备卡本身，不是宏大木星，补丁不能让这时的装备卡被破坏。",
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 0,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [32864, 32864, 32864, 32864, 32864],
+        "hand": [32864, 4042268, 84636823],
+        "mzone": [
+          {"code": 16255173, "seq": 0, "position": "faceup_attack"},
+          {"code": 32864, "seq": 1, "position": "faceup_attack"}
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [32864, 32864, 32864, 32864, 32864, 32864],
+        "mzone": [
+          {"code": 18108166, "seq": 0, "position": "faceup_attack"}
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 16255173}},
+      {"player": 0, "decision": "select_card", "choose": {"cards": [
+        {"card": 32864, "from": "hand", "seq": 0, "controller": 0},
+        {"card": 4042268, "from": "hand", "seq": 1, "controller": 0}]}},
+      {"player": 0, "decision": "select_card", "choose": {"cards": [
+        {"card": 18108166, "from": "mzone", "seq": 0, "controller": 1}]}},
+      {"player": 0, "decision": "select_place", "choose": {"place": {"player": 0, "zone": "szone", "seq": 0}}},
+      {"player": 0, "decision": "idle", "choose": {"cmd": "summon", "card": 84636823}},
+      {"player": 0, "decision": "select_tribute", "choose": {"cards": [
+        {"card": 32864, "from": "mzone", "seq": 1, "controller": 0}]}},
+      {"player": 0, "decision": "select_place", "choose": {"place": {"player": 0, "zone": "mzone", "seq": 1}}}
+    ],
+    "probes": [],
+    "snapshots": [{"name": "equipped", "before_step": 4}]
+  },
+  "evidence": [
+    {"type": "card_state", "card": 18108166, "player": 0, "location": "szone", "field": "equip_target",
+     "value": {"player": 0, "location": "mzone", "seq": 0, "card": 16255173}, "snapshot": "equipped"},
+    {"type": "card_state", "card": 16255173, "player": 0, "location": "mzone", "field": "attack", "value": 4500, "snapshot": "equipped"},
+    {"type": "card_count", "card": 84636823, "player": 0, "location": "mzone", "count": 1},
+    {"type": "card_state", "card": 84636823, "player": 0, "location": "mzone", "field": "position", "value": "faceup_attack"},
+    {"type": "card_state", "card": 18108166, "player": 0, "location": "szone", "field": "disabled", "value": true}
+  ],
+  "assertions": [
+    {"type": "card_state", "card": 16255173, "player": 0, "location": "mzone", "field": "attack", "value": 4500},
+    {"type": "card_state", "card": 18108166, "player": 0, "location": "szone", "field": "equip_target",
+     "value": {"player": 0, "location": "mzone", "seq": 0, "card": 16255173}},
+    {"type": "event_count", "event": "move", "card": 18108166, "fields": {"from": {"location": "szone"}}, "count": 0},
+    {"type": "card_state", "card": 16255173, "player": 0, "location": "mzone", "field": "disabled", "value": false}
+  ]
+}

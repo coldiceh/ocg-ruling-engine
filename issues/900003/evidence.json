@@ -1,0 +1,37 @@
+{
+  "id": "900003",
+  "kind": "code-scan",
+  "cards": [
+    "时间潜行者摆轮救生艇(52083044)",
+    "万能地雷未爆弹(42167046)",
+    "魔物狩人(1184620)",
+    "硬毛鼠(549481)"
+  ],
+  "official_url": null,
+  "ruling": "「万能地雷未爆弹」选中了「时间潜行者摆轮救生艇」和另一方场上唯一的怪兽。「摆轮救生艇」解放自己作为代价时，地雷和另一只怪兽都被破坏。这时场上已经没有可以选的对象。本条只讨论效果已经发动后，脚本如何处理没有对象的情况。",
+  "before": "效果处理时，原版脚本仍试图读取已经不存在的对象，客户端记录了一条脚本错误。双方场上的三张卡都已送去墓地。",
+  "change": "「时间潜行者摆轮救生艇」在处理效果时先检查对象是否存在。没有对象就结束处理，有合法对象时仍按原效果暂时除外那只怪兽。",
+  "files": [
+    "c52083044.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "release-blows-mine.json",
+      "after": "release-blows-mine.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "no-mine.json",
+      "after": "no-mine.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

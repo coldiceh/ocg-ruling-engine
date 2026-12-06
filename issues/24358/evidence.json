@@ -1,0 +1,179 @@
+{
+  "id": "24358",
+  "kind": "official-qa",
+  "cards": [
+    "古代的机械超巨人(37663536)",
+    "钢铁魔导骑士-基尔提基亚·弗里德(49161188)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24358&request_locale=ja",
+  "ruling": "官方 24358：融合召唤的怪兽变成里侧守备表示、或被暂时除外后回到怪兽区域，仍当作融合召唤的怪兽；但像「古代的机械超巨人」②这种以『用特定的卡为素材融合召唤』为条件适用·发动的效果，回到表侧表示后不再适用。(A) 名单里的同类效果包括「钢铁魔导骑士-基尔提基亚·弗里德」②（只用场上的怪兽为素材融合召唤的场合，同1次战斗阶段中可以作2次攻击）等。",
+  "before": "修前：只用场上的怪兽为素材融合召唤的基尔提基亚·弗里德，被变成里侧守备表示后再变回表侧、或被暂时除外后回到怪兽区域，②（2次攻击）仍然适用。",
+  "change": "「钢铁魔导骑士-基尔提基亚·弗里德」脚本 c49161188.lua：②（第 25 行起的 EFFECT_EXTRA_ATTACK）的条件只看『是融合召唤』和融合时记下的素材标签，这两样在变成里侧、暂时除外再回来后都还在。改成：融合召唤成功时，素材条件满足就给这张卡挂一个标准重置的标记（第 33 行起新加的处理，设成不会被无效；变成里侧、暂时除外都会清掉），②的条件再加上『标记还在』（第 98 行）。",
+  "files": [
+    "c49161188.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-s49161188.json",
+      "after": "auto-s49161188.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s49161188b.json",
+      "after": "auto-s49161188b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s49161188-control1.json",
+      "after": "auto-s49161188-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s49161188b-control1.json",
+      "after": "auto-s49161188b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a1-adjacent.json",
+      "after": "auto-a1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a2-adjacent.json",
+      "after": "auto-a2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s19222426-adjacent.json",
+      "after": "auto-s19222426-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s23965033-adjacent.json",
+      "after": "auto-s23965033-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s37261776-adjacent.json",
+      "after": "auto-s37261776-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s37818794-adjacent.json",
+      "after": "auto-s37818794-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s4591250-adjacent.json",
+      "after": "auto-s4591250-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s86038337-adjacent.json",
+      "after": "auto-s86038337-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s93347961-adjacent.json",
+      "after": "auto-s93347961-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "summoned-under-skill-drain-then-drain-gone.json",
+      "after": "summoned-under-skill-drain-then-drain-gone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "summoned-under-skill-drain-drain-stays.json",
+      "after": "summoned-under-skill-drain-drain-stays.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "drain-activated-after-summon-then-gone.json",
+      "after": "drain-activated-after-summon-then-gone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

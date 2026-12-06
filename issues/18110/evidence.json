@@ -1,0 +1,54 @@
+{
+  "id": "18110",
+  "kind": "official-qa",
+  "cards": [
+    "光之引导(50371210)",
+    "魔法偏转器(96474800)",
+    "白色灵龙(45467446)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18110&request_locale=ja",
+  "ruling": "官方 18110：像提问那样，装备给从墓地特殊召唤的怪兽的「光之引导」的效果被「魔法偏转器」的效果无效的期间，“这张卡从场上离开时那只怪兽除外”的效果和“②：装备怪兽以外的自己怪兽不能攻击……”的效果都不适用。另外，即使这个场合，由「光之引导」的效果特殊召唤的怪兽是以效果无效的状态特殊召唤的，所以即使「魔法偏转器」的效果适用，也不会回到效果没有被无效的状态。（提问：用「光之引导」的①从墓地特殊召唤怪兽并装备后，「魔法偏转器」发动、“这个回合，场上的装备·场地·永续·速攻魔法卡的效果无效”适用的场合，「光之引导」的各效果怎样？）",
+  "before": "修前：「光之引导」被「魔法偏转器」无效的期间被破坏离场时，装备的「白色灵龙」仍然被除外。",
+  "change": "「光之引导」脚本 c50371210.lua 第 18–30 行：“离场时装备怪兽除外”是在它已经离开场上之后才处理，这时它已不在场上、不再被「魔法偏转器」无效，所以照样除外。改成在它即将离场时记下它当时的效果是否被无效（这一记录本身不会被无效挡掉），被无效的话离场后就不除外（第 87–93 行）。对照：没有「魔法偏转器」时被破坏离场，「白色灵龙」照常被除外。",
+  "files": [
+    "c50371210.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "23779",
+  "kind": "official-qa",
+  "cards": [
+    "真红莲超新星龙(99585850)",
+    "重炼装勇士·万溶炼金师(77693536)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23779&request_locale=ja",
+  "ruling": "官方 23779：自己发动「真红莲超新星龙」③『这张卡以及对方场上的卡全部除外』，对方连锁以它为对象发动「重炼装勇士·万溶炼金师」①，把它当作装备卡装备、放到对方的魔法与陷阱区域。③处理时，超新星龙会和对方场上的其他卡一起被除外；但它是作为『对方场上的卡』而不是『这张卡』被除外的，不算被自己③的效果除外，所以④『这张卡被③的效果除外的场合，下次的自己结束阶段把它特殊召唤』不发动。",
+  "before": "修前：上面的情形里，超新星龙被除外后，到自己的结束阶段引擎仍然发动④，把它从除外状态特殊召唤回场上。",
+  "change": "「真红莲超新星龙」脚本 c99585850.lua 第 86–90 行：③处理时先取对方场上的卡（被装备走的超新星龙也在其中），这张卡自己只在仍和这次发动有关联时另外加入；除外以后只看『被除外的卡里有没有这张卡』就登记④，于是作为对方场上的卡被除外时也登记了。改成先记下这张卡是否作为『这张卡』加入，只有这种情况下被除外才登记④。",
+  "files": [
+    "c99585850.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "stays-banished.json",
+      "after": "stays-banished.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+--- a/c44405066.lua
++++ b/c44405066.lua
+@@ -52,8 +52,13 @@
+ 	return c:GetOverlayCount()>0 and ep~=tp and c:GetFlagEffect(44405066)~=0
+ end
+ function c44405066.damop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	--a control change that came with that resolution (e.g. an Equip Spell that takes control of this card) applies first:
++	--if the player who activated now controls this card, it was not the opponent's activation
++	Duel.AdjustAll()
++	if not c:IsLocation(LOCATION_MZONE) or c:IsControler(ep) or c:GetOverlayCount()==0 then return end
+ 	Duel.Hint(HINT_CARD,0,44405066)
+-	Duel.Damage(1-tp,500,REASON_EFFECT)
++	Duel.Damage(1-c:GetControler(),500,REASON_EFFECT)
+ end
+ function c44405066.spcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():CheckRemoveOverlayCard(tp,1,REASON_COST) end

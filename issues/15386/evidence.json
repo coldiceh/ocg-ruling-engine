@@ -1,0 +1,44 @@
+{
+  "id": "15386",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐法师 帽子戏法师(31292357)",
+    "技能抽取(82732705)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15386&request_locale=ja",
+  "ruling": "官方 15386：「娱乐法师 帽子戏法师」放置 Em 指示物的效果（②：给与自己伤害的魔法·陷阱·怪兽的效果发动时才能发动。这张卡放置 1 个 Em 指示物（最多 3 个），那之后，那个效果让自己受到的伤害变成 0）在「技能抽取」适用中也能发动，但效果会被无效，不能放置 Em 指示物，『那个效果让自己受到的伤害变成 0』的处理也不适用。",
+  "before": "修前：自己的「技能抽取」适用中，对方发动给与自己伤害的效果时，引擎不让「娱乐法师 帽子戏法师」②发动（可以连锁的只有别的卡）。",
+  "change": "「娱乐法师 帽子戏法师」脚本 c31292357.lua 第 40–42 行：②能否发动的检查是“这张卡现在能不能放 Em 指示物”，而“这张卡可以放 Em 指示物”本身是它的效果，被「技能抽取」无效后检查就不成立。改成：效果被无效时，只要还没放满 3 个、玩家也没有被禁止放置指示物，就可以发动；处理时效果被无效，不放指示物，伤害照常受到。",
+  "files": [
+    "c31292357.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "drained-activate.json",
+      "after": "drained-activate.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

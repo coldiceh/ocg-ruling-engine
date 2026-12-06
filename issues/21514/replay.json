@@ -1,0 +1,26 @@
+{
+  "case_before": "basegardna-simultaneous-not-offered.json",
+  "case_after": "basegardna-simultaneous-not-offered.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 45,
+    "reproduced_script_error": false,
+    "yrp_sha256": "a54cc9ebbcac60aa9884428002950e7586012441750d5a911c85179b9adc59a1",
+    "lua_sha256": "e78535c5f2d858af4d14f62e3721e6d1f17d099544b2ad27216ad34f773045c5",
+    "log_sha256": "719bc2edbaf71a4d0064e2463c29fb227aaf5c0adfe93ad3cfffe978d9a03a5c",
+    "state_sha256": "888f72f1d78e14e16d844cff6dd606a0b46efdf3dd5a656a5dcde1c1da7a0ff5"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": "action_mismatch",
+    "verdict": "PASS",
+    "responses": 44,
+    "reproduced_script_error": false,
+    "yrp_sha256": "a2f7cb4eaae44183b1a00b6e29c982ff5062a8f6206486f012c36b5fd098a181",
+    "lua_sha256": "e78535c5f2d858af4d14f62e3721e6d1f17d099544b2ad27216ad34f773045c5",
+    "log_sha256": "719bc2edbaf71a4d0064e2463c29fb227aaf5c0adfe93ad3cfffe978d9a03a5c",
+    "state_sha256": "888f72f1d78e14e16d844cff6dd606a0b46efdf3dd5a656a5dcde1c1da7a0ff5"
+  }
+}

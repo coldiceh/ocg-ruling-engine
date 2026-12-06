@@ -1,0 +1,155 @@
+{
+ "qa_id": 6219,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 44968459,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "mzone": [
+     {
+      "code": 73665146,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     90357090,
+     90357090,
+     90357090,
+     90357090
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     46986414,
+     46986414,
+     46986414,
+     46986414,
+     46986414,
+     46986414
+    ],
+    "szone": [
+     {
+      "code": 80863132,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 12607053,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     89631139,
+     89631139
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "activate",
+     "card": 44968459
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 80863132
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 44968459,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 80863132,
+   "player": 1,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 32864,
+   "player": 0,
+   "location": "grave",
+   "count": 2
+  },
+  {
+   "type": "card_count",
+   "card": 46986414,
+   "player": 1,
+   "location": "grave",
+   "count": 4
+  },
+  {
+   "type": "card_count",
+   "card": 90357090,
+   "player": 0,
+   "location": "hand",
+   "count": 4
+  },
+  {
+   "type": "card_count",
+   "card": 89631139,
+   "player": 1,
+   "location": "hand",
+   "count": 2
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "count": 0
+  }
+ ]
+}

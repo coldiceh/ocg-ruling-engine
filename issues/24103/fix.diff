@@ -1,0 +1,46 @@
+--- a/c37006702.lua
++++ b/c37006702.lua
+@@ -75,7 +75,7 @@
+ 	if g:GetCount()>0 then
+ 		local tc=g:GetFirst()
+ 		local rc=re:GetHandler()
+-		local res=Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and tc:IsCanBeSpecialSummoned(e,0,tp,false,false) and aux.IsCodeListed(tc,re:GetHandler():GetCode())
++		local res=Duel.GetLocationCount(tp,LOCATION_MZONE)>0 and tc:IsCanBeSpecialSummoned(e,0,tp,false,false) and aux.IsCodeListed(tc,rc:GetCode()) and Duel.GetCardTypeFromCode(rc:GetCode())&TYPE_FIELD~=0
+ 		if res and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
+ 			Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
+ 		else
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -557,6 +557,14 @@
+ 	interpreter::card2value(L, pcard);
+ 	return 1;
+ }
++int32_t scriptlib::duel_get_card_type_from_code(lua_State *L) {
++	check_param_count(L, 1);
++	uint32_t code = (uint32_t)lua_tointeger(L, 1);
++	card_data dat;
++	::read_card(code, &dat);
++	lua_pushinteger(L, dat.type);
++	return 1;
++}
+ int32_t scriptlib::duel_special_summon(lua_State *L) {
+ 	check_action_permission(L);
+ 	check_param_count(L, 7);
+@@ -4874,6 +4882,7 @@
+ 	{ "MSet", scriptlib::duel_setm },
+ 	{ "SSet", scriptlib::duel_sets },
+ 	{ "CreateToken", scriptlib::duel_create_token },
++	{ "GetCardTypeFromCode", scriptlib::duel_get_card_type_from_code },
+ 	{ "SpecialSummon", scriptlib::duel_special_summon },
+ 	{ "SpecialSummonStep", scriptlib::duel_special_summon_step },
+ 	{ "SpecialSummonComplete", scriptlib::duel_special_summon_complete },
+--- a/scriptlib.h
++++ b/scriptlib.h
+@@ -436,6 +436,7 @@
+ 	static int32_t duel_setm(lua_State *L);
+ 	static int32_t duel_sets(lua_State *L);
+ 	static int32_t duel_create_token(lua_State *L);
++	static int32_t duel_get_card_type_from_code(lua_State *L);
+ 	static int32_t duel_special_summon(lua_State *L);
+ 	static int32_t duel_special_summon_step(lua_State *L);
+ 	static int32_t duel_special_summon_complete(lua_State *L);

@@ -1,0 +1,25 @@
+--- a/c17016362.lua
++++ b/c17016362.lua
+@@ -3,10 +3,10 @@
+ 	--xyz summon
+ 	aux.AddXyzProcedure(c,aux.FilterBoolFunction(Card.IsRace,RACE_SPELLCASTER),4,2)
+ 	c:EnableReviveLimit()
+-	--avoid damage
++	--avoid damage: compared with the damage after every effect that changes its value (doubling, halving, ...)
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+-	e1:SetCode(EFFECT_CHANGE_DAMAGE)
++	e1:SetCode(EFFECT_REPLACE_DAMAGE)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e1:SetTargetRange(1,0)
+@@ -51,6 +51,9 @@
+ end
+ function c17016362.mtfilter(c)
+ 	return c:IsPosition(POS_FACEUP_ATTACK) and not c:IsHasEffect(EFFECT_EXTRA_ATTACK)
++		--a monster that cannot attack this turn because of an effect (such as "Number 11: Big Eye" that activated its effect)
++		--cannot be targeted
++		and not c:IsHasEffect(EFFECT_CANNOT_ATTACK) and not c:IsHasEffect(EFFECT_CANNOT_ATTACK_ANNOUNCE)
+ end
+ function c17016362.mttg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	local turnp=Duel.GetTurnPlayer()

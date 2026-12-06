@@ -1,0 +1,17 @@
+--- a/c97795930.lua
++++ b/c97795930.lua
+@@ -56,9 +56,13 @@
+ function c97795930.wincon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local g=c:GetEquipGroup():Filter(c97795930.winfilter,nil)
+-	return aux.bdocon(e,tp,eg,ep,ev,re,r,rp) and g:GetClassCount(Card.GetCode)>2 and c:GetBattleTarget():IsType(TYPE_EFFECT)
++	return aux.bdocon(e,tp,eg,ep,ev,re,r,rp) and g:GetClassCount(Card.GetCode)>2 and c97795930.wasEffect(c:GetBattleTarget())
+ 		and c:GetControler()==e:GetOwnerPlayer()
+ end
++--an effect monster when it was destroyed: a Trap Monster is a Trap Card again once it leaves the field
++function c97795930.wasEffect(bc)
++	return bc:IsType(TYPE_EFFECT) or bit.band(bc:GetPreviousTypeOnField(),TYPE_EFFECT)~=0
++end
+ function c97795930.winop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	c:RegisterFlagEffect(97795930,RESET_EVENT+RESETS_STANDARD,0,0)

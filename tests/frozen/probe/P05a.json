@@ -1,0 +1,91 @@
+{
+ "id": "P05a",
+ "title": "两个必发诱发同时触发，setup 没有指定处理顺序",
+ "origin": "constructed for replay-rule and probe coverage (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "hand": [
+     12580477
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     91152256,
+     15025844,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 78010363,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 41952656,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 12580477
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "not_reproduced"
+  },
+  {
+   "type": "failure",
+   "reason": "not_found",
+   "decision_kind": "chain",
+   "forced_options": 2
+  }
+ ],
+ "expected_log_sha256": "d01c245c434b6c534d55ac338bf63b5056f4ecca098ffb6735a876d9af2ed468"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "23158",
+  "kind": "official-qa",
+  "cards": [
+    "交错之魂(5253985)",
+    "命运之抽卡(856784)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23158&request_locale=ja",
+  "ruling": "官方 23158：「交错之魂」的『这张卡发动后，直到下个回合结束时自己只能把幻神兽族怪兽以外的魔法·陷阱·怪兽的效果 1 回合发动 1 次』适用后，自己发动的幻神兽族怪兽以外的效果的发动被无效的场合，也不能再发动第二次。「命运之抽卡」的『这张卡发动后，直到回合结束时自己只能发动 1 次魔法·陷阱·怪兽的效果』同样如此。",
+  "before": "修前：限制适用后，自己发动的「强欲之壶」被「神之宣告」无效了发动，之后还能再发动别的卡的效果（两张卡都是这样）。",
+  "change": "脚本 c5253985.lua 第 78、106–109 行和 c856784.lua 第 58、79–82 行用引擎的『连锁次数统计』来数已经发动了几次，这个统计在发动被无效时不计数。改成在每次发动的那一刻自己记一次，发动之后被无效也算已经发动过。",
+  "files": [
+    "c5253985.lua",
+    "c856784.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "10921",
+  "kind": "official-qa",
+  "cards": [
+    "彼岸的恶鬼 法尔法雷洛(36553319)",
+    "幻影骑士团 墓盾(51606429)",
+    "彼岸的恶鬼 斯卡尔米利奥内(84764038)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10921&request_locale=ja",
+  "ruling": "官方 10921：「幻影骑士团 墓盾」发动后当作怪兽特殊召唤；它被「彼岸的恶鬼 法尔法雷洛」③除外到结束阶段。结束阶段它回到怪兽区域，但已经不能当作怪兽，所以马上被送去墓地。这时自己怪兽区域里的「彼岸的恶鬼 斯卡尔米利奥内」②（自己场上有「彼岸」怪兽以外的怪兽存在的场合，这张卡破坏）也马上适用，斯卡尔米利奥内被破坏。",
+  "before": "修前：墓盾回到怪兽区域后，引擎在同一步里就把它送去墓地，中间没有检查自坏，斯卡尔米利奥内留在场上（墓盾马上送墓这一点修前就和官方一致）。",
+  "change": "内核：operations.cpp move_to_field 里，暂时除外的卡回到怪兽区域时如果已不是怪兽，立刻按规则送去墓地，送墓之前没有自坏检查。改法：新加一个效果属性 EFFECT_FLAG2_SELFDES_ON_RETURN（第二标记字 0x00080000，effect.h、constant.lua），意思是『这个 EFFECT_SELF_DESTROY 在“暂时除外的卡回到怪兽区域、但已不能当作怪兽”的那一刻也检查一次』。move_to_field 在这种卡被送去墓地之前，先把双方怪兽区域里表侧表示、带这个属性的自坏效果此刻成立的卡放进自坏的处理（和 adjust_self_destroy_set 用同一个处理，伤害步骤中暂停自坏检查时也同样暂停），自坏先处理，然后回来的卡送去墓地。斯卡尔米利奥内的②（c84764038.lua）带上这个属性。内核里不按卡号判断。",
+  "files": [
+    "c84764038.lua",
+    "constant.lua",
+    "effect.h",
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control2.json",
+      "after": "auto-b2-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "scarm-facedown-stays.json",
+      "after": "scarm-facedown-stays.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "opponent-scarm-stays.json",
+      "after": "opponent-scarm-stays.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "skill-drain-scarm-stays.json",
+      "after": "skill-drain-scarm-stays.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

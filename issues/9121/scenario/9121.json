@@ -1,0 +1,154 @@
+{
+ "qa_id": 9121,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 97811903,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 21208154,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "advance",
+       "from": "hand"
+      }
+     },
+     {
+      "seq": 3,
+      "code": 1184620,
+      "position": "faceup_defense"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 19508728,
+      "position": "faceup",
+      "equip_to": {
+       "player": 1,
+       "zone": "mzone",
+       "seq": 2
+      }
+     },
+     {
+      "seq": 1,
+      "code": 19508728,
+      "position": "faceup",
+      "equip_to": {
+       "player": 1,
+       "zone": "mzone",
+       "seq": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 97811903,
+     "from": "mzone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 21208154,
+       "controller": 1,
+       "from": "mzone"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 19508728
+    },
+    "note": "两张月镜盾在伤害计算时同时必发、需要排序：回放停在这个伤害计算时的窗口（月镜盾不处理），用来读此刻的攻击力",
+    "at": "damage_calc"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event",
+   "event": "attack",
+   "present": true
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present"
+  },
+  {
+   "type": "event",
+   "event": "battle",
+   "present": false
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 97811903,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 3200
+  },
+  {
+   "type": "card_state",
+   "card": 21208154,
+   "player": 1,
+   "location": "mzone",
+   "field": "attack",
+   "value": 3300
+  }
+ ]
+}

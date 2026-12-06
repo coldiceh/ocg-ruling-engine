@@ -1,0 +1,12 @@
+--- a/c44373896.lua
++++ b/c44373896.lua
+@@ -37,7 +37,8 @@
+ 	if tc:IsRelateToEffect(e) and tc:IsControler(1-tp) then
+ 		local atk=tc:GetTextAttack()
+ 		if atk<0 then atk=0 end
+-		if Duel.Destroy(tc,REASON_EFFECT)~=0 and tc:IsType(TYPE_MONSTER) then
++		--a destroyed Token vanishes and is no longer a monster card
++		if Duel.Destroy(tc,REASON_EFFECT)~=0 and tc:IsType(TYPE_MONSTER) and not tc:IsType(TYPE_TOKEN) then
+ 			Duel.BreakEffect()
+ 			Duel.Damage(1-tp,atk,REASON_EFFECT)
+ 		end

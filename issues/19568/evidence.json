@@ -1,0 +1,36 @@
+{
+  "id": "19568",
+  "kind": "official-qa",
+  "cards": [
+    "进化合兽 水蛇龙(80476891)",
+    "进化合兽 二氧鬼神(44088292)",
+    "黑洞(53129443)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19568&request_locale=ja",
+  "ruling": "官方 19568：自己怪兽区域有再度召唤、当作效果怪兽使用的「进化合兽 二氧鬼神」和「进化合兽 水蛇龙」表侧表示存在，对方发动「黑洞」。两只以上的二重怪兽被同一张卡的效果同时破坏的场合，也能适用「进化合兽 水蛇龙」『自己场上的二重怪兽被效果破坏的场合，可以作为代替把自己场上 1 张卡破坏』的效果：选这两只以外的自己场上 1 张卡代替破坏，「进化合兽 二氧鬼神」和「进化合兽 水蛇龙」两只都不会被「黑洞」破坏。",
+  "before": "修前：选择适用代替破坏后，引擎先让玩家从被破坏的两只二重怪兽里选 1 只，只有那 1 只被保护，另一只仍被「黑洞」破坏。",
+  "change": "「进化合兽 水蛇龙」脚本 c80476891.lua 第 57–66 行：同时有多只二重怪兽要被破坏时，脚本让玩家选其中 1 只，代替破坏只保护这 1 只（判断哪些卡被代替的函数只认这 1 只）。改成和一般『代替破坏』写法一样：不再选，所有符合条件（自己场上表侧表示、被效果破坏）的二重怪兽都由这 1 次代替破坏保护（第 66–68 行）。",
+  "files": [
+    "c80476891.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

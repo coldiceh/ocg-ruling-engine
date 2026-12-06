@@ -1,0 +1,101 @@
+{
+ "id": "23524",
+ "before": {
+  "engine_profile": "mycard-windows",
+  "source_yrp_sha256": "d0077a7691852ecbcec1ea40dd64460ff107ca7a1dc4a9fd0d40f2f7298d616c",
+  "source_lua_sha256": "663ec692956112a291e16248a6f8a1e83e1b3a3f0f54626c144662777dd9615c",
+  "files": {
+   "qa23524_counter_before.lua": {
+    "sha256": "663ec692956112a291e16248a6f8a1e83e1b3a3f0f54626c144662777dd9615c",
+    "bytes": 3093
+   },
+   "qa23524_counter_before.yrp": {
+    "sha256": "d0077a7691852ecbcec1ea40dd64460ff107ca7a1dc4a9fd0d40f2f7298d616c",
+    "bytes": 203
+   },
+   "before.mp4": {
+    "sha256": "40499497b988b1632ef3733902ccf2894d58ac6091ced78511748c25de41c0c6",
+    "bytes": 1323665
+   },
+   "before.gif": {
+    "sha256": "fb276e81741054b971d1a2af615333939317b2c82a0b673384b8aac91021f971",
+    "bytes": 2944039
+   }
+  },
+  "recorded_sha256": {
+   "client": "161299d723d2a1bdd9bea0f65c62a80882dcd5c9242b8b68b0dbffbfd33a8be3",
+   "card_database": "07b691bae213db9ed64bb84e7f80ada6f288947b1550112548255fbce3d5c032",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "script_files": {
+    "c10065487.lua": "c3979ee1db05f1077e3636d580556a885ec9a2afe3590ebe7eff9d98ef6d4a84",
+    "c41373230.lua": "f445a86fefcecd5e606ea0edde735ef0b600239a0ac830998a451e4e0f6e49a8",
+    "c42719764.lua": "7609cbc96bc458202e16f55ff2a75d09a769f94da5c0e5485b4a8ac57099a593",
+    "c45231177.lua": "aaa14d06677423f08cd13214695d0c018847d85294c98a11606c7b11399b73c3",
+    "c84013237.lua": "213f7077e5b48ecf9af35a1c6d00fd147025b29f363ce559f2257e63a90c339e",
+    "c87746184.lua": "c70a6c6e72426cab01f09fb393d529b962aa1e356b7698ec1800398c70a9ab86",
+    "constant.lua": "a02b66da9aacce2f386a746767a197aecf52a10d31b6923fdf7dad2f17176b67",
+    "procedure.lua": "849be7406b211a182e5c6745fe40f6627c70c0676ac84379c58bf38961e48004",
+    "utility.lua": "e0f24e14336aca7f81f675e9b9250c81a5603b821b59b7f82bc8013c464c293d"
+   }
+  },
+  "gif_source_file": "before.mp4",
+  "gif_start_seconds": 0,
+  "gif_source_length_seconds": 17.2,
+  "gif_length_seconds": 17.2,
+  "gif_playback_rate": 1,
+  "mode": "replay",
+  "recording_patch": null,
+  "source_yrp_file": "qa23524_counter_before.yrp",
+  "recording_replay_file": "qa23524_counter_before.yrp",
+  "recording_script_file": "qa23524_counter_before.lua"
+ },
+ "after": {
+  "engine_profile": "mycard-windows",
+  "source_yrp_sha256": "5b4e0820466a08718a675388ac5ab211c28584b868957730e8d7d88ce800c0ba",
+  "source_lua_sha256": "663ec692956112a291e16248a6f8a1e83e1b3a3f0f54626c144662777dd9615c",
+  "files": {
+   "qa23524_counter_after.lua": {
+    "sha256": "663ec692956112a291e16248a6f8a1e83e1b3a3f0f54626c144662777dd9615c",
+    "bytes": 3093
+   },
+   "qa23524_counter_after.yrp": {
+    "sha256": "5b4e0820466a08718a675388ac5ab211c28584b868957730e8d7d88ce800c0ba",
+    "bytes": 201
+   },
+   "after.mp4": {
+    "sha256": "9396a27c43ae7ea1422b66d6b7619c1a216619695107154eeb7681edee79d718",
+    "bytes": 995039
+   },
+   "after.gif": {
+    "sha256": "6639e7cb6d4ca527f101978a4a0a5483b994fffd57b5fce66faa5820a474e577",
+    "bytes": 2557617
+   }
+  },
+  "recorded_sha256": {
+   "client": "161299d723d2a1bdd9bea0f65c62a80882dcd5c9242b8b68b0dbffbfd33a8be3",
+   "card_database": "07b691bae213db9ed64bb84e7f80ada6f288947b1550112548255fbce3d5c032",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "script_files": {
+    "c10065487.lua": "c2a0f6beab5bc5c952a38691d56b8adaaa4940033a143045c409cfb4fc657d0d",
+    "c41373230.lua": "f445a86fefcecd5e606ea0edde735ef0b600239a0ac830998a451e4e0f6e49a8",
+    "c42719764.lua": "7609cbc96bc458202e16f55ff2a75d09a769f94da5c0e5485b4a8ac57099a593",
+    "c45231177.lua": "aaa14d06677423f08cd13214695d0c018847d85294c98a11606c7b11399b73c3",
+    "c84013237.lua": "213f7077e5b48ecf9af35a1c6d00fd147025b29f363ce559f2257e63a90c339e",
+    "c87746184.lua": "c70a6c6e72426cab01f09fb393d529b962aa1e356b7698ec1800398c70a9ab86",
+    "constant.lua": "a02b66da9aacce2f386a746767a197aecf52a10d31b6923fdf7dad2f17176b67",
+    "procedure.lua": "849be7406b211a182e5c6745fe40f6627c70c0676ac84379c58bf38961e48004",
+    "utility.lua": "e0f24e14336aca7f81f675e9b9250c81a5603b821b59b7f82bc8013c464c293d"
+   }
+  },
+  "gif_source_file": "after.mp4",
+  "gif_start_seconds": 0,
+  "gif_source_length_seconds": 15.734,
+  "gif_length_seconds": 15.76,
+  "gif_playback_rate": 1,
+  "mode": "replay",
+  "recording_patch": "c10065487.lua",
+  "source_yrp_file": "qa23524_counter_after.yrp",
+  "recording_replay_file": "qa23524_counter_after.yrp",
+  "recording_script_file": "qa23524_counter_after.lua"
+ }
+}

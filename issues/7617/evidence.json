@@ -1,0 +1,44 @@
+{
+  "id": "7617",
+  "kind": "official-qa",
+  "cards": [
+    "命运英雄 钻石人(13093792)",
+    "天声的服从(39238953)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7617&request_locale=ja",
+  "ruling": "官方 7617：「命运英雄 钻石人」的效果确认的自己卡组最上面的卡是「天声的服从」时，它是通常魔法卡，所以按『是通常魔法卡的场合那张卡送去墓地，下次的自己回合的主要阶段可以发动那张通常魔法卡的效果』被送去墓地。但是「天声的服从」是由发动这张卡的玩家和对方玩家进行处理、适用效果的卡；被「命运英雄 钻石人」的效果送去墓地的通常魔法卡，其效果的发动不算作魔法卡的发动，所以不能发动这张送去墓地的「天声的服从」的效果。",
+  "before": "修前：「命运英雄 钻石人」把「天声的服从」送去墓地后，下次的自己回合主要阶段的菜单里有从墓地发动它的效果的选项，并且可以发动。",
+  "change": "「命运英雄 钻石人」脚本 c13093792.lua 给送去墓地的通常魔法加一个起动效果，直接借用那张魔法的对象和处理函数。「天声的服从」（脚本 c39238953.lua）的效果要由『发动这张卡的玩家』来处理，但这样借用并不是这张卡的发动。在「天声的服从」的发动检查里加上『只有作为这张卡本身的发动时才能使用』（第 18–20 行）：从手卡·场上正常发动不受影响；被钻石人等效果借用时检查不通过，不能发动。没有在钻石人的脚本里按卡号排除。",
+  "files": [
+    "c39238953.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

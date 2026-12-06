@@ -1,0 +1,93 @@
+--- a/src/core/card.cpp
++++ b/src/core/card.cpp
+@@ -744,10 +744,36 @@
+ 	if (current.location != LOCATION_MZONE || get_status(STATUS_SUMMONING | STATUS_SPSUMMON_STEP))
+ 		return ret;
+ 	if (temp.attack != -1) {
++		// Referred to again while this card's ATK/DEF is being calculated (prevent recursion).
++		// While its EFFECT_FLAG2_WICKED effects (applied after all other effects) are being evaluated,
++		// another monster whose ATK/DEF refers to this card sees this card's value before they are applied again:
++		// the value calculated with the monsters in between at their partially calculated values,
++		// not the partial value before the Wicked effects. A direct self-reference still gets the partial value.
++		if (atkdef_wicked && !atkdef_recalc && pduel->game_field->core.atkdef_calc_card != this) {
++			const int32_t sv_atk = temp.attack, sv_def = temp.defense;
++			const uint8_t sv_wicked = atkdef_wicked;
++			temp.attack = -1;
++			temp.defense = -1;
++			atkdef_wicked = 0;
++			atkdef_recalc = 1;
++			ret = calc_atk_def();
++			atkdef_recalc = 0;
++			atkdef_wicked = sv_wicked;
++			temp.attack = sv_atk;
++			temp.defense = sv_def;
++			return ret;
++		}
+ 		ret.first = temp.attack;
+ 		ret.second = temp.defense;
+ 		return ret;
+ 	}
++	return calc_atk_def();
++}
++std::pair<int32_t, int32_t> card::calc_atk_def() {
++	std::pair<int32_t, int32_t> ret;
++	card*& calc_card = pduel->game_field->core.atkdef_calc_card;
++	card* const sv_calc_card = calc_card;
++	calc_card = this;
+ 	int32_t atk = -1, def = -1;
+ 	int32_t up_atk = 0, upc_atk = 0;
+ 	int32_t up_def = 0, upc_def = 0;
+@@ -915,6 +941,8 @@
+ 	if (swap_final)
+ 		std::swap(temp.attack, temp.defense);
+ 	// The Wicked
++	const uint8_t sv_wicked = atkdef_wicked;
++	atkdef_wicked = 1;
+ 	for (effect_set::size_type i = 0; i < effects_atk_wicked.size(); ++i) {
+ 		atk = effects_atk_wicked[i]->get_value(this);
+ 		if (atk < 0)
+@@ -927,6 +955,7 @@
+ 			def = 0;
+ 		temp.defense = def;
+ 	}
++	atkdef_wicked = sv_wicked;
+ 	// Gradius' Option
+ 	for (effect_set::size_type i = 0; i < effects_atk_option.size(); ++i) {
+ 		atk = effects_atk_option[i]->get_value(this);
+@@ -944,6 +973,7 @@
+ 	ret.second = temp.defense;
+ 	temp.attack = -1;
+ 	temp.defense = -1;
++	calc_card = sv_calc_card;
+ 	return ret;
+ }
+ int32_t card::get_base_attack() {
+--- a/src/core/card.h
++++ b/src/core/card.h
+@@ -189,6 +189,8 @@
+ 	uint16_t spsummon_counter[2]{};
+ 	uint8_t assume_type{};
+ 	uint32_t assume_value{};
++	uint8_t atkdef_wicked{};	// nonzero while this card's EFFECT_FLAG2_WICKED ATK/DEF effects are being evaluated
++	uint8_t atkdef_recalc{};	// nonzero while this card's ATK/DEF is recalculated for another monster referring to it
+ 	card* equiping_target{};
+ 	card* pre_equip_target{};
+ 	card* overlay_target{};
+@@ -249,6 +251,7 @@
+ 	uint32_t get_link_type();
+ 	std::pair<int32_t, int32_t> get_base_atk_def();
+ 	std::pair<int32_t, int32_t> get_atk_def();
++	std::pair<int32_t, int32_t> calc_atk_def();
+ 	int32_t get_base_attack();
+ 	int32_t get_attack();
+ 	int32_t get_base_defense();
+--- a/src/core/field.h
++++ b/src/core/field.h
+@@ -278,6 +278,7 @@
+ 	effect* reason_effect{ nullptr };
+ 	uint8_t reason_player{ PLAYER_NONE };
+ 	card* summoning_card{ nullptr };
++	card* atkdef_calc_card{ nullptr };	// innermost card whose ATK/DEF is being calculated (card::calc_atk_def)
+ 	uint8_t summon_depth{ 0 };
+ 	uint8_t summon_cancelable{ FALSE };
+ 	card* attacker{ nullptr };

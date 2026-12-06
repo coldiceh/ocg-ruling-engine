@@ -1,0 +1,188 @@
+--- a/c27660735.lua
++++ b/c27660735.lua
+@@ -9,25 +9,46 @@
+ 	e1:SetRange(LOCATION_GRAVE)
+ 	e1:SetCondition(c27660735.condition)
+ 	e1:SetCost(aux.bfgcost)
+-	e1:SetOperation(c27660735.operation)
++	e1:SetOperation(c27660735.activate)
+ 	c:RegisterEffect(e1)
+ end
+ function c27660735.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.GetTurnPlayer()~=tp and aux.bpcon(e,tp,eg,ep,ev,re,r,rp)
+ end
+ function c27660735.operation(e,tp,eg,ep,ev,re,r,rp)
+-	if Duel.GetAttacker() then Duel.NegateAttack()
++	local e1=Effect.CreateEffect(e:GetHandler())
++	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e1:SetCode(EVENT_ATTACK_ANNOUNCE)
++	e1:SetReset(RESET_PHASE+PHASE_END)
++	e1:SetCountLimit(1)
++	e1:SetOperation(c27660735.disop)
++	if Duel.GetAttacker() then
++		--an attack is already declared: it is negated by this lingering effect too, not by the activated effect
++		e1:SetCode(EVENT_CUSTOM+27660735)
++		Duel.RegisterEffect(e1,tp)
++		Duel.RaiseEvent(e:GetHandler(),EVENT_CUSTOM+27660735,e,0,tp,tp,0)
+ 	else
+-		local e1=Effect.CreateEffect(e:GetHandler())
+-		e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+-		e1:SetCode(EVENT_ATTACK_ANNOUNCE)
+-		e1:SetReset(RESET_PHASE+PHASE_END)
+-		e1:SetCountLimit(1)
+-		e1:SetOperation(c27660735.disop)
+ 		Duel.RegisterEffect(e1,tp)
+ 	end
+ end
+ function c27660735.disop(e,tp,eg,ep,ev,re,r,rp)
++	--the lingering effect and its twin for an attack made by an effect (c27660735.activate) negate only one attack together
++	local c=e:GetOwner()
++	if c:GetFlagEffect(27660735)~=0 then return end
++	c:RegisterFlagEffect(27660735,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ 	Duel.Hint(HINT_CARD,0,27660735)
+ 	Duel.NegateAttack()
+ end
++function c27660735.activate(e,tp,eg,ep,ev,re,r,rp)
++	local declared=Duel.GetAttacker()
++	c27660735.operation(e,tp,eg,ep,ev,re,r,rp)
++	if declared then return end
++	--the same negation also for an attack made by an effect without an attack declaration (the first attack of either kind)
++	local e2=Effect.CreateEffect(e:GetHandler())
++	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e2:SetCode(EVENT_ATTACK_WITHOUT_DECLARE)
++	e2:SetReset(RESET_PHASE+PHASE_END)
++	e2:SetCountLimit(1)
++	e2:SetOperation(c27660735.disop)
++	Duel.RegisterEffect(e2,tp)
++end
+--- a/c4906301.lua
++++ b/c4906301.lua
+@@ -9,25 +9,46 @@
+ 	e1:SetRange(LOCATION_GRAVE)
+ 	e1:SetCondition(c4906301.condition)
+ 	e1:SetCost(aux.bfgcost)
+-	e1:SetOperation(c4906301.operation)
++	e1:SetOperation(c4906301.activate)
+ 	c:RegisterEffect(e1)
+ end
+ function c4906301.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.GetTurnPlayer()~=tp and aux.bpcon(e,tp,eg,ep,ev,re,r,rp)
+ end
+ function c4906301.operation(e,tp,eg,ep,ev,re,r,rp)
+-	if Duel.GetAttacker() then Duel.NegateAttack()
++	local e1=Effect.CreateEffect(e:GetHandler())
++	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e1:SetCode(EVENT_ATTACK_ANNOUNCE)
++	e1:SetReset(RESET_PHASE+PHASE_END)
++	e1:SetCountLimit(1)
++	e1:SetOperation(c4906301.disop)
++	if Duel.GetAttacker() then
++		--an attack is already declared: it is negated by this lingering effect too, not by the activated effect
++		e1:SetCode(EVENT_CUSTOM+4906301)
++		Duel.RegisterEffect(e1,tp)
++		Duel.RaiseEvent(e:GetHandler(),EVENT_CUSTOM+4906301,e,0,tp,tp,0)
+ 	else
+-		local e1=Effect.CreateEffect(e:GetHandler())
+-		e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+-		e1:SetCode(EVENT_ATTACK_ANNOUNCE)
+-		e1:SetReset(RESET_PHASE+PHASE_END)
+-		e1:SetCountLimit(1)
+-		e1:SetOperation(c4906301.disop)
+ 		Duel.RegisterEffect(e1,tp)
+ 	end
+ end
+ function c4906301.disop(e,tp,eg,ep,ev,re,r,rp)
++	--the lingering effect and its twin for an attack made by an effect (c4906301.activate) negate only one attack together
++	local c=e:GetOwner()
++	if c:GetFlagEffect(4906301)~=0 then return end
++	c:RegisterFlagEffect(4906301,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ 	Duel.Hint(HINT_CARD,0,4906301)
+ 	Duel.NegateAttack()
+ end
++function c4906301.activate(e,tp,eg,ep,ev,re,r,rp)
++	local declared=Duel.GetAttacker()
++	c4906301.operation(e,tp,eg,ep,ev,re,r,rp)
++	if declared then return end
++	--the same negation also for an attack made by an effect without an attack declaration (the first attack of either kind)
++	local e2=Effect.CreateEffect(e:GetHandler())
++	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e2:SetCode(EVENT_ATTACK_WITHOUT_DECLARE)
++	e2:SetReset(RESET_PHASE+PHASE_END)
++	e2:SetCountLimit(1)
++	e2:SetOperation(c4906301.disop)
++	Duel.RegisterEffect(e2,tp)
++end
+--- a/constant.lua
++++ b/constant.lua
+@@ -668,6 +668,7 @@
+ EVENT_CONTROL_CHANGED			=1120	--控制权变更
+ EVENT_EQUIP						=1121	--装备卡装备时
+ EVENT_ATTACK_ANNOUNCE			=1130	--攻击宣言时
++EVENT_ATTACK_WITHOUT_DECLARE	=921	--效果让怪兽不经攻击宣言进行攻击（Duel.CalculateDamage 的新的攻击）即将开始时（“这个回合对方怪兽的攻击无效1次”这类残留效果用；被无效的话不进入伤害步骤）
+ EVENT_BE_BATTLE_TARGET			=1131	--被选为攻击对象时
+ EVENT_BATTLE_START				=1132	--伤害步骤开始时（反转前）
+ EVENT_BATTLE_CONFIRM			=1133	--伤害计算前（反转後）
+--- a/effect.h
++++ b/effect.h
+@@ -592,6 +592,10 @@
+ #define EVENT_CONTROL_CHANGED		1120
+ #define EVENT_EQUIP					1121
+ #define EVENT_ATTACK_ANNOUNCE		1130
++// rule: an attack made by an effect without an attack declaration (Duel.CalculateDamage with a new attack) is still an attack.
++// This event is raised just before such an attack starts (field::process_damage_step), so a lingering "negate an attack" effect
++// can negate it; a negated one does not enter the Damage Step. (A number of the codes added by this fixed engine, used as an event.)
++#define EVENT_ATTACK_WITHOUT_DECLARE	921
+ #define EVENT_BE_BATTLE_TARGET		1131
+ #define EVENT_BATTLE_START			1132
+ #define EVENT_BATTLE_CONFIRM		1133
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -3294,6 +3294,48 @@
+ 	case 0: {
+ 		if(core.effect_damage_step && !new_attack)
+ 			return TRUE;
++		// rule: an attack made by an effect without an attack declaration is still an attack: before it starts, raise
++		// EVENT_ATTACK_WITHOUT_DECLARE once, so a lingering "negate an attack" effect can negate it; then it does not enter the Damage Step
++		if(new_attack && !core.effect_damage_step && core.units.begin()->arg4 != 2) {
++			card* pattacker = (card*)core.units.begin()->peffect;
++			card* ptarget = (card*)core.units.begin()->ptarget;
++			if(!core.units.begin()->arg4) {
++				core.units.begin()->arg4 = 1;
++				if(pattacker->current.location == LOCATION_MZONE && !(ptarget && ptarget->current.location != LOCATION_MZONE)) {
++					core.units.begin()->ptr3 = core.attacker;
++					core.units.begin()->ptr4 = core.attack_target;
++					core.units.begin()->value4 = (int32_t)core.pre_field[0];
++					core.attacker = pattacker;
++					core.attack_target = ptarget;
++					core.pre_field[0] = pattacker->fieldid_r;
++					raise_event(pattacker, EVENT_ATTACK_WITHOUT_DECLARE, 0, 0, 0, infos.turn_player, 0);
++					process_instant_event();
++					core.units.begin()->step = -1;
++					return FALSE;
++				}
++			} else {
++				core.units.begin()->arg4 = 2;
++				core.attacker = (card*)core.units.begin()->ptr3;
++				core.attack_target = (card*)core.units.begin()->ptr4;
++				core.pre_field[0] = (uint32_t)core.units.begin()->value4;
++				if(pattacker->is_affected_by_effect(EFFECT_ATTACK_DISABLED)) {
++					// the attack is negated: it was made (counted as an attack), but there is no Damage Step
++					pattacker->reset(EFFECT_ATTACK_DISABLED, RESET_CODE);
++					// clients only learn the attacker of an attack from MSG_ATTACK: send it (as an attack by an effect normally does) before MSG_ATTACK_DISABLED
++					pduel->write_buffer8(MSG_ATTACK);
++					pduel->write_buffer32(pattacker->get_info_location());
++					pduel->write_buffer32(ptarget ? ptarget->get_info_location() : 0);
++					pduel->write_buffer8(MSG_ATTACK_DISABLED);
++					pattacker->set_status(STATUS_ATTACK_CANCELED, TRUE);
++					++core.attack_state_count[infos.turn_player];
++					check_card_counter(pattacker, ACTIVITY_ATTACK, infos.turn_player);
++					++pattacker->announce_count;
++					pattacker->set_status(STATUS_CANNOT_CHANGE_FORM, TRUE);
++					pattacker->announced_cards.addcard(ptarget);
++					return TRUE;
++				}
++			}
++		}
+ 		core.effect_damage_step = 1;
+ 		card* tmp = core.attacker;
+ 		core.attacker = (card*)core.units.begin()->peffect;

@@ -1,0 +1,103 @@
+{
+ "qa_id": 9811,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 64752646,
+      "seq": 0,
+      "position": "facedown_defense"
+     },
+     {
+      "code": 1184620,
+      "seq": 1,
+      "position": "facedown_defense"
+     }
+    ],
+    "szone": [
+     {
+      "code": 99517131,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 99517131
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 99517131,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "recover",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "damage",
+   "count": 0,
+   "fields": {
+    "value": 500,
+    "player": 1
+   }
+  },
+  {
+   "type": "lp",
+   "player": 1,
+   "value": 8000
+  },
+  {
+   "type": "card_count",
+   "card": 64752646,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_defense"
+  }
+ ]
+}

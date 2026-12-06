@@ -1,0 +1,136 @@
+{
+ "qa_id": 9677,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 42921475,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 11366199,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     89631139,
+     2311603
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     81439173
+    ],
+    "szone": []
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 81439173
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 89631139
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 42921475
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 81439173,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 42921475,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  },
+  {
+   "type": "chaining_count",
+   "card": 42921475,
+   "player": 0,
+   "count": 0
+  },
+  {
+   "type": "card_count",
+   "card": 42921475,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_attack"
+  }
+ ],
+ "allow_unreached_probes": true
+}

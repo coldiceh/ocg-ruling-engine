@@ -1,0 +1,11 @@
+--- a/c24557335.lua
++++ b/c24557335.lua
+@@ -49,7 +49,7 @@
+ 		and c:IsPreviousControler(tp)
+ end
+ function c24557335.descon(e,tp,eg,ep,ev,re,r,rp)
+-	return eg:IsExists(c24557335.descfilter,1,nil,tp)
++	return eg:IsExists(c24557335.descfilter,1,nil,tp) and not eg:IsContains(e:GetHandler())
+ end
+ function c24557335.tgfilter(c,e,tp)
+ 	return c:IsFaceupEx() and c:IsCanBeSpecialSummoned(e,0,tp,false,false) and c24557335.descfilter(c,tp)

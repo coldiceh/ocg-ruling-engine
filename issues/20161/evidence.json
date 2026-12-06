@@ -1,0 +1,36 @@
+{
+  "id": "20161",
+  "kind": "official-qa",
+  "cards": [
+    "技能抽取(82732705)",
+    "升阶魔法-光波升华(47882565)",
+    "超银河眼光波龙(12632096)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20161&request_locale=ja",
+  "ruling": "官方 20161：用「升阶魔法-光波升华」的效果特殊召唤的「超银河眼光波龙」，通过这个效果处理得到『●』的效果（攻击力上升自己场上 4 星以上怪兽数量×500），这个『●』效果当作这只怪兽得到的怪兽效果。所以对方的「技能抽取」适用中这样特殊召唤的场合，『●』的效果仍然会得到，但会被无效；之后「技能抽取」不再适用的场合，得到的『●』效果就会适用。",
+  "before": "修前：对方的「技能抽取」适用中，用「升阶魔法-光波升华」特殊召唤「超银河眼光波龙」，它的攻击力照样上升（自己场上有 1 只 4 星以上怪兽时，4500 变成 5000）。",
+  "change": "「升阶魔法-光波升华」脚本 c47882565.lua 第 49 行：给特殊召唤的怪兽加的上升攻击力效果，是以魔法卡自己的名义创建的，所以怪兽的效果被无效时它不受影响。改成以那只怪兽的名义创建，当作怪兽自己的效果，它的效果被无效时这个效果也无效，不再被无效时又恢复适用。",
+  "files": [
+    "c47882565.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

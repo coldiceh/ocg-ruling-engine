@@ -1,0 +1,105 @@
+--- a/c13518809.lua
++++ b/c13518809.lua
+@@ -61,7 +61,8 @@
+ function c13518809.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+ 	local tc=e:GetHandler():GetBattleTarget()
+-	local atk=tc:GetBaseAttack()
++	--a Trap Monster in the GY is a Trap Card: use the ATK written on it
++	local atk=tc:IsType(TYPE_MONSTER) and tc:GetBaseAttack() or tc:GetTextAttack()
+ 	if atk<0 then atk=0 end
+ 	Duel.SetTargetPlayer(1-tp)
+ 	Duel.SetTargetParam(atk)
+--- a/c18666161.lua
++++ b/c18666161.lua
+@@ -66,8 +66,11 @@
+ function c18666161.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local c=e:GetHandler()
+ 	local bc=c:GetBattleTarget()
+-	local dam=bc:GetBaseAttack()
+-	if bc:GetBaseAttack()<bc:GetBaseDefense() then dam=bc:GetBaseDefense() end
++	--a Trap Monster in the GY is a Trap Card: use the ATK/DEF written on it
++	local atk,def=bc:GetBaseAttack(),bc:GetBaseDefense()
++	if not bc:IsType(TYPE_MONSTER) then atk,def=bc:GetTextAttack(),bc:GetTextDefense() end
++	local dam=atk
++	if atk<def then dam=def end
+ 	if chk==0 then return dam>0 end
+ 	Duel.SetTargetPlayer(1-tp)
+ 	Duel.SetTargetParam(dam)
+--- a/c26988374.lua
++++ b/c26988374.lua
+@@ -32,11 +32,15 @@
+ 	e2:SetOperation(s.operation)
+ 	c:RegisterEffect(e2)
+ end
++--a Trap Monster in the GY is a Trap Card: use the ATK written on it
++function s.batk(c)
++	return c:IsType(TYPE_MONSTER) and c:GetBaseAttack() or c:GetTextAttack()
++end
+ function s.damcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local ec=eg:GetFirst()
+ 	local bc=ec:GetBattleTarget()
+ 	e:SetLabelObject(bc)
+-	return bc and bc:GetBaseAttack()>0 and ec:IsControler(tp) and (ec:IsType(TYPE_NORMAL) or ec:IsSetCard(0x165))
++	return bc and s.batk(bc)>0 and ec:IsControler(tp) and (ec:IsType(TYPE_NORMAL) or ec:IsSetCard(0x165))
+ 		and ec:IsRelateToBattle() and ec:IsStatus(STATUS_OPPO_BATTLE)
+ end
+ function s.damcost(e,tp,eg,ep,ev,re,r,rp,chk)
+@@ -47,7 +51,7 @@
+ 	if chk==0 then return true end
+ 	local bc=e:GetLabelObject()
+ 	Duel.SetTargetCard(bc)
+-	local dam=bc:GetBaseAttack()
++	local dam=s.batk(bc)
+ 	Duel.SetTargetPlayer(1-tp)
+ 	Duel.SetTargetParam(dam)
+ 	Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,1-tp,dam)
+@@ -56,7 +60,7 @@
+ 	local tc=Duel.GetFirstTarget()
+ 	if tc:IsRelateToEffect(e) then
+ 		local p=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER)
+-		local dam=tc:GetBaseAttack()
++		local dam=s.batk(tc)
+ 		if dam<0 then dam=0 end
+ 		Duel.Damage(p,dam,REASON_EFFECT)
+ 	end
+--- a/c52709508.lua
++++ b/c52709508.lua
+@@ -90,8 +90,9 @@
+ 	local c=e:GetHandler()
+ 	local t=Duel.GetAttackTarget()
+ 	if ev==1 then t=Duel.GetAttacker() end
+-	e:SetLabel(t:GetAttack())
+-	return t:IsLocation(LOCATION_GRAVE) and t:IsType(TYPE_MONSTER)
++	--a Trap Monster destroyed by battle is a Trap Card in the GY: it still counts, with the ATK written on it
++	e:SetLabel(t:IsType(TYPE_MONSTER) and t:GetAttack() or t:GetTextAttack())
++	return t:IsLocation(LOCATION_GRAVE)
+ end
+ function c52709508.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+--- a/c56733747.lua
++++ b/c56733747.lua
+@@ -79,7 +79,9 @@
+ end
+ function s.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+-	local dam=e:GetHandler():GetBattleTarget():GetBaseAttack()
++	local bc=e:GetHandler():GetBattleTarget()
++	--a Trap Monster in the GY is a Trap Card: use the ATK written on it
++	local dam=bc:IsType(TYPE_MONSTER) and bc:GetBaseAttack() or bc:GetTextAttack()
+ 	if dam<0 then dam=0 end
+ 	Duel.SetTargetPlayer(1-tp)
+ 	Duel.SetTargetParam(dam)
+--- a/c62242678.lua
++++ b/c62242678.lua
+@@ -70,7 +70,9 @@
+ end
+ function c62242678.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+-	local dam=e:GetHandler():GetBattleTarget():GetBaseAttack()
++	local bc=e:GetHandler():GetBattleTarget()
++	--a Trap Monster in the GY is a Trap Card: use the ATK written on it
++	local dam=bc:IsType(TYPE_MONSTER) and bc:GetBaseAttack() or bc:GetTextAttack()
+ 	if dam<0 then dam=0 end
+ 	Duel.SetTargetPlayer(1-tp)
+ 	Duel.SetTargetParam(dam)

@@ -1,0 +1,54 @@
+{
+  "id": "21273",
+  "kind": "official-qa",
+  "cards": [
+    "机龙生成器(28053763)",
+    "扰乱三人组(29843091)",
+    "扰乱二人组(14470845)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21273&request_locale=ja",
+  "ruling": "官方 21273：发动「机龙生成器」①（把 1 只「机龙衍生物」特殊召唤到自己场上；发动后到回合结束自己不能从额外卡组特殊召唤；这个回合的结束阶段对方必须在自己场上特殊召唤 1 只「机龙衍生物」），对方连锁发动「扰乱三人组」「扰乱二人组」，共 5 只「扰乱衍生物」特殊召唤到自己场上，自己的主要怪兽区域没有空位。这时自己不特殊召唤「机龙衍生物」，但“不能从额外卡组特殊召唤”照常适用，这个回合的结束阶段对方也照常必须特殊召唤 1 只「机龙衍生物」。",
+  "before": "修前：自己场上没有空位、没能特殊召唤「机龙衍生物」时，结束阶段对方不会特殊召唤「机龙衍生物」。",
+  "change": "「机龙生成器」脚本 c28053763.lua 的①处理（第 39–53 行）：自己场上没有空位（或不能特殊召唤衍生物）时直接结束处理，排在后面的“这个回合的结束阶段让对方特殊召唤机龙衍生物”就没有登记。把登记结束阶段处理的那一段挪到这个判断之前，自己这边召唤不了时也照常登记；“不能从额外卡组特殊召唤”本来就在判断之前，不变。",
+  "files": [
+    "c28053763.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

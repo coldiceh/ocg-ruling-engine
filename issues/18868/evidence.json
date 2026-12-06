@@ -1,0 +1,74 @@
+{
+  "id": "18868",
+  "kind": "official-qa",
+  "cards": [
+    "虚空之黑魔导师(85551711)",
+    "收缩(55713623)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18868&request_locale=ja",
+  "ruling": "官方 18868：用「虚空之黑魔导师」①在对方回合从手卡发动速攻魔法·陷阱卡时，先取除「虚空之黑魔导师」的 1 个超量素材，然后宣言发动想发动的那张卡。题目里的「收缩」是『以场上 1 只表侧表示怪兽为对象才能发动』的速攻魔法，照通常手续在发动时选择对象怪兽。（题包的另一个分支用取对象的陷阱「强制脱出装置」检查同样的手续。）",
+  "before": "修前：引擎先把「收缩」（或陷阱）放到魔法与陷阱区域、宣言发动，之后才取除「虚空之黑魔导师」的超量素材，再选对象。结果和官方一致，只是取除素材和放上场·宣言发动的先后反了。",
+  "change": "和题 18867 是同一处改动（内核 processor.cpp 的 add_chain，新加的效果属性 EFFECT_FLAG2_PERMIT_COST_FIRST 和连锁标记 CHAIN_PERMIT_CHOSEN，「虚空之黑魔导师」c85551711.lua 声明这个属性）：用带这个属性的许可从手卡发动时，先选格子、选许可、支付许可的代价（取除素材），然后才把卡放上场、宣言发动，再照通常手续取对象。询问的先后和修前一样。",
+  "files": [
+    "c85551711.lua",
+    "constant.lua",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-void-present-set-shrink.json",
+      "after": "adj-void-present-set-shrink.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-red-reboot-own-permission.json",
+      "after": "adj-red-reboot-own-permission.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-void-present-own-permission.json",
+      "after": "adj-void-present-own-permission.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-void-present-set-trap.json",
+      "after": "adj-void-present-set-trap.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

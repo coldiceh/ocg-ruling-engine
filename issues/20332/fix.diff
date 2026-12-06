@@ -1,0 +1,12 @@
+--- a/c49306994.lua
++++ b/c49306994.lua
+@@ -127,7 +127,8 @@
+ 	Duel.Destroy(sg,REASON_EFFECT)
+ end
+ function c49306994.checkop(e,tp,eg,ep,ev,re,r,rp)
+-	if e:GetHandler():IsDisabled() then
++	--④ does not apply while this card's activation has not resolved yet (not equipped)
++	if e:GetHandler():IsDisabled() or not e:GetHandler():IsStatus(STATUS_EFFECT_ENABLED) then
+ 		e:SetLabel(1)
+ 	else e:SetLabel(0) end
+ end

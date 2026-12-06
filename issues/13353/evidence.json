@@ -1,0 +1,34 @@
+{
+  "id": "13353",
+  "kind": "official-qa",
+  "cards": [
+    "假面英雄 神风(22093873)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13353&request_locale=ja",
+  "ruling": "官方 13353：里侧守备表示的「假面英雄 神风」被攻击而翻开时，也不会被那次战斗破坏；而且对方在这个战斗阶段已经用 1 只怪兽攻击过了，所以其他怪兽不能攻击。",
+  "before": "修前：里侧的「假面英雄 神风」被攻击翻开后，对方的另一只怪兽还可以继续攻击。",
+  "change": "脚本 c22093873.lua 由这张卡在场上表侧时记录『对方第一只宣言攻击的怪兽』（第 27–34、53–58 行）；它里侧被攻击时，那次攻击宣言没有被记下，翻开后就当成对方还没攻击过。加上：这张卡因被攻击而翻开时，把正在攻击它的那只怪兽记为对方这个回合的那 1 只攻击怪兽（第 34 行后和第 67 行前新增）。",
+  "files": [
+    "c22093873.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

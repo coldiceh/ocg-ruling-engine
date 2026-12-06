@@ -1,0 +1,64 @@
+{
+  "id": "21411",
+  "kind": "official-qa",
+  "cards": [
+    "轮回之珀耳修斯(42444868)",
+    "霸王龙 扎克(13331639)",
+    "天空勇士 尼奥珀耳修斯(12510878)",
+    "黑洞(53129443)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21411&request_locale=ja",
+  "ruling": "官方 21411：对方怪兽区域的「霸王龙 扎克」被战斗或卡的效果破坏、表侧表示加入额外卡组，发动了它的④（怪兽区域的这张卡被战斗·效果破坏的场合才能发动，把这张卡在自己的灵摆区域放置）。对这个发动，自己可以连锁发动「轮回之珀耳修斯」（①：怪兽的效果·魔法·陷阱卡发动时，给对方看手卡 1 张反击陷阱卡，丢弃 1 张手卡，支付 1000 基本分才能发动。那个发动无效，那张卡回到持有者卡组。那之后，可以从卡组·额外卡组选 1 只「珀耳修斯」怪兽特殊召唤）。这个场合，无效发动的处理适用；但表侧表示在额外卡组的「霸王龙 扎克」不能回到持有者的卡组，所以“那之后从卡组·额外卡组特殊召唤「珀耳修斯」怪兽”的处理不能适用。",
+  "before": "修前：表侧表示在额外卡组的「霸王龙 扎克」发动④时，引擎不让发动「轮回之珀耳修斯」。",
+  "change": "「轮回之珀耳修斯」脚本 c42444868.lua 第 35 行（发动时的检查）用了一个公用判断：发动效果的怪兽还在原处、但不能回到卡组时，就不能发动。官方说照样可以发动，只是不回卡组。改成发动时不再检查这一点；处理时（第 49–52 行）在把被无效的魔法·陷阱卡留在场上之后，再看那张卡能不能回到卡组：不能就留在原处，也不特殊召唤「珀耳修斯」怪兽。对照：用它无效「黑洞」的发动时，「黑洞」照常回到卡组、可以特殊召唤「天空勇士 尼奥珀耳修斯」，修前修后一样。",
+  "files": [
+    "c42444868.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "extra-negated-after.json",
+      "after": "extra-negated-after-window.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "spell-negated-control.json",
+      "after": "spell-negated-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+ "qa_id": 24064,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "fzone": {
+     "code": 63017368,
+     "position": "faceup"
+    },
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 82482194,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 42026772,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 1761063,
+      "position": "faceup_attack"
+     }
+    ],
+    "extra": [
+     73580471
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 73580471,
+     "from": "extra"
+    },
+    "note": "对方同调召唤黑蔷薇龙"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 42026772,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "同调素材：调整"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1761063,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "同调素材：调整以外"
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    },
+    "note": "黑蔷薇龙①：场上的卡全部破坏"
+   }
+  ],
+  "probes": [
+   {
+    "after": 6,
+    "player": 0,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 82482194
+    },
+    "note": "石版神殿②（不送墓、当永续魔法放置）的询问是否出现",
+    "until": "chain_end"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 73580471,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 63017368,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 73580471,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

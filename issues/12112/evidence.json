@@ -1,0 +1,72 @@
+{
+  "id": "12112",
+  "kind": "official-qa",
+  "cards": [
+    "裁决下达者-伏尔泰尼斯(20951752)",
+    "黯黑世界-暗影敌托邦-(59160188)",
+    "强烈的打落(4440873)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12112&request_locale=ja",
+  "ruling": "官方 12112：发动手卡「裁决下达者-伏尔泰尼斯」的效果（自己的反击陷阱发动成功的场合，把自己场上的怪兽全部解放来特殊召唤）时，作为代价必须把自己怪兽区域的怪兽全部解放，所以基本上不能适用「黯黑世界-暗影敌托邦-」②（代替自己场上 1 只怪兽解放对方场上 1 只暗属性怪兽）去解放对方的怪兽。自己场上有 2 只怪兽时，就把这 2 只全部解放发动。只有自己怪兽区域 1 只怪兽也没有时，才可以适用「黯黑世界-暗影敌托邦-」只解放对方场上的 1 只怪兽。",
+  "before": "修前：自己场上有 2 只怪兽时，引擎把自己的 2 只和对方场上可以用「黯黑世界-暗影敌托邦-」解放的暗属性怪兽一起全部解放。",
+  "change": "「裁决下达者-伏尔泰尼斯」脚本 c20951752.lua 第 56–65 行（特殊召唤的代价）把“全部可以解放的怪兽”都解放了，其中包括借「黯黑世界-暗影敌托邦-」可以代替解放的对方怪兽。改成：自己场上有怪兽时只解放自己的全部怪兽；自己场上没有怪兽时，只解放 1 只可以代替解放的对方怪兽，有 2 只以上时由自己选（只有 1 只时不询问，照原样解放它）。",
+  "files": [
+    "c20951752.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "empty-field-release-one-a.json",
+      "after": "empty-field-release-one-a.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "empty-field-release-one-b.json",
+      "after": "empty-field-release-one-b.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "empty-field-single-opponent-monster.json",
+      "after": "empty-field-single-opponent-monster.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

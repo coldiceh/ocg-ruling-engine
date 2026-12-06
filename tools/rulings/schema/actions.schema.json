@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ocg-repro-actions/v1",
+  "title": "Ordered decisions to replay, plus probes",
+  "description": "setup: the decisions that build the situation, consumed in order (replay rules in docs/ENGINE_INTERFACE.md). probes: what the question actually asks; a probe records whether target is offered to player in the observation interval after setup step `after`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "setup",
+    "probes"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "ocg-repro-actions/v1"
+      ]
+    },
+    "setup": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "probes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/probe"
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/snapshot"
+      },
+      "description": "Board snapshots taken at decision points while replaying (assertions name them with \"snapshot\")."
+    }
+  },
+  "$defs": {
+    "code": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "from": {
+      "enum": [
+        "hand",
+        "deck",
+        "grave",
+        "removed",
+        "extra",
+        "mzone",
+        "szone",
+        "fzone",
+        "pzone",
+        "overlay"
+      ]
+    },
+    "card_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card"
+      ],
+      "properties": {
+        "card": {
+          "$ref": "#/$defs/code"
+        },
+        "controller": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/from"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "nth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 19,
+          "description": "0-based pick among options that match this filter and share one identity (cannot be told apart by any field), in the engine's listing order: e.g. one card's trigger offered twice, or a card listed once per special summon procedure. It never chooses between options that differ in some identity field."
+        }
+      }
+    },
+    "choose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cmd": {
+          "enum": [
+            "activate",
+            "summon",
+            "spsummon",
+            "repos",
+            "mset",
+            "sset",
+            "attack",
+            "to_bp",
+            "to_m2",
+            "to_ep",
+            "shuffle",
+            "chain"
+          ]
+        },
+        "card": {
+          "$ref": "#/$defs/code"
+        },
+        "controller": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/from"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "desc": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Effect description id (aux.Stringid(code, n) = code*16+n); 0 when the script sets none."
+        },
+        "cards": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/card_ref"
+          }
+        },
+        "cancel": {
+          "type": "boolean"
+        },
+        "answer": {
+          "type": "boolean"
+        },
+        "option": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Option description id offered by SELECT_OPTION."
+        },
+        "place": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "player",
+            "zone",
+            "seq"
+          ],
+          "properties": {
+            "player": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "zone": {
+              "enum": [
+                "mzone",
+                "szone"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            }
+          }
+        },
+        "position": {
+          "enum": [
+            "faceup_attack",
+            "facedown_attack",
+            "faceup_defense",
+            "facedown_defense"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "counts": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          }
+        },
+        "order": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 19
+          }
+        },
+        "finish": {
+          "type": "boolean",
+          "description": "select_unselect: finish selecting (only when the engine allows finishing)."
+        },
+        "nth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 19,
+          "description": "0-based pick among options that match this filter and share one identity (cannot be told apart by any field), in the engine's listing order: e.g. one card's trigger offered twice, or a card listed once per special summon procedure. It never chooses between options that differ in some identity field."
+        },
+        "pass": {
+          "const": true,
+          "description": "Decline the matched decision (only a passable one, e.g. a chain window): the step is consumed without acting."
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "player",
+        "decision",
+        "choose"
+      ],
+      "properties": {
+        "player": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "decision": {
+          "enum": [
+            "idle",
+            "battle",
+            "chain",
+            "effect_yn",
+            "yesno",
+            "select_option",
+            "select_card",
+            "select_tribute",
+            "select_unselect",
+            "select_sum",
+            "select_place",
+            "select_disfield",
+            "select_position",
+            "select_counter",
+            "sort_card",
+            "announce_race",
+            "announce_attrib",
+            "announce_card",
+            "announce_number",
+            "rps"
+          ]
+        },
+        "choose": {
+          "$ref": "#/$defs/choose"
+        },
+        "at": {
+          "enum": [
+            "attack_declaration",
+            "damage_step_start",
+            "before_damage_calc",
+            "damage_calc",
+            "after_damage_calc",
+            "damage_step_end"
+          ],
+          "description": "Only decisions taken at this battle timing (the core's HINT_EVENT before the window; decision.timing.at). During the battle and damage steps a decision's phase stays at the last announced phase."
+        },
+        "chain_links": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "Only decisions asked while exactly this many chain links are still unresolved (decision.chain_links); other windows of that kind are passed automatically as usual."
+        },
+        "after_chain_end": {
+          "type": "boolean",
+          "description": "Only decisions asked (true) or not asked (false) right after a chain finished resolving, before any new action (decision.after_chain_end)."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "after",
+        "player",
+        "decision_kind",
+        "target"
+      ],
+      "properties": {
+        "after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80,
+          "description": "Number of setup steps executed before the interval opens (0 = from the start)."
+        },
+        "player": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "decision_kind": {
+          "enum": [
+            "idle",
+            "battle",
+            "chain",
+            "effect_yn",
+            "yesno"
+          ]
+        },
+        "until": {
+          "enum": [
+            "chain_end"
+          ],
+          "description": "yesno/effect_yn inquiries only: keep observing after `after`, across later explicit setup choices, until an actual chain_end after observed chain activity. Absence requires that chain_end and, if `at` is specified, evidence that the requested battle timing was reached within the interval. Stopping or consuming setup does not close it."
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "card"
+          ],
+          "properties": {
+            "cmd": {
+              "enum": [
+                "activate",
+                "summon",
+                "spsummon",
+                "repos",
+                "mset",
+                "sset",
+                "attack",
+                "chain"
+              ]
+            },
+            "card": {
+              "$ref": "#/$defs/code"
+            },
+            "controller": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "from": {
+              "$ref": "#/$defs/from"
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "desc": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          }
+        },
+        "at": {
+          "enum": [
+            "attack_declaration",
+            "damage_step_start",
+            "before_damage_calc",
+            "damage_calc",
+            "after_damage_calc",
+            "damage_step_end"
+          ],
+          "description": "Only decisions taken at this battle timing (the core's HINT_EVENT before the window; decision.timing.at). During the battle and damage steps a decision's phase stays at the last announced phase."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,40}$"
+        },
+        "before_step": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 79,
+          "description": "At the decision this setup step consumes (its first prompt), before the answer is sent; includes required choices such as select_place."
+        },
+        "after_step": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 79,
+          "description": "At the first decision after this setup step was fully executed (also one that is then declined), or at the duel end."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+--- a/field.cpp
++++ b/field.cpp
+@@ -487,7 +487,9 @@
+ 	peffect->flag[0] = EFFECT_FLAG_CANNOT_DISABLE;
+ 	peffect->reset_flag = RESET_EVENT | 0xc6c0000;
+ 	if(reset_count) {
+-		peffect->reset_flag |= RESET_PHASE | reset_phase;
++		// control gained for a limited time ends when the monster is banished temporarily: it goes back right away when
++		// the monster returns to the field (control gained without a time limit is kept)
++		peffect->reset_flag |= RESET_PHASE | reset_phase | RESET_TEMP_REMOVE;
+ 		if(!(peffect->reset_flag & (RESET_SELF_TURN | RESET_OPPO_TURN)))
+ 			peffect->reset_flag |= (RESET_SELF_TURN | RESET_OPPO_TURN);
+ 		peffect->reset_count = reset_count;

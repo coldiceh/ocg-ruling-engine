@@ -1,0 +1,41 @@
+--- a/c73665146.lua
++++ b/c73665146.lua
+@@ -29,6 +29,12 @@
+ 	e3:SetTarget(c73665146.sptg)
+ 	e3:SetOperation(c73665146.spop)
+ 	c:RegisterEffect(e3)
++	--record the controller when the 5th counter is placed
++	local e4=Effect.CreateEffect(c)
++	e4:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e4:SetCode(EVENT_ADD_COUNTER+0x1)
++	e4:SetOperation(c73665146.ctop)
++	c:RegisterEffect(e4)
+ end
+ c73665146.lvup={72443568}
+ c73665146.mentioned_counter={
+@@ -42,8 +48,24 @@
+ function c73665146.attackup(e,c)
+ 	return c:GetCounter(0x1)*500
+ end
++function c73665146.ctop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	if ev>0 and c:GetCounter(0x1)==5 then
++		local p=c:GetControler()
++		c:ResetFlagEffect(73665146)
++		c:RegisterFlagEffect(73665146,RESET_EVENT+RESETS_STANDARD,0,1,p)
++		--③ is only for the Standby Phase of that player's next turn: record the turn count that turn will have
++		local nt=Duel.GetTurnCount()+(Duel.GetTurnPlayer()==p and 2 or 1)
++		c:ResetFlagEffect(73665147)
++		c:RegisterFlagEffect(73665147,RESET_EVENT+RESETS_STANDARD,0,1,nt)
++	end
++end
+ function c73665146.spcon(e,tp,eg,ep,ev,re,r,rp)
+-	return e:GetHandler():GetCounter(0x1)==5 and tp==Duel.GetTurnPlayer()
++	local c=e:GetHandler()
++	local p=c:GetFlagEffectLabel(73665146)
++	local nt=c:GetFlagEffectLabel(73665147)
++	return c:GetCounter(0x1)==5 and tp==Duel.GetTurnPlayer() and (p==nil or p==tp)
++		and (nt==nil or Duel.GetTurnCount()==nt)
+ end
+ function c73665146.spcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsAbleToGraveAsCost() end

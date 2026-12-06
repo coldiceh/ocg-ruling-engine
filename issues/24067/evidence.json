@@ -1,0 +1,54 @@
+{
+  "id": "24067",
+  "kind": "official-qa",
+  "cards": [
+    "G·B·猎人(4130270)",
+    "千年十字(37613663)",
+    "幻之召唤神 艾克佐迪亚(83257450)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24067&request_locale=ja",
+  "ruling": "官方 24067：「G·B·猎人」的永续效果（只要这张卡在场上表侧表示存在，双方玩家不能让场上的卡回到卡组）适用中时，不能发动「千年十字」。另外，「G·B·猎人」在连锁中才开始适用的场合，「千年十字」处理时仍进行『选 5 张「被封印」怪兽卡给双方确认，那之后从额外卡组把「幻之召唤神 艾克佐迪亚」特殊召唤』，但不进行『再让那些全部回到卡组』（场上的卡留在场上）；『这个回合自己不能把怪兽召唤·反转召唤·特殊召唤』仍适用，发动后「千年十字」送去墓地。",
+  "before": "修前：「G·B·猎人」的效果适用中时也能发动「千年十字」，照常确认并特殊召唤「幻之召唤神 艾克佐迪亚」。",
+  "change": "「千年十字」脚本 c37613663.lua 第 30 行在发动条件里用 Duel.IsPlayerAffectedByEffect(tp,4130270) 判断是否受「G·B·猎人」的效果影响，但「G·B·猎人」脚本 c4130270.lua 只登记了『场上的卡不能回到卡组』的效果（EFFECT_CANNOT_TO_DECK），没有以自身卡号为代码的效果，这个判断永远不成立。改成在「G·B·猎人」脚本第 12–20 行加一个同样范围（双方玩家，这张卡在怪兽区域表侧表示存在期间）的标记效果，代码用自身卡号，「千年十字」原有的判断就能生效。",
+  "files": [
+    "c4130270.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

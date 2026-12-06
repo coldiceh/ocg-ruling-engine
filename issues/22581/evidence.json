@@ -1,0 +1,45 @@
+{
+  "id": "22581",
+  "kind": "official-qa",
+  "cards": [
+    "恐龙摔跤手·潘克拉辛角龙(82385847)",
+    "混沌之战士 混沌战士(49202162)",
+    "恐龙摔跤手·武术甲龙(35770983)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22581&request_locale=ja",
+  "ruling": "官方 22581：自己的「恐龙摔跤手·潘克拉辛角龙」被对方的「混沌之战士 混沌战士」攻击的伤害计算时，手卡里的 2 张「恐龙摔跤手·武术甲龙」的①（这张卡以外的自己的「恐龙摔跤手」怪兽和对方怪兽进行战斗的伤害计算时，把手卡·场上的这张卡送去墓地发动：那只自己的怪兽在那次战斗不会被破坏，那只对方怪兽的攻击力在伤害步骤结束时变成一半）可以连锁发动。这种情况下，两个『那次战斗不会被破坏』都只适用于和混沌战士的那 1 次战斗；『攻击力在伤害步骤结束时变成一半』则分别适用，所以伤害步骤结束时混沌战士的攻击力是 750。",
+  "before": "修前：两张武术甲龙都处理了，伤害步骤结束时混沌战士的攻击力只变成 1500（和只用 1 张时一样）。",
+  "change": "脚本 c35770983.lua（恐龙摔跤手·武术甲龙）：伤害步骤结束时的减半 atkop2（原文件第 66–75 行）把攻击力设成『原本攻击力的一半』（GetBaseAttack），两次都设成 1500。改成取当时的攻击力减半（GetAttack，第 72 行改 1 处、新增 1 行注释），第二次就在 1500 的基础上再减半。",
+  "files": [
+    "c35770983.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

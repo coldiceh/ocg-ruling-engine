@@ -1,0 +1,12 @@
+--- a/c70546737.lua
++++ b/c70546737.lua
+@@ -48,7 +48,8 @@
+ end
+ function c70546737.descon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	return c:GetBattlePosition()==POS_FACEUP_ATTACK and c:IsLocation(LOCATION_GRAVE) and c:IsReason(REASON_BATTLE)
++	--the position it battled in at damage calculation, i.e. when it was destroyed (a Set card flipped by the attack may be turned to Attack Position by then)
++	return c:IsPreviousPosition(POS_FACEUP_ATTACK) and c:IsLocation(LOCATION_GRAVE) and c:IsReason(REASON_BATTLE)
+ end
+ function c70546737.destg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end

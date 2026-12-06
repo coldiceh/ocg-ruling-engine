@@ -1,0 +1,37 @@
+{
+  "id": "22799",
+  "kind": "official-qa",
+  "cards": [
+    "极星灵 阿尔维斯(27024795)",
+    "大宇宙(30241314)",
+    "极星天 古尔薇格(90207654)",
+    "极星灵 光精灵(40666140)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22799&request_locale=ja",
+  "ruling": "官方 22799：用「极星天 古尔薇格」①只把手卡的「极星灵 阿尔维斯」除外、从卡组特殊召唤「极星灵 光精灵」后，对方连锁「极星灵 阿尔维斯」①的发动来发动「大宇宙」的场合，阿尔维斯的效果在「大宇宙」『送去墓地的卡不去墓地而是除外』适用的状况下处理：为『让等级合计为 10，从自己场上把 1 只、从卡组把 2 只「极星」怪兽送去墓地』选择的怪兽全部不去墓地而被除外，所以不能适用『那之后，从额外卡组把 1 只「极神」怪兽特殊召唤』的处理。",
+  "before": "修前：上面的情况下，选择的场上的「极星灵 光精灵」和卡组的「极星天 女武神」「极星将 提尔」全部被除外，引擎仍然从额外卡组特殊召唤了「极神圣帝 奥丁」。",
+  "change": "「极星灵 阿尔维斯」脚本 c27024795.lua 第 55 行：继续处理的条件只看“送去墓地”的处理移动了 3 张卡，被「大宇宙」改为除外的卡也算在内。改成那 3 只怪兽必须确实在墓地才继续特殊召唤「极神」怪兽。",
+  "files": [
+    "c27024795.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

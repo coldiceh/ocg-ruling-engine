@@ -1,0 +1,36 @@
+{
+  "id": "22448",
+  "kind": "official-qa",
+  "cards": [
+    "罪 调整(44763696)",
+    "神鸟攻击(53567095)",
+    "罪 平行齿轮(74509280)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22448&request_locale=ja",
+  "ruling": "官方 22448：「罪 调整」的②（这张卡在墓地存在的状态下，自己场上表侧表示的「罪」怪兽被战斗以外破坏的场合，把墓地的这张卡除外才能发动，从卡组把 1 只「罪」怪兽加入手卡）只有在「罪 调整」已经在墓地、之后「罪」怪兽被战斗以外破坏时才能发动。像对方的「神鸟攻击」把盖放的「罪 调整」和自己场上表侧表示的「罪 平行齿轮」同时破坏送去墓地的场合，送去墓地的那张「罪 调整」的②不能发动。",
+  "before": "修前：和「罪」怪兽同时被破坏送去墓地的「罪 调整」，引擎仍询问是否发动②，可以除外它从卡组检索。",
+  "change": "「罪 调整」脚本 c44763696.lua 第 50–52 行（②的发动条件）只看了被破坏的卡里有没有自己场上表侧表示的「罪」怪兽，没有排除“这张卡自己也在同一批被破坏的卡里”。加上这一条：这张卡和「罪」怪兽同时被破坏的场合不能发动。已经在墓地的「罪 调整」照常可以发动（对照 grave-choice-True.json）。",
+  "files": [
+    "c44763696.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

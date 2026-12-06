@@ -1,0 +1,11 @@
+--- a/c12385638.lua
++++ b/c12385638.lua
+@@ -10,6 +10,8 @@
+ 	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetRange(LOCATION_SZONE)
+ 	e2:SetCode(EFFECT_BATTLE_DESTROY_REDIRECT)
++	--not an effect the Kozmo monster receives: it applies even when that monster is unaffected by trap effects
++	e2:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+ 	e2:SetTargetRange(LOCATION_MZONE,0)
+ 	e2:SetTarget(c12385638.tdtg)
+ 	e2:SetValue(LOCATION_DECKSHF)

@@ -1,0 +1,9 @@
+--- a/c69946549.lua
++++ b/c69946549.lua
+@@ -54,5 +54,6 @@
+ 	return rp==1-tp and re:IsActiveType(TYPE_MONSTER) and re:GetHandler():GetCounter(0x1041)>0
+ end
+ function c69946549.disop(e,tp,eg,ep,ev,re,r,rp)
++	if re:GetHandler():GetCounter(0x1041)==0 then return end
+ 	Duel.NegateEffect(ev)
+ end

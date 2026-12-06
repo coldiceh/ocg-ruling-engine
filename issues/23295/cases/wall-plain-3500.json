@@ -1,0 +1,151 @@
+{
+ "qa_id": 23295,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 3500,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 17078030,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     4042268
+    ],
+    "mzone": [
+     {
+      "code": 36577931,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 32864,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 4042268
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    },
+    "note": "the window while the Normal Summon is being made: only cards that respond to the summon"
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 17078030
+    }
+   },
+   {
+    "player": 0,
+    "decision": "announce_number",
+    "choose": {
+     "value": 1000
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "summoning",
+   "count": 1,
+   "card": 4042268
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "card": 17078030,
+   "value": true
+  },
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "kind": "announce_number",
+    "player": 0,
+    "values": [
+     1000,
+     2000,
+     3000
+    ]
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "pay_lp",
+   "count": 0,
+   "fields": {
+    "player": 0,
+    "value": 600
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "pay_lp",
+   "count": 1,
+   "fields": {
+    "player": 0,
+    "value": 1000
+   }
+  }
+ ]
+}

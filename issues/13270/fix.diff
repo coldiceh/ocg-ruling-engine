@@ -1,0 +1,26 @@
+--- a/c56350972.lua
++++ b/c56350972.lua
+@@ -38,11 +38,15 @@
+ 	e1:SetCode(EVENT_PHASE+PHASE_END)
+ 	e1:SetCountLimit(1,56350972)
+ 	e1:SetRange(LOCATION_MZONE)
++	e1:SetCondition(c56350972.effcon)
+ 	e1:SetTarget(c56350972.target)
+ 	e1:SetOperation(c56350972.operation)
+ 	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 	c:RegisterEffect(e1)
+ end
++function c56350972.effcon(e,tp,eg,ep,ev,re,r,rp)
++	return e:GetHandler():GetFlagEffect(56350972)==0
++end
+ function c56350972.filter(c)
+ 	return c:IsAttribute(ATTRIBUTE_LIGHT) and c:IsAbleToHand()
+ end
+@@ -51,6 +55,7 @@
+ 	local b2=Duel.GetFieldGroupCount(1-tp,LOCATION_HAND,0)~=0
+ 	local b3=Duel.IsExistingMatchingCard(c56350972.filter,tp,LOCATION_GRAVE,0,1,nil)
+ 	if chk==0 then return b1 or b2 or b3 end
++	e:GetHandler():RegisterFlagEffect(56350972,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ 	local ops={}
+ 	local opval={}
+ 	local off=1

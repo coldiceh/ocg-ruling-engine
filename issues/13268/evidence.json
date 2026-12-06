@@ -1,0 +1,65 @@
+{
+  "id": "13268",
+  "kind": "official-qa",
+  "cards": [
+    "蒂迈欧之眼(1784686)",
+    "黑魔术师(46986414)",
+    "毁灭之黑魔术师(59400890)",
+    "龙骑士 黑魔术师(41721210)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13268&request_locale=ja",
+  "ruling": "官方 13268：(A) 以「黑魔术师」为对象发动「蒂迈欧之眼」，处理时那只「黑魔术师」被其他效果变成里侧守备表示的场合，「蒂迈欧之眼」照卡文处理：变成里侧守备表示的「黑魔术师」作为融合素材，融合怪兽特殊召唤。(B) 以靠自身效果把卡名当作「黑魔术师」使用的「毁灭之黑魔术师」为对象发动，处理时它变成里侧守备表示的场合，卡名回到原本的卡名，「蒂迈欧之眼」什么都不处理，里侧的「毁灭之黑魔术师」留在怪兽区。以怪兽区的卡为对象发动「蒂迈欧之眼光」的场合也一样。",
+  "before": "修前：(A) 发动「蒂迈欧之眼」后被连锁「月之书」、对象「黑魔术师」变成里侧守备表示时，「蒂迈欧之眼」什么都不处理，「龙骑士 黑魔术师」没有融合召唤。",
+  "change": "「蒂迈欧之眼」脚本 c1784686.lua 第 40 行：处理时要求对象怪兽是表侧表示（IsFaceup），里侧的「黑魔术师」于是不处理。删去这个条件。卡名的判断不变：里侧的「毁灭之黑魔术师」卡名是原本的卡名，没有记述它的融合怪兽可以特殊召唤，所以 (B) 仍然什么都不处理、它留在怪兽区。",
+  "files": [
+    "c1784686.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

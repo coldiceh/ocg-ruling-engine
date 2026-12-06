@@ -1,0 +1,9 @@
+--- a/c97120394.lua
++++ b/c97120394.lua
+@@ -30,5 +30,5 @@
+ 	Duel.RegisterEffect(e1,tp)
+ end
+ function c97120394.aclimit(e,re,tp)
+-	return re:IsActiveType(TYPE_SPELL+TYPE_TRAP)
++	return re:IsActiveType(TYPE_SPELL+TYPE_TRAP) and not re:IsActiveType(TYPE_MONSTER)
+ end

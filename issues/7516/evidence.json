@@ -1,0 +1,46 @@
+{
+  "id": "7516",
+  "kind": "official-qa",
+  "cards": [
+    "白翼之魔术师(11067666)",
+    "魔轰神兽 尤尼科(44155002)",
+    "宙读之魔术士(76794549)",
+    "洗脑(87910978)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7516&request_locale=ja",
+  "ruling": "官方 7516：对方以自己怪兽区域表侧表示的「宙读之魔术士」为对象发动「洗脑」。这个效果处理时，如果自己和对方的手卡数量相同，自己怪兽区域表侧表示的「魔轰神兽 尤尼科」的效果（这张卡在场上表侧表示存在、双方手卡数量相同期间，对方发动的魔法·陷阱·效果怪兽的效果无效并破坏）适用，对方发动的「洗脑」的效果被无效并破坏；自己灵摆区域的「白翼之魔术师」的灵摆效果（1 回合 1 次，以自己场上的魔法师族·暗属性怪兽为对象发动的效果可以无效，那之后这张卡破坏）不能适用。",
+  "before": "修前：尤尼科已经把洗脑无效并破坏之后，引擎仍问要不要用白翼之魔术师；回答是的话，白翼没有被破坏，却用掉了这回合的 1 次，后来对方再以同一只怪兽为对象发动效果时，白翼已经不能保护它。",
+  "change": "脚本 c11067666.lua（白翼之魔术师）：灵摆效果是连锁处理时适用的永续效果（EVENT_CHAIN_SOLVING），『这个效果还没被无效』只在条件里检查；尤尼科和它在同一时点适用，条件检查时洗脑还没被无效，尤尼科处理完后白翼的处理（operation，原文件第 30–31 行起）不再检查就直接问。改成：处理时先看这个效果是否已经被无效，已经无效就什么也不做（新增 2 行）。",
+  "files": [
+    "c11067666.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

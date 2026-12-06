@@ -1,0 +1,67 @@
+--- a/c99517131.lua
++++ b/c99517131.lua
+@@ -22,7 +22,18 @@
+ function c99517131.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(Card.IsFacedown,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
+ 	Duel.ChangePosition(g,POS_FACEUP_ATTACK,POS_FACEUP_ATTACK,POS_FACEUP_DEFENSE,POS_FACEUP_DEFENSE,true)
++	--turning them face-up and gaining LP are done at the same time: the monsters turned face-up can respond to the LP gain
++	local marks={}
++	for tc in aux.Next(Duel.GetOperatedGroup():Filter(Card.IsFaceup,nil)) do
++		local e1=Effect.CreateEffect(e:GetHandler())
++		e1:SetType(EFFECT_TYPE_SINGLE)
++		e1:SetCode(EFFECT_TRIGGER_BEFORE_ENABLED)
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_CHAIN)
++		tc:RegisterEffect(e1)
++		table.insert(marks,e1)
++	end
+ 	local p=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER)
+ 	local rec=Duel.GetMatchingGroupCount(c99517131.filter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)*400
+ 	Duel.Recover(p,rec,REASON_EFFECT)
++	for _,me in ipairs(marks) do me:Reset() end
+ end
+--- a/constant.lua
++++ b/constant.lua
+@@ -615,6 +615,7 @@
+ EFFECT_REMOVE_CARD_TYPE			=378	--删除卡片种类
+ EFFECT_CHANGE_CARD_TYPE			=379	--改变卡片种类
+ EFFECT_OPPO_SELECT_SPSUMMON_ZONE	=380	--特殊召唤到的区域改为对手选择
++EFFECT_TRIGGER_BEFORE_ENABLED	=940	--和此后的事件在同一处理中表侧出现在场上、效果还没生效的卡（如被正在处理的效果翻开）：它的诱发效果照样能对这些事件发动，其他效果还不适用于这些事件。由同时进行这两件事的效果在那一刻给与
+ EFFECT_SYNCHRO_MATERIAL_REQUIRE	=381	--同调素材必须包含特定卡
+ EFFECT_FLAG_EFFECT				=0x20000000	--标记类效果，即RegisterFlagEffect()创建的效果
+ 
+--- a/effect.h
++++ b/effect.h
+@@ -625,6 +625,11 @@
+ constexpr uint32_t MAX_PARAMETER = 0xffffU;
+ constexpr uint32_t MAX_XYZ_LEVEL = 0x0fffU;
+ 
++// added by this fixed engine (codes from 900): a card that came face-up onto the field in the same processing as the events
++// that follow (its effects are not enabled yet, e.g. flipped face-up by the resolving effect): its trigger effects still get those
++// events, while its other effects do not apply to them yet. Given by the effect that does both at the same time, for that moment
++#define EFFECT_TRIGGER_BEFORE_ENABLED	940
++
+ // flag effect
+ #define EFFECT_FLAG_EFFECT	0x20000000U
+ #define MAX_CARD_ID			0x0fffffffU
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -1870,7 +1870,8 @@
+ 			effect* peffect = eit->second;
+ 			++eit;
+ 			card* phandler = peffect->get_handler();
+-			if(!phandler->is_status(STATUS_EFFECT_ENABLED))
++			// EFFECT_TRIGGER_BEFORE_ENABLED: a face-up card arriving in the same processing still gets the trigger event
++			if(!phandler->is_status(STATUS_EFFECT_ENABLED) && !(phandler->is_position(POS_FACEUP) && phandler->is_affected_by_effect(EFFECT_TRIGGER_BEFORE_ENABLED)))
+ 				continue;
+ 			if(!peffect->is_flag(EFFECT_FLAG_ACTIVATE_CONDITION) && !peffect->is_condition_check(phandler->current.controler, ev))
+ 				continue;
+@@ -1892,7 +1893,8 @@
+ 			effect* peffect = eit->second;
+ 			++eit;
+ 			card* phandler = peffect->get_handler();
+-			bool act = phandler->is_status(STATUS_EFFECT_ENABLED)
++			// EFFECT_TRIGGER_BEFORE_ENABLED: a face-up card arriving in the same processing still gets the trigger event
++			bool act = (phandler->is_status(STATUS_EFFECT_ENABLED) || (phandler->is_position(POS_FACEUP) && phandler->is_affected_by_effect(EFFECT_TRIGGER_BEFORE_ENABLED)))
+ 				&& (peffect->is_flag(EFFECT_FLAG_ACTIVATE_CONDITION) || peffect->is_condition_check(phandler->current.controler, ev));
+ 			if(!act && !(peffect->range & LOCATION_HAND))
+ 				continue;

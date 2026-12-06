@@ -1,0 +1,86 @@
+{
+ "qa_id": 10081,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [],
+    "mzone": [
+     {
+      "code": 34086406,
+      "seq": 0,
+      "position": "faceup_attack",
+      "overlay": [
+       89631139
+      ]
+     }
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 0,
+   "match": {
+    "player": 0,
+    "kind": "idle"
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 0,
+   "card": 34086406,
+   "fields": {
+    "player": 0,
+    "desc": 545382498
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "value": false,
+   "card": 34086406,
+   "cmd": "activate",
+   "desc": 545382498
+  }
+ ]
+}

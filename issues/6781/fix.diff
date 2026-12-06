@@ -1,0 +1,11 @@
+--- a/c12817939.lua
++++ b/c12817939.lua
+@@ -26,7 +26,7 @@
+ 	local c=e:GetHandler()
+ 	local d=Duel.GetAttackTarget()
+ 	if d==c then d=Duel.GetAttacker() end
+-	if d and d:IsStatus(STATUS_BATTLE_DESTROYED) and d:IsType(TYPE_EFFECT)
++	if d and d:IsStatus(STATUS_BATTLE_DESTROYED) and (d:IsType(TYPE_EFFECT) or bit.band(d:GetOriginalType(),TYPE_EFFECT)~=0)
+ 		and c:GetSummonType()==SUMMON_TYPE_SPECIAL+SUMMON_VALUE_LV and not c:IsStatus(STATUS_BATTLE_DESTROYED) then
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)

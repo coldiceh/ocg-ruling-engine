@@ -1,0 +1,299 @@
+{
+ "qa_id": 6381,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 49905576,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 49010598,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "fzone": {
+     "code": 56433456,
+     "position": "faceup"
+    },
+    "grave": [
+     41420027
+    ],
+    "hand": [
+     32864,
+     53666449
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 74131780,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 91152256,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 732302,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 53666449
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "card": 74131780,
+     "controller": 1,
+     "from": "mzone",
+     "seq": 0,
+     "desc": 1186108480,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 53666449,
+       "from": "mzone",
+       "controller": 0,
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 49010598,
+     "controller": 0,
+     "from": "szone",
+     "seq": 0,
+     "desc": 0
+    },
+    "chain_links": 1
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32864,
+       "from": "hand",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 49905576,
+       "from": "mzone",
+       "controller": 0,
+       "seq": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 91152256,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 41420027,
+       "from": "grave",
+       "controller": 0,
+       "seq": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 74131780,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 49010598,
+   "fields": {
+    "link": 2
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 7,
+   "card": 49905576,
+   "controller": 0,
+   "value": true
+  },
+  {
+   "type": "offered_at_step",
+   "step": 7,
+   "card": 53666449,
+   "controller": 0,
+   "value": true
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "move",
+    "card": 91152256,
+    "fields": {
+     "to": {
+      "location": "grave"
+     }
+    }
+   },
+   "then": {
+    "event": "move",
+    "card": 41420027,
+    "fields": {
+     "to": {
+      "location": "hand"
+     }
+    }
+   }
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "move",
+    "card": 41420027,
+    "fields": {
+     "to": {
+      "location": "hand"
+     }
+    }
+   },
+   "then": {
+    "event": "move",
+    "card": 49010598,
+    "fields": {
+     "to": {
+      "location": "grave"
+     }
+    }
+   }
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 9000
+  },
+  {
+   "type": "card_state",
+   "player": 0,
+   "card": 53666449,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2200
+  },
+  {
+   "type": "card_count",
+   "card": 91152256,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ]
+}

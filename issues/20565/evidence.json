@@ -1,0 +1,73 @@
+{
+  "id": "20565",
+  "kind": "official-qa",
+  "cards": [
+    "古代的机械魔神(87182127)",
+    "红莲魔龙(70902743)",
+    "DDD 磐石王 大流士(51497409)",
+    "唤醒你沉睡的元素英雄(32828466)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20565&request_locale=ja",
+  "ruling": "官方 20565：自己的「红莲魔龙」攻击对方场上表侧守备表示的「古代的机械魔神」时，两只怪兽进行伤害计算的结果，「古代的机械魔神」确定被战斗破坏，从那个时点起它自身『①：场上的这张卡不受其他卡的效果影响』不再适用，所以结果上它被「红莲魔龙」的怪兽效果破坏，不能发动『③：这张卡被战斗破坏送去墓地的场合才能发动。从卡组把 1 只「古代的机械」怪兽无视召唤条件特殊召唤』。和「DDD 磐石王 大流士」（②的效果）、「唤醒你沉睡的元素英雄」（②的效果）战斗并确定被战斗破坏时也同样，结果上被那些效果破坏，③不能发动。",
+  "before": "修前：伤害计算后「古代的机械魔神」已确定被战斗破坏，但仍然不受「红莲魔龙」（以及「DDD 磐石王 大流士」②、「唤醒你沉睡的元素英雄」②）效果的影响，没有被效果破坏；它在伤害步骤结束时被当作战斗破坏送去墓地，③发动，从卡组特殊召唤了「古代的机械」怪兽。",
+  "change": "「古代的机械魔神」脚本 c87182127.lua 第 36–38 行：①的免疫只判断『效果是不是别的卡的』，没有考虑这张卡已经确定被战斗破坏的情况。引擎在伤害计算后先给要被战斗破坏的怪兽加上『确定战斗破坏』的状态，再处理伤害计算后发动的效果。改为这张卡处于『确定战斗破坏』状态时①不再免疫（第 37 行）。这样伤害计算后的那些效果会把它破坏，它不再是被战斗破坏，③不会发动。",
+  "files": [
+    "c87182127.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

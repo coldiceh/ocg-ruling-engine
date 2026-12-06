@@ -1,0 +1,89 @@
+{
+ "qa_id": 11533,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "szone": [
+     {
+      "code": 44656491,
+      "seq": 0,
+      "position": "faceup"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": true
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 0,
+   "match": {
+    "kind": "yesno",
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 7900
+  },
+  {
+   "type": "card_count",
+   "card": 44656491,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "pay_lp",
+   "count": 1,
+   "phase": "standby",
+   "fields": {
+    "player": 0,
+    "value": 100
+   }
+  }
+ ]
+}

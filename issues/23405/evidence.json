@@ -1,0 +1,35 @@
+{
+  "id": "23405",
+  "kind": "official-qa",
+  "cards": [
+    "笑容动作(47870325)",
+    "救祓少女·伊雷娜(79858629)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23405&request_locale=ja",
+  "ruling": "官方 23405：自己发动「笑容动作」，作为发动时的效果处理，双方各自从自己墓地把魔法卡里侧表示除外。这时对方把他自己墓地的卡除外了，所以自己场上的「救祓少女·伊雷娜」的②效果（对方让自己或对方的卡从墓地离开的场合才能发动）可以发动。",
+  "before": "修前：自己发动「笑容动作」、对方选了自己墓地的魔法卡除外之后，「救祓少女·伊雷娜」的②效果不能发动（引擎把这次除外全部算成发动「笑容动作」的玩家做的）。",
+  "change": "脚本 c47870325.lua 第 48–49 行把双方选的卡合在一起、由发动这张卡的玩家一次除外。改成各玩家选的卡由那个玩家自己除外（先后各一次）。",
+  "files": [
+    "c47870325.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

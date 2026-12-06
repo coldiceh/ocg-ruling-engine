@@ -1,0 +1,196 @@
+{
+  "id": "10674",
+  "kind": "official-qa",
+  "cards": [
+    "云魔物-高层云(79703905)",
+    "限制苏生(27551)",
+    "攻击性云魔物(23639291)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10674&request_locale=ja",
+  "ruling": "官方 10674：「云魔物-高层云」『这张卡表侧守备表示在场上存在的场合，这张卡破坏』和「限制苏生」『那只怪兽变成守备表示时，把那只怪兽和这张卡破坏』都是不入连锁的效果。对方上个回合发动的「限制苏生」特殊召唤的「云魔物-高层云」在自己回合的主要阶段从表侧攻击表示变成表侧守备表示时，由回合玩家选先适用哪一个；选高层云的效果先破坏的场合，可以发动「攻击性云魔物」。",
+  "before": "修前：引擎总是先让「云魔物-高层云」自坏，再处理「限制苏生」的破坏，不询问；回合玩家选不了先适用「限制苏生」的破坏（那样怪兽和限制苏生一起被限制苏生的效果破坏，不能发动「攻击性云魔物」）。",
+  "change": "内核：自坏（EFFECT_SELF_DESTROY）在 operations.cpp 的 field::self_destroy 里处理；「限制苏生」的破坏是 processor.cpp 收集的持续处理（process_instant_event 收集、solve_continuous 处理）。改变表示形式时自坏的处理总是先排上，所以总是自坏在前。新加一个效果属性 EFFECT_FLAG2_CHOOSE_ORDER（effect.h、constant.lua），意思是『不入连锁的处理：同一玩家的几个这样的处理同时适用时，由那个玩家选先后』。self_destroy 要破坏带这个属性的卡时，如果同一玩家还有带这个属性、刚收集到还没开始处理的持续处理，就让这个玩家从这几张卡里选先处理哪个（选卡，提示『请选择要处理效果的卡』）：选自坏就照原来破坏；选另一个就这次先不破坏，那个处理完之后照常重新检查自坏（新加第 12 步）。同一玩家同时有两个以上带这个属性的持续处理时（题 6381），process_instant_event 把它们排在一起并做标记（field.h 新加 CHAIN_CHOOSE_ORDER），solve_continuous 处理到其中第一个时询问先后（新加第 5 步）。「云魔物-高层云」的自坏（c79703905.lua）和「限制苏生」『变成守备表示时破坏』的处理（c27551.lua）带上这个属性。分属双方的处理不询问，仍按原来先回合玩家、后非回合玩家。内核里不按卡号判断。",
+  "files": [
+    "c27551.lua",
+    "c79703905.lua",
+    "constant.lua",
+    "effect.h",
+    "field.h",
+    "operations.cpp",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "choose-altus-first.json",
+      "after": "choose-altus-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-limit-reverse-first.json",
+      "after": "choose-limit-reverse-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-altus-first-m0-limit0.json",
+      "after": "zone-altus-first-m0-limit0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-altus-first-m0-limit3.json",
+      "after": "zone-altus-first-m0-limit3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-altus-first-m2-limit0.json",
+      "after": "zone-altus-first-m2-limit0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-altus-first-m2-limit3.json",
+      "after": "zone-altus-first-m2-limit3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-altus-first-m4-limit0.json",
+      "after": "zone-altus-first-m4-limit0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-altus-first-m4-limit3.json",
+      "after": "zone-altus-first-m4-limit3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-limit-first-m0-limit0.json",
+      "after": "zone-limit-first-m0-limit0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-limit-first-m0-limit3.json",
+      "after": "zone-limit-first-m0-limit3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-limit-first-m2-limit0.json",
+      "after": "zone-limit-first-m2-limit0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-limit-first-m2-limit3.json",
+      "after": "zone-limit-first-m2-limit3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-limit-first-m4-limit0.json",
+      "after": "zone-limit-first-m4-limit0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "zone-limit-first-m4-limit3.json",
+      "after": "zone-limit-first-m4-limit3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-cirrostratus.json",
+      "after": "adj-cirrostratus.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-altus-alone.json",
+      "after": "adj-altus-alone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-limit-reverse-plain.json",
+      "after": "adj-limit-reverse-plain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-limit-reverse-opponent.json",
+      "after": "adj-limit-reverse-opponent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ],
+  "demonstration_zh": "题面中限制苏生不能直接复活攻击力 1300 的云魔物-高层云。演示先复活攻击力 0 的混沌幻影，再由它复制高层云的名字和效果，并转为守备表示。"
+}

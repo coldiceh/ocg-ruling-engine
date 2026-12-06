@@ -1,0 +1,11 @@
+--- a/c35800511.lua
++++ b/c35800511.lua
+@@ -65,7 +65,7 @@
+ 	local tc=Duel.GetAttacker()
+ 	if tc:IsControler(1-tp) then tc=Duel.GetAttackTarget() end
+ 	e:SetLabelObject(tc)
+-	return tc and tc:IsSetCard(0x9a) and tc:IsDefensePos() and tc:IsRelateToBattle() and Duel.GetAttackTarget()~=nil
++	return tc and tc:IsFaceup() and tc:IsSetCard(0x9a) and tc:IsDefensePos() and tc:IsRelateToBattle() and Duel.GetAttackTarget()~=nil
+ end
+ function c35800511.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsAbleToGraveAsCost() end

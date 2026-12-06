@@ -1,0 +1,105 @@
+{
+  "id": "24208",
+  "kind": "official-qa",
+  "cards": [
+    "杀手级调整曲·混音手(16509007)",
+    "杀手级调整曲·削波手(43904702)",
+    "杀手级调整曲·唱片师(89392810)",
+    "杀手级调整曲·提示员(16387555)",
+    "杀手级调整曲·音轨制作人(42781164)",
+    "杀手级调整曲·旋钮手(17209452)",
+    "龙子(55863245)",
+    "尸龙子(3096468)",
+    "杀手级调整曲响度战争(41069676)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24208&request_locale=ja",
+  "ruling": "官方 24208：用场上的「杀手级调整曲·混音手」和「杀手级调整曲·削波手」为素材同调召唤时，手卡的调整最多可以有 2 只作为同调素材。以下的卡也同样，场上每有 1 只持有以下文字的怪兽，就可以多用最多 1 只手卡的怪兽作为同调素材：『用场上的这张卡为素材同调召唤的场合，手卡 1 只调整也能作为同调素材』——「杀手级调整曲·唱片师」「杀手级调整曲·提示员」「杀手级调整曲·音轨制作人」「杀手级调整曲·旋钮手」；『同调召唤的这张卡为素材作同调召唤的场合，手卡 1 只怪兽也能作为同调素材』——「龙子」；『通常召唤的这张卡为素材作同调召唤的场合，手卡 1 只怪兽也能作为同调素材』——「尸龙子」。",
+  "before": "修前：场上有 2 只这样的怪兽一起作素材时，手卡的素材仍然最多只能用 1 只。",
+  "change": "通用函数 procedure.lua 的 Auxiliary.SynMixHandCheck（第 393 行起）检查手卡素材时，要求手卡素材的张数不超过素材里『每一只』这类怪兽各自的上限（都是 1 只），并且每只手卡素材都要满足『每一只』这类怪兽的条件。改成：每只手卡素材分给一只接受它、还有名额的这类怪兽，能全部分完就可以，每只这类怪兽最多分到它自己的上限。素材里只有 1 只这类怪兽时，结果和原来完全一样。",
+  "files": [
+    "procedure.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b6-adjacent.json",
+      "after": "auto-b6-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b7-adjacent.json",
+      "after": "auto-b7-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "one-provider-two-hand.json",
+      "after": "one-provider-two-hand.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

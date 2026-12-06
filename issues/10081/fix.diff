@@ -1,0 +1,11 @@
+--- a/c34086406.lua
++++ b/c34086406.lua
+@@ -53,5 +53,8 @@
+ 		Duel.ShuffleDeck(tp)
+ 		Duel.MoveSequence(tc,SEQ_DECKTOP)
+ 		Duel.ConfirmDecktop(tp,1)
++	elseif Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)==1 then
++		--only 1 card is left in the Deck and it is not a monster: that card is checked and stays in the Deck
++		Duel.ConfirmDecktop(tp,1)
+ 	end
+ end

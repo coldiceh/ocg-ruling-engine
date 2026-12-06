@@ -1,0 +1,27 @@
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -1884,7 +1884,11 @@
+ 				newchain.triggering_player = ev.event_player;
+ 			else
+ 				newchain.triggering_player = phandler->current.controler;
+-			core.new_fchain.push_back(newchain);
++			// a flip during the damage step: like single triggers (process_single_event), field triggers on it wait until after damage calculation
++			if(core.flip_delayed && ev.event_code == EVENT_FLIP)
++				core.new_fchain_b.push_back(newchain);
++			else
++				core.new_fchain.push_back(newchain);
+ 			phandler->create_relation(newchain);
+ 		}
+ 		pr = effects.trigger_o_effect.equal_range(ev.event_code);
+@@ -1906,7 +1910,10 @@
+ 				newchain.triggering_player = ev.event_player;
+ 			else
+ 				newchain.triggering_player = phandler->current.controler;
+-			core.new_ochain.push_back(newchain);
++			if(core.flip_delayed && ev.event_code == EVENT_FLIP)
++				core.new_ochain_b.push_back(newchain);
++			else
++				core.new_ochain.push_back(newchain);
+ 			if(peffect->is_flag(EFFECT_FLAG_FIELD_ONLY)
+ 				|| !(peffect->range & LOCATION_HAND)
+ 				|| (peffect->range & phandler->current.location) && act)

@@ -1,0 +1,146 @@
+{
+  "id": "24263",
+  "kind": "official-qa",
+  "cards": [
+    "深渊的宣告者(94016752)",
+    "白骨王子(57473560)",
+    "白骨公主(90243945)",
+    "混沌女武神(53871273)",
+    "流星登龙(68431965)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24263&request_locale=ja",
+  "ruling": "官方 24263：「混沌女武神」②把卡从卡组送去墓地，并让自己这个回合不能发动『这个效果送去墓地的卡以及同名卡』的效果；这里看的是送去墓地之后在墓地的卡名。所以（A）送去墓地的「白骨王子」在墓地当作「白骨」，以「白骨」的卡名发动的②（送墓时把「白骨」「白骨夫人」送墓）和③（除外自己和 2 只「白骨」特殊召唤「白骨王」）这个回合都不能发动；（B）送去墓地的「白骨公主」用别的效果特殊召唤后，在场上是「白骨公主」，它的②（召唤·特殊召唤成功时把「白骨王子」送墓）和③（送去墓地让场上怪兽攻守下降）都能发动。「流星登龙」的效果把「白骨王子」「白骨公主」送去墓地、以及「深渊的宣告者」的发动让它们被送去墓地的场合也一样。",
+  "before": "修前：「深渊的宣告者」让对方把场上的「白骨王子」送去墓地以后，墓地里当作「白骨」的「白骨王子」仍然可以发动②；反过来，被送去墓地的「白骨公主」用「活死人的呼声」特殊召唤回场上后，②（特殊召唤成功时）和③都不能发动。",
+  "change": "「深渊的宣告者」脚本 c94016752.lua 第 38–39 行：『不能发动那只怪兽以及同名怪兽的怪兽效果』记的卡名是在送去墓地之前、在场上时读的，于是记成了「白骨王子」「白骨公主」，而不是它们在墓地的卡名「白骨」。改成送去墓地之后再读卡名，和「混沌女武神」「流星登龙」的写法一致。",
+  "files": [
+    "c94016752.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b9.json",
+      "after": "auto-b9-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b11.json",
+      "after": "auto-b11-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b12-after.json",
+      "after": "auto-b12-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b11-control1.json",
+      "after": "auto-b11-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b12-control1.json",
+      "after": "auto-b12-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b9-control1.json",
+      "after": "auto-b9-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b6-adjacent.json",
+      "after": "auto-b6-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b7-adjacent.json",
+      "after": "auto-b7-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b8-adjacent.json",
+      "after": "auto-b8-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

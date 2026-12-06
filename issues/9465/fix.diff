@@ -1,0 +1,29 @@
+--- a/c33541430.lua
++++ b/c33541430.lua
+@@ -11,7 +11,6 @@
+ 	e2:SetCountLimit(1)
+ 	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e2:SetRange(LOCATION_MZONE)
+-	e2:SetCost(c33541430.drcost)
+ 	e2:SetTarget(c33541430.drtg)
+ 	e2:SetOperation(c33541430.drop)
+ 	c:RegisterEffect(e2)
+@@ -30,8 +29,8 @@
+ 	e4:SetRange(LOCATION_MZONE)
+ 	c:RegisterEffect(e4)
+ end
+-function c33541430.drcost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++--skipping the next Draw Phase is part of the effect's resolution: it does not apply if the effect is negated
++function c33541430.skipdp(e,tp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+@@ -47,6 +46,7 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)
+ end
+ function c33541430.drop(e,tp,eg,ep,ev,re,r,rp)
++	c33541430.skipdp(e,tp)
+ 	local p,d=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER,CHAININFO_TARGET_PARAM)
+ 	if Duel.Draw(p,d,REASON_EFFECT)~=0 then
+ 		local tc=Duel.GetOperatedGroup():GetFirst()

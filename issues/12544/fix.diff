@@ -1,0 +1,20 @@
+--- a/c53981499.lua
++++ b/c53981499.lua
+@@ -18,13 +18,15 @@
+ function c53981499.damcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local bc=c:GetBattleTarget()
+-	return c:IsRelateToBattle() and bc:IsType(TYPE_MONSTER)
++	--a Trap Monster sent to the GY is a Trap Card there, but it was still a monster destroyed by battle
++	return c:IsRelateToBattle() and (bc:IsType(TYPE_MONSTER) or bc:IsLocation(LOCATION_GRAVE))
+ end
+ function c53981499.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+ 	local c=e:GetHandler()
+ 	local bc=c:GetBattleTarget()
+-	local dam=math.floor(bc:GetAttack()/2)
++	local atk=bc:IsType(TYPE_MONSTER) and bc:GetAttack() or bc:GetTextAttack()
++	local dam=math.floor(atk/2)
+ 	if dam<0 then dam=0 end
+ 	Duel.SetTargetPlayer(1-tp)
+ 	Duel.SetTargetParam(dam)

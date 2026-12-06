@@ -1,0 +1,154 @@
+{
+ "qa_id": 20356,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "hand": [
+     83968380,
+     14087893,
+     5318639,
+     88851326
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 88851326,
+     "controller": 0,
+     "from": "hand",
+     "seq": 3,
+     "desc": 0,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 14087893,
+     "controller": 0,
+     "from": "hand",
+     "seq": 1,
+     "cmd": "sset"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 88851326,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 2,
+   "match": {
+    "player": 0
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 14087893,
+   "value": true,
+   "cmd": "sset"
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 14087893,
+   "fields": {
+    "from": {
+     "location": "hand"
+    },
+    "to": {
+     "location": "szone"
+    }
+   }
+  },
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 5318639,
+   "value": false,
+   "cmd": "sset"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "22161",
+  "kind": "official-qa",
+  "cards": [
+    "齐唱调整(12743620)",
+    "幽鬼兔(59438930)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22161&request_locale=ja",
+  "ruling": "官方 22161：「齐唱调整」①（以自己或对方墓地 1 只调整和场上 1 只表侧表示怪兽为对象发动；墓地那只除外，之后场上那只直到回合结束变成和除外的怪兽相同等级、当作调整使用）的场上对象和墓地调整可以是相同等级的怪兽；场上对象也可以是和墓地调整相同等级的调整，所以也可以选同名卡（对方墓地和对方场上各 1 只「幽鬼兔」）。",
+  "before": "修前：场上的表侧怪兽如果已经是和墓地调整相同等级的调整（例如两边都是 3 星的「幽鬼兔」，或场上「幽鬼兔」、墓地「灰流丽」），就不能作为对象，「齐唱调整」不能发动。",
+  "change": "「齐唱调整」脚本 c12743620.lua 第 19–21 行（场上对象的条件）排除了“已经是调整、而且等级和墓地调整相同”的怪兽。官方说这样的怪兽也可以作为对象，删掉这条排除。场上是同等级的非调整怪兽（normal-turn-same-level-control.json）、或墓地调整等级不同（normal-turn-changed-level.json）的对照修前修后都可以发动。",
+  "files": [
+    "c12743620.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-same-level-different-tuners.json",
+      "after": "auto-same-level-different-tuners.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-same-level-different-tuners-control1.json",
+      "after": "auto-same-level-different-tuners-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

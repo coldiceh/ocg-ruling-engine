@@ -1,0 +1,47 @@
+{
+  "id": "20326",
+  "kind": "official-qa",
+  "cards": [
+    "力量之壁(76403456)",
+    "幻想之见习魔导师(30603688)",
+    "幻想之黑魔导师(96471335)",
+    "电子龙核(23893227)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20326&request_locale=ja",
+  "ruling": "官方 20326：对方用攻击力 2500 的「幻想之黑魔导师」攻击自己攻击力 400 的「电子龙核」。伤害计算时，自己作为连锁 1 发动「力量之壁」（对方怪兽的攻击使自己受到战斗伤害的伤害计算时才能发动：为了让这次战斗对自己的战斗伤害变成 0，每 500 伤害从自己卡组上面送 1 张去墓地），对方连锁发动「幻想之见习魔导师」③（那只自己的魔法师族·暗属性怪兽的攻击力·守备力只在那次伤害计算时上升 2000）。先适用见习魔导师，幻想之黑魔导师的攻击力变成 4500；然后处理力量之壁，这时自己要受到的战斗伤害是 4100，所以从卡组上面送 9 张去墓地，这次战斗伤害变成 0，电子龙核照样被战斗破坏。如果卡组只剩 8 张以下、送不满需要的 9 张，力量之壁的效果不适用，自己受到 4100 伤害（电子龙核同样被战斗破坏）。",
+  "before": "修前：力量之壁按伤害计算开始时的数值（2500−400=2100）只送 5 张去墓地；卡组只有 8 张时也照样送 5 张，战斗伤害变成 0。",
+  "change": "两处。(1) 内核 src/core/libduel.cpp 第 1732 行起的 Duel.GetBattleDamage：预计战斗伤害只在伤害计算开始时算一次（processor.cpp 第 2905 行），之后在伤害计算时的连锁里攻击力被改变也不会更新，所以力量之壁处理时读到的还是 2100。改成：处于伤害计算阶段、伤害还没有正式计算、攻击怪兽和被攻击怪兽都还在场时，先按当前的数值重算再返回（用的是第 2905 行同一个计算函数）。正式计算之后（『战斗伤害发生前』的那些效果）不重算，用 Duel.ChangeBattleDamage 改伤害的卡不受影响。(2) 「力量之壁」脚本 c76403456.lua 第 23–25 行：原来送不满需要的张数时会先把卡组送光、再不适用；改成送不满就整个效果不适用，一张也不送。",
+  "files": [
+    "c76403456.lua",
+    "libduel.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "no-boost.json",
+      "after": "no-boost.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

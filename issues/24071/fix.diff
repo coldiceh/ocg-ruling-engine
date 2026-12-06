@@ -1,0 +1,10 @@
+--- a/c38981606.lua
++++ b/c38981606.lua
+@@ -27,6 +27,7 @@
+ end
+ function c38981606.destg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return not eg:IsContains(e:GetHandler())
++		and not e:GetHandler():IsStatus(STATUS_DESTROY_CONFIRMED)
+ 		and eg:IsExists(c38981606.dfilter,1,nil,tp) end
+ 	if Duel.SelectEffectYesNo(tp,e:GetHandler(),96) then
+ 		return true

@@ -1,0 +1,46 @@
+{
+ "qa_id": 15782,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [32864, 32864, 32864],
+    "grave": [1184620, 2311603],
+    "szone": [
+     {"seq": 0, "code": 30922149, "position": "facedown"}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [2483611, 1761063],
+    "szone": [
+     {"seq": 0, "code": 81172176, "position": "facedown"}
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 30922149, "from": "szone"}},
+   {"player": 1, "decision": "chain", "choose": {"card": 81172176, "from": "szone"}},
+   {"player": 1, "decision": "select_option", "choose": {"option": 60}}
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 30922149, "player": 0, "count": 1},
+  {"type": "chaining_count", "card": 81172176, "player": 1, "count": 1},
+  {"type": "card_count", "card": 2483611, "player": 1, "location": "grave", "count": 1},
+  {"type": "card_count", "card": 1761063, "player": 1, "location": "grave", "count": 1},
+  {"type": "card_count", "card": 1184620, "player": 0, "location": "grave", "count": 1}
+ ],
+ "assertions": [
+  {"type": "event_match", "event": "win", "fields": {"winner": 0}, "present": true}
+ ]
+}

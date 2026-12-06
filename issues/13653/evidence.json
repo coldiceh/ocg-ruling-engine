@@ -1,0 +1,35 @@
+{
+  "id": "13653",
+  "kind": "official-qa",
+  "cards": [
+    "约定之地 -阿瓦隆-(82140600)",
+    "D.D.乌鸦(24508238)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13653&request_locale=ja",
+  "ruling": "官方 13653：发动「约定之地 -阿瓦隆-」时选的自己墓地 5 只「圣骑士」怪兽中，有 1 只被对方连锁发动的「D.D.乌鸦」的效果除外、处理时不在墓地的场合，剩下的 4 只怪兽仍然除外，『场上的卡全部破坏』的处理也照常适用。",
+  "before": "修前：5 个对象中有 1 只已经不在墓地时，引擎什么都不做：剩下的 4 只没有除外，场上的卡也没有破坏。",
+  "change": "「约定之地 -阿瓦隆-」脚本 c82140600.lua 第 41 行：要求 5 个对象全部还有效才进行处理。改成还有有效的对象就把它们除外，之后照常破坏场上的卡。",
+  "files": [
+    "c82140600.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

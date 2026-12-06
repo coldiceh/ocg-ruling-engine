@@ -1,0 +1,135 @@
+{
+  "id": "23571",
+  "kind": "official-qa",
+  "cards": [
+    "骷髅炎鬼(99899504)",
+    "传说的剑斗士 混沌战士(70551291)",
+    "燃烧骷髅头(26293219)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23571&request_locale=ja",
+  "ruling": "官方 23571：手卡有 2 张「传说的剑斗士 混沌战士」时，自己抽卡阶段的抽卡前，可以把它们①（这个回合代替通常抽卡，从卡组把 1 张仪式魔法卡加入手卡）组成连锁发动。不过这是在能进行通常抽卡的状况下、代替那次抽卡进行的处理：连锁 2 处理时代替通常抽卡加入仪式魔法卡，于是连锁 1 处理时已经不能进行通常抽卡，连锁 1 什么也不处理。官方列出的其他『抽卡阶段抽卡前发动』的效果也一样（其中一张当连锁 1、另一张当连锁 2 发动时，连锁 2 照卡文处理，连锁 1 什么也不处理），其中包括「骷髅炎鬼」。",
+  "before": "修前：自己抽卡阶段的抽卡前，先发动「骷髅炎鬼」『代替通常抽卡，把墓地 1 只「燃烧骷髅头」加入手卡』作为连锁 1，手卡的「传说的剑斗士 混沌战士」就不能再连锁发动①了。",
+  "change": "「骷髅炎鬼」脚本 c99899504.lua 第 61–80 行：在发动时（选对象的时候）就登记了『这个回合不进行通常抽卡』，所以连锁 2 的卡检查『能不能进行通常抽卡』时已经不行了。改成和「传说的剑斗士 混沌战士」「无败将军 弗里德」相同的写法：发动时只确认能进行通常抽卡，处理时如果仍能抽卡才放弃通常抽卡并把「燃烧骷髅头」加入手卡，不能时什么也不做。",
+  "files": [
+    "c99899504.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-s99899504.json",
+      "after": "auto-s99899504.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "skull-flame-cl1-bls-cl2.json",
+      "after": "skull-flame-cl1-bls-cl2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s99899504-control1.json",
+      "after": "auto-s99899504-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s99899504-control2.json",
+      "after": "auto-s99899504-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s97697678-adjacent.json",
+      "after": "auto-s97697678-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s49681811-adjacent.json",
+      "after": "auto-s49681811-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s70676581-adjacent.json",
+      "after": "auto-s70676581-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s50418970-adjacent.json",
+      "after": "auto-s50418970-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s56856951-adjacent.json",
+      "after": "auto-s56856951-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s36623431-adjacent.json",
+      "after": "auto-s36623431-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s91819979-adjacent.json",
+      "after": "auto-s91819979-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s88851326-adjacent.json",
+      "after": "auto-s88851326-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

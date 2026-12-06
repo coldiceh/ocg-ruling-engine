@@ -1,0 +1,19 @@
+--- a/c43959432.lua
++++ b/c43959432.lua
+@@ -46,9 +46,14 @@
+ function c43959432.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	if not Duel.IsPlayerCanSpecialSummonMonster(tp,43959432,0,TYPES_EFFECT_TRAP_MONSTER,1000,1000,4,RACE_ROCK,ATTRIBUTE_EARTH) then return end
+-	c:AddMonsterAttribute(TYPE_EFFECT+TYPE_TRAP)
+-	if Duel.SpecialSummon(c,SUMMON_VALUE_SELF,tp,tp,true,false,POS_FACEUP)==0 then return end
+ 	local tc=Duel.GetFirstTarget()
++	--"then equip ... This card is also still a Trap" is not applied if the target cannot be equipped (e.g. it is unaffected)
++	if tc:IsRelateToEffect(e) and tc:IsFaceup() and not tc:IsImmuneToEffect(e) then
++		c:AddMonsterAttribute(TYPE_EFFECT+TYPE_TRAP)
++	else
++		c:AddMonsterAttribute(TYPE_EFFECT)
++	end
++	if Duel.SpecialSummon(c,SUMMON_VALUE_SELF,tp,tp,true,false,POS_FACEUP)==0 then return end
+ 	if tc:IsRelateToEffect(e) and tc:IsFaceup() then
+ 		Duel.BreakEffect()
+ 		if not Duel.Equip(tp,tc,c,false) then return end

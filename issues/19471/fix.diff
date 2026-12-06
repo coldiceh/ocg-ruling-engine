@@ -1,0 +1,17 @@
+--- a/script/utility.lua
++++ b/script/utility.lua
+@@ -1755,9 +1755,13 @@
+ end
+ function Auxiliary.MergedDelayEventCheck1_ToSingleCard(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=e:GetLabelObject()
+-	g:Merge(eg)
+ 	local code,event=e:GetLabel()
+ 	local c=e:GetOwner()
++	-- a face-up card whose effects are not ready yet (e.g. its own activation is still on the chain)
++	-- must not be triggered by this event later, the same as the core's STATUS_EFFECT_ENABLED check for triggers
++	if not (c:IsOnField() and c:IsFaceup() and not c:IsStatus(STATUS_EFFECT_ENABLED)) then
++		g:Merge(eg)
++	end
+ 	-- clear if the owner card is in the event group
+ 	if eg:IsContains(c) then
+ 		g:Clear()

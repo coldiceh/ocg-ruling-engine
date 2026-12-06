@@ -1,0 +1,46 @@
+{
+  "id": "207",
+  "kind": "official-qa",
+  "cards": [
+    "强制脱出装置(94192409)",
+    "大骚动(9074847)",
+    "哥布林突击部队(78658564)",
+    "强制转移(31036355)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=207&request_locale=ja",
+  "ruling": "官方 207：「大骚动」只有在原本持有者是自己的怪兽因对方的卡的效果从自己场上回到自己手卡的场合才能发动。原本持有者是自己的「哥布林突击部队」因「强制转移」的效果转移到对方场上后，被自己或对方发动的「强制脱出装置」的效果回到自己手卡的场合，不能发动「大骚动」。",
+  "before": "修前：自己的「哥布林突击部队」被「强制转移」交给对方后，由对方发动「强制脱出装置」让它从对方场上回到自己手卡时，仍然可以发动「大骚动」。",
+  "change": "「大骚动」脚本 c9074847.lua 第 14 行：只检查了那只怪兽现在在自己手卡、之前在怪兽区域，没有检查它之前是不是在自己场上。加上『离场前的控制者是自己』的条件。",
+  "files": [
+    "c9074847.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+ "qa_id": 24161,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 17020474,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [],
+    "removed": [
+     {
+      "code": 1710647,
+      "position": "faceup"
+     }
+    ],
+    "hand": [],
+    "szone": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [
+     73642296
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true,
+     "card": 17020474
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1710647
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    },
+    "chain_links": 1
+   },
+   {
+    "player": 0,
+    "decision": "select_option",
+    "choose": {
+     "option": 1190
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 17020474,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "match": {
+    "kind": "chain",
+    "player": 1,
+    "chain_links": 1
+   }
+  },
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "value": true,
+   "card": 83968380
+  },
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "value": true,
+   "card": 1710647,
+   "from": "removed"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "value": false,
+   "card": 73642296
+  }
+ ]
+}

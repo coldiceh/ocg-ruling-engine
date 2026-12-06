@@ -1,0 +1,45 @@
+{
+  "id": "15763",
+  "kind": "official-qa",
+  "cards": [
+    "干渴之风(28265983)",
+    "炎虎梁山爆(70946699)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15763&request_locale=ja",
+  "ruling": "官方 15763：对方发动「旋风」以自己的「炎虎梁山爆」为对象，自己连锁发动「炎虎梁山爆」（发动时自己回复场上永续魔法·永续陷阱卡数量×500 的基本分）。这时自己的基本分回复了，所以那一串连锁处理完之后，可以把盖着的「干渴之风」发动，并在同一个连锁块里发动它的①『自己基本分回复的场合，以对方场上 1 只表侧表示怪兽为对象发动，那只怪兽破坏』。另外，被「旋风」破坏送去墓地的「炎虎梁山爆」的效果（给与对方伤害）作为连锁 1 发动，所以「干渴之风」要在连锁 2 以后发动。",
+  "before": "修前：上面的连锁处理完、「炎虎梁山爆」的效果作为连锁 1 发动后，盖着的「干渴之风」只能作为一般的发动翻开（不带①），对方的怪兽没有被破坏。",
+  "change": "「干渴之风」脚本 c28265983.lua：①只写成表侧表示时才会发动的诱发效果（e1），盖着的这张卡被发动时，只有『只发动卡、不用效果』这一种（e0）。加了一个『发动这张卡并同时发动①』的选项（第 21–32 行的 e2：基本分回复时可以发动，以对方表侧表示怪兽为对象并破坏，和①共用『1 回合 1 次』；第 60–66 行是它选对象的函数，要求有可以作为对象的怪兽）。",
+  "files": [
+    "c28265983.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "offer-with-effect.json",
+      "after": "offer-with-effect.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

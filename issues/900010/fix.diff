@@ -1,0 +1,11 @@
+--- a/c96875080.lua
++++ b/c96875080.lua
+@@ -33,7 +33,7 @@
+ end
+ function c96875080.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) then
++	if tc and tc:IsRelateToEffect(e) then
+ 		Duel.Destroy(tc,REASON_EFFECT)
+ 	end
+ end

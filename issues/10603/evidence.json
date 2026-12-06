@@ -1,0 +1,45 @@
+{
+  "id": "10603",
+  "kind": "official-qa",
+  "cards": [
+    "六尺琼勾玉(41458579)",
+    "魔之卡组破坏病毒(35027493)",
+    "真实之眼(34694160)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10603&request_locale=ja",
+  "ruling": "官方 10603：对方发动「魔之卡组破坏病毒」（确认对方场上的怪兽和手卡等，那之内的攻击力 1500 以下的怪兽全部破坏）的时候，会被这个效果破坏的攻击力 1500 以下的怪兽只在自己手卡：手卡没有公开时，不能发动「六尺琼勾玉」（自己场上有「六武众」怪兽存在，要让卡破坏的怪兽的效果·魔法·陷阱卡由对方发动时才能发动：那个发动无效并破坏）；手卡因「真实之眼」等被公开着、手卡的卡会被破坏的场合，可以发动「六尺琼勾玉」。",
+  "before": "修前：自己的手卡被「真实之眼」公开着、里面有会被破坏的攻击力 1500 以下的怪兽时，仍不能连锁发动六尺琼勾玉。",
+  "change": "「魔之卡组破坏病毒」脚本 c35027493.lua 第 22–29 行：发动时登记的『要破坏的卡』只有对方场上表侧表示、攻击力 1500 以下的怪兽，没有包括被公开着的手卡里的这种怪兽；六尺琼勾玉要看这个登记里有没有卡。改成登记时把对方公开着的手卡里攻击力 1500 以下的怪兽也算进去（不公开的手卡、里侧表示的怪兽仍不算）。这和「死之卡组破坏病毒」(57728570) 脚本里已有的登记写法相同。",
+  "files": [
+    "c35027493.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

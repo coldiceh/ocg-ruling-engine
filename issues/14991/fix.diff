@@ -1,0 +1,78 @@
+--- a/c10805153.lua
++++ b/c10805153.lua
+@@ -35,7 +35,8 @@
+ function c10805153.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and tc:IsFaceup() then
++	--set face-down in response: the effect still applies (it counts once the monster is face-up again this turn)
++	if tc:IsRelateToEffect(e) then
+ 		--extra attack
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+--- a/c18313046.lua
++++ b/c18313046.lua
+@@ -60,6 +60,8 @@
+ end
+ function c18313046.atkfilter(c)
+ 	return c:IsFaceup() and c:IsSetCard(0x171) and not c:IsHasEffect(EFFECT_EXTRA_ATTACK)
++		--a monster that cannot attack because of an effect (such as "Swords of Revealing Light") cannot get the extra attack
++		and not c:IsHasEffect(EFFECT_CANNOT_ATTACK) and not c:IsHasEffect(EFFECT_CANNOT_ATTACK_ANNOUNCE)
+ end
+ function c18313046.atktg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c18313046.atkfilter(chkc) end
+@@ -69,7 +71,8 @@
+ end
+ function c18313046.atkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and tc:IsFaceup() then
++	--set face-down in response: the effect still applies (it counts once the monster is face-up again this turn)
++	if tc:IsRelateToEffect(e) then
+ 		local e1=Effect.CreateEffect(e:GetHandler())
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+--- a/c25919316.lua
++++ b/c25919316.lua
+@@ -42,6 +42,8 @@
+ end
+ function s.filter(c)
+ 	return c:IsFaceup() and c:IsAttackBelow(1500)
++		--a monster that cannot attack because of an effect (such as "Swords of Revealing Light") cannot get the extra attack
++		and not c:IsHasEffect(EFFECT_CANNOT_ATTACK) and not c:IsHasEffect(EFFECT_CANNOT_ATTACK_ANNOUNCE)
+ end
+ function s.atktg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and s.filter(chkc) end
+@@ -52,7 +54,8 @@
+ function s.atkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and tc:IsFaceup() then
++	--set face-down in response: the effect still applies (it counts once the monster is face-up again this turn)
++	if tc:IsRelateToEffect(e) then
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_EXTRA_ATTACK)
+--- a/c5067884.lua
++++ b/c5067884.lua
+@@ -75,7 +75,8 @@
+ 			c:RegisterEffect(e1)
+ 		end
+ 	elseif op==1 then
+-		if c:IsFaceup() and c:IsRelateToEffect(e) then
++		--set face-down in response: the effect still applies (it counts once this card is face-up again this turn)
++		if c:IsRelateToEffect(e) then
+ 			c:RegisterFlagEffect(5067885,RESET_EVENT+RESETS_STANDARD+RESET_DISABLE+RESET_PHASE+PHASE_END,0,0)
+ 			local e2=Effect.CreateEffect(c)
+ 			e2:SetType(EFFECT_TYPE_SINGLE)
+--- a/c88177324.lua
++++ b/c88177324.lua
+@@ -84,7 +84,8 @@
+ 		end
+ 		tc=g:GetNext()
+ 	end
+-	if c:IsFaceup() and c:IsRelateToEffect(e) then
++	--set face-down in response: the effect still applies (it counts once this card is face-up again this turn)
++	if c:IsRelateToEffect(e) then
+ 		c:RegisterFlagEffect(88177324,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_BATTLE,0,1)
+ 	end
+ end

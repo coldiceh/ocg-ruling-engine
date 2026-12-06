@@ -1,0 +1,13 @@
+--- a/c93895605.lua
++++ b/c93895605.lua
+@@ -33,7 +33,9 @@
+ 		and d:IsFaceup() and d:IsRelateToEffect(e) then
+ 		Duel.Destroy(g,REASON_EFFECT)
+ 		if not a:IsOnField() then
+-			Duel.Damage(1-tp,a:GetAttack(),REASON_EFFECT)
++			--a Trap Monster in the GY is a Trap Card: use the ATK written on it
++			local atk=a:IsType(TYPE_MONSTER) and a:GetAttack() or a:GetTextAttack()
++			Duel.Damage(1-tp,atk,REASON_EFFECT)
+ 		end
+ 	end
+ end

@@ -1,0 +1,113 @@
+{
+ "qa_id": 15899,
+ "note": "官方局面（同様）：黑暗豹①以对方同名黑暗豹为对象处理完后，同一回合空闲时不应再有①（对方黑暗豹仍在场）。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 43237273,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 43237273,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 43237273,
+     "controller": 0,
+     "desc": 691796368
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 43237273,
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "activate",
+     "card": 43237273,
+     "controller": 0
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 43237273,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chain_solved",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 43237273,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

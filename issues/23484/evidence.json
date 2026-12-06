@@ -1,0 +1,36 @@
+{
+  "id": "23484",
+  "kind": "official-qa",
+  "cards": [
+    "芳香法师-茉莉(96789758)",
+    "强制转移(31036355)",
+    "命运的分岔道(50470982)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23484&request_locale=ja",
+  "ruling": "官方 23484：发动「强制转移」，连锁发动「命运的分岔道」。「命运的分岔道」的处理让双方基本分回复，之后「强制转移」的处理让自己的「芳香法师-茉莉」的控制权转移给对方。像这样基本分回复之后控制权才转移的场合，连锁处理完后「芳香法师-茉莉」的②（1回合1次，自己基本分回复的场合发动，自己从卡组抽1张）不发动。",
+  "before": "修前：连锁处理完后，取得「芳香法师-茉莉」控制权的对方发动它的②，对方抽 1 张。",
+  "change": "「芳香法师-茉莉」脚本 c96789758.lua 第 36–37 行（②发动时的检查）。②在回复发生时按当时的控制者（自己）满足条件；等连锁处理完要发动时，引擎把发动的玩家换成了现在的控制者（对方），也不再检查条件，于是对方拿“自己这边的回复”发动了。改成发动时还要确认回复了基本分的正是发动的玩家；控制权在回复之后才转移的场合就不再发动。",
+  "files": [
+    "c96789758.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

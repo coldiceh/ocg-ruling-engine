@@ -1,0 +1,46 @@
+{
+  "id": "6831",
+  "kind": "official-qa",
+  "cards": [
+    "究极封印神 艾克佐迪奥斯(13893596)",
+    "敌人操纵器(98045062)",
+    "月之书(14087893)",
+    "被封印的艾克佐迪亚(33396948)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6831&request_locale=ja",
+  "ruling": "官方 6831：「究极封印神 艾克佐迪奥斯」的胜利条件是：用它的效果把第 5 张卡送去墓地凑齐时，「究极封印神 艾克佐迪奥斯」必须表侧表示存在于自己场上，否则不能胜利。所以对它『从手卡·卡组送去墓地』的效果连锁发动「月之书」等把它变成里侧表示时，不能胜利；连锁发动「敌人操纵器」等让它的控制权转到对方场上时，也不能胜利。",
+  "before": "修前：「究极封印神 艾克佐迪奥斯」攻击宣言时的效果送第 5 张部件，对方连锁「敌人操纵器」取得它的控制权，效果处理完时引擎仍判发动效果的玩家胜利。（连锁「月之书」变成里侧表示的情况，修前就不胜利。）",
+  "change": "「究极封印神 艾克佐迪奥斯」脚本 c13893596.lua 第 71 行判定胜利时只检查这张卡是表侧表示、和这次效果仍有联系，没有检查它还在发动效果的玩家场上。控制权转到对方后，它仍然表侧表示、联系也还在，所以照样判胜。在第 71 行的条件里加上『这张卡由发动效果的玩家控制』。",
+  "files": [
+    "c13893596.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

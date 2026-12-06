@@ -1,0 +1,230 @@
+--- a/c27551.lua
++++ b/c27551.lua
+@@ -27,6 +27,7 @@
+ 	--Destroy3
+ 	local e4=Effect.CreateEffect(c)
+ 	e4:SetType(EFFECT_TYPE_CONTINUOUS+EFFECT_TYPE_FIELD)
++	e4:SetProperty(0,EFFECT_FLAG2_CHOOSE_ORDER)
+ 	e4:SetRange(LOCATION_SZONE)
+ 	e4:SetCode(EVENT_CHANGE_POS)
+ 	e4:SetCondition(c27551.descon3)
+--- a/c79703905.lua
++++ b/c79703905.lua
+@@ -9,7 +9,7 @@
+ 	--selfdes
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_SINGLE)
+-	e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE,EFFECT_FLAG2_CHOOSE_ORDER)
+ 	e2:SetRange(LOCATION_MZONE)
+ 	e2:SetCode(EFFECT_SELF_DESTROY)
+ 	e2:SetCondition(c79703905.sdcon)
+--- a/constant.lua
++++ b/constant.lua
+@@ -345,6 +345,7 @@
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
++EFFECT_FLAG2_CHOOSE_ORDER			=0x00001000	--不入连锁的处理（持续处理、EFFECT_SELF_DESTROY）：同一玩家的几个这样的处理同时适用时，由那个玩家选先后
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
+ 
+ --========== Codes ==========	--对永续性效果表示效果类型(EFFECT开头)，对诱发型效果表示触发效果的事件/时点(EVENT开头)
+--- a/effect.h
++++ b/effect.h
+@@ -230,6 +230,10 @@
+ constexpr effect_flag operator|(effect_flag flag1, effect_flag flag2) {
+ 	return static_cast<effect_flag>(static_cast<uint64_t>(flag1) | static_cast<uint64_t>(flag2));
+ }
++// added by this fixed engine (second flag word): a process that does not use a chain block (a continuous effect reacting to an event,
++// or an EFFECT_SELF_DESTROY effect). When two or more such processes of one player apply at the same time, that player chooses the
++// order they are applied in (official 10674, 6381); processes of different players keep the usual order
++constexpr uint64_t EFFECT_FLAG2_CHOOSE_ORDER = 0x00001000;
+ constexpr uint64_t INTERNAL_FLAGS = EFFECT_FLAG_INITIAL | EFFECT_FLAG_COPY | EFFECT_FLAG_FUNC_VALUE | EFFECT_FLAG_COUNT_LIMIT | EFFECT_FLAG_FIELD_ONLY | EFFECT_FLAG_ABSOLUTE_TARGET;
+ 
+ //Category
+--- a/field.h
++++ b/field.h
+@@ -662,6 +662,7 @@
+ #define CHAIN_CONTINUOUS_CARD	0x08
+ #define CHAIN_ACTIVATING		0x10
+ #define CHAIN_HAND_TRIGGER		0x20
++#define CHAIN_CHOOSE_ORDER		0x10000	// a pending continuous effect (EFFECT_FLAG2_CHOOSE_ORDER) applying at the same time as the next pending one: the player chooses their order
+ #define CHAIN_FORCED			0x40
+ #define CHAININFO_CHAIN_COUNT			0x01
+ #define CHAININFO_TRIGGERING_EFFECT		0x02
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -1243,6 +1243,26 @@
+ 		auto it = core.self_destroy_set.begin();
+ 		card* pcard = *it;
+ 		effect* peffect = pcard->is_affected_by_effect(EFFECT_SELF_DESTROY);
++		// it applies at the same time as pending processes of the same player that do not use a chain block either
++		// (EFFECT_FLAG2_CHOOSE_ORDER, official 10674): the player picks the one applied first
++		if(peffect && (peffect->flag[1] & EFFECT_FLAG2_CHOOSE_ORDER)) {
++			uint8_t cp = peffect->get_handler_player();
++			core.select_cards.clear();
++			for(auto& ch : core.sub_solving_continuous) {
++				if((ch.triggering_effect->flag[1] & EFFECT_FLAG2_CHOOSE_ORDER) && ch.triggering_player == cp)
++					core.select_cards.push_back(ch.triggering_effect->get_handler());
++			}
++			if(core.select_cards.size()) {
++				core.select_cards.insert(core.select_cards.begin(), pcard);
++				pduel->write_buffer8(MSG_HINT);
++				pduel->write_buffer8(HINT_SELECTMSG);
++				pduel->write_buffer8(cp);
++				pduel->write_buffer32(568);
++				add_process(PROCESSOR_SELECT_CARD, 0, 0, 0, cp, 0x10001);
++				core.units.begin()->step = 11;
++				return FALSE;
++			}
++		}
+ 		if(peffect) {
+ 			pcard->temp.reason_effect = pcard->current.reason_effect;
+ 			pcard->temp.reason_player = pcard->current.reason_player;
+@@ -1259,6 +1279,52 @@
+ 		core.operated_set.clear();
+ 		return TRUE;
+ 	}
++	case 12: {
++		// the player picked: this card's self-destruction first, or another process first (that one is applied when its turn comes,
++		// before the others it was ordered with; this card's self-destruction is not applied now and is checked again afterwards)
++		auto it = core.self_destroy_set.begin();
++		card* pcard = *it;
++		effect* peffect = pcard->is_affected_by_effect(EFFECT_SELF_DESTROY);
++		// select_card sorts core.select_cards by location, so the self-destroying card is not always the first one
++		if(core.select_cards[returns.bvalue[1]] == pcard) {
++			if(peffect) {
++				pcard->temp.reason_effect = pcard->current.reason_effect;
++				pcard->temp.reason_player = pcard->current.reason_player;
++				pcard->current.reason_effect = peffect;
++				pcard->current.reason_player = peffect->get_handler_player();
++				destroy(pcard, 0, REASON_EFFECT, PLAYER_SELFDES);
++			}
++		} else {
++			// if the picked one is in a group of pending processes the player orders (CHAIN_CHOOSE_ORDER), it becomes the first of that group
++			card* other = core.select_cards[returns.bvalue[1]];
++			auto& sub = core.sub_solving_continuous;
++			auto gbeg = sub.begin();
++			for(auto cit = sub.begin(); cit != sub.end(); ++cit) {
++				if(cit != sub.begin() && !(std::prev(cit)->flag & CHAIN_CHOOSE_ORDER))
++					gbeg = cit;
++				if(!(cit->triggering_effect->flag[1] & EFFECT_FLAG2_CHOOSE_ORDER) || cit->triggering_effect->get_handler() != other)
++					continue;
++				chain_list grp;
++				auto gend = cit;
++				while(gend != sub.end() && (gend->flag & CHAIN_CHOOSE_ORDER))
++					++gend;
++				if(gend != sub.end())
++					++gend;
++				grp.splice(grp.end(), sub, gbeg, gend);
++				for(auto& ch : grp)
++					ch.flag &= ~CHAIN_CHOOSE_ORDER;
++				grp.splice(grp.begin(), grp, cit);
++				size_t marks = grp.size() > 2 ? grp.size() - 2 : 0;
++				for(auto git = std::next(grp.begin()); marks; --marks, ++git)
++					git->flag |= CHAIN_CHOOSE_ORDER;
++				sub.splice(gend, grp);
++				break;
++			}
++		}
++		core.self_destroy_set.erase(it);
++		core.units.begin()->step = 9;
++		return FALSE;
++	}
+ 	case 20: {
+ 		if(core.self_tograve_set.empty())
+ 			return FALSE;
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -1825,6 +1825,7 @@
+ int32_t field::process_instant_event() {
+ 	if (core.queue_event.size() == 0)
+ 		return TRUE;
++	size_t pending_before = core.sub_solving_continuous.size();	// EFFECT_FLAG2_CHOOSE_ORDER: the continuous effects added below come after these
+ 	chain newchain;
+ 	chain_list tp;
+ 	chain_list ntp;
+@@ -1953,6 +1954,29 @@
+ 		add_process(PROCESSOR_SOLVE_CONTINUOUS, 0, 0, 0, 0, 0);
+ 	}
+ 	core.instant_event.splice(core.instant_event.end(), core.queue_event);
++	// EFFECT_FLAG2_CHOOSE_ORDER: two or more processes of one player that do not use a chain block apply at the same time: that player
++	// chooses their order (official 10674, 6381). They are put next to each other, all but the last marked; solve_continuous asks
++	for(int32_t i = 0; i < 2; ++i) {
++		uint8_t p = (i == 0) ? infos.turn_player : 1 - infos.turn_player;
++		auto& sub = core.sub_solving_continuous;
++		chain_list later;
++		auto first_it = sub.end();
++		for(auto cit = std::next(sub.begin(), pending_before); cit != sub.end();) {
++			auto cur = cit++;
++			if(!(cur->triggering_effect->flag[1] & EFFECT_FLAG2_CHOOSE_ORDER) || cur->triggering_player != p)
++				continue;
++			if(first_it == sub.end())
++				first_it = cur;
++			else
++				later.splice(later.end(), sub, cur);
++		}
++		if(later.empty())
++			continue;
++		size_t marks = later.size();
++		sub.splice(std::next(first_it), later);
++		for(auto cit = first_it; marks; --marks, ++cit)
++			cit->flag |= CHAIN_CHOOSE_ORDER;
++	}
+ 	return TRUE;
+ }
+ int32_t field::process_single_event() {
+@@ -4316,6 +4340,22 @@
+ 		auto& clit = core.solving_continuous.front();
+ 		effect* peffect = clit.triggering_effect;
+ 		uint8_t triggering_player = clit.triggering_player;
++		// processes of one player applying at the same time (EFFECT_FLAG2_CHOOSE_ORDER, official 10674, 6381): the player picks the one applied first
++		if(clit.flag & CHAIN_CHOOSE_ORDER) {
++			core.select_cards.clear();
++			for(auto& ch : core.solving_continuous) {
++				core.select_cards.push_back(ch.triggering_effect->get_handler());
++				if(!(ch.flag & CHAIN_CHOOSE_ORDER))
++					break;
++			}
++			pduel->write_buffer8(MSG_HINT);
++			pduel->write_buffer8(HINT_SELECTMSG);
++			pduel->write_buffer8(triggering_player);
++			pduel->write_buffer32(568);
++			add_process(PROCESSOR_SELECT_CARD, 0, 0, 0, triggering_player, 0x10001);
++			core.units.begin()->step = 4;
++			return FALSE;
++		}
+ 		if(!peffect->check_count_limit(triggering_player)) {
+ 			core.solving_continuous.pop_front();
+ 			return TRUE;
+@@ -4388,6 +4428,30 @@
+ 		}
+ 		return TRUE;
+ 	}
++	case 5: {
++		// the picked one goes first; the others stay a group the player orders when the next of them is about to be applied
++		chain_list grp;
++		while(core.solving_continuous.size()) {
++			auto cur = core.solving_continuous.begin();
++			bool more = (cur->flag & CHAIN_CHOOSE_ORDER) != 0;
++			cur->flag &= ~CHAIN_CHOOSE_ORDER;
++			grp.splice(grp.end(), core.solving_continuous, cur);
++			if(!more)
++				break;
++		}
++		// select_card sorts core.select_cards by location: take the picked card from that list and find its process in the group
++		card* picked = core.select_cards[returns.bvalue[1]];
++		auto pit = grp.begin();
++		while(std::next(pit) != grp.end() && pit->triggering_effect->get_handler() != picked)
++			++pit;
++		grp.splice(grp.begin(), grp, pit);
++		size_t marks = grp.size() > 2 ? grp.size() - 2 : 0;
++		for(auto cit = std::next(grp.begin()); marks; --marks, ++cit)
++			cit->flag |= CHAIN_CHOOSE_ORDER;
++		core.solving_continuous.splice(core.solving_continuous.begin(), grp);
++		core.units.begin()->step = 0;
++		return solve_continuous(0);
++	}
+ 	}
+ 	return TRUE;
+ }

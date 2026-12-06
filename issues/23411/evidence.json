@@ -1,0 +1,254 @@
+{
+  "id": "23411",
+  "kind": "official-qa",
+  "cards": [
+    "地缚神 阿斯利亚·皮斯科(10875327)",
+    "地缚神 卡帕克·阿普(46263076)",
+    "地缚神 卡拉伊瓦(79798060)",
+    "停战协定(36468556)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23411&request_locale=ja",
+  "ruling": "官方 23411：场地区域有表侧表示的卡，自己怪兽区域有 2 只里侧守备表示的「地缚神 阿斯利亚·皮斯科」，对方怪兽区域有 2 只里侧守备表示的「地缚神 卡帕克·阿普」。「停战协定」的效果让这 4 只「地缚神」同时变成表侧表示时，由回合玩家从自己场上选 1 只「地缚神」，其余的「地缚神」全部破坏。官方 17229：这样被破坏的卡不当作被战斗或效果破坏。",
+  "before": "修前：引擎按处理先后把先翻开的那只当作留下的，自动破坏其余的，回合玩家不能选择留哪只（交换卡名或格子，留下的跟着换）。另外，后变成表侧的「地缚神 卡拉伊瓦」因『只能有 1 只』被破坏时，引擎让它『被这张卡的效果以外的效果破坏时』的效果发动，把场上的卡全部破坏。",
+  "change": "和题 8792 是同一处改动：内核 operations.cpp 的 change_position 原来逐张翻开、每翻开一张就检查『场上只能有 1 只表侧』，先翻开的那张就成了『先出场的』。改成这一次一起翻开的卡全部翻成表侧以后再逐张检查（第 4938、4962、5013–5020 行），同时翻开的几只地位相同，内核原有的『选留下的卡』（field::self_destroy）就会询问：先由回合玩家从自己场上的那几只里选。field::self_destroy（第 1227–1235 行）原来把其余被破坏的卡记成『被先处理的那张卡（格子靠前、场上编号小的那张）的“只能有 1 只”破坏』。修前留下的总是先处理的那张，所以没有问题；能选以后，玩家留下别的、先处理的那张自己被破坏时，它就被记成『被自己的效果破坏』，「地缚神 阿斯利亚·皮斯科」⑤（因这张卡的效果以外的方法离场时发动）因此不发动，同一个选择只因格子先后结果不同。现在改为记成『被留下的那张卡的“只能有 1 只”破坏』（留下的卡自己没有这项限制时照旧），任何格子顺序下被破坏的卡都不会记成被自己的效果破坏。另外改了「地缚神 卡拉伊瓦」的脚本 c79798060.lua 第 41–42 行：它的效果条件原来只看『不是战斗破坏、破坏它的效果不是它自己的』，现在再排除『只能有 1 只』这项规则造成的破坏（看破坏它的效果是不是 EFFECT_UNIQUE_CHECK）。依据：官方 17229，因『只能有 1 只』被破坏的卡不当作被战斗或效果破坏；卡拉伊瓦的卡文是『这张卡的效果以外的效果让这张卡破坏时』，这种破坏不满足。",
+  "files": [
+    "c79798060.lua",
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-ccapac.json",
+      "after": "choose-ccapac.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "official-board-keep-zone1.json",
+      "after": "official-board-keep-zone1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "official-board-keep-zone2.json",
+      "after": "official-board-keep-zone2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "aslla-destroyed-aslla-in-zone1.json",
+      "after": "aslla-destroyed-aslla-in-zone1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "aslla-destroyed-aslla-in-zone2.json",
+      "after": "aslla-destroyed-aslla-in-zone2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ccarayhua-destroyed-in-zone1.json",
+      "after": "ccarayhua-destroyed-in-zone1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ccarayhua-destroyed-in-zone2.json",
+      "after": "ccarayhua-destroyed-in-zone2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-aslla5-after-unique-destroy.json",
+      "after": "adj-aslla5-after-unique-destroy.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-ceasefire-on-opponents-turn.json",
+      "after": "adj-ceasefire-on-opponents-turn.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-virgil-two-each-ceasefire.json",
+      "after": "adj-virgil-two-each-ceasefire.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "opp-keeps-zone2-aslla-leaves.json",
+      "after": "opp-keeps-zone2-aslla-leaves.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "three-flipped-keep-zone3.json",
+      "after": "three-flipped-keep-zone3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ccarayhua-later-flipped-destroyed.json",
+      "after": "ccarayhua-later-flipped-destroyed.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-existing-on-other-side.json",
+      "after": "adj-existing-on-other-side.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-turn-player-one-vs-two.json",
+      "after": "adj-turn-player-one-vs-two.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-existing-plus-two-flipped.json",
+      "after": "adj-existing-plus-two-flipped.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-one-each-side-ceasefire.json",
+      "after": "adj-one-each-side-ceasefire.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-one-each-side-ceasefire-swapped.json",
+      "after": "adj-one-each-side-ceasefire-swapped.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-virgil-change-of-heart.json",
+      "after": "adj-virgil-change-of-heart.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-aslla-later-flipped-destroyed.json",
+      "after": "adj-aslla-later-flipped-destroyed.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-aslla-self-destroy-field-gone.json",
+      "after": "adj-aslla-self-destroy-field-gone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-ccarayhua-destroyed-by-dark-hole.json",
+      "after": "adj-ccarayhua-destroyed-by-dark-hole.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-ccarayhua-self-destroy-field-gone.json",
+      "after": "adj-ccarayhua-self-destroy-field-gone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-sin-truth-flipped-paradigm-stays.json",
+      "after": "adj-sin-truth-flipped-paradigm-stays.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

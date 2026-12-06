@@ -1,0 +1,38 @@
+{
+  "id": "15270",
+  "kind": "official-qa",
+  "cards": [
+    "毛绒动物娃娃机(9298235)",
+    "英雄假面(75141056)",
+    "元素英雄 新宇侠(89943723)",
+    "毛绒动物·熊(3841833)",
+    "炸裂装甲(56120475)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15270&request_locale=ja",
+  "ruling": "官方 15270：因「英雄假面」的效果当作「元素英雄 新宇侠」同名卡使用的「毛绒动物·熊」被对方「炸裂装甲」的效果破坏送去墓地时，算作场上的「元素英雄 新宇侠」被破坏，不算自己场上表侧表示的「毛绒动物·熊」被对方的效果破坏。所以不能发动「毛绒动物娃娃机」。",
+  "before": "修前：用「英雄假面」把「毛绒动物·熊」当作「元素英雄 新宇侠」使用后，它被对方「炸裂装甲」破坏送去墓地时，连锁的选项里仍然有「毛绒动物娃娃机」，可以发动。",
+  "change": "「毛绒动物娃娃机」脚本 c9298235.lua 第 17 行：判断被破坏的怪兽是不是「毛绒动物」时，只看了它进入墓地以后的卡名（IsSetCard）。在墓地里改名效果已经结束，熊又是「毛绒动物」了。卡文要求的是『自己场上的表侧表示的「毛绒动物」怪兽』被破坏送去墓地，所以还要按它在场上时的卡名判断：加上 IsPreviousSetCard（离开场上之前的字段），两者都是「毛绒动物」才能发动。原来的进墓地后的判断保留，因为官方 15272 说『元素英雄 棱镜侠』靠自身效果当作「毛绒动物·熊」使用时被破坏，送去墓地的是棱镜侠，同样不能发动。",
+  "files": [
+    "c9298235.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "qa_id": 11267,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 0,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          40640057,
+          40640057,
+          40640057
+        ],
+        "extra": [
+          69840739
+        ],
+        "mzone": [
+          {
+            "seq": 1,
+            "code": 34267821,
+            "position": "faceup_attack"
+          },
+          {
+            "seq": 3,
+            "code": 20292186,
+            "position": "faceup_attack"
+          }
+        ],
+        "hand": []
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          40640057,
+          40640057,
+          40640057
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "spsummon",
+          "card": 69840739
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 20292186
+            },
+            {
+              "card": 34267821
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_place",
+        "choose": {
+          "place": {
+            "player": 0,
+            "zone": "mzone",
+            "seq": 5
+          }
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_position",
+        "choose": {
+          "position": "faceup_attack"
+        }
+      }
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {
+      "type": "card_count",
+      "card": 69840739,
+      "player": 0,
+      "location": "mzone",
+      "count": 1
+    }
+  ],
+  "assertions": [
+    {
+      "type": "card_state",
+      "card": 69840739,
+      "player": 0,
+      "location": "mzone",
+      "field": "overlay",
+      "value": [
+        {
+          "card": 20292186,
+          "name": "古遗物-死镰"
+        },
+        {
+          "card": 34267821,
+          "name": "古遗物-圣枪"
+        }
+      ]
+    }
+  ]
+}

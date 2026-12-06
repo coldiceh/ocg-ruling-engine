@@ -1,0 +1,73 @@
+{
+ "id": "9927",
+ "before": {
+  "engine_profile": "upstream-original",
+  "source_yrp_sha256": "37d4491b946a6e31c7bc14eca83009651a8352649c9183824ed341d6d1f588fc",
+  "source_lua_sha256": "f0197a874c2d44c0a48b7eacac36687d047b225a806449de2c8b21bf2a632d56",
+  "files": {
+   "before.mp4": {
+    "sha256": "c7a61beb8294eda1b6da8f496437ac35b5ee4799c17e66f27bc75223aea1b64c",
+    "bytes": 1582182
+   },
+   "before.gif": {
+    "sha256": "065ec5b19bab34cd5a88026ba8f00bd4f81386afa1b28971a1a84877d4d5ff19",
+    "bytes": 3020677
+   },
+   "interactive-before.yrp": {
+    "sha256": "9ede6af93efcb39c077e84a052a71df62461b342a06326a44e3131a4e87a5661",
+    "bytes": 275
+   }
+  },
+  "recorded_sha256": {
+   "client": "aea0971be2f901f9f3cbeba1f673d8709207757a90fdfbdd82d747073dba9a2b",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "0e93da289f10b648db8e7e2d4611645cb32271f22e26042c28c9399fd085e95f",
+   "source_tree": "f4c1330f3fd1acf590f7eeca20699aec140bf8971bd444abdbcf46101689ccea",
+   "native_core": "5afc57a4f04a03c7952114fbbcdcf449354e3ba4ad38493bff51a5d468c08124"
+  },
+  "gif_source_file": "before.mp4",
+  "gif_start_seconds": 0,
+  "gif_source_length_seconds": 24.667,
+  "gif_length_seconds": 24.64,
+  "gif_playback_rate": 1,
+  "mode": "puzzle",
+  "recording_replay_file": "interactive-before.yrp",
+  "recording_script_file": "qa9927_before.lua"
+ },
+ "after": {
+  "engine_profile": "upstream-replay-20261205",
+  "source_yrp_sha256": "ec12cca324167bfdf1b02469ecee8770c2ce0697a9bd0e1d13ebc3870fd795a8",
+  "source_lua_sha256": "f0197a874c2d44c0a48b7eacac36687d047b225a806449de2c8b21bf2a632d56",
+  "files": {
+   "after.mp4": {
+    "sha256": "8e770d8910c1599c41b7b5aff5929f7daa80dbd985acd5a0b62d350013a178dc",
+    "bytes": 1837830
+   },
+   "after.gif": {
+    "sha256": "1db191bff057075611252dbdd891bf4f05ec5a14ffdb711ba6ab54b58b20020d",
+    "bytes": 3351103
+   },
+   "interactive-after.yrp": {
+    "sha256": "a820e8df79708060c9cdcb51173dca3daef07f08983d6ce38ee35844058d7c79",
+    "bytes": 269
+   }
+  },
+  "recorded_sha256": {
+   "client": "1b6077b28cee2d92759ce8084ce6d983d3f789d9fe6e490e20699a3c757b1aee",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "30fbfe4c0f817cdca54e034be43e9086b6526561ba72ba2a5ff9a489fc888dab",
+   "source_tree": "a02a4a2aa35d25b8ba420bfc12077f59136097a60906ba0321b126f06630853e",
+   "native_core": "10bcadc45a5181a2b45f0c1ffd5145971593e13c775ce40b07cb7fe6110b6c0e"
+  },
+  "gif_source_file": "after.mp4",
+  "gif_start_seconds": 0,
+  "gif_source_length_seconds": 27.067,
+  "gif_length_seconds": 27.04,
+  "gif_playback_rate": 1,
+  "mode": "puzzle",
+  "recording_replay_file": "interactive-after.yrp",
+  "recording_script_file": "qa9927_after.lua"
+ }
+}

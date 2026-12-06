@@ -1,0 +1,35 @@
+{
+  "id": "7628",
+  "kind": "official-qa",
+  "cards": [
+    "幻界突破(16960351)",
+    "阿匹卜之化神(28649820)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7628&request_locale=ja",
+  "ruling": "官方 7628：用「幻界突破」的效果特殊召唤的幻龙族怪兽，战斗破坏当作怪兽卡的「阿匹卜之化神」的场合，那张「阿匹卜之化神」不送去墓地，回到持有者的卡组（适用『这个效果特殊召唤的怪兽战斗破坏的怪兽不送去墓地回到持有者卡组』）。",
+  "before": "修前：「阿匹卜之化神」被那只幻龙族怪兽战斗破坏后送去了墓地。",
+  "change": "引擎内核处理战斗破坏时，『战斗破坏的怪兽改送到别处』（「幻界突破」给予的效果就是这种）只在被破坏的卡印刷类型是怪兽时才适用；「阿匹卜之化神」印刷类型是陷阱卡，于是没有适用。改为按它在场上当前的类型判断（陷阱怪兽在场上是怪兽），processor.cpp 第 3075、3097 行（攻击方、被攻击方两处对称）。",
+  "files": [
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

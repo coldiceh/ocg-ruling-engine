@@ -1,0 +1,64 @@
+{
+  "id": "16359",
+  "kind": "official-qa",
+  "cards": [
+    "连击的帝王(18235309)",
+    "幻影英雄 突袭魔女(82697428)",
+    "沙尘之大风暴(23924608)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16359&request_locale=ja",
+  "ruling": "官方 16359：对方回合的战斗阶段，自己发动「连击的帝王」的效果（1 回合 1 次，对方的主要阶段和战斗阶段发动，上级召唤 1 只怪兽），并连锁发动「沙尘之大风暴」破坏对方的魔法·陷阱卡。「幻影英雄 突袭魔女」是 8 星，需要 2 只祭品，但表侧表示上级召唤时可以把自己场上的陷阱卡也算进祭品。适用「连击的帝王」的效果进行上级召唤时，自己场上有 2 张陷阱卡（连击的帝王和已经处理完、还在场上的沙尘之大风暴），所以可以把它们解放，表侧表示上级召唤「幻影英雄 突袭魔女」。",
+  "before": "修前：引擎把连锁 1 的效果进行的通常召唤整个推迟到连锁结束、已处理完的通常魔法·陷阱被送去墓地之后才做。那时「沙尘之大风暴」已经在墓地，只剩「连击的帝王」1 张陷阱，祭品不够，召唤做不成（选了突袭魔女之后什么也不发生）。",
+  "change": "内核：效果处理中进行的通常召唤（Duel.Summon）先被保存起来，等这个连锁处理完再做（libduel.cpp 的 summon_reserved）。连锁 2 以后的效果是在两个连锁之间做的，那时同一连锁里的通常魔法·陷阱还在场上；只有最后处理的连锁 1，被放到了 processor.cpp solve_chain 第 11 步（把处理完的魔法·陷阱送去墓地）之后的第 12 步。改法：solve_chain 第 10 步处理完连锁 1、连锁里已经没有别的连锁时，如果有保存着的、从手卡进行的通常召唤（PROCESSOR_SUMMON_RULE），就马上开始做，只做到选祭品、解放、召唤手续的处理为止（operations.cpp summon 第 8 步前停下，把剩下的部分重新保存）；第 11 步送墓照旧，第 12 步再把剩下的部分（把怪兽放到场上、召唤时的无效窗口、召唤成功）照原来的时间做完。继续时先补一次原来在第 7 步做的 break_effect，让『时』的选发效果错过时点的情况和修前一样。上级盖放、二重怪兽的再度召唤、特殊召唤类的手续都不改。内核里不按卡号判断。",
+  "files": [
+    "operations.cpp",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "summoned-skull-tributes-monster.json",
+      "after": "summoned-skull-tributes-monster.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "witch-raider-escalation-alone.json",
+      "after": "witch-raider-escalation-alone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "escalation-chain-link-2.json",
+      "after": "escalation-chain-link-2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

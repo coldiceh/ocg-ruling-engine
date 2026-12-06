@@ -1,0 +1,370 @@
+--- a/c21296502.lua
++++ b/c21296502.lua
+@@ -42,7 +42,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c21296502.cfilter1(c)
+--- a/c28112535.lua
++++ b/c28112535.lua
+@@ -34,7 +34,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c28112535.cfilter1(c)
+--- a/c31733941.lua
++++ b/c31733941.lua
+@@ -33,7 +33,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c31733941.cfilter1(c)
+--- a/c35026117.lua
++++ b/c35026117.lua
+@@ -34,7 +34,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c35026117.tffilter(c,tp)
+--- a/c38369349.lua
++++ b/c38369349.lua
+@@ -101,7 +101,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c38369349.atcost(e,c,tp)
+--- a/c42386471.lua
++++ b/c42386471.lua
+@@ -42,7 +42,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c42386471.sfilter(c)
+--- a/c43147039.lua
++++ b/c43147039.lua
+@@ -64,12 +64,22 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c43147039.effcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return r==REASON_XYZ
+ end
++--not applied when the monster with it is destroyed by the same battle
++function c43147039.rdcon(e)
++	return not e:GetHandler():IsStatus(STATUS_BATTLE_RESULT)
++end
+ function c43147039.effop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local rc=c:GetReasonCard()
+@@ -78,6 +88,7 @@
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetProperty(EFFECT_FLAG_CLIENT_HINT)
+ 	e1:SetCode(EFFECT_BATTLE_DESTROY_REDIRECT)
++	e1:SetCondition(c43147039.rdcon)
+ 	e1:SetValue(LOCATION_REMOVED)
+ 	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 	rc:RegisterEffect(e1,true)
+--- a/c44451698.lua
++++ b/c44451698.lua
+@@ -56,6 +56,12 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+--- a/c53183600.lua
++++ b/c53183600.lua
+@@ -37,11 +37,12 @@
+ 	e6:SetCode(EFFECT_CANNOT_DIRECT_ATTACK)
+ 	e6:SetCondition(c53183600.atcon)
+ 	c:RegisterEffect(e6)
+-	--cannot attack
++	--cannot attack the turn it was Special Summoned (a continuous effect of this card: it does not apply while
++	--this card's effects are negated and applies again when they no longer are)
+ 	local e7=Effect.CreateEffect(c)
+-	e7:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+-	e7:SetCode(EVENT_SPSUMMON_SUCCESS)
+-	e7:SetOperation(c53183600.atklimit)
++	e7:SetType(EFFECT_TYPE_SINGLE)
++	e7:SetCode(EFFECT_CANNOT_ATTACK)
++	e7:SetCondition(c53183600.atklimit)
+ 	c:RegisterEffect(e7)
+ 	--attack cost
+ 	local e8=Effect.CreateEffect(c)
+@@ -97,12 +98,8 @@
+ function c53183600.atlimit(e,c)
+ 	return not c:IsType(TYPE_TOON) or c:IsFacedown()
+ end
+-function c53183600.atklimit(e,tp,eg,ep,ev,re,r,rp)
+-	local e1=Effect.CreateEffect(e:GetHandler())
+-	e1:SetType(EFFECT_TYPE_SINGLE)
+-	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+-	e:GetHandler():RegisterEffect(e1)
++function c53183600.atklimit(e)
++	return e:GetHandler():IsStatus(STATUS_SPSUMMON_TURN)
+ end
+ function c53183600.atcost(e,c,tp)
+ 	return Duel.CheckLPCost(tp,500)
+--- a/c57666212.lua
++++ b/c57666212.lua
+@@ -53,6 +53,12 @@
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	c:RegisterEffect(e1)
+ end
+--- a/c61190918.lua
++++ b/c61190918.lua
+@@ -32,7 +32,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c61190918.dirfilter1(c)
+--- a/c64116319.lua
++++ b/c64116319.lua
+@@ -35,7 +35,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c64116319.cfilter1(c)
+--- a/c64892035.lua
++++ b/c64892035.lua
+@@ -11,6 +11,12 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+--- a/c65458948.lua
++++ b/c65458948.lua
+@@ -83,7 +83,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c65458948.atcost(e,c,tp)
+--- a/c7171149.lua
++++ b/c7171149.lua
+@@ -39,7 +39,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c7171149.cfilter1(c)
+--- a/c7180418.lua
++++ b/c7180418.lua
+@@ -29,7 +29,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c7180418.ccost(e,tp,eg,ep,ev,re,r,rp)
+--- a/c80559548.lua
++++ b/c80559548.lua
+@@ -23,7 +23,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c80559548.atkcon(e,tp,eg,ep,ev,re,r,rp)
+--- a/c83629030.lua
++++ b/c83629030.lua
+@@ -38,7 +38,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c83629030.cfilter1(c)
+--- a/c85718645.lua
++++ b/c85718645.lua
+@@ -41,6 +41,12 @@
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	c:RegisterEffect(e1)
+ end
+--- a/c91842653.lua
++++ b/c91842653.lua
+@@ -101,7 +101,13 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	--a monster Normal or Special Summoned this turn is still one after it is turned face-down and flipped face-up again;
++	--a Flip Summoned one is not (its Flip Summon is undone when it is turned face-down)
++	if e:GetCode()==EVENT_FLIP_SUMMON_SUCCESS then
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	else
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++	end
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c91842653.atcost(e,c,tp)

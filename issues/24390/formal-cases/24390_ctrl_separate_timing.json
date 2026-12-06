@@ -1,0 +1,189 @@
+{
+ "qa_id": 24390,
+ "case_note": "control (not recorded): only Mulcharmy Purulia active; draw 1 when Silent Magician is special summoned (trigger declined), later draw 1 when a monster is normal summoned from the hand -> at the second, separate timing the trigger is offered once and draws 1",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     99522650,
+     32864
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 2468169,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     84192580
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 84192580,
+     "from": "hand"
+    },
+    "note": "opponent: Mulcharmy Purulia from hand"
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 99522650,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2468169,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 32864,
+     "from": "hand"
+    },
+    "note": "the trigger for the first draw was passed (declined) before this"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    },
+    "note": "Silent Magician effect 2 for the second draw (separate timing; the trigger for the first draw was declined)"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 84192580,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "fields": {
+    "player": 1
+   },
+   "after": {
+    "step": 1
+   },
+   "before": {
+    "step": 5
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "fields": {
+    "player": 1
+   },
+   "after": {
+    "step": 5
+   },
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 7,
+   "match": {
+    "kind": "effect_yn",
+    "desc": 221
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "chaining_count",
+   "card": 99522650,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "draw_count",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "draw_count",
+   "player": 1,
+   "count": 2
+  }
+ ]
+}

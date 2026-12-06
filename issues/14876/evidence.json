@@ -1,0 +1,44 @@
+{
+  "id": "14876",
+  "kind": "official-qa",
+  "cards": [
+    "超重武者装留 爆裂手甲(35800511)",
+    "超重武者 刀狩-999(77013169)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14876&request_locale=ja",
+  "ruling": "官方 14876：自己里侧守备表示的「超重武者 刀狩-999」被攻击时，伤害步骤开始时它还是里侧守备表示，所以这时不能发动手卡「超重武者装留 爆裂手甲」的②效果；到伤害计算前、它被翻开之后才可以发动。",
+  "before": "修前：里侧的「超重武者 刀狩-999」被攻击，伤害步骤开始时（还没翻开）就能把手卡的「超重武者装留 爆裂手甲」送去墓地发动。",
+  "change": "脚本 c35800511.lua 第 68 行的发动条件只查进行战斗的自己怪兽是「超重武者」且守备表示，没有要求它表侧。加上表侧表示的要求。",
+  "files": [
+    "c35800511.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

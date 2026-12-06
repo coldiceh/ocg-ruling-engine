@@ -1,0 +1,45 @@
+{
+  "id": "6080",
+  "kind": "official-qa",
+  "cards": [
+    "电子壶(34124316)",
+    "异次元的女战士(7572887)",
+    "异次元的战士(37043180)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6080&request_locale=ja",
+  "ruling": "官方 6080 (B)：用「异次元的女战士」攻击里侧守备表示的「电子壶」时，必发的「电子壶」效果作为连锁 1、可选发动的「异次元的女战士」效果作为连锁 2 发动，先处理「异次元的女战士」，它和「电子壶」被除外；之后处理「电子壶」，怪兽区域还有其他怪兽的话把它们破坏。破坏了 1 只以上的场合，才进行『之后，双方从卡组上面翻开 5 张……特殊召唤，其他加入手卡』；1 只也没能破坏的场合，之后的处理不进行。",
+  "before": "修前：「异次元的女战士」的效果把两只都除外后，场上没有其他怪兽，「电子壶」一只也没破坏，引擎仍然让双方翻开卡组上面 5 张、特殊召唤和加入手卡。",
+  "change": "「电子壶」脚本 c34124316.lua 第 31–32 行：把场上怪兽全部破坏之后，不管破坏了几只都继续进行翻开卡组的处理。改为破坏数量为 0 时就此结束。",
+  "files": [
+    "c34124316.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

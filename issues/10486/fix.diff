@@ -1,0 +1,26 @@
+--- a/c87390067.lua
++++ b/c87390067.lua
+@@ -15,8 +15,21 @@
+ 	local a=Duel.GetAttacker()
+ 	local d=Duel.GetAttackTarget()
+ 	if not d then return false end
+-	return (a:IsControler(tp) and a:IsSetCard(0x33))
+-		or (d:IsControler(tp) and d:IsSetCard(0x33))
++	return (a:IsControler(tp) and a:IsSetCard(0x33) and not c87390067.indes(a,d))
++		or (d:IsControler(tp) and d:IsSetCard(0x33) and not c87390067.indes(d,a))
++end
++--the monster already cannot be destroyed by this battle (e.g. "Waboku" applies): this effect cannot be activated
++function c87390067.indes(c,bc)
++	for _,te in ipairs({c:IsHasEffect(EFFECT_INDESTRUCTABLE_BATTLE)}) do
++		local v=te:GetValue()
++		if type(v)=="function" then
++			local r=v(te,bc)
++			if r and r~=0 then return true end
++		elseif v and v~=0 then
++			return true
++		end
++	end
++	return false
+ end
+ function c87390067.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsAbleToGraveAsCost() end

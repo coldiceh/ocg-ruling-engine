@@ -1,0 +1,37 @@
+{
+  "id": "7956",
+  "kind": "official-qa",
+  "cards": [
+    "武神决战(55599882)",
+    "武神-倭(32339440)",
+    "电子龙(70095154)",
+    "收缩(55713623)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7956&request_locale=ja",
+  "ruling": "官方 7956：「武神决战」的效果适用中、攻击力 1900 的「武神-倭」攻击对方的「电子龙」，在那次战斗的伤害计算前发动的「收缩」让「电子龙」的原本攻击力变成一半的 1050，「武神-倭」战斗破坏了「电子龙」。这时不算『这个回合选择的怪兽战斗破坏了持有那只怪兽的原本攻击力以上的攻击力的怪兽』，「武神决战」『破坏的那只怪兽除外，再把那些同名怪兽从对方的手卡·卡组·额外卡组·墓地全部除外』的效果不发动。",
+  "before": "修前：「电子龙」被破坏后，「武神决战」的效果仍然发动，把它和对方卡组、墓地里的「电子龙」全部除外。",
+  "change": "「武神决战」脚本 c55599882.lua 第 39 行：比较的是被破坏的怪兽送去墓地以后的攻击力（墓地里「收缩」已不再适用，「电子龙」又是 2100），于是 2100 不低于「武神-倭」的原本攻击力 1800，条件成立。改成用它离开场上之前在场上的攻击力（GetPreviousAttackOnField）：1050 低于 1800，不发动。比较的另一边仍是选择的怪兽的原本攻击力，和卡文一致。",
+  "files": [
+    "c55599882.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "boosted-bujin.json",
+      "after": "boosted-bujin.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

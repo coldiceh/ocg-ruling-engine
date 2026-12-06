@@ -1,0 +1,207 @@
+{
+ "qa_id": 13178,
+ "note": "旁证探测（不算本题验收）：把灯光舞台换成同写法的「淘气仙星的灯光竞技场」(63492244)，其余同 main_real：看②处理时是否把盖回的决战当对象。竞技场结束阶段的处理是“发动或回到手卡”，所以只看 card_target。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "hand": [
+     63492244
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "hand": [
+     74640994
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 74640994
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 63492244
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 63492244
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 74640994
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 74640994
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_option",
+    "choose": {
+     "option": 1194255907
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "set",
+   "card": 74640994,
+   "turn": 1,
+   "fields": {
+    "position": "facedown"
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 74640994,
+   "turn": 2,
+   "fields": {
+    "link": 2
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "pos_change",
+   "card": 74640994,
+   "turn": 2,
+   "fields": {
+    "position": "facedown",
+    "from_position": "faceup"
+   },
+   "count": 1,
+   "after": {
+    "event": "chaining",
+    "card": 74640994
+   },
+   "before": {
+    "event": "chain_solving",
+    "fields": {
+     "link": 1
+    },
+    "nth": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "phase",
+   "turn": 2,
+   "fields": {
+    "phase": "end"
+   },
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 63492244,
+   "turn": 2,
+   "fields": {
+    "link": 1
+   },
+   "count": 2
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "card_target",
+   "count": 1,
+   "fields": {
+    "b": {
+     "player": 1,
+     "location": "szone",
+     "seq": 0
+    }
+   },
+   "after": {
+    "event": "chain_solving",
+    "fields": {
+     "link": 1
+    },
+    "nth": 1
+   },
+   "before": {
+    "event": "chain_end",
+    "nth": 1
+   }
+  }
+ ]
+}

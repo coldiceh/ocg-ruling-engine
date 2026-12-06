@@ -1,0 +1,12 @@
+--- a/c82140600.lua
++++ b/c82140600.lua
+@@ -38,7 +38,8 @@
+ function c82140600.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local tg=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS)
+ 	local g=tg:Filter(Card.IsRelateToEffect,nil,e)
+-	if g:GetCount()==5 and Duel.Remove(g,POS_FACEUP,REASON_EFFECT)>0 then
++	--the targets still in the GY are banished even if some of the 5 are gone, and the cards on the field are destroyed
++	if g:GetCount()>0 and Duel.Remove(g,POS_FACEUP,REASON_EFFECT)>0 then
+ 		local dg=Duel.GetMatchingGroup(aux.TRUE,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,nil)
+ 		Duel.Destroy(dg,REASON_EFFECT)
+ 	end

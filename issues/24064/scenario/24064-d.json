@@ -1,0 +1,170 @@
+{
+ "qa_id": 24064,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "fzone": {
+     "code": 63017368,
+     "position": "faceup"
+    },
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 82482194,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 65169794,
+      "position": "faceup",
+      "equip_to": {
+       "player": 0,
+       "zone": "mzone",
+       "seq": 2
+      }
+     },
+     {
+      "seq": 1,
+      "code": 55144522,
+      "position": "facedown"
+     },
+     {
+      "seq": 2,
+      "code": 55144522,
+      "position": "facedown"
+     },
+     {
+      "seq": 3,
+      "code": 55144522,
+      "position": "facedown"
+     },
+     {
+      "seq": 4,
+      "code": 55144522,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 89631139,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 89631139
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 82482194,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    },
+    "note": "石版神殿②：不送墓，当永续魔法放置"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    },
+    "note": "放进因破坏/装备卡送墓而空出的格子"
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 0,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 82482194
+    },
+    "until": "chain_end",
+    "note": "石版神殿②（不送墓、当永续魔法放置）的询问是否出现"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event",
+   "event": "battle",
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 82482194,
+   "player": 0,
+   "location": "mzone",
+   "count": 0
+  },
+  {
+   "type": "chaining_count",
+   "card": 65169794,
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  }
+ ]
+}

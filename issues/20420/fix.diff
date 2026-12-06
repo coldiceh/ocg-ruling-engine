@@ -1,0 +1,32 @@
+--- a/c71645242.lua
++++ b/c71645242.lua
+@@ -70,6 +70,8 @@
+ 	local g=eg:Filter(c71645242.opfilter,nil,e)
+ 	if g:GetCount()==0 then return end
+ 	local tc=g:GetFirst()
++	--the token is summoned only after the halving: only for a controller whose monster was actually halved
++	local halved=0
+ 	while tc do
+ 		if tc:IsFaceup() then
+ 			local e1=Effect.CreateEffect(e:GetHandler())
+@@ -78,16 +80,18 @@
+ 			e1:SetValue(math.ceil(tc:GetAttack()/2))
+ 			e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 			tc:RegisterEffect(e1)
++			halved=halved|(1<<tc:GetControler())
+ 		end
+ 		tc=g:GetNext()
+ 	end
++	if halved==0 then return end
+ 	Duel.BreakEffect()
+-	if bit.extract(ev,tp)~=0 and Duel.GetLocationCount(1-tp,LOCATION_MZONE,tp)>0
++	if bit.extract(ev,tp)~=0 and bit.extract(halved,tp)~=0 and Duel.GetLocationCount(1-tp,LOCATION_MZONE,tp)>0
+ 		and Duel.IsPlayerCanSpecialSummonMonster(tp,71645243,0,TYPES_TOKEN_MONSTER,800,800,2,RACE_PLANT,ATTRIBUTE_DARK,POS_FACEUP_ATTACK,1-tp) then
+ 		local token=Duel.CreateToken(tp,71645243)
+ 		Duel.SpecialSummonStep(token,0,tp,1-tp,false,false,POS_FACEUP_ATTACK)
+ 	end
+-	if bit.extract(ev,1-tp)~=0 and Duel.GetLocationCount(tp,LOCATION_MZONE,1-tp)>0
++	if bit.extract(ev,1-tp)~=0 and bit.extract(halved,1-tp)~=0 and Duel.GetLocationCount(tp,LOCATION_MZONE,1-tp)>0
+ 		and Duel.IsPlayerCanSpecialSummonMonster(1-tp,71645243,0,TYPES_TOKEN_MONSTER,800,800,2,RACE_PLANT,ATTRIBUTE_DARK,POS_FACEUP_ATTACK) then
+ 		local token=Duel.CreateToken(1-tp,71645243)
+ 		Duel.SpecialSummonStep(token,0,1-tp,tp,false,false,POS_FACEUP_ATTACK)

@@ -1,0 +1,12 @@
+--- a/c42167046.lua
++++ b/c42167046.lua
+@@ -32,7 +32,8 @@
+ end
+ function c42167046.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	local g=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS):Filter(Card.IsRelateToEffect,nil,e)
++	--only the targets still face-up on the field become this card's targets
++	local g=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS):Filter(Card.IsRelateToEffect,nil,e):Filter(Card.IsFaceup,nil)
+ 	local tc=g:GetFirst()
+ 	while tc do
+ 		c:SetCardTarget(tc)

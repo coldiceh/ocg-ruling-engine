@@ -1,0 +1,45 @@
+{
+  "id": "13702",
+  "kind": "official-qa",
+  "cards": [
+    "圣骑士 鲍斯(47120245)",
+    "活死人的呼声(97077563)",
+    "雷王(71564252)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13702&request_locale=ja",
+  "ruling": "官方 13702：「雷王」的效果适用中时，「圣骑士 鲍斯」的效果（从卡组把 3 张「圣剑」卡给对方观看，对方从中随机选 1 张，那张卡加入自己手卡，剩下的送去墓地）本身不能发动。对这个效果的发动连锁发动「活死人的呼声」把「雷王」特殊召唤的场合，变成『双方不能用抽卡以外的方法从卡组把卡加入手卡』的状态，「圣骑士 鲍斯」的效果不适用（连从卡组选「圣剑」卡的处理也不进行）。",
+  "before": "修前：连锁特殊召唤「雷王」后，引擎仍然从卡组选了 3 张「圣剑」卡给对方观看、随机选 1 张，因为不能加入手卡，结果 3 张全部送去了墓地。",
+  "change": "「圣骑士 鲍斯」脚本 c47120245.lua 第 60 行：发动时检查的是“能加入手卡的「圣剑」卡有 3 张以上”，处理时却只按“是「圣剑」卡”来选。改成处理时也只从能加入手卡的「圣剑」卡中选（不足 3 张就什么都不做，和原来一样）。",
+  "files": [
+    "c47120245.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

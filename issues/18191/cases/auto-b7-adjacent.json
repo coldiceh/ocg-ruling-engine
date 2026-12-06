@@ -1,0 +1,147 @@
+{
+ "qa_id": 18191,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 32864,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     68005187,
+     12338068
+    ],
+    "szone": [
+     {
+      "code": 82732705,
+      "seq": 4,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 91152256,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 12338068,
+     "controller": 0,
+     "from": "hand",
+     "seq": 1,
+     "cmd": "spsummon"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 82732705
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "self-changed",
+    "before_step": 3
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_state",
+   "card": 12338068,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 1200,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 12338068,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": false,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 12338068,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 12338068,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 0
+  }
+ ]
+}

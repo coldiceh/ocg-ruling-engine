@@ -1,0 +1,55 @@
+{
+  "id": "16346",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐法师 秋千魔术家(17016362)",
+    "传说的渔人三世(44968687)",
+    "死亡流星(33767325)",
+    "娱乐法师 高跷射手(4081665)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16346&request_locale=ja",
+  "ruling": "官方 16346：自己发动了「传说的渔人三世」③（这个回合，对方受到的战斗·效果伤害只有 1 次变成 2 倍）的回合，对方场上有表侧表示的「娱乐法师 秋千魔术家」（只要这张卡在怪兽区域存在，自己不受这张卡攻击力以下的战斗·效果伤害）。自己发动「死亡流星」（1000 伤害），再连锁发动墓地「娱乐法师 高跷射手」②（给与对方 2000 伤害）。翻倍之后的数值在秋千魔术家的攻击力以下的话，对方才不受伤害；这里高跷射手的 2000 翻倍成 4000，超过秋千魔术家的攻击力，所以秋千魔术家的效果不适用，对方受到 4000 伤害。连锁 1 死亡流星的 1000 在秋千魔术家的攻击力以下，对方不受这次伤害。",
+  "before": "修前：高跷射手的 2000 先按秋千魔术家的效果比较（2000 在攻击力以下）被挡成 0，之后翻倍也是 0，对方完全没受伤害，渔人三世的『1 次』也被用掉了。",
+  "change": "「娱乐法师 秋千魔术家」脚本 c17016362.lua 第 6–9 行：①写成『伤害数值变更』（EFFECT_CHANGE_DAMAGE），引擎按效果产生的先后套用这类效果，秋千魔术家的效果早就存在，排在渔人三世的翻倍之前，比较的是翻倍前的数值。官方的处理是拿各种数值变更（翻倍、减半、变成固定值）之后的结果来比较。改成在引擎的『伤害替换』这一层（EFFECT_REPLACE_DAMAGE）适用：判定不变，但排在所有数值变更之后。",
+  "files": [
+    "c17016362.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

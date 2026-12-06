@@ -1,0 +1,11 @@
+--- a/c9617996.lua
++++ b/c9617996.lua
+@@ -44,7 +44,7 @@
+ 	return e:GetHandler():GetLinkedGroup():IsContains(c)
+ end
+ function c9617996.cfilter(c,lg)
+-	return c:IsType(TYPE_EFFECT) and lg:IsContains(c)
++	return c:IsFaceup() and c:IsType(TYPE_EFFECT) and lg:IsContains(c)
+ end
+ function c9617996.thcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local lg=e:GetHandler():GetLinkedGroup()

@@ -1,0 +1,130 @@
+--- a/script/c30539496.lua
++++ b/script/c30539496.lua
+@@ -40,7 +40,7 @@
+ 	if chk==0 then return c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_EARTH)
+ 		and (ft>0 or g:IsExists(c30539496.locfilter,-ft+1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0,ft<=0 and 1 or 0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c30539496.spop(e,tp,eg,ep,ev,re,r,rp)
+--- a/script/c44508094.lua
++++ b/script/c44508094.lua
+@@ -32,8 +32,8 @@
+ 	if e:GetHandler():IsStatus(STATUS_BATTLE_DESTROYED) or not Duel.IsChainNegatable(ev) then return false end
+ 	if re:IsHasCategory(CATEGORY_NEGATE)
+ 		and Duel.GetChainInfo(ev-1,CHAININFO_TRIGGERING_EFFECT):IsHasType(EFFECT_TYPE_ACTIVATE) then return false end
+-	local ex,tg,tc=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
+-	return ex and tg~=nil and tc+tg:FilterCount(Card.IsOnField,nil)-tg:GetCount()>0
++	local ex,tg,tc,_,_,min_mzone=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
++	return ex and tg~=nil and ((min_mzone or 0)>0 or tc+tg:FilterCount(Card.IsOnField,nil)-tg:GetCount()>0)
+ end
+ function c44508094.excostfilter(c,tp)
+ 	return c:IsAbleToRemoveAsCost() and c:IsHasEffect(84012625,tp)
+--- a/script/c69279219.lua
++++ b/script/c69279219.lua
+@@ -18,8 +18,8 @@
+ function c69279219.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	if tp==ep or not Duel.IsChainNegatable(ev) then return false end
+ 	if not re:IsActiveType(TYPE_MONSTER) and not re:IsHasType(EFFECT_TYPE_ACTIVATE) then return false end
+-	local ex,tg,tc=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
+-	return ex and tg~=nil and tc+tg:FilterCount(c69279219.cfilter,nil)-tg:GetCount()>0
++	local ex,tg,tc,_,_,min_mzone=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
++	return ex and tg~=nil and ((min_mzone or 0)>0 or tc+tg:FilterCount(c69279219.cfilter,nil)-tg:GetCount()>0)
+ end
+ function c69279219.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.CheckLPCost(tp,1500) end
+--- a/script/c81237046.lua
++++ b/script/c81237046.lua
+@@ -160,8 +160,8 @@
+ 	if e:GetHandler():IsStatus(STATUS_BATTLE_DESTROYED) or not Duel.IsChainNegatable(ev) then return false end
+ 	if re:IsHasCategory(CATEGORY_NEGATE)
+ 		and Duel.GetChainInfo(ev-1,CHAININFO_TRIGGERING_EFFECT):IsHasType(EFFECT_TYPE_ACTIVATE) then return false end
+-	local ex,tg,tc=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
+-	return ex and tg~=nil and tc+tg:FilterCount(Card.IsOnField,nil)-tg:GetCount()>0
++	local ex,tg,tc,_,_,min_mzone=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
++	return ex and tg~=nil and ((min_mzone or 0)>0 or tc+tg:FilterCount(Card.IsOnField,nil)-tg:GetCount()>0)
+ 		and ep~=tp and e:GetHandler():IsFacedown()
+ end
+ function s.indcost(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/script/c82321037.lua
++++ b/script/c82321037.lua
+@@ -38,7 +38,7 @@
+ 	if chk==0 then return c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_WATER)
+ 		and (ft>0 or g:IsExists(c82321037.locfilter,-ft+1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0,ft<=0 and 1 or 0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c82321037.rmfilter(c)
+--- a/script/c94160895.lua
++++ b/script/c94160895.lua
+@@ -46,7 +46,7 @@
+ 	if chk==0 then return ft>-2 and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_WIND)
+ 		and (ft~=0 or g:IsExists(c94160895.mzfilter,1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0,ft<=0 and 1 or 0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c94160895.spop(e,tp,eg,ep,ev,re,r,rp)
+--- a/script/c96746083.lua
++++ b/script/c96746083.lua
+@@ -44,7 +44,7 @@
+ 	if chk==0 then return ft>-2 and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_FIRE)
+ 		and (ft~=0 or g:IsExists(c96746083.mzfilter,1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0,ft<=0 and 1 or 0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c96746083.rmfilter(c)
+--- a/script/c98956134.lua
++++ b/script/c98956134.lua
+@@ -13,8 +13,8 @@
+ end
+ function c98956134.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	if not Duel.IsChainNegatable(ev) then return false end
+-	local ex,tg,tc=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
+-	return ex and tg~=nil and tc+tg:FilterCount(Card.IsLocation,nil,LOCATION_MZONE)-tg:GetCount()>0
++	local ex,tg,tc,_,_,min_mzone=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
++	return ex and tg~=nil and ((min_mzone or 0)>0 or tc+tg:FilterCount(Card.IsLocation,nil,LOCATION_MZONE)-tg:GetCount()>0)
+ end
+ function c98956134.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if Duel.IsPlayerAffectedByEffect(tp,EFFECT_DISCARD_COST_CHANGE) then return true end
+--- a/src/core/field.h
++++ b/src/core/field.h
+@@ -55,6 +55,7 @@
+ struct optarget {
+ 	group* op_cards{ nullptr };
+ 	uint8_t op_count{ 0 };
++	uint8_t min_mzone_monsters{ 0 };
+ 	uint8_t op_player{ PLAYER_NONE };
+ 	int32_t op_param{ 0 };
+ };
+--- a/src/core/libduel.cpp
++++ b/src/core/libduel.cpp
+@@ -3724,6 +3724,10 @@
+ 	optarget opt;
+ 	opt.op_cards = pg;
+ 	opt.op_count = count;
++	// Optional lower bound when the resolution must select a monster on the field.
++	if(lua_gettop(L) >= 7)
++		opt.min_mzone_monsters = static_cast<uint8_t>(std::min<lua_Integer>(opt.op_count,
++				std::max<lua_Integer>(0, lua_tointeger(L, 7))));
+ 	opt.op_player = playerid;
+ 	opt.op_param = param;
+ 	auto omit = ch->opinfos.find(cate);
+@@ -3751,6 +3755,10 @@
+ 		lua_pushinteger(L, opt.op_count);
+ 		lua_pushinteger(L, opt.op_player);
+ 		lua_pushinteger(L, opt.op_param);
++		if(opt.min_mzone_monsters) {
++			lua_pushinteger(L, opt.min_mzone_monsters);
++			return 6;
++		}
+ 		return 5;
+ 	} else {
+ 		lua_pushboolean(L, 0);

@@ -1,0 +1,53 @@
+{
+  "id": "10081",
+  "kind": "official-qa",
+  "cards": [
+    "熔岩谷锁链龙(34086406)",
+    "强欲之瓶(83968380)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10081&request_locale=ja",
+  "ruling": "官方 10081：自己卡组只有 1 张或 0 张时，不能发动「熔岩谷锁链龙」的『从卡组选 1 只怪兽在卡组最上面放置』效果。这个效果处理时卡组只剩 1 张的话，确认那张卡并放回卡组。",
+  "before": "修前：卡组 2 张时发动这个效果，连锁「强欲之瓶」抽走 1 张，处理时卡组只剩 1 张魔法卡，引擎什么都不做（不确认那张卡）。",
+  "change": "脚本 c34086406.lua 第 52–54 行的处理只会从卡组里找怪兽，找不到就直接结束。加上：没有可选的怪兽、卡组只剩 1 张的话，确认那张卡，卡留在卡组。",
+  "files": [
+    "c34086406.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

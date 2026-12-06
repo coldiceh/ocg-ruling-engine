@@ -1,0 +1,28 @@
+--- a/c61320914.lua
++++ b/c61320914.lua
+@@ -1,5 +1,7 @@
+ --V・HERO ミニマム・レイ
+ function c61320914.initial_effect(c)
++	--same effect send this card to grave and inflict damage check
++	local e0=aux.AddThisCardInGraveAlreadyCheck(c)
+ 	--to field
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetDescription(aux.Stringid(61320914,0))
+@@ -8,6 +10,7 @@
+ 	e1:SetProperty(EFFECT_FLAG_DAMAGE_STEP+EFFECT_FLAG_DAMAGE_CAL+EFFECT_FLAG_DELAY)
+ 	e1:SetRange(LOCATION_GRAVE)
+ 	e1:SetCountLimit(1,61320914)
++	e1:SetLabelObject(e0)
+ 	e1:SetCondition(c61320914.condition)
+ 	e1:SetTarget(c61320914.target)
+ 	e1:SetOperation(c61320914.operation)
+@@ -40,7 +43,9 @@
+ 	c:RegisterEffect(e3)
+ end
+ function c61320914.condition(e,tp,eg,ep,ev,re,r,rp)
++	local se=e:GetLabelObject():GetLabelObject()
+ 	return ep==tp and bit.band(r,REASON_BATTLE+REASON_EFFECT)~=0
++		and (se==nil or re~=se)
+ end
+ function c61320914.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_SZONE)>0 end

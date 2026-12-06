@@ -1,0 +1,45 @@
+{
+  "id": "11503",
+  "kind": "official-qa",
+  "cards": [
+    "左轮手枪龙(81480460)",
+    "第二次机会(36562627)",
+    "娱乐决斗(19162134)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11503&request_locale=ja",
+  "ruling": "官方 11503：「左轮手枪龙」①（以对方场上 1 只怪兽为对象才能发动：进行 3 次投掷硬币，那之内 2 次以上是表的场合，那只怪兽破坏）处理时，适用「第二次机会」『可以把投掷硬币从最初开始重新来过』的效果重新投掷硬币。这时不满足「娱乐决斗」『●掷骰子的次数及投掷硬币的次数合计变成 5 次』的条件，不能抽卡：投掷硬币重新来过的场合，重来之前的投掷视为没有进行。",
+  "before": "修前：重来之前的 3 次和重来的 3 次都被算进去（合计 6 次），娱乐决斗让玩家抽了卡。",
+  "change": "内核 operations.cpp 的投掷硬币处理（原文件第 6436 行起）：投完先发『投掷硬币可重来』事件，「第二次机会」在这里重新投掷（这次重投本身会发一次『投掷了硬币』事件），之后原来那次投掷又发一次『投掷了硬币』事件，同一次投掷被算了两遍。改成：开始一次投掷时，把正在等待发出『投掷了硬币』事件的上一层投掷标记为『已被重来』，那一层就不再发出这个事件（新增 9 行）。",
+  "files": [
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

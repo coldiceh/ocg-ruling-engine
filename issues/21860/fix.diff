@@ -1,0 +1,14 @@
+--- a/c89462956.lua
++++ b/c89462956.lua
+@@ -19,8 +19,9 @@
+ 	local g1=Duel.GetDecktopGroup(tp,1)
+ 	local g2=Duel.GetDecktopGroup(1-tp,1)
+ 	if g1:GetCount()==0 or g2:GetCount()==0 then return end
+-	Duel.ShuffleDeck(tp)
+-	Duel.ShuffleDeck(1-tp)
++	--a player who cannot draw does not shuffle either
++	if Duel.IsPlayerCanDraw(tp,1) then Duel.ShuffleDeck(tp) end
++	if Duel.IsPlayerCanDraw(1-tp,1) then Duel.ShuffleDeck(1-tp) end
+ 	local h1=Duel.Draw(tp,1,REASON_EFFECT)
+ 	local h2=Duel.Draw(1-tp,1,REASON_EFFECT)
+ 	if h1>0 or h2>0 then Duel.BreakEffect() end

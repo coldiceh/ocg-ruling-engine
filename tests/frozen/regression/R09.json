@@ -1,0 +1,82 @@
+{
+ "id": "R09",
+ "title": "只有解码语者在场时额外卡组的连接召唤选项",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "extra": [
+     99111753,
+     46947713
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 1861629,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [
+   {
+    "after": 0,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "spsummon",
+     "card": 99111753
+    }
+   },
+   {
+    "after": 0,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "spsummon",
+     "card": 46947713
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "probe",
+   "index": 1,
+   "result": "absent"
+  }
+ ],
+ "expected_log_sha256": "40cdf3e8119cf8023372a58e9ca0eccab17cb9bc13ba44f607fdfdd0fca9cfff"
+}

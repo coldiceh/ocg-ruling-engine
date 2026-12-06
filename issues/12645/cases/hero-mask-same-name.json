@@ -1,0 +1,139 @@
+{
+  "qa_id": 12645,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "first_player": 0,
+    "first_turn_attack": false,
+    "seed": 7,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          20721928,
+          63528891,
+          1184620,
+          3134241
+        ],
+        "mzone": [
+          {
+            "code": 11801343,
+            "seq": 0,
+            "position": "faceup_attack"
+          },
+          {
+            "code": 63528891,
+            "seq": 1,
+            "position": "faceup_attack"
+          }
+        ],
+        "hand": [
+          3606209,
+          70368879
+        ],
+        "szone": [
+          {
+            "seq": 0,
+            "code": 75141056,
+            "position": "facedown"
+          }
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          3606209,
+          3134241,
+          4042268,
+          2906250,
+          5053103
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "activate",
+          "card": 75141056
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 63528891
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 20721928
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "to_ep"
+        }
+      }
+    ],
+    "probes": [],
+    "snapshots": [
+      {
+        "name": "renamed",
+        "before_step": 3
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "type": "event_count",
+      "event": "move",
+      "card": 20721928,
+      "fields": {
+        "from": {
+          "location": "deck"
+        },
+        "to": {
+          "location": "grave"
+        }
+      },
+      "count": 1
+    },
+    {
+      "type": "card_state",
+      "snapshot": "renamed",
+      "card": 63528891,
+      "player": 0,
+      "location": "mzone",
+      "field": "current_code",
+      "value": 20721928
+    }
+  ],
+  "assertions": [
+    {
+      "type": "offered_at_step",
+      "step": 3,
+      "cmd": "activate",
+      "card": 11801343,
+      "value": false
+    }
+  ]
+}

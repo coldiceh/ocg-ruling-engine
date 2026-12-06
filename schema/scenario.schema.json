@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ocg-repro-scenario/v1",
+  "title": "Engine-independent duel scenario",
+  "description": "Initial board for one reproduction. Player indices 0/1 are labels from the question; first_player says who takes turn 1. Cards are passcodes. The duel starts at the draw phase of turn 1 of first_player.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "first_player",
+    "players"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "ocg-repro-scenario/v1"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "first_player": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "first_turn_attack": {
+      "type": "boolean",
+      "description": "Default true: turn 1 may attack (DUEL_ATTACK_FIRST_TURN; stands for any later turn). false: the normal rule, the player who goes first cannot enter the Battle Phase on turn 1."
+    },
+    "players": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/player"
+      }
+    }
+  },
+  "$defs": {
+    "code": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "codes": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {
+        "$ref": "#/$defs/code"
+      }
+    },
+    "counters": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "count"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]{1,4}$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          }
+        }
+      },
+      "description": "Counters on the card, e.g. [{\"type\": \"0x1\", \"count\": 2}] (counter type as in strings.conf !counter)."
+    },
+    "zone_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "player",
+        "zone",
+        "seq"
+      ],
+      "properties": {
+        "player": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "zone": {
+          "enum": [
+            "mzone",
+            "szone"
+          ]
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      }
+    },
+    "monster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "code",
+        "position"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "0-4 main monster zones, 5-6 extra monster zones"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "position": {
+          "enum": [
+            "faceup_attack",
+            "faceup_defense",
+            "facedown_defense"
+          ]
+        },
+        "summon": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "normal",
+                "advance",
+                "flip",
+                "special",
+                "fusion",
+                "ritual",
+                "synchro",
+                "xyz",
+                "pendulum",
+                "link"
+              ]
+            },
+            "from": {
+              "enum": [
+                "hand",
+                "deck",
+                "grave",
+                "removed",
+                "extra"
+              ]
+            }
+          },
+          "description": "How the monster is considered to have been summoned. Omitted: treated as properly summoned with no specific summon type."
+        },
+        "overlay": {
+          "$ref": "#/$defs/codes"
+        },
+        "counters": {
+          "$ref": "#/$defs/counters"
+        }
+      }
+    },
+    "spell_trap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "code",
+        "position"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "position": {
+          "enum": [
+            "faceup",
+            "facedown"
+          ]
+        },
+        "equip_to": {
+          "$ref": "#/$defs/zone_ref"
+        },
+        "targets": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/zone_ref"
+          }
+        },
+        "counters": {
+          "$ref": "#/$defs/counters"
+        }
+      }
+    },
+    "field_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "position"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "position": {
+          "enum": [
+            "faceup",
+            "facedown"
+          ]
+        },
+        "counters": {
+          "$ref": "#/$defs/counters"
+        }
+      }
+    },
+    "pendulum_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "counters": {
+          "$ref": "#/$defs/counters"
+        }
+      }
+    },
+    "removed_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "position"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "position": {
+          "enum": [
+            "faceup",
+            "facedown"
+          ]
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lp"
+      ],
+      "properties": {
+        "lp": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999
+        },
+        "draw_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Cards drawn in each draw phase (default 1)."
+        },
+        "hand": {
+          "$ref": "#/$defs/codes"
+        },
+        "deck": {
+          "$ref": "#/$defs/codes",
+          "description": "Top of the deck first."
+        },
+        "extra": {
+          "$ref": "#/$defs/codes",
+          "description": "Face-down extra deck."
+        },
+        "extra_faceup": {
+          "$ref": "#/$defs/codes",
+          "description": "Face-up pendulum monsters in the extra deck."
+        },
+        "grave": {
+          "$ref": "#/$defs/codes",
+          "description": "Bottom of the graveyard first."
+        },
+        "removed": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "$ref": "#/$defs/removed_card"
+          }
+        },
+        "mzone": {
+          "type": "array",
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/monster"
+          }
+        },
+        "szone": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/spell_trap"
+          }
+        },
+        "fzone": {
+          "$ref": "#/$defs/field_card"
+        },
+        "pzone": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/pendulum_card"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "[left, right]; under Master Rule 2020 these occupy spell & trap zones 0 and 4."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "12794",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "混沌No.104 假面魔蹈士 阴影(49456901)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12794&request_locale=ja",
+  "ruling": "官方 12794：「大宇宙」适用中等、送去墓地的卡会被除外的状况下，也可以发动「混沌No.104 假面魔蹈士 阴影」的『1回合1次，对方场上有效果怪兽的效果发动时，把这张卡 1 个超量素材取除才能发动。那个发动无效。那之后，可以把对方手卡随机 1 张送去墓地，对方基本分变成一半』效果。无效之后『把对方手卡随机 1 张送去墓地』时，那张手卡不去墓地而是除外，这时不能适用『对方基本分变成一半』的处理。",
+  "before": "修前：「大宇宙」适用中处理这个效果时，对方的手卡被除外了，引擎仍然把对方基本分变成一半（8000 → 4000）。",
+  "change": "「混沌No.104 假面魔蹈士 阴影」脚本 c49456901.lua 第 66–67 行：把手卡送去墓地之后不管结果如何都把基本分变成一半。改成只有那张手卡确实送去了墓地（返回值不为 0，且它在墓地）才变成一半。",
+  "files": [
+    "c49456901.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

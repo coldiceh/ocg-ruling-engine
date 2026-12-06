@@ -1,0 +1,35 @@
+{
+  "id": "14605",
+  "kind": "official-qa",
+  "cards": [
+    "圣骑士传说的终幕(66970385)",
+    "D.D.乌鸦(24508238)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14605&request_locale=ja",
+  "ruling": "官方 14605：对「圣骑士传说的终幕」（以自己墓地 1 只「圣骑士」怪兽和 1 张那只怪兽可以装备的「圣剑」装备魔法卡为对象发动，那只怪兽特殊召唤，那张装备魔法卡给那只怪兽装备）的发动，对方连锁发动「D.D.乌鸦」的效果、处理时作为对象的「圣剑」装备魔法卡已经不在墓地的场合，只进行把作为对象的怪兽特殊召唤的处理，处理结束。",
+  "before": "修前：作为对象的装备魔法卡被「D.D.乌鸦」除外后，引擎什么都不做，作为对象的「圣骑士」怪兽也没有特殊召唤。",
+  "change": "「圣骑士传说的终幕」脚本 c66970385.lua 第 42–46 行：要求两个对象都还有效才进行处理。改成作为对象的怪兽有效就特殊召唤，装备魔法卡仍然有效（且能装备）时才给它装备；能否装备的判断时点和原来相同。",
+  "files": [
+    "c66970385.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

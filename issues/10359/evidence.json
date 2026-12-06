@@ -1,0 +1,65 @@
+{
+  "id": "10359",
+  "kind": "official-qa",
+  "cards": [
+    "次元反射镜(54297661)",
+    "千年盾(32012841)",
+    "青眼白龙(89631139)",
+    "血腥魔兽人帝王(93927067)",
+    "收缩(55713623)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10359&request_locale=ja",
+  "ruling": "官方 10359：可以以攻击力 0 的怪兽为对象发动「次元反射镜」。「次元反射镜」是作为『持有和作为对象的怪兽的攻击力相同数值的攻击力·守备力』的效果怪兽把自己特殊召唤的效果，所以这时它作为攻击力 0·守备力 0 的怪兽特殊召唤，之后发动的②『给与对方这张卡的攻击力数值的伤害』给与的伤害也是 0。官方卡文同样写的是『持有和作为对象的怪兽的攻击力相同数值的攻击力·守备力』：攻击力和守备力都取对象的攻击力。",
+  "before": "修前：「次元反射镜」的攻击力取对象的攻击力，守备力却取了对象的守备力。以攻击力 0·守备力 3000 的「千年盾」为对象时，它成了攻击力 0·守备力 3000 的怪兽；以攻击力 3000·守备力 2500 的「青眼白龙」为对象时成了 3000/2500。",
+  "change": "「次元反射镜」脚本 c54297661.lua 第 66 行：效果处理时守备力读的是对象的守备力（GetDefense）。改成和攻击力用同一个数值，也就是处理时对象的攻击力；第 50 行发动时『能不能把这样的怪兽特殊召唤』的检查也改成用同一个数值。数值仍在效果处理时读取（官方 19211：对象的数值在处理时已变化的话，按处理时的数值）。",
+  "files": [
+    "c54297661.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "resolve-normal-both-atk.json",
+      "after": "resolve-normal-both-atk.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "resolve-shrunk-both-atk.json",
+      "after": "resolve-shrunk-both-atk.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

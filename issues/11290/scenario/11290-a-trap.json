@@ -1,0 +1,54 @@
+{
+ "qa_id": 11290,
+ "note": "官方(A)里『セットされている罠カードを発動した時』，按真实回合：第1回合自己从手卡盖放「强欲之瓶」和「小人的恶作剧」后结束回合；第2回合（对方回合）自己发动盖放的强欲之瓶（卡的发动）为连锁1，对方「魔救之奇迹-巨龙晶石」②为连锁2；连锁3自己的「物质猎鹰」不应被提供。小人的恶作剧只用来保证连锁3有窗口，手卡兵主部可作猎鹰的代价。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1784619, 2118022, 2311603, 32864],
+    "mzone": [
+     {"code": 1287123, "seq": 2, "position": "faceup_attack"}
+    ],
+    "hand": [83968380, 164710, 2118022]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1784619, 2118022, 2311603, 32864],
+    "mzone": [
+     {"code": 9464441, "seq": 2, "position": "faceup_attack"}
+    ],
+    "grave": [2118022]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "sset", "card": 83968380}},
+   {"player": 0, "decision": "select_place", "choose": {"place": {"player": 0, "zone": "szone", "seq": 0}}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "sset", "card": 164710}},
+   {"player": 0, "decision": "select_place", "choose": {"place": {"player": 0, "zone": "szone", "seq": 1}}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_ep"}},
+   {"player": 0, "decision": "chain", "choose": {"card": 83968380, "from": "szone"}},
+   {"player": 1, "decision": "chain", "choose": {"card": 9464441}},
+   {"player": 0, "decision": "chain", "choose": {"pass": true}, "chain_links": 2}
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 83968380, "player": 0, "count": 1},
+  {"type": "chaining_count", "card": 9464441, "player": 1, "count": 1},
+  {"type": "decision_at_step", "step": 5, "match": {"kind": "chain", "player": 0, "turn": 2}},
+  {"type": "decision_at_step", "step": 7, "match": {"kind": "chain", "player": 0, "chain_links": 2, "turn": 2}},
+  {"type": "offered_at_step", "step": 7, "card": 164710, "value": true},
+  {"type": "event_count", "event": "move", "card": 83968380, "fields": {"from": {"location": "szone"}, "to": {"location": "grave"}, "reason": ["destroy", "effect"]}, "count": 1}
+ ],
+ "assertions": [
+  {"type": "offered_at_step", "step": 7, "card": 1287123, "value": false}
+ ]
+}

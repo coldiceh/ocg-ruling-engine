@@ -1,0 +1,11 @@
+--- a/script/c63251695.lua
++++ b/script/c63251695.lua
+@@ -102,7 +102,7 @@
+ 			sg=g2:Select(tp,1,1,nil)
+ 		end
+ 		Duel.SendtoDeck(sg,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
+-		if sg:GetFirst():IsLocation(LOCATION_DECK) and c:IsRelateToEffect(e) and c:IsFaceup() then
++		if sg:GetFirst():IsLocation(LOCATION_DECK+LOCATION_EXTRA) and c:IsRelateToEffect(e) and c:IsFaceup() then
+ 			Duel.BreakEffect()
+ 			local e1=Effect.CreateEffect(c)
+ 			e1:SetType(EFFECT_TYPE_SINGLE)

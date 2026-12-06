@@ -1,0 +1,11 @@
+--- a/c50584941.lua
++++ b/c50584941.lua
+@@ -31,7 +31,7 @@
+ 	e:SetLabelObject(g:GetFirst())
+ end
+ function c50584941.filter(c,code)
+-	return c:IsFaceup() and c:IsSetCard(0x1045) and c:IsType(TYPE_SYNCHRO) and not c:IsCode(code)
++	return c:IsFaceup() and c:IsSetCard(0x1045) and c:IsType(TYPE_SYNCHRO) and not c:IsOriginalCodeRule(code)
+ end
+ function c50584941.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c50584941.filter(chkc,e:GetLabel()) end

@@ -1,0 +1,1546 @@
+{
+  "id": "6381",
+  "kind": "official-qa",
+  "cards": [
+    "天空贤者 密涅瓦(53666449)",
+    "天空圣者 莫提乌斯(49905576)",
+    "天罚(49010598)",
+    "天空的圣域(56433456)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6381&request_locale=ja",
+  "ruling": "官方 6381：自己的场地区域有表侧表示的「天空的圣域」，自己怪兽区域有表侧表示的「天空贤者 密涅瓦」「天空圣者 莫提乌斯」，自己把「天罚」连锁在对方怪兽效果的发动上发动。两只的效果都在这张反击陷阱卡的效果处理结束时立即适用、进行处理，自己可以选先处理哪一个。两个都处理完后，连锁 1 的对方怪兽效果的发动已被无效，连锁处理结束，天罚送去墓地。",
+  "before": "修前：天罚处理完时，引擎固定先处理「天空贤者 密涅瓦」（攻击力上升、回收反击陷阱卡），再处理「天空圣者 莫提乌斯」（回复、破坏），不让自己选先后。两者都在天罚送去墓地之前处理完，这一点修前就对。",
+  "change": "和题 10674 是同一处内核改动：新加的效果属性 EFFECT_FLAG2_CHOOSE_ORDER（effect.h、constant.lua），意思是『不入连锁的处理：同一玩家的几个这样的处理同时适用时，由那个玩家选先后』。processor.cpp 的 process_instant_event 收集到同一玩家两个以上带这个属性的持续处理时，把它们排在一起并做标记（field.h 新加 CHAIN_CHOOSE_ORDER）；solve_continuous 处理到其中第一个时，让这个玩家从这几张卡里选先处理哪个（选卡，提示『请选择要处理效果的卡』，新加第 5 步），选中的先处理，剩下的轮到时还有两个以上就再问。「天空贤者 密涅瓦」（c53666449.lua）和「天空圣者 莫提乌斯」（c49905576.lua）的这个处理带上这个属性。分属双方的处理不询问，仍按原来先回合玩家、后非回合玩家。内核里不按卡号判断。更正（选中的卡和处理对不上）：内核里让玩家选卡的公用步骤会先把候选卡按位置（控制者、区域、格子号）重新排序，回答的是排序以后的序号；原来的改法拿这个序号去原来的处理队列里取，两种顺序不一致时（例如后登场的密涅瓦在低号格）点了密涅瓦却先处理莫提乌斯。现在 solve_continuous 第 5 步先按序号从排好序的候选里取出被选中的卡，再在这一组处理里找这张卡的处理放到最前；operations.cpp 的 self_destroy 第 12 步判断\"选的是不是自坏的那张\"也改成比较被选中的卡本身，不再假定它排在第 0 个。",
+  "files": [
+    "c49905576.lua",
+    "c53666449.lua",
+    "constant.lua",
+    "effect.h",
+    "field.h",
+    "operations.cpp",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "choose-meltiel-first.json",
+      "after": "choose-meltiel-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-minerva-first.json",
+      "after": "choose-minerva-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-three-processes.json",
+      "after": "choose-three-processes.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-meltiel-first-both-summoned-steps-corrected.json",
+      "after": "choose-meltiel-first-both-summoned-steps-corrected.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-meltiel-first-follow-menu-steps-corrected.json",
+      "after": "choose-meltiel-first-follow-menu-steps-corrected.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-minerva-first-both-summoned-steps-corrected.json",
+      "after": "choose-minerva-first-both-summoned-steps-corrected.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-minerva-first-follow-menu-steps-corrected.json",
+      "after": "choose-minerva-first-follow-menu-steps-corrected.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-meltiel-first-summoned.json",
+      "after": "rv-choose-meltiel-first-summoned.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-minerva-first-summoned.json",
+      "after": "rv-choose-minerva-first-summoned.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-three-processes-summoned.json",
+      "after": "rv-choose-three-processes-summoned.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-meltiel-first-later-in-higher-zone.json",
+      "after": "rv-choose-meltiel-first-later-in-higher-zone.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-minerva-first-later-in-higher-zone.json",
+      "after": "rv-choose-minerva-first-later-in-higher-zone.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-meltiel-first-reverse-registration.json",
+      "after": "rv-choose-meltiel-first-reverse-registration.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-minerva-first-reverse-registration.json",
+      "after": "rv-choose-minerva-first-reverse-registration.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rv-choose-three-processes-reverse-registration.json",
+      "after": "rv-choose-three-processes-reverse-registration.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N0T1-pickN0.json",
+      "after": "path-2-N0T1-pickN0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N0T1-pickT1.json",
+      "after": "path-2-N0T1-pickT1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N0T4-pickN0.json",
+      "after": "path-2-N0T4-pickN0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N0T4-pickT4.json",
+      "after": "path-2-N0T4-pickT4.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N1T0-pickN1.json",
+      "after": "path-2-N1T0-pickN1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N1T0-pickT0.json",
+      "after": "path-2-N1T0-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N2T3-pickN2.json",
+      "after": "path-2-N2T3-pickN2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N2T3-pickT3.json",
+      "after": "path-2-N2T3-pickT3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N3T2-pickN3.json",
+      "after": "path-2-N3T2-pickN3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N3T2-pickT2.json",
+      "after": "path-2-N3T2-pickT2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N4T0-pickN4.json",
+      "after": "path-2-N4T0-pickN4.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-N4T0-pickT0.json",
+      "after": "path-2-N4T0-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T0N1-pickN1.json",
+      "after": "path-2-T0N1-pickN1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T0N1-pickT0.json",
+      "after": "path-2-T0N1-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T0N4-pickN4.json",
+      "after": "path-2-T0N4-pickN4.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T0N4-pickT0.json",
+      "after": "path-2-T0N4-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T1N0-pickN0.json",
+      "after": "path-2-T1N0-pickN0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T1N0-pickT1.json",
+      "after": "path-2-T1N0-pickT1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T2N3-pickN3.json",
+      "after": "path-2-T2N3-pickN3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T2N3-pickT2.json",
+      "after": "path-2-T2N3-pickT2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T3N2-pickN2.json",
+      "after": "path-2-T3N2-pickN2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T3N2-pickT3.json",
+      "after": "path-2-T3N2-pickT3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T4N0-pickN0.json",
+      "after": "path-2-T4N0-pickN0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-2-T4N0-pickT4.json",
+      "after": "path-2-T4N0-pickT4.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T1T2-pickN0T1.json",
+      "after": "path-3-N0T1T2-pickN0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T1T2-pickN0T2.json",
+      "after": "path-3-N0T1T2-pickN0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T1T2-pickT1N0.json",
+      "after": "path-3-N0T1T2-pickT1N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T1T2-pickT1T2.json",
+      "after": "path-3-N0T1T2-pickT1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T1T2-pickT2N0.json",
+      "after": "path-3-N0T1T2-pickT2N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T1T2-pickT2T1.json",
+      "after": "path-3-N0T1T2-pickT2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T2T1-pickN0T1.json",
+      "after": "path-3-N0T2T1-pickN0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T2T1-pickN0T2.json",
+      "after": "path-3-N0T2T1-pickN0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T2T1-pickT1N0.json",
+      "after": "path-3-N0T2T1-pickT1N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T2T1-pickT1T2.json",
+      "after": "path-3-N0T2T1-pickT1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T2T1-pickT2N0.json",
+      "after": "path-3-N0T2T1-pickT2N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N0T2T1-pickT2T1.json",
+      "after": "path-3-N0T2T1-pickT2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T0T2-pickN1T0.json",
+      "after": "path-3-N1T0T2-pickN1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T0T2-pickN1T2.json",
+      "after": "path-3-N1T0T2-pickN1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T0T2-pickT0N1.json",
+      "after": "path-3-N1T0T2-pickT0N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T0T2-pickT0T2.json",
+      "after": "path-3-N1T0T2-pickT0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T0T2-pickT2N1.json",
+      "after": "path-3-N1T0T2-pickT2N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T0T2-pickT2T0.json",
+      "after": "path-3-N1T0T2-pickT2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T2T0-pickN1T0.json",
+      "after": "path-3-N1T2T0-pickN1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T2T0-pickN1T2.json",
+      "after": "path-3-N1T2T0-pickN1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T2T0-pickT0N1.json",
+      "after": "path-3-N1T2T0-pickT0N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T2T0-pickT0T2.json",
+      "after": "path-3-N1T2T0-pickT0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T2T0-pickT2N1.json",
+      "after": "path-3-N1T2T0-pickT2N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N1T2T0-pickT2T0.json",
+      "after": "path-3-N1T2T0-pickT2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T0T1-pickN2T0.json",
+      "after": "path-3-N2T0T1-pickN2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T0T1-pickN2T1.json",
+      "after": "path-3-N2T0T1-pickN2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T0T1-pickT0N2.json",
+      "after": "path-3-N2T0T1-pickT0N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T0T1-pickT0T1.json",
+      "after": "path-3-N2T0T1-pickT0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T0T1-pickT1N2.json",
+      "after": "path-3-N2T0T1-pickT1N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T0T1-pickT1T0.json",
+      "after": "path-3-N2T0T1-pickT1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T1T0-pickN2T0.json",
+      "after": "path-3-N2T1T0-pickN2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T1T0-pickN2T1.json",
+      "after": "path-3-N2T1T0-pickN2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T1T0-pickT0N2.json",
+      "after": "path-3-N2T1T0-pickT0N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T1T0-pickT0T1.json",
+      "after": "path-3-N2T1T0-pickT0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T1T0-pickT1N2.json",
+      "after": "path-3-N2T1T0-pickT1N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-N2T1T0-pickT1T0.json",
+      "after": "path-3-N2T1T0-pickT1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N1T2-pickN1T0.json",
+      "after": "path-3-T0N1T2-pickN1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N1T2-pickN1T2.json",
+      "after": "path-3-T0N1T2-pickN1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N1T2-pickT0N1.json",
+      "after": "path-3-T0N1T2-pickT0N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N1T2-pickT0T2.json",
+      "after": "path-3-T0N1T2-pickT0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N1T2-pickT2N1.json",
+      "after": "path-3-T0N1T2-pickT2N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N1T2-pickT2T0.json",
+      "after": "path-3-T0N1T2-pickT2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N2T1-pickN2T0.json",
+      "after": "path-3-T0N2T1-pickN2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N2T1-pickN2T1.json",
+      "after": "path-3-T0N2T1-pickN2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N2T1-pickT0N2.json",
+      "after": "path-3-T0N2T1-pickT0N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N2T1-pickT0T1.json",
+      "after": "path-3-T0N2T1-pickT0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N2T1-pickT1N2.json",
+      "after": "path-3-T0N2T1-pickT1N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0N2T1-pickT1T0.json",
+      "after": "path-3-T0N2T1-pickT1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T1N2-pickN2T0.json",
+      "after": "path-3-T0T1N2-pickN2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T1N2-pickN2T1.json",
+      "after": "path-3-T0T1N2-pickN2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T1N2-pickT0N2.json",
+      "after": "path-3-T0T1N2-pickT0N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T1N2-pickT0T1.json",
+      "after": "path-3-T0T1N2-pickT0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T1N2-pickT1N2.json",
+      "after": "path-3-T0T1N2-pickT1N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T1N2-pickT1T0.json",
+      "after": "path-3-T0T1N2-pickT1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T2N1-pickN1T0.json",
+      "after": "path-3-T0T2N1-pickN1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T2N1-pickN1T2.json",
+      "after": "path-3-T0T2N1-pickN1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T2N1-pickT0N1.json",
+      "after": "path-3-T0T2N1-pickT0N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T2N1-pickT0T2.json",
+      "after": "path-3-T0T2N1-pickT0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T2N1-pickT2N1.json",
+      "after": "path-3-T0T2N1-pickT2N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T0T2N1-pickT2T0.json",
+      "after": "path-3-T0T2N1-pickT2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N0T2-pickN0T1.json",
+      "after": "path-3-T1N0T2-pickN0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N0T2-pickN0T2.json",
+      "after": "path-3-T1N0T2-pickN0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N0T2-pickT1N0.json",
+      "after": "path-3-T1N0T2-pickT1N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N0T2-pickT1T2.json",
+      "after": "path-3-T1N0T2-pickT1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N0T2-pickT2N0.json",
+      "after": "path-3-T1N0T2-pickT2N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N0T2-pickT2T1.json",
+      "after": "path-3-T1N0T2-pickT2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N2T0-pickN2T0.json",
+      "after": "path-3-T1N2T0-pickN2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N2T0-pickN2T1.json",
+      "after": "path-3-T1N2T0-pickN2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N2T0-pickT0N2.json",
+      "after": "path-3-T1N2T0-pickT0N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N2T0-pickT0T1.json",
+      "after": "path-3-T1N2T0-pickT0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N2T0-pickT1N2.json",
+      "after": "path-3-T1N2T0-pickT1N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1N2T0-pickT1T0.json",
+      "after": "path-3-T1N2T0-pickT1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T0N2-pickN2T0.json",
+      "after": "path-3-T1T0N2-pickN2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T0N2-pickN2T1.json",
+      "after": "path-3-T1T0N2-pickN2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T0N2-pickT0N2.json",
+      "after": "path-3-T1T0N2-pickT0N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T0N2-pickT0T1.json",
+      "after": "path-3-T1T0N2-pickT0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T0N2-pickT1N2.json",
+      "after": "path-3-T1T0N2-pickT1N2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T0N2-pickT1T0.json",
+      "after": "path-3-T1T0N2-pickT1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T2N0-pickN0T1.json",
+      "after": "path-3-T1T2N0-pickN0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T2N0-pickN0T2.json",
+      "after": "path-3-T1T2N0-pickN0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T2N0-pickT1N0.json",
+      "after": "path-3-T1T2N0-pickT1N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T2N0-pickT1T2.json",
+      "after": "path-3-T1T2N0-pickT1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T2N0-pickT2N0.json",
+      "after": "path-3-T1T2N0-pickT2N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T1T2N0-pickT2T1.json",
+      "after": "path-3-T1T2N0-pickT2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N0T1-pickN0T1.json",
+      "after": "path-3-T2N0T1-pickN0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N0T1-pickN0T2.json",
+      "after": "path-3-T2N0T1-pickN0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N0T1-pickT1N0.json",
+      "after": "path-3-T2N0T1-pickT1N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N0T1-pickT1T2.json",
+      "after": "path-3-T2N0T1-pickT1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N0T1-pickT2N0.json",
+      "after": "path-3-T2N0T1-pickT2N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N0T1-pickT2T1.json",
+      "after": "path-3-T2N0T1-pickT2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N1T0-pickN1T0.json",
+      "after": "path-3-T2N1T0-pickN1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N1T0-pickN1T2.json",
+      "after": "path-3-T2N1T0-pickN1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N1T0-pickT0N1.json",
+      "after": "path-3-T2N1T0-pickT0N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N1T0-pickT0T2.json",
+      "after": "path-3-T2N1T0-pickT0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N1T0-pickT2N1.json",
+      "after": "path-3-T2N1T0-pickT2N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2N1T0-pickT2T0.json",
+      "after": "path-3-T2N1T0-pickT2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T0N1-pickN1T0.json",
+      "after": "path-3-T2T0N1-pickN1T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T0N1-pickN1T2.json",
+      "after": "path-3-T2T0N1-pickN1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T0N1-pickT0N1.json",
+      "after": "path-3-T2T0N1-pickT0N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T0N1-pickT0T2.json",
+      "after": "path-3-T2T0N1-pickT0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T0N1-pickT2N1.json",
+      "after": "path-3-T2T0N1-pickT2N1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T0N1-pickT2T0.json",
+      "after": "path-3-T2T0N1-pickT2T0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T1N0-pickN0T1.json",
+      "after": "path-3-T2T1N0-pickN0T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T1N0-pickN0T2.json",
+      "after": "path-3-T2T1N0-pickN0T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T1N0-pickT1N0.json",
+      "after": "path-3-T2T1N0-pickT1N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T1N0-pickT1T2.json",
+      "after": "path-3-T2T1N0-pickT1T2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T1N0-pickT2N0.json",
+      "after": "path-3-T2T1N0-pickT2N0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-3-T2T1N0-pickT2T1.json",
+      "after": "path-3-T2T1N0-pickT2T1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T0T1-pickT0.json",
+      "after": "path-TT-T0T1-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T0T1-pickT1.json",
+      "after": "path-TT-T0T1-pickT1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T0T4-pickT0.json",
+      "after": "path-TT-T0T4-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T0T4-pickT4.json",
+      "after": "path-TT-T0T4-pickT4.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T1T0-pickT0.json",
+      "after": "path-TT-T1T0-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T1T0-pickT1.json",
+      "after": "path-TT-T1T0-pickT1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T1T3-pickT1.json",
+      "after": "path-TT-T1T3-pickT1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T1T3-pickT3.json",
+      "after": "path-TT-T1T3-pickT3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T3T1-pickT1.json",
+      "after": "path-TT-T3T1-pickT1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T3T1-pickT3.json",
+      "after": "path-TT-T3T1-pickT3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T4T0-pickT0.json",
+      "after": "path-TT-T4T0-pickT0.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "path-TT-T4T0-pickT4.json",
+      "after": "path-TT-T4T0-pickT4.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-meltiel-both-sides.json",
+      "after": "adj-meltiel-both-sides.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-split-sides.json",
+      "after": "adj-split-sides.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-minerva-alone.json",
+      "after": "adj-minerva-alone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-meltiel-alone.json",
+      "after": "adj-meltiel-alone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-artemis-no-flag-lower-zone.json",
+      "after": "adj-artemis-no-flag-lower-zone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-meltiel-both-sides-summoned-lower.json",
+      "after": "adj-meltiel-both-sides-summoned-lower.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-minerva-alone-summoned-lower.json",
+      "after": "adj-minerva-alone-summoned-lower.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rv-cross1-adj-split-sides.json",
+      "after": "rv-cross1-adj-split-sides.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rv-cross2-adj-minerva-alone.json",
+      "after": "rv-cross2-adj-minerva-alone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rv-cross3-adj-meltiel-alone.json",
+      "after": "rv-cross3-adj-meltiel-alone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

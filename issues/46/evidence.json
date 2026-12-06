@@ -1,0 +1,61 @@
+{
+  "id": "46",
+  "kind": "official-qa",
+  "cards": [
+    "通贩卖员(89928517)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=46&request_locale=ja",
+  "ruling": "官方 46：自己或对方卡组只有 1 张时，「通贩卖员」的效果也可以发动。双方展示的都是魔法卡时各抽 2 张，卡组只有 1 张的一方抽不了 2 张而败北；双方展示的都是陷阱卡时，卡组只有 1 张的一方选不出 2 张，不进行送去墓地的处理，只有卡组有 2 张以上的一方把 2 张送去墓地。",
+  "before": "修前：双方展示陷阱卡、其中一方卡组只有 1 张时，双方都不送墓——卡组有 2 张以上的那一方也没有选卡送去墓地。",
+  "change": "脚本 c89928517.lua 第 46–54 行要求双方卡组都至少有 2 张能送去墓地的卡才处理。改成各自判断：自己卡组有 2 张以上能送去墓地的卡的玩家选 2 张送去墓地。",
+  "files": [
+    "c89928517.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-d.json",
+      "after": "auto-d-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-d-control1.json",
+      "after": "auto-d-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

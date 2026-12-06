@@ -1,0 +1,82 @@
+{
+  "id": "22948",
+  "kind": "official-qa",
+  "cards": [
+    "朔夜时雨(52038441)",
+    "原始生命态 尼比鲁(27204311)",
+    "阿拉弥赛亚之仪(3285551)",
+    "技能抽取(82732705)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22948&request_locale=ja",
+  "ruling": "官方 22948：「朔夜时雨」①的效果，可以把满足以下至少一项的怪兽作为对象发动：卡上记载的攻击力既不是 0 也不是「？」；或者效果没有被无效，并且是效果怪兽或二重怪兽。怪兽衍生物看的是把它特殊召唤的那张卡上写的攻击力。「原始生命态 尼比鲁」的文本里写的「原始生命态衍生物」攻击力是「？」，所以对方用尼比鲁特殊召唤到自己场上的「原始生命态衍生物」不能作为「朔夜时雨」效果的对象。",
+  "before": "修前：对方发动「原始生命态 尼比鲁」，把「原始生命态衍生物」特殊召唤到自己场上之后，自己发动「朔夜时雨」时，这只衍生物也在可以选的对象里（它的攻击力被设成了解放的怪兽原本攻击力的合计，大于 0）。",
+  "change": "「朔夜时雨」脚本 c52038441.lua 第 20 行：判断哪些怪兽能当对象时，看的是怪兽现在的攻击力（GetAttack()>0）。尼比鲁的衍生物现在的攻击力大于 0，于是被当成可以选。改成看卡上记载的攻击力（GetTextAttack()>0）；衍生物在卡片数据里的攻击力就是召唤它的那张卡上写的值，「？」不算大于 0。",
+  "files": [
+    "c52038441.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b4.json",
+      "after": "auto-b4-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b6-adjacent.json",
+      "after": "auto-b6-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

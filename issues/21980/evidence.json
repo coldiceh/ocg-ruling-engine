@@ -1,0 +1,36 @@
+{
+  "id": "21980",
+  "kind": "official-qa",
+  "cards": [
+    "交换祭司(30968774)",
+    "对讲枪兵(96380700)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21980&request_locale=ja",
+  "ruling": "官方 21980：以「交换祭司」为连接素材连接召唤「对讲枪兵」成功时，发动「交换祭司」的①效果（这张卡作为连接素材送去墓地的场合才能发动，以这张卡为连接素材的连接怪兽攻击力下降 500，那之后自己从卡组抽 1 张），对方连锁发动「强制脱出装置」使「对讲枪兵」回到额外卡组、不在怪兽区域的场合，『攻击力下降 500』的处理不能适用，所以『那之后，自己从卡组抽 1 张』的处理也不能适用。",
+  "before": "修前：「对讲枪兵」已经回到额外卡组时，「交换祭司」的效果处理仍然让自己抽了 1 张。",
+  "change": "「交换祭司」脚本 c30968774.lua 第 36–39 行：不管攻击力下降有没有适用都会抽卡。改成只有那只连接怪兽还在场、攻击力下降适用了，才在之后抽 1 张。",
+  "files": [
+    "c30968774.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

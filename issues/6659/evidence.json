@@ -1,0 +1,36 @@
+{
+  "id": "6659",
+  "kind": "official-qa",
+  "cards": [
+    "秘旋谍装备-特级臂甲(73828446)",
+    "秘旋谍-花公子(41091257)",
+    "巨人斗士(23693634)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6659&request_locale=ja",
+  "ruling": "官方 6659：装备「秘旋谍装备-特级臂甲」的自己的「秘旋谍-花公子」攻击对方表侧守备表示的「巨人斗士」并战斗破坏。对「秘旋谍装备-特级臂甲」②的发动，对方连锁发动「巨人斗士」的效果（这张卡被战斗破坏送去墓地时，把自己或对方墓地 1 只战士族怪兽在自己场上特殊召唤），把「巨人斗士」自身特殊召唤。被破坏的「巨人斗士」已经不在墓地，所以②的“选对方场上 1 张卡，那张卡和破坏的怪兽除外”不适用，对方的卡 1 张也不除外。",
+  "before": "修前：②处理时把已经回到场上的「巨人斗士」和对方场上另 1 张卡一起除外。",
+  "change": "「秘旋谍装备-特级臂甲」脚本 c73828446.lua 第 80–82 行（②的处理）只看被破坏的怪兽能不能除外，不管它是否还在被破坏后去的地方。加上条件：它还在墓地或额外卡组（后者对应姊妹问答 21361 灵摆怪兽被破坏后去额外卡组的情况）时才处理；已经离开（例如被特殊召唤回场上）就什么都不除外。巨人斗士不发动效果的对照 0.json 照常从墓地除外它和对方的卡。",
+  "files": [
+    "c73828446.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

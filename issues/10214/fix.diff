@@ -1,0 +1,65 @@
+--- a/field.h
++++ b/field.h
+@@ -267,6 +267,7 @@
+ 	int32_t temp_var[4]{};
+ 	uint32_t global_flag{ 0 };
+ 	uint16_t pre_field[2]{};
++	uint8_t attack_moved{ FALSE };	// the attack being declared was carried out against another card by an effect's damage calculation
+ 	std::set<uint16_t> opp_mzone;
+ 	chain_limit_list chain_limit;
+ 	chain_limit_list chain_limit_p;
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -2717,6 +2717,7 @@
+ 		}
+ 		core.attacker->attack_controler = core.attacker->current.controler;
+ 		core.pre_field[0] = core.attacker->fieldid_r;
++		core.attack_moved = FALSE;
+ 		process_single_event();
+ 		process_instant_event();
+ 		core.hint_timing[infos.turn_player] = TIMING_ATTACK;
+@@ -2797,9 +2798,11 @@
+ 		if(core.attacker->fieldid_r == core.pre_field[0]) {
+ 			++core.attacker->announce_count;
+ 			core.attacker->set_status(STATUS_CANNOT_CHANGE_FORM, TRUE);
+-			core.attacker->announced_cards.addcard(core.attack_target);
++			if(!core.attack_moved)
++				core.attacker->announced_cards.addcard(core.attack_target);
+ 			attack_all_target_check();
+ 		}
++		core.attack_moved = FALSE;
+ 		core.chain_attack = FALSE;
+ 		core.units.begin()->step = -1;
+ 		reset_phase(PHASE_DAMAGE);
+@@ -3313,6 +3316,7 @@
+ 		}
+ 		core.attacker->announced_cards.addcard(core.attack_target);
+ 		attack_all_target_check();
++		core.units.begin()->arg3 = TRUE;	// this damage calculation is carried out
+ 		pduel->write_buffer8(MSG_ATTACK);
+ 		pduel->write_buffer32(core.attacker->get_info_location());
+ 		if(core.attack_target)
+@@ -3346,13 +3350,22 @@
+ 		return FALSE;
+ 	}
+ 	case 3: {
++		// the same attacker battled another card in this damage calculation: the attack was carried out against
++		// that card (recorded at step 0) and not against the monster it had been declared on;
++		// a declared direct attack stays recorded (official 16016 (D): a monster that declared a direct attack
++		// cannot attack monsters afterwards with an effect that lets it attack several times)
++		bool moved = core.units.begin()->arg3 && core.attacker == (card*)core.units.begin()->peffect
++			&& core.units.begin()->ptarget && core.attack_target != (card*)core.units.begin()->ptarget;
+ 		core.attacker = (card*)core.units.begin()->peffect;
+ 		core.attack_target = (card*)core.units.begin()->ptarget;
+ 		if(core.attacker) {
+ 			core.attacker->set_status(STATUS_ATTACK_CANCELED, TRUE);
+ 			++core.attacker->announce_count;
+ 			core.attacker->set_status(STATUS_CANNOT_CHANGE_FORM, TRUE);
+-			core.attacker->announced_cards.addcard(core.attack_target);
++			if(moved)
++				core.attack_moved = TRUE;
++			else
++				core.attacker->announced_cards.addcard(core.attack_target);
+ 			attack_all_target_check();
+ 		}
+ 		if(core.attack_target)

@@ -1,0 +1,106 @@
+--- a/c58242947.lua
++++ b/c58242947.lua
+@@ -12,15 +12,36 @@
+ 	e1:SetOperation(c58242947.operation)
+ 	c:RegisterEffect(e1)
+ end
+-function c58242947.filter(c)
+-	return c:GetType()==0x4 and c:IsAbleToRemoveAsCost() and c:CheckActivateEffect(false,true,false)~=nil
++--official Q&A 9543: the Trap's activation is checked as if this card had already been banished for the cost
++function c58242947.filter(c,mc)
++	return c:GetType()==0x4 and c:IsAbleToRemoveAsCost() and c:CheckActivateEffect(false,true,false,mc)~=nil
+ end
+ function c58242947.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local c=e:GetHandler()
+-	if chk==0 then return c:IsAbleToRemoveAsCost()
+-		and Duel.IsExistingMatchingCard(c58242947.filter,tp,LOCATION_GRAVE,0,1,nil) end
++	if chk==0 then
++		if not c:IsAbleToRemoveAsCost() then return false end
++		--this card is banished as the cost: the Trap's effect may not target this card
++		--(e.g. with only this card on the field, "Reinforcements" has nothing to target)
++		local e1=Effect.CreateEffect(c)
++		e1:SetType(EFFECT_TYPE_SINGLE)
++		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
++		e1:SetCode(EFFECT_CANNOT_BE_EFFECT_TARGET)
++		e1:SetValue(aux.TRUE)
++		c:RegisterEffect(e1,true)
++		local res=Duel.IsExistingMatchingCard(c58242947.filter,tp,LOCATION_GRAVE,0,1,nil,c)
++		e1:Reset()
++		return res
++	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(58242947,1))
+-	local g=Duel.SelectMatchingCard(tp,c58242947.filter,tp,LOCATION_GRAVE,0,1,1,nil)
++	local e1=Effect.CreateEffect(c)
++	e1:SetType(EFFECT_TYPE_SINGLE)
++	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
++	e1:SetCode(EFFECT_CANNOT_BE_EFFECT_TARGET)
++	e1:SetValue(aux.TRUE)
++	c:RegisterEffect(e1,true)
++	local sg=Duel.GetMatchingGroup(c58242947.filter,tp,LOCATION_GRAVE,0,nil,c)
++	e1:Reset()
++	local g=sg:Select(tp,1,1,nil)
+ 	local te=g:GetFirst():CheckActivateEffect(false,true,true)
+ 	c58242947[Duel.GetCurrentChain()]=te
+ 	g:AddCard(c)
+--- a/card.cpp
++++ b/card.cpp
+@@ -1523,6 +1523,9 @@
+ 	}
+ }
+ int32_t card::is_treated_as_not_on_field() const {
++	// Official Q&A 7965: while a Special Summon is checked as if its cost/material cards had already left the field (field::is_spsummon_blocked_after_leave)
++	if(!pduel->game_field->core.hypo_leave.empty() && pduel->game_field->core.hypo_leave.count(const_cast<card*>(this)))
++		return TRUE;
+ 	return get_status(STATUS_SUMMONING | STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED | STATUS_SPSUMMON_STEP);
+ }
+ void card::equip(card* target, uint32_t send_msg) {
+--- a/field.h
++++ b/field.h
+@@ -245,6 +245,8 @@
+ 	card_set battle_destroy_rep;
+ 	card_set fusion_materials;
+ 	card_set synchro_materials;
++	// Official Q&A 7965: cards treated as having already left the field while field::is_spsummon_blocked_after_leave checks a Special Summon
++	card_set hypo_leave;
+ 	card_set operated_set;
+ 	card_set discarded_set;
+ 	card_set destroy_canceled;
+--- a/libcard.cpp
++++ b/libcard.cpp
+@@ -1766,6 +1766,36 @@
+ 	int32_t neglect_cost = lua_toboolean(L, 3);
+ 	int32_t copy_info = lua_toboolean(L, 4);
+ 	duel* pduel = pcard->pduel;
++	// Official Q&A 9543: optional 5th parameter, the card(s) leaving the field as the cost of an effect that copies this activation:
++	// the check treats them as already gone (field::core.hypo_leave), and the states of the effects are restored afterwards
++	card_set leave;
++	if(lua_gettop(L) >= 5 && !lua_isnil(L, 5)) {
++		if(check_param(L, PARAM_TYPE_CARD, 5, TRUE))
++			leave.insert(*(card**) lua_touserdata(L, 5));
++		else if(check_param(L, PARAM_TYPE_GROUP, 5, TRUE)) {
++			group* pgroup = *(group**) lua_touserdata(L, 5);
++			leave.insert(pgroup->container.begin(), pgroup->container.end());
++		} else
++			return luaL_error(L, "Parameter %d should be \"Card\" or \"Group\".", 5);
++	}
++	if(!leave.empty()) {
++		std::vector<std::pair<effect*, std::pair<uint32_t, uint16_t>>> states;
++		for(auto& peffect : pduel->effects)
++			states.emplace_back(peffect, std::make_pair(peffect->id, peffect->status));
++		card_set saved_leave;
++		saved_leave.swap(pduel->game_field->core.hypo_leave);
++		pduel->game_field->core.hypo_leave.insert(leave.begin(), leave.end());
++		lua_settop(L, 4);
++		int32_t ret = card_check_activate_effect(L);
++		pduel->game_field->core.hypo_leave.swap(saved_leave);
++		for(auto& st : states) {
++			if(pduel->effects.count(st.first)) {
++				st.first->id = st.second.first;
++				st.first->status = st.second.second;
++			}
++		}
++		return ret;
++	}
+ 	tevent pe;
+ 	for(auto eit = pcard->field_effect.begin(); eit != pcard->field_effect.end();) {
+ 		effect* peffect = eit->second;

@@ -1,0 +1,10 @@
+--- a/c24268052.lua
++++ b/c24268052.lua
+@@ -17,6 +17,7 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)
+ end
+ function c24268052.operation(e,tp,eg,ep,ev,re,r,rp)
++	if Duel.IsPlayerAffectedByEffect(tp,EFFECT_AVOID_BATTLE_DAMAGE) then return end
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_AVOID_BATTLE_DAMAGE)

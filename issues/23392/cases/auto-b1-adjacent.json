@@ -1,0 +1,123 @@
+{
+ "qa_id": 23392,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 1,
+  "players": [
+   {
+    "lp": 500,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     61822419
+    ],
+    "szone": [
+     {
+      "code": 82732705,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "extra": [
+     63519819
+    ],
+    "mzone": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "fzone": {
+     "code": 295517,
+     "position": "faceup"
+    }
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 61822419
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 82732705
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 61822419,
+   "fields": {
+    "player": 0
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 2,
+   "match": {
+    "kind": "idle",
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 500
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 82732705
+  }
+ ]
+}

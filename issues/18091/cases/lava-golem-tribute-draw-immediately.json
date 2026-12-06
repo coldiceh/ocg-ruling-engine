@@ -1,0 +1,171 @@
+{
+ "qa_id": 18091,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 6283472,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 33300669,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "fzone": {
+     "code": 23160024,
+     "position": "faceup"
+    }
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [
+     102380
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 102380
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 6283472,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 33300669,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 6283472,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "extra"
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 33300669,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "extra"
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "draw",
+   "count": 1,
+   "fields": {
+    "player": 0
+   }
+  },
+  {
+   "type": "event_order",
+   "first": {
+    "event": "draw",
+    "fields": {
+     "player": 0
+    }
+   },
+   "then": {
+    "event": "spsummoning"
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 102380,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ]
+}

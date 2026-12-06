@@ -1,0 +1,81 @@
+{
+  "id": "10097",
+  "kind": "official-qa",
+  "cards": [
+    "魔法齿车(313513)",
+    "命运之火钟(1082946)",
+    "古代的机械巨人(83104731)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10097&request_locale=ja",
+  "ruling": "官方 10097：「魔法齿车」的效果是计算回合数的效果，所以可以发动「命运之火钟」推进那个计数。通常，到发动「魔法齿车」效果之后的下一个自己回合结束为止，发动的玩家不能通常召唤；但适用「命运之火钟」推进了回合计数的场合，发动「魔法齿车」效果的那个回合就算作以自己回合计算的第 2 个回合，在那个回合结束时“自己不能通常召唤”的效果适用结束。同样，在发动「魔法齿车」效果之后的下一个自己回合发动「命运之火钟」的场合，由于推进了回合计数，“这个效果发动后，以自己回合计算的 2 回合期间”已经结束（因此那个回合自己可以通常召唤）。（提问：能对「魔法齿车」①（把自己场上 3 张表侧表示的「古代的机械」卡送去墓地才能发动，从手卡和卡组各最多 1 只无视召唤条件特殊召唤「古代的机械巨人」……这个效果发动后，以自己回合计算的 2 回合期间，自己不能通常召唤）发动「命运之火钟」吗？）",
+  "before": "修前：「命运之火钟」没有可选的对象，不能用来推进「魔法齿车」的回合计数。",
+  "change": "「魔法齿车」脚本 c313513.lua 第 59–99 行：“以自己回合计算的 2 回合不能通常召唤”原来只靠限制效果自带的“自己回合结束时重置、数 2 次”实现，没有给「命运之火钟」留下可以选的计数，所以火钟没有对象、不能发动。改成：发动时给「命运之火钟」留下标记和推进计数的处理；被火钟推进时，按发动后已经过了几个自己回合重新计算：计数已满就立刻解除限制，否则把限制改成在这个回合结束时解除。正常经过回合时的解除时间不变。",
+  "files": [
+    "c313513.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "clock-next-turn-summon.json",
+      "after": "clock-next-turn-summon.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "clock-same-turn-then-summon.json",
+      "after": "clock-same-turn-then-summon.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "clock-same-turn-still-banned.json",
+      "after": "clock-same-turn-still-banned.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

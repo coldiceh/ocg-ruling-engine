@@ -1,0 +1,111 @@
+--- a/c14235211.lua
++++ b/c14235211.lua
+@@ -39,7 +39,7 @@
+ 	if c:IsLocation(LOCATION_MZONE) and c:IsFacedown() then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or tc:IsControler(1-tp) or tc:IsFacedown() or not tc:IsRelateToEffect(e) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	Duel.Equip(tp,c,tc)
+--- a/c20563387.lua
++++ b/c20563387.lua
+@@ -42,7 +42,7 @@
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or tc:IsControler(1-tp) or tc:IsFacedown() or not tc:IsRelateToEffect(e) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	Duel.Equip(tp,c,tc)
+--- a/c31768112.lua
++++ b/c31768112.lua
+@@ -68,8 +68,8 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c31768112.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c31768112.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c47228077.lua
++++ b/c47228077.lua
+@@ -68,8 +68,8 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c47228077.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c47228077.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c48568432.lua
++++ b/c48568432.lua
+@@ -68,8 +68,8 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c48568432.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c48568432.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c63676256.lua
++++ b/c63676256.lua
+@@ -74,8 +74,8 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c63676256.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c63676256.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c65685470.lua
++++ b/c65685470.lua
+@@ -82,8 +82,8 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c65685470.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c65685470.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c84313685.lua
++++ b/c84313685.lua
+@@ -68,8 +68,8 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c84313685.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c84313685.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c90361010.lua
++++ b/c90361010.lua
+@@ -38,7 +38,7 @@
+ 	if c:IsLocation(LOCATION_MZONE) and c:IsFacedown() then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or tc:IsControler(1-tp) or tc:IsFacedown() or not tc:IsRelateToEffect(e) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	Duel.Equip(tp,c,tc)

@@ -1,0 +1,35 @@
+{
+  "id": "9937",
+  "kind": "official-qa",
+  "cards": [
+    "音响战士 合成器(49919798)",
+    "音响战士 贝司手(68933343)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9937&request_locale=ja",
+  "ruling": "官方 9937：「音响战士 合成器」因自己的效果得到「音响战士 贝司手」的卡名和效果时，另一只「音响战士 合成器」发动效果不能以它为对象。",
+  "before": "修前：第二只「音响战士 合成器」发动复制效果时，可选的对象里有已经当作「音响战士 贝司手」的第一只「音响战士 合成器」。",
+  "change": "脚本 c49919798.lua 第 55 行排除『「音响战士 合成器」』时只看当前卡名；第一只的卡名已经变成「音响战士 贝司手」，所以没被排除。加上按卡本来的卡名也排除。",
+  "files": [
+    "c49919798.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "18040",
+  "kind": "official-qa",
+  "cards": [
+    "光虫异变(10971759)",
+    "电子光虫-比特蜈蚣(68950538)",
+    "电子光虫-焊料织网蛛(94344242)",
+    "扰乱三人组(29843091)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18040&request_locale=ja",
+  "ruling": "官方 18040：以自己墓地的「电子光虫-比特蜈蚣」和「电子光虫-焊料织网蛛」为对象发动「光虫异变」①（以自己墓地 2 只昆虫族·3 星怪兽为对象，那些怪兽特殊召唤，效果无效），对方连锁发动「扰乱三人组」，处理时自己的怪兽区域只剩 1 个空位。这时由发动「光虫异变」的玩家从 2 个对象里选 1 只特殊召唤。",
+  "before": "修前：空位比对象少时整个效果不处理，2 只都留在墓地，引擎也不让玩家选。",
+  "change": "「光虫异变」脚本 c10971759.lua 第 39–45 行（①的处理）：原来写的是“空位比还在的对象少就什么都不做”。改成：空位为 0 时不处理；空位比对象少时，让发动的玩家从对象里选出和空位数一样多的怪兽特殊召唤（之后的效果无效照旧）。适用「青眼精灵龙」（不能同时特殊召唤 2 只以上）时的处理不变。",
+  "files": [
+    "c10971759.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "one-slot-spider-after.json",
+      "after": "one-slot-spider-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

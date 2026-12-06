@@ -1,0 +1,84 @@
+{
+  "id": "9543",
+  "kind": "official-qa",
+  "cards": [
+    "废品收集者(58242947)",
+    "停战协定(36468556)",
+    "激流葬(53582587)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9543&request_locale=ja",
+  "ruling": "官方 9543：场上存在的怪兽只有「废品收集者」1 只时，发动「废品收集者」的效果（把场上的这张卡和墓地 1 张通常陷阱除外）之后场上就没有怪兽了，「停战协定」给与对方伤害的效果无法适用，所以不能把墓地的「停战协定」除外来发动「废品收集者」的效果。同样，场上的怪兽只有自己刚召唤的「废品收集者」时，发动之后场上没有怪兽，「激流葬」破坏场上怪兽的效果无法适用，所以不能把墓地的「激流葬」除外来发动效果。",
+  "before": "修前：判断墓地的通常陷阱能不能复制时，「废品收集者」自己还算在场上：「停战协定」要求的『场上有效果怪兽』、「激流葬」要求的『场上有怪兽可以破坏』都因为它自己而成立，所以场上只有它时也可以把「停战协定」或「激流葬」除外来发动效果（实际上作为代价它会先被除外）。",
+  "change": "原因：「废品收集者」(c58242947.lua) 用 Card.CheckActivateEffect 检查墓地的陷阱能否发动，而内核 libcard.cpp 的 scriptlib::card_check_activate_effect 只按当前场面检查陷阱的发动条件和对象；除外自身的代价发生在这次检查之后。改法：给 Card.CheckActivateEffect 加一个可选的第 5 个参数——作为代价离场的卡（卡或卡片组）。检查期间把这些卡当作已经不在场上（用题 7965 加的 field.h 的 core.hypo_leave：card.cpp 的 card::is_treated_as_not_on_field 对它们返回真，场上的卡片查询都会跳过它们）；检查完把所有效果的时间戳和『可用』状态恢复原样，不留下任何改动。不传第 5 个参数时和原来完全一样。「废品收集者」的 filter 把自身作为第 5 个参数传入（发动检查和选卡都用它）。这处改动还会影响哪些卡：只有「废品收集者」用了这个新参数；它复制任何一张通常陷阱时，都按『自己已经被除外』的场面判断那张陷阱能否发动。依据是官方 9543 两问的理由（发动后场上不再有怪兽，所以陷阱的效果无法适用）。",
+  "files": [
+    "c58242947.lua",
+    "card.cpp",
+    "field.h",
+    "libcard.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "ceasefire-facedown-other.json",
+      "after": "ceasefire-facedown-other.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "torrential-opponent-monster.json",
+      "after": "torrential-opponent-monster.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "jar-only-collector.json",
+      "after": "jar-only-collector.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

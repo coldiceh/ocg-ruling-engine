@@ -1,0 +1,11 @@
+--- a/c61127349.lua
++++ b/c61127349.lua
+@@ -51,7 +51,7 @@
+ function c61127349.rmop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local tc=e:GetHandler():GetEquipTarget()
+-	if tc then
++	if tc and tc:IsLocation(LOCATION_MZONE) then
+ 		Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)
+ 	end
+ end

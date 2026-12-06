@@ -1,0 +1,16 @@
+--- a/src/core/processor.cpp
++++ b/src/core/processor.cpp
+@@ -2787,6 +2787,13 @@
+ 	case 12: {
+ 		// answer of "replay or not"
+ 		if(returns.ivalue[0]) {
++			// a direct attack was declared: it stays declared after the replay changes the target, so the
++			// effects that allow attacking monsters several times / all monsters no longer apply this turn,
++			// as after a direct attack that is not replayed (record it like steps 11 and 13 do)
++			if(!core.attack_target) {
++				core.attacker->announced_cards.addcard(core.attack_target);
++				attack_all_target_check();
++			}
+ 			core.units.begin()->arg1 = TRUE;
+ 			core.units.begin()->arg3 = FALSE;
+ 			core.units.begin()->step = 3;

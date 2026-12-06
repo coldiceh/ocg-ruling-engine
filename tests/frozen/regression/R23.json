@@ -1,0 +1,158 @@
+{
+ "id": "R23",
+ "title": "写 from:\"fzone\" 的连锁步骤对得上场地区的场地魔法",
+ "origin": "2026-12-02 rerun of the 2026-11-26 audit sections (hand-written plan)",
+ "scenario": {
+  "first_player": 1,
+  "players": [
+   {
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 65953423,
+      "position": "faceup_attack"
+     }
+    ],
+    "fzone": {
+     "code": 56725612,
+     "position": "faceup"
+    },
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   },
+   {
+    "hand": [
+     95515789,
+     83764718
+    ],
+    "grave": [
+     756652
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 68468459,
+      "position": "faceup_attack"
+     }
+    ],
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   }
+  ],
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026
+ },
+ "actions": {
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 83764718,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 756652,
+       "from": "grave",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 56725612,
+     "desc": 907609793,
+     "from": "fzone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 68468459,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 5,
+    "player": 1,
+    "decision_kind": "idle",
+    "target": {
+     "card": 95515789,
+     "cmd": "activate"
+    }
+   },
+   {
+    "after": 5,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 95515789
+    }
+   }
+  ],
+  "schema": "ocg-repro-actions/v1"
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "chaining_count",
+   "card": 56725612,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "probe",
+   "index": 1,
+   "result": "absent"
+  }
+ ],
+ "expected_log_sha256": "14bf062d3e5cbebac87076d136a5276a2a2c573494e209e6a609525447b8a46d",
+ "note": "核心把场地区报告为魔陷区第5格；步骤写 from:\"fzone\" 时按这个格子比较（2026-12-02 之前对不上，回放停在这一步）。"
+}

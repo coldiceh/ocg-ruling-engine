@@ -1,0 +1,76 @@
+{
+  "id": "23810",
+  "kind": "official-qa",
+  "cards": [
+    "黑羽-无赖之伐他(71187462)",
+    "次元吸引者(91800273)",
+    "大宇宙(30241314)",
+    "电脑堺狐-仙仙(92519087)",
+    "虹光之宣告者(79606837)",
+    "黑羽-漆黑之艾尔芬(11613567)",
+    "黑翼龙(9012916)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23810&request_locale=ja",
+  "ruling": "官方 23810：在「次元吸引者」「大宇宙」（送去墓地的卡不去墓地而是除外）、「电脑堺狐-仙仙」（从场上送去墓地的卡不去墓地而是除外）、「虹光之宣告者」（从双方的手卡·卡组送去墓地的怪兽不去墓地而是除外）的效果适用的状况下，都可以发动「黑羽-无赖之伐他」②的效果。但处理时送去墓地的「黑羽-无赖之伐他」或卡组的怪兽不去墓地而被除外的场合，处理到此为止，不进行特殊召唤「黑翼龙」的处理。",
+  "before": "修前：「电脑堺狐-仙仙」适用中（场上的「黑羽-无赖之伐他」被除外、卡组的「黑羽-漆黑之艾尔芬」送去墓地），或「虹光之宣告者」适用中（「黑羽-无赖之伐他」送去墓地、卡组的「黑羽-漆黑之艾尔芬」被除外）发动②，只要有一张进了墓地，引擎仍然特殊召唤「黑翼龙」。",
+  "change": "「黑羽-无赖之伐他」脚本 c71187462.lua 第 60 行：送去墓地之后，只要送去的卡里有 1 张在墓地就继续特殊召唤「黑翼龙」。改成送去的卡（这张卡和卡组的怪兽）必须全部在墓地才继续，有任何一张被除外就到此为止。",
+  "files": [
+    "c71187462.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b4.json",
+      "after": "auto-b4-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

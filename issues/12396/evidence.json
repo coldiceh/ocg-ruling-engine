@@ -1,0 +1,45 @@
+{
+  "id": "12396",
+  "kind": "official-qa",
+  "cards": [
+    "码语者(53413628)",
+    "限制代码(86607583)",
+    "D.D.乌鸦(24508238)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12396&request_locale=ja",
+  "ruling": "官方 12396：自己墓地只有 1 只「码语者」时发动「限制代码」的①效果（自己墓地有电子界族连接怪兽存在的场合才能发动，给这张卡放置那些怪兽数量的指示物，从额外卡组把 1 只「码语者」怪兽特殊召唤，把这张卡当作装备卡使用给那只怪兽装备），对方连锁发动「D.D.乌鸦」把墓地的「码语者」除外、墓地已经没有电子界族连接怪兽的场合，『给这张卡放置那些怪兽数量的指示物』的处理不能适用，所以『从额外卡组把「码语者」怪兽特殊召唤』以后的处理也不能适用。连锁处理结束后，发动的「限制代码」送去墓地。",
+  "before": "修前：没有放置指示物、也没有特殊召唤之后，「限制代码」一直留在魔法与陷阱区域，没有送去墓地。",
+  "change": "「限制代码」脚本 c86607583.lua：发动时让这张卡在处理后留在场上，只有『放了指示物但特殊召唤失败』的分支会取消这一点；『指示物放不了』的分支什么都不做，于是卡留在场上。第 97–99 行补上这个分支：同样取消留场，处理后送去墓地。",
+  "files": [
+    "c86607583.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

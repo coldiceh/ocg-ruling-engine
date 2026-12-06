@@ -1,0 +1,22 @@
+--- a/c19403423.lua
++++ b/c19403423.lua
+@@ -75,7 +75,7 @@
+ end
+ function c19403423.nsumcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local ec=eg:GetFirst()
+-	return ec and ec:IsControler(tp)
++	return ec and ec:IsSummonPlayer(tp)
+ end
+ function c19403423.nsumsuc(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.SetChainLimitTillChainEnd(c19403423.efun)
+--- a/c93172951.lua
++++ b/c93172951.lua
+@@ -32,7 +32,7 @@
+ 	return tp==rp
+ end
+ function s.sucfilter(c,tp)
+-	return c:IsSummonType(SUMMON_TYPE_ADVANCE) and c:IsControler(tp)
++	return c:IsSummonType(SUMMON_TYPE_ADVANCE) and c:IsSummonPlayer(tp)
+ end
+ function s.sucop(e,tp,eg,ep,ev,re,r,rp)
+ 	if not eg:IsExists(s.sucfilter,1,nil,tp) then return end

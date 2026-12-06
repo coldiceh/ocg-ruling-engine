@@ -1,0 +1,28 @@
+--- a/c5130393.lua
++++ b/c5130393.lua
+@@ -55,7 +55,7 @@
+ end
+ function c5130393.tdop(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if not tc:IsRelateToEffect(e) then return end
++	local rel=tc:IsRelateToEffect(e)
+ 	local vc=tc:GetTextAttack()
+ 	local sel=1
+ 	local g=Duel.GetMatchingGroup(c5130393.thfilter,tp,0,LOCATION_DECK,nil,1-tp)
+@@ -69,14 +69,14 @@
+ 		Duel.Hint(HINT_SELECTMSG,1-tp,HINTMSG_CONFIRM)
+ 		local sg=Duel.SelectMatchingCard(1-tp,c5130393.thfilter,tp,0,LOCATION_DECK,1,1,nil,1-tp)
+ 		Duel.ConfirmCards(tp,sg)
+-		if sg:GetFirst():GetTextAttack()<vc then
++		if rel and sg:GetFirst():GetTextAttack()<vc then
+ 			Duel.ShuffleDeck(1-tp)
+ 			Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
+ 		else
+ 			Duel.SendtoHand(sg,nil,REASON_EFFECT,1-tp)
+ 			Duel.ConfirmCards(1-tp,sg)
+ 		end
+-	else
++	elseif rel then
+ 		Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
+ 	end
+ end

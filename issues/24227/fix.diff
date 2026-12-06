@@ -1,0 +1,10 @@
+--- a/c57232301.lua
++++ b/c57232301.lua
+@@ -79,7 +79,6 @@
+ 		category=category|CATEGORY_REMOVE
+ 		label=label|TYPE_TRAP
+ 	end
+-	e:SetCategory(category)
+ 	e:SetLabel(label)
+ end
+ function s.acop(e,tp,eg,ep,ev,re,r,rp,chk,chkc)

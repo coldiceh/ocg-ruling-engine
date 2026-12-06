@@ -1,0 +1,155 @@
+{
+  "qa_id": 14884,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "first_player": 0,
+    "first_turn_attack": false,
+    "seed": 1,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          3117804,
+          32864,
+          32864,
+          32864,
+          32864,
+          32864,
+          32864
+        ],
+        "grave": [
+          62017867
+        ],
+        "szone": [
+          {
+            "code": 83968380,
+            "seq": 0,
+            "position": "facedown"
+          }
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          32864,
+          32864,
+          32864,
+          32864,
+          32864
+        ],
+        "mzone": [
+          {
+            "code": 27125110,
+            "seq": 0,
+            "position": "faceup_attack"
+          }
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "to_ep"
+        }
+      },
+      {
+        "player": 1,
+        "decision": "idle",
+        "choose": {
+          "cmd": "to_bp"
+        }
+      },
+      {
+        "player": 1,
+        "decision": "battle",
+        "choose": {
+          "cmd": "attack",
+          "card": 27125110
+        }
+      },
+      {
+        "player": 0,
+        "decision": "chain",
+        "choose": {
+          "card": 83968380
+        },
+        "chain_links": 0,
+        "at": "attack_declaration"
+      }
+    ],
+    "probes": [
+      {
+        "after": 3,
+        "player": 0,
+        "decision_kind": "chain",
+        "target": {
+          "card": 62017867
+        }
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "type": "event_count",
+      "event": "attack",
+      "count": 1
+    },
+    {
+      "type": "decision_at_step",
+      "step": 3,
+      "match": {
+        "kind": "chain",
+        "player": 0
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "type": "offered_at_step",
+      "step": 3,
+      "card": 62017867,
+      "value": false,
+      "cmd": "chain"
+    },
+    {
+      "type": "event_count",
+      "event": "move",
+      "count": 0,
+      "card": 62017867,
+      "fields": {
+        "from": {
+          "location": "grave"
+        },
+        "to": {
+          "location": "removed"
+        }
+      }
+    },
+    {
+      "type": "event_count",
+      "event": "move",
+      "count": 0,
+      "card": 3117804,
+      "fields": {
+        "from": {
+          "location": "deck"
+        },
+        "to": {
+          "location": "hand"
+        }
+      }
+    },
+    {
+      "type": "probe_offered",
+      "index": 0,
+      "value": false
+    }
+  ]
+}

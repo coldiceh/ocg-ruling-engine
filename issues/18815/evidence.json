@@ -1,0 +1,44 @@
+{
+  "id": "18815",
+  "kind": "official-qa",
+  "cards": [
+    "DD 魔导贤者 托马斯(41546)",
+    "虚无空间(5851097)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18815&request_locale=ja",
+  "ruling": "官方 18815：对「DD 魔导贤者 托马斯」的①效果（以自己灵摆区域 1 张「DD」卡为对象发动，那张卡破坏，从卡组把 1 只 8 星的「DDD」怪兽守备表示特殊召唤；这个回合，这个效果特殊召唤的怪兽的效果无效化，对方受到的战斗伤害变成一半）的发动，连锁发动「虚无空间」的场合，作为对象的灵摆区域的「DD」卡破坏，但『从卡组把 8 星「DDD」怪兽守备表示特殊召唤』的处理不适用；因为没有特殊召唤「DDD」怪兽，『这个效果特殊召唤的怪兽的效果无效化，对方受到的战斗伤害变成一半』的处理也不适用。",
+  "before": "修前：「虚无空间」使特殊召唤没有进行后，引擎仍然让对方这个回合受到的战斗伤害变成一半。",
+  "change": "「DD 魔导贤者 托马斯」脚本 c41546.lua 第 77–89 行（修后行号）：『对方受到的战斗伤害变成一半』写在处理的最后，不管有没有特殊召唤都会适用。改成只在有怪兽被这个效果特殊召唤时才适用。",
+  "files": [
+    "c41546.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

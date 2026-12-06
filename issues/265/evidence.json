@@ -1,0 +1,35 @@
+{
+  "id": "265",
+  "kind": "official-qa",
+  "cards": [
+    "护封剑之剑士(64605089)",
+    "魔法筒(62279055)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=265&request_locale=ja",
+  "ruling": "官方 265：对方怪兽直接攻击宣言时发动手卡的「护封剑之剑士」的效果（这张卡从手卡特殊召唤；再在这张卡的守备力比那只攻击怪兽的攻击力高的场合，那只攻击怪兽破坏），再连锁发动「魔法筒」的场合，「魔法筒」的处理让攻击无效；「护封剑之剑士」仍然特殊召唤，但攻击已被无效，“那只攻击怪兽破坏”不适用。",
+  "before": "修前：攻击已被「魔法筒」无效，「护封剑之剑士」特殊召唤后仍把那只攻击怪兽破坏。",
+  "change": "「护封剑之剑士」脚本 c64605089.lua 第 38–40 行（效果处理）在特殊召唤之后，只看攻击怪兽是否表侧、是否还和战斗有关系、攻击力是否比守备力低，没有看攻击是否已被无效。加上“攻击没有被无效”（STATUS_ATTACK_CANCELED）的条件。不连锁「魔法筒」时照常破坏（对照 cylinder-false.json）。",
+  "files": [
+    "c64605089.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "7966",
+  "kind": "official-qa",
+  "cards": [
+    "龙星的九支(57831349)",
+    "异次元的战士(37043180)",
+    "邪龙星-睚眦(43202238)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7966&request_locale=ja",
+  "ruling": "官方 7966：自己的「邪龙星-睚眦」攻击对方的「异次元的战士」并战斗破坏，伤害计算后对方「异次元的战士」的效果（和怪兽战斗时，那只怪兽和这张卡除外）发动，自己连锁发动「龙星的九支」。『那个发动无效』照常适用，「异次元的战士」的效果发动无效；但对方的「异次元的战士」已经被战斗破坏，『那张卡回到持有者卡组』不能适用，所以『之后，选这张卡以外的自己场上 1 张「龙星」卡破坏』也不适用。",
+  "before": "修前：「龙星的九支」把已经确定被战斗破坏的「异次元的战士」送回了卡组，之后还要自己选场上的「龙星」卡破坏（「邪龙星-睚眦」被破坏）。",
+  "change": "「龙星的九支」脚本 c57831349.lua 第 36 行：发动无效之后，只要那张卡还和那个效果有关就送回卡组；伤害步骤中已经确定被战斗破坏的怪兽还在场上，于是照样被送回。加上『不是已确定被战斗破坏的卡』（STATUS_BATTLE_DESTROYED）这一条；不送回卡组时，后面破坏「龙星」卡的处理也不进行。",
+  "files": [
+    "c57831349.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

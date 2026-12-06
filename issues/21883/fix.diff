@@ -1,0 +1,10 @@
+--- a/c8387138.lua
++++ b/c8387138.lua
+@@ -32,6 +32,7 @@
+ end
+ aux.xyz_number[8387138]=27
+ function c8387138.regop(e,tp,eg,ep,ev,re,r,rp)
++	if not e:GetHandler():IsFaceup() then return end
+ 	e:GetHandler():RegisterFlagEffect(8387138,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_BATTLE,0,1)
+ end
+ function c8387138.spcon(e,tp,eg,ep,ev,re,r,rp)

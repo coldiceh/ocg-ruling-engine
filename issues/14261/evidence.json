@@ -1,0 +1,53 @@
+{
+  "id": "14261",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "宝石骑士女郎·琉璃(47611119)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14261&request_locale=ja",
+  "ruling": "官方 14261：「大宇宙」适用中，也可以发动「宝石骑士女郎·琉璃」的①效果（自己主要阶段，从卡组·额外卡组把 1 只「宝石骑士」怪兽送去墓地，给与对方场上特殊召唤的怪兽数量×500 伤害）。这时选的「宝石骑士」怪兽不去墓地而是除外，『给与特殊召唤的怪兽数量×500 伤害』的处理不适用。",
+  "before": "修前：「大宇宙」适用中处理「宝石骑士女郎·琉璃」的效果时，选的「宝石骑士」怪兽（从卡组或额外卡组）被除外了，引擎仍然给与了对方 500 伤害。",
+  "change": "「宝石骑士女郎·琉璃」脚本 c47611119.lua 第 44–46 行：把怪兽送去墓地之后不管结果如何都给与伤害。改成只有那只怪兽确实送去了墓地（返回值不为 0，且它在墓地）才给与伤害。",
+  "files": [
+    "c47611119.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+--- a/c29087919.lua
++++ b/c29087919.lua
+@@ -42,13 +42,22 @@
+ function c29087919.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	if Duel.IsPlayerAffectedByEffect(tp,59822133) then return end
+ 	local g=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS):Filter(c29087919.filter2,nil,e,tp)
++	--fewer free zones than targets: choose which of them to summon (as "Union Scramble" does)
++	local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
++	if ft<=0 then return end
++	if g:GetCount()>ft then
++		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
++		g=g:Select(tp,ft,ft,nil)
++	end
+ 	local ct=Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)
+ 	Duel.AdjustAll()
+ 	if g:FilterCount(Card.IsLocation,nil,LOCATION_MZONE)<ct then return end
+-	local xyzg=Duel.GetMatchingGroup(c29087919.spfilter,tp,LOCATION_EXTRA,0,nil,g,ct)
++	--only the monsters summoned by this effect are the materials
++	local mg=g:Filter(Card.IsLocation,nil,LOCATION_MZONE)
++	local xyzg=Duel.GetMatchingGroup(c29087919.spfilter,tp,LOCATION_EXTRA,0,nil,mg,ct)
+ 	if ct>=2 and xyzg:GetCount()>0 then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+ 		local xyz=xyzg:Select(tp,1,1,nil):GetFirst()
+-		Duel.XyzSummon(tp,xyz,g)
++		Duel.XyzSummon(tp,xyz,mg)
+ 	end
+ end

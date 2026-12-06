@@ -1,0 +1,67 @@
+--- a/field.h
++++ b/field.h
+@@ -300,6 +300,7 @@
+ 	uint8_t not_material{ FALSE };
+ 	uint8_t attack_cancelable{ FALSE };
+ 	uint8_t attack_rollback{ FALSE };
++	int8_t pierce_choice{ 0 };	// damage calculation with both a piercing and a double piercing effect: 0 not asked, -1 being asked, 1 piercing chosen, 2 double piercing chosen
+ 	uint8_t effect_damage_step{ 0 };
+ 	int32_t battle_damage[2]{};
+ 	int32_t summon_count[2]{};
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -2937,6 +2937,37 @@
+ 		uint32_t aa = atk_def.first, ad = atk_def.second;
+ 		uint32_t da = 0, dd = 0;
+ 		uint8_t pa = core.attacker->current.controler, pd;
++		// the attacker has both a piercing and a double piercing effect against a monster in Defense Position: its
++		// controller chooses which one inflicts the battle damage (official 18887)
++		if(core.pierce_choice == -1) {
++			core.pierce_choice = (returns.ivalue[0] == 1) ? 1 : 2;
++		} else if(core.pierce_choice == 0 && core.attack_target && core.attack_target->is_position(POS_DEFENSE)) {
++			effect_set peset;
++			core.attacker->filter_effect(EFFECT_PIERCE, &peset);
++			effect* pdouble = nullptr;
++			effect* psingle = nullptr;
++			for(effect_set::size_type i = 0; i < peset.size(); ++i) {
++				if(peset[i]->get_value() == DOUBLE_DAMAGE) {
++					if(!pdouble)
++						pdouble = peset[i];
++				} else if(!psingle)
++					psingle = peset[i];
++			}
++			// compare the values the damage calculation uses (calculate_battle_damage): battle ATK, or battle DEF for an attacker that uses its DEF as its ATK
++			int32_t pierce_value = core.attacker->get_battle_attack();
++			effect* pdefattack = core.attacker->is_position(POS_FACEUP_DEFENSE) ? core.attacker->is_affected_by_effect(EFFECT_DEFENSE_ATTACK) : nullptr;
++			if(pdefattack && pdefattack->get_value(core.attacker))
++				pierce_value = core.attacker->get_battle_defense();
++			if(pdouble && psingle && pierce_value > core.attack_target->get_battle_defense()) {
++				core.select_options.clear();
++				core.select_options.push_back(pdouble->description ? pdouble->description : (pdouble->owner->data.code << 4));
++				core.select_options.push_back(psingle->description ? psingle->description : (psingle->owner->data.code << 4));
++				add_process(PROCESSOR_SELECT_OPTION, 0, 0, 0, core.attacker->current.controler, 0);
++				core.pierce_choice = -1;
++				core.units.begin()->step = 25;
++				return FALSE;
++			}
++		}
+ 		core.attacker->q_cache.attack = aa;
+ 		core.attacker->q_cache.defense = ad;
+ 		core.attacker->set_status(STATUS_BATTLE_RESULT, FALSE);
+@@ -2961,6 +2992,7 @@
+ 		card* reason_card = nullptr;
+ 		uint8_t bd[2];
+ 		calculate_battle_damage(&damchange, &reason_card, bd);
++		core.pierce_choice = 0;
+ 		if(bd[0]) {
+ 			effect* indestructable_effect = core.attacker->is_affected_by_effect(EFFECT_INDESTRUCTABLE_BATTLE, core.attack_target);
+ 			if(indestructable_effect) {
+@@ -3418,7 +3450,7 @@
+ 					bool double_damage = false;
+ 					//bool half_damage = false;
+ 					for(effect_set::size_type i = 0; i < eset.size(); ++i) {
+-						if(eset[i]->get_value() == DOUBLE_DAMAGE)
++						if(eset[i]->get_value() == DOUBLE_DAMAGE && core.pierce_choice != 1)
+ 							double_damage = true;
+ 						//if(eset[i]->get_value() == HALF_DAMAGE)
+ 						//	half_damage = true;

@@ -1,0 +1,162 @@
+{
+ "qa_id": 23822,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": true,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 81260679,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 41927278,
+      "seq": 0,
+      "position": "faceup",
+      "equip_to": {
+       "player": 0,
+       "zone": "mzone",
+       "seq": 0
+      }
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 81260679,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "card": 81260679,
+     "controller": 0,
+     "from": "mzone",
+     "seq": 0,
+     "cmd": "attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 81260679,
+       "seq": 0,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_m2"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "before-attack",
+    "before_step": 1
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_state",
+   "card": 81260679,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2000,
+   "snapshot": "before-attack"
+  },
+  {
+   "type": "card_state",
+   "card": 81260679,
+   "player": 1,
+   "location": "mzone",
+   "field": "attack",
+   "value": 0,
+   "snapshot": "before-attack"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "lp",
+   "player": 1,
+   "value": 6000
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 6000
+  },
+  {
+   "type": "event_count",
+   "event": "damage",
+   "count": 1,
+   "fields": {
+    "player": 0,
+    "value": 2000
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "damage",
+   "count": 1,
+   "fields": {
+    "player": 1,
+    "value": 2000
+   }
+  }
+ ]
+}

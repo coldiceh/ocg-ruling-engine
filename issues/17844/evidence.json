@@ -1,0 +1,35 @@
+{
+  "id": "17844",
+  "kind": "official-qa",
+  "cards": [
+    "穿刺的落穴(75902998)",
+    "造反剧(87567063)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17844&request_locale=ja",
+  "ruling": "官方 17844：对方在这个回合召唤·特殊召唤的怪兽攻击宣言时，自己发动「穿刺的落穴」（那只攻击怪兽破坏，给与对方那只怪兽的原本攻击力一半数值的伤害）。自己再连锁发动「造反剧」，得到对方那只攻击怪兽的控制权。控制权转移的怪兽不再当作攻击怪兽，所以穿刺的落穴的处理不适用：既不破坏那只怪兽，也不给与对方伤害。",
+  "before": "修前：造反剧处理后那只怪兽已经到了自己场上，穿刺的落穴处理时仍然把它破坏，并给与对方 600 伤害。",
+  "change": "「穿刺的落穴」脚本 c75902998.lua 第 26 行：处理时只检查那只怪兽是否仍和战斗有关（IsRelateToBattle），而控制权转移后引擎没有把这个关联去掉，于是仍被当作攻击怪兽。改成同时要求那只怪兽仍由对方控制；控制权转移了就什么都不做。",
+  "files": [
+    "c75902998.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

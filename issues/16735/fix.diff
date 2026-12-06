@@ -1,0 +1,13 @@
+--- a/c40159926.lua
++++ b/c40159926.lua
+@@ -60,8 +60,10 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if c:IsFaceup() and c:IsRelateToEffect(e) and tc:IsRelateToEffect(e) and tc:IsFaceup() then
++		--the result of the resolved effect: it stays even if this card's effects are negated later
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
++		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 		e1:SetCode(EFFECT_SYNCHRO_LEVEL)
+ 		e1:SetValue(tc:GetOriginalLevel())
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)

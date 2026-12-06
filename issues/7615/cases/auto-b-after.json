@@ -1,0 +1,99 @@
+{
+ "qa_id": 7615,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     91152256,
+     91152256,
+     91152256,
+     91152256
+    ],
+    "mzone": [
+     {
+      "code": 91152256,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 91152256,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 91152256,
+      "seq": 2,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 91152256,
+      "seq": 3,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 91152256,
+      "seq": 4,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [],
+    "hand": [
+     9576193
+    ],
+    "grave": [
+     91152256
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    },
+    "note": "post-fix variant: the recorded action is no longer offered; a neutral choice is made instead"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 0,
+   "match": {
+    "kind": "idle"
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "card": 9576193,
+   "value": false,
+   "cmd": "activate"
+  }
+ ]
+}

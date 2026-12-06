@@ -1,0 +1,33 @@
+--- a/c94212438.lua
++++ b/c94212438.lua
+@@ -28,8 +28,17 @@
+ 	local e4=Effect.CreateEffect(c)
+ 	e4:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+ 	e4:SetCode(EVENT_LEAVE_FIELD)
++	e4:SetCondition(c94212438.tgcon2)
+ 	e4:SetOperation(c94212438.tgop)
+ 	c:RegisterEffect(e4)
++	--whether this card's effects were negated just before it left the field
++	local e6=Effect.CreateEffect(c)
++	e6:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e6:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e6:SetCode(EVENT_LEAVE_FIELD_P)
++	e6:SetOperation(c94212438.checkop)
++	c:RegisterEffect(e6)
++	e4:SetLabelObject(e6)
+ 	--win
+ 	local e5=Effect.CreateEffect(c)
+ 	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+@@ -91,6 +100,12 @@
+ function c94212438.tgcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c94212438.cfilter1,1,nil,tp)
+ end
++function c94212438.checkop(e,tp,eg,ep,ev,re,r,rp)
++	if e:GetHandler():IsDisabled() then e:SetLabel(1) else e:SetLabel(0) end
++end
++function c94212438.tgcon2(e,tp,eg,ep,ev,re,r,rp)
++	return e:GetLabelObject():GetLabel()==0
++end
+ function c94212438.tgop(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(c94212438.cfilter2,tp,LOCATION_ONFIELD,0,nil)
+ 	Duel.SendtoGrave(g,REASON_EFFECT)

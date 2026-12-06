@@ -1,0 +1,37 @@
+{
+  "id": "21046",
+  "kind": "official-qa",
+  "cards": [
+    "No.89 电脑兽 系统破坏神(95474755)",
+    "毁灭咒文-死亡终极咒(15256925)",
+    "精神操作(37520316)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21046&request_locale=ja",
+  "ruling": "官方 21046：自己用「毁灭咒文-死亡终极咒」（自己场上有 8 星以上的魔法师族怪兽的场合，选场上 1 张卡里侧表示除外）把自己得到控制权的对方的卡里侧除外。像这样原本持有者是对方的卡从自己场上里侧除外的场合，不能发动「No.89 电脑兽 系统破坏神」③（对方的卡里侧表示除外的场合才能发动，从对方卡组上面把对方里侧除外的卡数量的卡里侧除外）。",
+  "before": "修前：用「精神操作」得到对方「青眼白龙」的控制权，再用「毁灭咒文-死亡终极咒」把它从自己场上里侧除外，引擎询问是否发动「No.89 电脑兽 系统破坏神」③，发动后从对方卡组上面里侧除外。",
+  "change": "「No.89 电脑兽 系统破坏神」脚本 c95474755.lua 第 88–94 行：③的发动条件只看『被除外的卡现在里侧、在对方那边』，被除外的卡回到持有者那边，所以从自己场上除外的对方的卡也算了。发动条件加上『除外之前也是对方控制』（IsPreviousControler）；处理时计算『对方里侧除外的卡的数量』的部分不变。",
+  "files": [
+    "c95474755.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "9677",
+  "kind": "official-qa",
+  "cards": [
+    "妖精传姬-塔利娅(42921475)",
+    "暗黑神鸟 斯摩夫(11366199)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9677&request_locale=ja",
+  "ruling": "官方 9677：自己场上有「暗黑神鸟 斯摩夫」和「妖精传姬-塔利娅」表侧表示存在时，对方发动通常魔法·通常陷阱卡的场合，自己不能发动「妖精传姬-塔利娅」的②（把这张卡以外的自己 1 只怪兽解放才能发动，那个效果变成“选对方场上 1 只表侧表示怪兽变成里侧守备表示”）。因为「暗黑神鸟 斯摩夫」④让对方不能把卡盖放，而改写后的效果要由对方把怪兽变成里侧守备表示（盖放），所以这个效果本身就不能发动（解放「暗黑神鸟 斯摩夫」本身作为代价也一样）。",
+  "before": "修前：可以发动「妖精传姬-塔利娅」②，把「暗黑神鸟 斯摩夫」解放作为代价，改写对方的通常魔法·陷阱的效果。",
+  "change": "「妖精传姬-塔利娅」脚本 c42921475.lua 第 56–58 行（②的发动检查）只检查有没有能变成里侧的表侧怪兽；改写后的效果是由发动那张卡的对方执行的，但检查是按自己能不能“变成里侧”做的。加上“发动那张卡的玩家没有受到不能变成里侧（盖放）的效果”这一条。没有「暗黑神鸟 斯摩夫」时照常可以发动（对照 pay81439173False.json、pay83968380False.json）。",
+  "files": [
+    "c42921475.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

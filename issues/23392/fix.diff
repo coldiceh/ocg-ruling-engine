@@ -1,0 +1,39 @@
+--- a/c4259068.lua
++++ b/c4259068.lua
+@@ -16,7 +16,9 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c4259068.costchange(e,re,rp,val)
+-	if re and re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:GetHandler():IsType(TYPE_SPELL) and not re:GetHandler():IsCode(9236985,57496978) then
++	--only the cost of activating the card itself, not of an effect activated in the same chain block as the card
++	if re and re:IsHasType(EFFECT_TYPE_ACTIVATE) and not re:IsHasType(EFFECT_TYPE_IGNITION+EFFECT_TYPE_QUICK_O+EFFECT_TYPE_QUICK_F+EFFECT_TYPE_TRIGGER_O+EFFECT_TYPE_TRIGGER_F)
++		and re:GetHandler():IsType(TYPE_SPELL) and not re:GetHandler():IsCode(9236985,57496978) then
+ 		return 0
+ 	else
+ 		return val
+--- a/c61822419.lua
++++ b/c61822419.lua
+@@ -62,7 +62,10 @@
+ 	return c:IsLevelAbove(5)
+ end
+ function s.costchange(e,re,rp,val)
+-	if re and re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:GetHandler():IsType(TYPE_SPELL+TYPE_TRAP)
++	--only the cost of activating the card itself: an effect activated in the same chain block as the card
++	--(its type then also has EFFECT_TYPE_ACTIVATE added) still pays its own LP
++	if re and re:IsHasType(EFFECT_TYPE_ACTIVATE) and not re:IsHasType(EFFECT_TYPE_IGNITION+EFFECT_TYPE_QUICK_O+EFFECT_TYPE_QUICK_F+EFFECT_TYPE_TRIGGER_O+EFFECT_TYPE_TRIGGER_F)
++		and re:GetHandler():IsType(TYPE_SPELL+TYPE_TRAP)
+ 		and not Duel.IsChainSolving() then
+ 		return 0
+ 	else return val end
+--- a/c74936480.lua
++++ b/c74936480.lua
+@@ -40,7 +40,8 @@
+ function c74936480.costchange(e,re,rp,val)
+ 	if Duel.GetLP(e:GetHandlerPlayer())<=2000 and re
+ 		and (re:GetHandler():IsSetCard(0x173) and re:IsActiveType(TYPE_MONSTER)
+-			or re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:GetHandler():IsType(TYPE_TRAP)) then
++			or re:IsHasType(EFFECT_TYPE_ACTIVATE) and not re:IsHasType(EFFECT_TYPE_IGNITION+EFFECT_TYPE_QUICK_O+EFFECT_TYPE_QUICK_F+EFFECT_TYPE_TRIGGER_O+EFFECT_TYPE_TRIGGER_F)
++				and re:GetHandler():IsType(TYPE_TRAP)) then
+ 		return 0
+ 	else return val end
+ end

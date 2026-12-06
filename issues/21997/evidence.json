@@ -1,0 +1,47 @@
+{
+  "id": "21997",
+  "kind": "official-qa",
+  "cards": [
+    "世界恐龙摔跤(90173539)",
+    "王宫的敕命(61740673)",
+    "海皇的龙骑队(74311226)",
+    "海皇的突击兵(8078366)",
+    "沙尘之大龙卷(60082869)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21997&request_locale=ja",
+  "ruling": "官方 21997：对方场地区域的「世界恐龙摔跤」①（自己场上有「恐龙摔跤手」怪兽存在的场合，双方在战斗阶段只能用 1 只怪兽攻击）被「王宫的敕命」无效期间，自己用「海皇的突击兵」攻击过；之后自己用「海皇的龙骑队」攻击时，对方发动「沙尘之大龙卷」破坏「王宫的敕命」。「世界恐龙摔跤」被无效期间进行过攻击的怪兽也算作这个回合那位玩家攻击过的 1 只怪兽，所以「海皇的龙骑队」是第 2 只攻击的怪兽；「世界恐龙摔跤」的①恢复适用的时点，它的攻击不能继续，不进行伤害计算，那次攻击结束。",
+  "before": "修前：「王宫的敕命」被破坏后，「海皇的龙骑队」的攻击照常继续并进行伤害计算。",
+  "change": "「世界恐龙摔跤」脚本 c90173539.lua 第 11–12 行：“只能用 1 只怪兽攻击”做成了“其他怪兽不能宣言攻击”，只在宣言攻击时检查，已经宣言的攻击在限制恢复后照常进行。改成“其他怪兽不能攻击”，限制恢复适用时，正在进行的攻击也会被中止（引擎在攻击宣言的连锁处理后检查攻击怪兽还能不能攻击）。记录第 1 只攻击怪兽的部分不变（无效期间的攻击照样记录）。",
+  "files": [
+    "c90173539.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+--- a/c66023650.lua
++++ b/c66023650.lua
+@@ -49,7 +49,13 @@
+ 	local g=c:GetMaterial()
+ 	local val=0
+ 	for tc in aux.Next(g) do
+-		val=bit.bor(val,tc:GetRace())
++		local race=tc:GetRace()
++		local lrace=tc:GetLinkRace()
++		if lrace~=race and g:IsExists(Card.IsRace,1,tc,race) then
++			--its own Type is already supplied by another material, so it was used as the Type it is also treated as
++			race=lrace&~race
++		end
++		val=bit.bor(val,race)
+ 	end
+ 	e:GetLabelObject():SetLabel(val)
+ end

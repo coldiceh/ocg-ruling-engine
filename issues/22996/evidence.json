@@ -1,0 +1,54 @@
+{
+  "id": "22996",
+  "kind": "official-qa",
+  "cards": [
+    "彼岸的恶鬼 格拉菲亚卡内(20758643)",
+    "彼岸的恶鬼 齐里亚托(57143342)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22996&request_locale=ja",
+  "ruling": "官方 22996：结束阶段为调整手卡张数把「彼岸的恶鬼 格拉菲亚卡内」从手卡送去墓地的场合，也可以发动它的③。例如由此特殊召唤的「彼岸的恶鬼 齐里亚托」成功特殊召唤时，自己场上有「彼岸」以外的怪兽的话，它的②立刻适用、齐里亚托被破坏，但这只被破坏的齐里亚托的③不能发动。",
+  "before": "修前：齐里亚托被破坏后，结束阶段里照样询问是否发动它的③，可以发动并把格拉菲亚卡内特殊召唤。",
+  "change": "内核 processor.cpp 结束阶段的处理：手卡调整丢弃之后，只要还有满足条件的诱发效果就照样让玩家发动，没有『只能在紧接着手卡调整的那个连锁上发动』这条规则。和题 24089 的第二版是同一处改动：field.h 加一个结束阶段的标记 hand_adjust_chain，第一次因手卡上限丢弃后记为 1，紧接着的那次『收集待发动效果』（process_point_event 第 0 步）照常、并把标记改为 2；之后同一结束阶段里再收集到的诱发效果一律清掉，不再询问发动（新回合开始时清零）。只在结束阶段、手卡调整之后起作用。",
+  "files": [
+    "field.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+--- a/c57496978.lua
++++ b/c57496978.lua
+@@ -28,12 +28,15 @@
+ 			if tg:GetCount()==1 and Duel.CheckLPCost(tc:GetControler(),500)
+ 				and Duel.SelectYesNo(tc:GetControler(),aux.Stringid(57496978,0)) then
+ 				Duel.PayLPCost(tc:GetControler(),500)
++				local atk=tc:GetAttack()
+ 				local e1=Effect.CreateEffect(c)
+ 				e1:SetType(EFFECT_TYPE_SINGLE)
+ 				e1:SetCode(EFFECT_UPDATE_ATTACK)
+ 				e1:SetValue(500)
+ 				e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_DAMAGE_CAL)
+ 				tg:GetFirst():RegisterEffect(e1)
++				--the ATK was not increased (e.g. the monster is unaffected by Spell effects): the effect is not repeated
++				if tc:GetAttack()<=atk then chk=false end
+ 			else
+ 				chk=false
+ 			end

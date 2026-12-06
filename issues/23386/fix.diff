@@ -1,0 +1,33 @@
+--- a/c33814281.lua
++++ b/c33814281.lua
+@@ -35,8 +35,20 @@
+ function c33814281.cfilter(c,rtype)
+ 	return c:IsFaceup() and c:IsSetCard(0x10af) and c:GetType()&rtype>0
+ end
++--checked when the monsters are Special Summoned (the condition is not checked again later): remember the kinds of
++--those monsters, so the effect is applied to them even if they or the "DDD" monsters have left the field by then
+ function c33814281.spcon(e,tp,eg,ep,ev,re,r,rp)
+-	return eg:IsExists(c33814281.limfilter,1,nil,tp)
++	local g=eg:Filter(c33814281.limfilter,nil,tp)
++	if #g==0 then return false end
++	local rtype=0
++	for tc in aux.Next(g) do
++		rtype=rtype|(tc:GetType()&(TYPE_FUSION|TYPE_SYNCHRO|TYPE_XYZ|TYPE_LINK))
++	end
++	e:SetLabel(rtype)
++	return true
++end
++function c33814281.recfilter(c,tp,rtype)
++	return c:GetSummonPlayer()==1-tp and c:GetType()&rtype>0
+ end
+ function c33814281.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+@@ -47,7 +59,7 @@
+ function c33814281.spop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Damage(1-tp,1000,REASON_EFFECT)
+ 	local c=e:GetHandler()
+-	local g=eg:Filter(c33814281.limfilter,nil,tp)
++	local g=eg:Filter(c33814281.recfilter,nil,tp,e:GetLabel())
+ 	local tc=g:GetFirst()
+ 	while tc do
+ 		local rtype=tc:GetType()&(TYPE_FUSION|TYPE_SYNCHRO|TYPE_XYZ|TYPE_LINK)

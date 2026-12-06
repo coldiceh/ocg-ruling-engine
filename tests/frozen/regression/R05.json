@@ -1,0 +1,102 @@
+{
+ "id": "R05",
+ "title": "心眼之祭殿适用中直接攻击，连锁伤害瘦身",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 95448692,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 89631139,
+      "position": "faceup_attack"
+     }
+    ],
+    "fzone": {
+     "code": 92481084,
+     "position": "faceup"
+    }
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 89631139,
+     "from": "mzone",
+     "seq": 2
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 95448692,
+     "from": "szone",
+     "desc": 0,
+     "seq": 0
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 7000
+  }
+ ],
+ "expected_log_sha256": "c1761dd377665e9162bf1c06ddf0280b6b6c10889386fb3bb2eb670f4be9b399",
+ "note": "官方问答 21199 指定这次战斗伤害为 1000，初始 8000 LP 后余 7000。原版的 7500 LP 已随修复纠正。",
+ "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21199&request_locale=ja"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "7042",
+  "kind": "official-qa",
+  "cards": [
+    "邪心英雄 地狱小魔(50304345)",
+    "光之追放者(61528025)",
+    "元素英雄 金刃侠(59793705)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7042&request_locale=ja",
+  "ruling": "官方 7042：把「邪心英雄 地狱小魔」解放进行上级召唤时，因「光之追放者」等的效果，被解放的「邪心英雄 地狱小魔」被除外的场合，结束阶段的抽卡效果（把这张卡解放让「英雄」怪兽上级召唤成功的回合的结束阶段发动，自己从卡组抽 1 张）也会发动。",
+  "before": "修前：对方场上有「光之追放者」，把「邪心英雄 地狱小魔」解放上级召唤「元素英雄 金刃侠」，「邪心英雄 地狱小魔」被除外，结束阶段引擎不发动抽卡效果。（送去墓地时照常发动。）",
+  "change": "「邪心英雄 地狱小魔」脚本 c50304345.lua 第 34 行：被解放时登记的『结束阶段抽 1 张』只在墓地生效（SetRange(LOCATION_GRAVE)），被除外就不会发动。卡文没有限定送去墓地，范围改为墓地和除外区。",
+  "files": [
+    "c50304345.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

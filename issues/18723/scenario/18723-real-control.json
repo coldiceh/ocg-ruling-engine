@@ -1,0 +1,207 @@
+{
+ "qa_id": 18723,
+ "note": "正对照（官方没讲，按卡文）：同 18723-real.json 的回合和对方盖卡，第3回合 P0 改为从手卡发动黑洞（必然破坏场上怪兽）→ P1 能连锁我身作盾、破坏干扰；用来确认补丁前后这两张卡在同一局面本身都能发动。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [
+     53129443
+    ],
+    "mzone": [
+     {
+      "code": 14558127,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 54149433,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [
+     69279219,
+     98956134,
+     25789292,
+     3134241
+    ],
+    "mzone": [],
+    "szone": []
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 69279219
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 98956134
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 25789292
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 3
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 53129443
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 10,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 69279219
+    }
+   },
+   {
+    "after": 10,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 98956134
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 53129443,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 14558127,
+   "location": "grave",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 54149433,
+   "location": "grave",
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  },
+  {
+   "type": "probe_offered",
+   "index": 1,
+   "value": true
+  }
+ ]
+}

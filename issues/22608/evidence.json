@@ -1,0 +1,26 @@
+{
+  "id": "22608",
+  "kind": "official-qa",
+  "cards": [
+    "交叉调试瓢虫(9097866)",
+    "转生炎兽 独角兔(60303245)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22608&request_locale=ja",
+  "ruling": "官方 22608：「转生炎兽 独角兔」是攻击力 0 的连接怪兽，不能选为墓地的「交叉调试瓢虫」②效果（进行战斗的自己怪兽的攻击力上升对象怪兽的攻击力数值）的对象。",
+  "before": "修前：双方连接怪兽战斗的伤害计算时发动墓地「交叉调试瓢虫」的②效果，可选的对象里有攻击力 0 的「转生炎兽 独角兔」。",
+  "change": "脚本 c9097866.lua 第 53 行的对象条件是『攻击力 0 以上的连接怪兽』，把攻击力 0 也算了进去。改成攻击力 1 以上。",
+  "files": [
+    "c9097866.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

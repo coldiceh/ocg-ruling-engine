@@ -1,0 +1,188 @@
+{
+ "qa_id": 12913,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 1,
+  "players": [
+   {
+    "lp": 2000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 69247929,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 36376145,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 32274490,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 39526584,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 69247929
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32274490,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 36376145
+    },
+    "chain_links": 0
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 69247929,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 39526584
+    },
+    "chain_links": 1
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 36376145,
+   "fields": {
+    "player": 0,
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "pay_lp",
+   "count": 1,
+   "fields": {
+    "player": 0,
+    "value": 1000
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 39526584,
+   "fields": {
+    "player": 1,
+    "link": 2
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "recover",
+   "count": 1,
+   "fields": {
+    "player": 0,
+    "value": 3000
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 69247929,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2000
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 4000
+  }
+ ]
+}

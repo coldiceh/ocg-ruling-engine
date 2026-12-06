@@ -1,0 +1,53 @@
+{
+  "id": "7615",
+  "kind": "official-qa",
+  "cards": [
+    "虚无空间(5851097)",
+    "怪兽角子机(9576193)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7615&request_locale=ja",
+  "ruling": "官方 7615：「虚无空间」适用中、不能特殊召唤怪兽的状态下，以及怪兽区域没有空位、不能特殊召唤怪兽的状态下，「怪兽角子机」本身都不能发动。",
+  "before": "修前：「虚无空间」适用中，或自己的主要怪兽区域已满时，引擎仍然可以发动「怪兽角子机」（除外墓地怪兽并抽卡）。",
+  "change": "「怪兽角子机」脚本 c9576193.lua 第 22–24 行（修后行号）：发动时只检查了能不能抽卡和有没有可选的对象，没有检查能不能特殊召唤。加上『玩家可以特殊召唤』和『自己的怪兽区域有空位』两项检查。",
+  "files": [
+    "c9576193.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

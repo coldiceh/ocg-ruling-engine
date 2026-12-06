@@ -1,0 +1,43 @@
+{
+  "id": "12862",
+  "kind": "official-qa",
+  "cards": [
+    "燃烧拳击手 反击拳手(4549095)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12862&request_locale=ja",
+  "ruling": "官方 12862：自己里侧守备表示的「燃烧拳击手」怪兽被攻击时，要等它在伤害步骤翻开之后才能发动「燃烧拳击手 反击拳手」的效果，翻开之前不能发动。",
+  "before": "修前：里侧的「燃烧拳击手」怪兽被攻击，伤害步骤开始时（还没翻开）就能发动手卡的「燃烧拳击手 反击拳手」。",
+  "change": "脚本 c4549095.lua 第 24 行的发动条件只查被攻击的自己怪兽是「燃烧拳击手」，没有要求它表侧。加上表侧表示的要求。",
+  "files": [
+    "c4549095.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

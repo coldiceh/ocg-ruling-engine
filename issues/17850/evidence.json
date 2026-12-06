@@ -1,0 +1,44 @@
+{
+  "id": "17850",
+  "kind": "official-qa",
+  "cards": [
+    "左腕的代偿(86541496)",
+    "废铁像(48497555)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17850&request_locale=ja",
+  "ruling": "官方 17850：自己发动了「左腕的代偿」、其效果（这个回合自己不能把卡盖放）适用中的回合，对方发动表侧表示的魔法·陷阱卡的效果时，自己仍可以发动盖着的「废铁像」。这时『那张卡破坏』照常适用，但『发动后这张卡不送去墓地，直接盖放』不能适用，那张「废铁像」会被送去墓地。",
+  "before": "修前：「左腕的代偿」适用中的回合，「废铁像」处理后仍然不送去墓地、直接变回里侧盖在场上。",
+  "change": "「废铁像」脚本 c48497555.lua 第 37 行：『直接盖放』之前只检查了这张卡能不能变成里侧表示（IsCanTurnSet），没有检查自己现在能不能盖放这张卡，所以『自己不能盖放卡』的效果拦不住。加上 IsSSetable(true)（不计算空格，只看盖放是否被禁止）；不能盖放时就照常送去墓地。",
+  "files": [
+    "c48497555.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

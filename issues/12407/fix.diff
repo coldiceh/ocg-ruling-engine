@@ -1,0 +1,12 @@
+--- a/c24094258.lua
++++ b/c24094258.lua
+@@ -88,7 +88,8 @@
+ 	return eg:IsExists(c24094258.drcfilter,1,nil,tp)
+ end
+ function c24094258.drtg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	--when it would be activated, the card that left must have been in the Pendulum Zone of this card's controller at that time
++	if chk==0 then return eg:IsExists(Card.IsPreviousControler,1,nil,tp) end
+ 	Duel.SetTargetPlayer(tp)
+ 	Duel.SetTargetParam(1)
+ 	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)

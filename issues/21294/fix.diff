@@ -1,0 +1,10 @@
+--- a/c89238128.lua
++++ b/c89238128.lua
+@@ -69,6 +69,7 @@
+ end
+ function c89238128.exfilter(c,lg)
+ 	return c:IsFaceup() and c:IsRace(RACE_CYBERSE) and c:GetEffectCount(EFFECT_EXTRA_ATTACK_MONSTER)==0 and lg and lg:IsContains(c)
++		and not c:IsDirectAttacked() and not (c==Duel.GetAttacker() and Duel.GetAttackTarget()==nil)
+ end
+ function c89238128.extg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	local lg=e:GetHandler():GetLinkedGroup()

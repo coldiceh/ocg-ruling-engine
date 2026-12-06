@@ -1,0 +1,132 @@
+{
+ "qa_id": 15899,
+ "note": "官方局面（同様）：神·新宇侠除外墓地同名神·新宇侠得到其效果后，同一回合不应再有这个效果（墓地还剩羽翼侠可作代价）。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 31111109,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     31111109,
+     21844576
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 31111109,
+     "controller": 0,
+     "desc": 497777744
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 31111109,
+       "from": "grave"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "activate",
+     "card": 31111109,
+     "controller": 0
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 31111109,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chain_solved",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 31111109,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 3000
+  },
+  {
+   "type": "card_count",
+   "card": 31111109,
+   "player": 0,
+   "location": "removed",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 21844576,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

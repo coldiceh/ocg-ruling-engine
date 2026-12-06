@@ -1,0 +1,36 @@
+{
+  "id": "22116",
+  "kind": "official-qa",
+  "cards": [
+    "归魂复仇死者的爆诞(7986397)",
+    "复仇死者·奇美拉(13482075)",
+    "大宇宙(30241314)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22116&request_locale=ja",
+  "ruling": "官方 22116：对方的「大宇宙」（送去墓地的卡不去墓地而是除外）适用中，用「归魂复仇死者的爆诞」①仪式召唤手卡的「复仇死者·奇美拉」时，选择代替解放从卡组把同名的「复仇死者·奇美拉」送去墓地，那只怪兽不去墓地而被除外。这样被「大宇宙」除外的怪兽不当作“为了仪式召唤而被除外”的怪兽，所以被除外的「复仇死者·奇美拉」『②：这张卡为了仪式召唤而被解放或者被除外的场合发动。对方场上的全部怪兽的攻击力·守备力下降 500』的效果不发动。",
+  "before": "修前：上面的情况下，从卡组送去墓地、被「大宇宙」除外的「复仇死者·奇美拉」②发动，对方的「青眼白龙」攻击力·守备力下降 500（3000/2500 变成 2500/2000）。",
+  "change": "「复仇死者·奇美拉」脚本 c13482075.lua 第 60–62 行：②“被除外的场合”只看这张卡离开的原因里有没有“仪式召唤”，被「大宇宙」改送去除外的也算在内。改成：被除外时，如果是本来要送去墓地、被改为除外的（引擎记为“去向被改变”），就不发动；“被解放的场合”不受影响。",
+  "files": [
+    "c13482075.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "hand-release-no-macro.json",
+      "after": "hand-release-no-macro.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

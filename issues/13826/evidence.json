@@ -1,0 +1,44 @@
+{
+  "id": "13826",
+  "kind": "official-qa",
+  "cards": [
+    "强欲之喜(3972721)",
+    "方程式同调士(50091196)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13826&request_locale=ja",
+  "ruling": "官方 13826：对方场上里侧守备表示的同调怪兽因战斗翻开，并在那次战斗中被破坏送去墓地的回合，自己可以发动「强欲之喜」。",
+  "before": "修前：自己的怪兽攻击对方里侧守备表示的「方程式同调士」，翻开后战斗破坏送去墓地，这个回合「强欲之喜」不能发动（只能盖放）。",
+  "change": "脚本 c3972721.lua 第 28–31 行统计『破坏了对方表侧表示的同调怪兽』时，战斗破坏的情况看的是伤害步骤开始时的表示形式（那时还是里侧），所以被攻击时里侧的同调怪兽不算。改成和效果破坏一样，看它离场时是否表侧表示（战斗中已经翻开）。",
+  "files": [
+    "c3972721.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

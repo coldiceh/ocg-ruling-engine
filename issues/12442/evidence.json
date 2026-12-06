@@ -1,0 +1,56 @@
+{
+  "id": "12442",
+  "kind": "official-qa",
+  "cards": [
+    "电子暗黑刃翼(77625948)",
+    "猎龙(96005454)",
+    "自然叶脉(16940215)",
+    "自然岩(54161401)",
+    "限制解除(23171610)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12442&request_locale=ja",
+  "ruling": "官方 12442：用自身①的效果装备了「猎龙」的「电子暗黑刃翼」（攻击力 2500）在对方场上有「自然叶脉」和「自然岩」时，用③（这张卡可以直接攻击。那个场合，这张卡的攻击力只在伤害计算时变成一半）直接攻击，伤害计算前自己发动「限制解除」。对方用「自然叶脉」的效果把它和「自然岩」解放、使「限制解除」的发动无效，对方怪兽区域一只怪兽也没有了。即使这样，「电子暗黑刃翼」用自身效果进行的直接攻击照样进行，『攻击力只在伤害计算时变成一半』也照样适用，以 2500 的一半 1250 进行伤害计算。",
+  "before": "修前：伤害计算时对方场上已经没有怪兽，引擎就不再把这次攻击当作用自身效果进行的直接攻击，攻击力不减半，给对方 2500 伤害。",
+  "change": "「电子暗黑刃翼」脚本 c77625948.lua：『攻击力变成一半』的条件（第 88–91 行）原来在伤害计算时才看对方场上有没有怪兽，用这个来判断这次直接攻击是不是用了自身的效果。改成在伤害步骤开始时（EVENT_BATTLE_START，第 26–41 行）记录：这张卡直接攻击、对方场上有怪兽、可以直接攻击的效果只有自身这一个时，记下『用了自身效果的直接攻击』，伤害计算时按这个记录减半。伤害步骤开始以后不会再卷回，所以之后对方怪兽离场也不改变这次攻击的性质；伤害步骤开始前对方怪兽离场的话会卷回，重新直接攻击时对方场上没有怪兽，就是普通的直接攻击，不减半。",
+  "files": [
+    "c77625948.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "monsters-stay.json",
+      "after": "monsters-stay.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "plain-direct-attack.json",
+      "after": "plain-direct-attack.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "replay-empty-field.json",
+      "after": "replay-empty-field.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

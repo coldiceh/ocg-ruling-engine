@@ -1,0 +1,15 @@
+--- a/c21858819.lua
++++ b/c21858819.lua
+@@ -42,6 +42,12 @@
+ 		e:SetLabelObject(g:GetFirst())
+ 		return g:GetCount()~=0
+ 	end
++	--several monsters destroyed by battle at the same time: choose 1 of them as the target
++	local g=eg:Filter(c21858819.filter,nil,e,tp)
++	if g:GetCount()>1 then
++		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
++		e:SetLabelObject(g:Select(tp,1,1,nil):GetFirst())
++	end
+ 	Duel.SetTargetCard(e:GetLabelObject())
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,e:GetLabelObject(),1,0,0)
+ end

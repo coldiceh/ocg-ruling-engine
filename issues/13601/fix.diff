@@ -1,0 +1,12 @@
+--- a/c32448765.lua
++++ b/c32448765.lua
+@@ -49,6 +49,9 @@
+ 	return eg:IsExists(c32448765.cfilter,1,nil,e:GetHandler())
+ end
+ function c32448765.damop(e,tp,eg,ep,ev,re,r,rp)
++	--the summon is regarded as successful once the effect that summoned the monster has finished resolving:
++	--this card must still be in the Monster Zone then (e.g. it was not returned by "Trickstar Lycoris" in the same resolution)
++	if not e:GetHandler():IsLocation(LOCATION_MZONE) then return end
+ 	Duel.Hint(HINT_CARD,0,32448765)
+ 	Duel.Damage(1-tp,200,REASON_EFFECT)
+ end

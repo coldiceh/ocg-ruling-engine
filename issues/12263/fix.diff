@@ -1,0 +1,12 @@
+--- a/c9748752.lua
++++ b/c9748752.lua
+@@ -23,7 +23,8 @@
+ 	local tc=g:GetFirst()
+ 	if tc then
+ 		Duel.SetOperationInfo(0,CATEGORY_REMOVE,tc,1,0,0)
+-		if tc:IsFaceup() and tc:IsAttribute(ATTRIBUTE_DARK) then
++		-- the damage depends on the card as it is once banished: a DARK monster card by its original attribute
++		if tc:IsFaceup() and tc:GetOriginalType()&TYPE_MONSTER~=0 and tc:GetOriginalAttribute()&ATTRIBUTE_DARK~=0 then
+ 			Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,1-tp,1000)
+ 		end
+ 	end

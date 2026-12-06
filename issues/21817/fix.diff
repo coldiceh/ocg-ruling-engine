@@ -1,0 +1,15 @@
+--- a/c50139096.lua
++++ b/c50139096.lua
+@@ -55,9 +55,10 @@
+ 		e1:SetRange(LOCATION_MZONE)
+ 		e1:SetCondition(c50139096.actcon)
+ 		e1:SetOperation(c50139096.actop)
+-		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
++		--no longer applied once control of that monster moves to the opponent, even if it comes back later
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_CONTROL)
+ 		tc:RegisterEffect(e1)
+-		tc:RegisterFlagEffect(0,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CLIENT_HINT,1,0,aux.Stringid(50139096,2))
++		tc:RegisterFlagEffect(0,RESET_EVENT+RESETS_STANDARD+RESET_CONTROL,EFFECT_FLAG_CLIENT_HINT,1,0,aux.Stringid(50139096,2))
+ 	end
+ end
+ function c50139096.actcon(e,tp,eg,ep,ev,re,r,rp)

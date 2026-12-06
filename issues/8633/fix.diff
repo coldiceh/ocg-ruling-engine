@@ -1,0 +1,33 @@
+--- a/c20470500.lua
++++ b/c20470500.lua
+@@ -36,6 +36,8 @@
+ 	local e2=Effect.CreateEffect(e:GetHandler())
+ 	e2:SetType(EFFECT_TYPE_SINGLE)
+ 	e2:SetCode(EFFECT_DISABLE_EFFECT)
++	--an effect it activated is no longer negated if it is face-down when that effect resolves
++	e2:SetValue(RESET_TURN_SET)
+ 	e2:SetReset(RESET_EVENT+0x57a0000)
+ 	bc:RegisterEffect(e2)
+ end
+--- a/c23274061.lua
++++ b/c23274061.lua
+@@ -33,6 +33,8 @@
+ 	local e2=Effect.CreateEffect(e:GetHandler())
+ 	e2:SetType(EFFECT_TYPE_SINGLE)
+ 	e2:SetCode(EFFECT_DISABLE_EFFECT)
++	--an effect it activated is no longer negated if it is face-down when that effect resolves
++	e2:SetValue(RESET_TURN_SET)
+ 	e2:SetReset(RESET_EVENT+0x57a0000)
+ 	tc:RegisterEffect(e2)
+ end
+--- a/c5284653.lua
++++ b/c5284653.lua
+@@ -27,6 +27,8 @@
+ 	local e2=Effect.CreateEffect(e:GetHandler())
+ 	e2:SetType(EFFECT_TYPE_SINGLE)
+ 	e2:SetCode(EFFECT_DISABLE_EFFECT)
++	--an effect it activated is no longer negated if it is face-down when that effect resolves
++	e2:SetValue(RESET_TURN_SET)
+ 	e2:SetReset(RESET_EVENT+0x57a0000)
+ 	tc:RegisterEffect(e2)
+ end

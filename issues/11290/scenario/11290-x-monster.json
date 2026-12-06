@@ -1,0 +1,159 @@
+{
+ "qa_id": 11290,
+ "note": "补充检查（按卡文，不是官方问答）：自己「光道魔术师 丽拉」①（以对方盖放的强欲之瓶为对象破坏）为连锁1，对方「星尘龙」①（无效并破坏）为连锁2，被破坏的是怪兽丽拉、不是魔法·陷阱卡；连锁3自己的「物质猎鹰」不应被提供。用来确认补丁放开带 NEGATE 分类的怪兽效果后，只破坏怪兽的无效效果仍不能被猎鹰应对。手卡的「旋风」只用来保证连锁3有窗口。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 22624373,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 1287123,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     5318639,
+     2118022
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 44508094,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 22624373
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 83968380,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 44508094
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    },
+    "chain_links": 2
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 22624373,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 44508094,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "match": {
+    "kind": "chain",
+    "player": 0,
+    "chain_links": 2
+   }
+  },
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "card": 5318639,
+   "value": true
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 22624373,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "effect"
+    ]
+   },
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "card": 1287123,
+   "value": false
+  }
+ ]
+}

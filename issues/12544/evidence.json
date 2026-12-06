@@ -1,0 +1,35 @@
+{
+  "id": "12544",
+  "kind": "official-qa",
+  "cards": [
+    "强劲战士(53981499)",
+    "阿匹卜之化神(28649820)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12544&request_locale=ja",
+  "ruling": "官方 12544：「强劲战士」战斗破坏「阿匹卜之化神」的场合，效果也发动，能给与对方伤害；给与的伤害是「阿匹卜之化神」原本攻击力 1600 的一半，800。",
+  "before": "修前：「强劲战士」战斗破坏当作怪兽的「阿匹卜之化神」后，效果不发动，没有给与伤害。",
+  "change": "「强劲战士」脚本 c53981499.lua 第 18–22 行：发动条件要求被破坏的卡是怪兽卡；陷阱怪兽送去墓地后是陷阱卡，条件不成立。伤害按被破坏的卡的攻击力计算，陷阱卡在墓地取到 0。改法：条件改为『是怪兽卡，或者已送去墓地』；数值在它已不是怪兽卡时取卡面记载的攻击力（第 28–29 行）。和题 16916 同样的原因、同样的改法。",
+  "files": [
+    "c53981499.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/c19590644.lua
++++ b/c19590644.lua
+@@ -16,7 +16,7 @@
+ end
+ function c19590644.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=eg:Filter(c19590644.cfilter,nil,tp):GetFirst()
+-	if not tc then return false end
++	if not tc or tc:GetTextAttack()<0 then return false end
+ 	local atk=tc:GetAttack()
+ 	if atk<0 then atk=0 end
+ 	e:SetLabel(atk)

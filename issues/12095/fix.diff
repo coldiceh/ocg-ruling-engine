@@ -1,0 +1,29 @@
+--- a/c71345905.lua
++++ b/c71345905.lua
+@@ -54,6 +54,16 @@
+ 		local e2=e1:Clone()
+ 		e2:SetCode(EVENT_BE_BATTLE_TARGET)
+ 		sc:RegisterEffect(e2)
++		--a new attack target chosen when the attack is replayed
++		local e5=Effect.CreateEffect(e:GetHandler())
++		e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++		e5:SetCode(EVENT_BE_BATTLE_TARGET)
++		e5:SetRange(LOCATION_MZONE)
++		e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++		e5:SetCondition(c71345905.discon)
++		e5:SetOperation(c71345905.disop)
++		e5:SetReset(RESET_EVENT+RESETS_STANDARD)
++		sc:RegisterEffect(e5)
+ 		local e3=Effect.CreateEffect(e:GetHandler())
+ 		e3:SetType(EFFECT_TYPE_FIELD)
+ 		e3:SetCode(EFFECT_DISABLE)
+@@ -69,6 +79,9 @@
+ 		sc:RegisterFlagEffect(0,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CLIENT_HINT,1,0,aux.Stringid(71345905,0))
+ 	end
+ end
++function c71345905.discon(e,tp,eg,ep,ev,re,r,rp)
++	return Duel.GetAttacker()==e:GetHandler()
++end
+ function c71345905.disop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local bc=c:GetBattleTarget()

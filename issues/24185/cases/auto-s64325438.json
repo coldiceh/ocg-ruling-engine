@@ -1,0 +1,162 @@
+{
+ "qa_id": 24185,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     37629703,
+     2311603,
+     1784619
+    ],
+    "szone": [
+     {
+      "code": 5380979,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "fzone": {
+     "code": 33407125,
+     "position": "faceup"
+    },
+    "hand": [
+     2118022
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     38053381,
+     89631139,
+     1184620
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 64325438,
+      "seq": 1,
+      "position": "faceup"
+     },
+     {
+      "code": 37931734,
+      "seq": 2,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     1784619
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 37931734
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 5380979
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 64325438
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1784619
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 5380979,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 33407125,
+   "player": 0,
+   "location": "szone",
+   "count": 1,
+   "seq": 5
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 64325438,
+   "fields": {
+    "link": 3
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "count": 1,
+   "fields": {
+    "player": 1
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 1184620,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "effect"
+    ]
+   }
+  }
+ ]
+}

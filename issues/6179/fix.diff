@@ -1,0 +1,15 @@
+--- a/c85551711.lua
++++ b/c85551711.lua
+@@ -70,9 +70,10 @@
+ 	if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+ 	local g=Duel.SelectMatchingCard(tp,c85551711.spfilter,tp,LOCATION_HAND+LOCATION_DECK,0,1,1,nil,e,tp)
++	if g:GetCount()==0 or Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)==0 then return end
++	--the cards on the field after the Special Summon (the monster just Summoned can also be chosen)
+ 	local dg=Duel.GetMatchingGroup(aux.TRUE,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,nil)
+-	if g:GetCount()>0 and Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)~=0
+-		and dg:GetCount()>0 and Duel.SelectYesNo(tp,aux.Stringid(85551711,0)) then
++	if dg:GetCount()>0 and Duel.SelectYesNo(tp,aux.Stringid(85551711,0)) then
+ 		Duel.BreakEffect()
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+ 		local sg=dg:Select(tp,1,1,nil)

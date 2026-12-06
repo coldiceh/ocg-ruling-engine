@@ -1,0 +1,89 @@
+{
+ "qa_id": 12645,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     62706865,
+     1184620,
+     3134241
+    ],
+    "mzone": [
+     {
+      "code": 11801343,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 53309998,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     3606209,
+     70368879
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "fzone": {
+     "code": 295517,
+     "position": "faceup"
+    }
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "before",
+    "before_step": 0
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 295517,
+   "player": 1,
+   "location": "szone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "cmd": "activate",
+   "card": 11801343,
+   "value": false
+  }
+ ]
+}

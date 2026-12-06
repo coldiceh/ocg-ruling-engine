@@ -1,0 +1,12 @@
+--- a/c38601126.lua
++++ b/c38601126.lua
+@@ -65,7 +65,8 @@
+ end
+ function c38601126.aclimit(e,re,tp)
+ 	local loc=re:GetActivateLocation()
+-	return loc==LOCATION_SZONE and not re:IsHasType(EFFECT_TYPE_ACTIVATE)
++	--a card that is being activated now (its effect activated in the same Chain Link) is not "already face-up"
++	return loc==LOCATION_SZONE and not re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:GetHandler():IsStatus(STATUS_EFFECT_ENABLED)
+ end
+ function c38601126.dacost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsAbleToGraveAsCost() end

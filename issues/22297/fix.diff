@@ -1,0 +1,11 @@
+--- a/c49202162.lua
++++ b/c49202162.lua
+@@ -111,7 +111,7 @@
+ 	end
+ end
+ function c49202162.eacon(e,tp,eg,ep,ev,re,r,rp)
+-	return Duel.GetTurnCount()~=e:GetLabel()
++	return Duel.GetTurnCount()~=e:GetLabel() and Duel.GetTurnPlayer()==e:GetOwnerPlayer()
+ end
+ function c49202162.valcheck(e,c)
+ 	local g=c:GetMaterial()

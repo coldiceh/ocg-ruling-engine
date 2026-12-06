@@ -1,0 +1,11 @@
+--- a/c19307353.lua
++++ b/c19307353.lua
+@@ -14,7 +14,7 @@
+ end
+ function c19307353.cfilter(c,tp)
+ 	local sum=math.max(c:GetTextAttack(),0)+math.max(c:GetTextDefense(),0)
+-	return c:IsAttackAbove(0) and c:IsDefenseAbove(0)
++	return c:IsAttackAbove(0) and c:IsDefenseAbove(0) and c:GetTextAttack()>=0 and c:GetTextDefense()>=0
+ 		and Duel.IsExistingMatchingCard(c19307353.thfilter,tp,LOCATION_DECK,0,1,nil,sum)
+ end
+ function c19307353.thfilter(c,csum)

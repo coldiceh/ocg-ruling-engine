@@ -1,0 +1,123 @@
+{
+ "id": "P24a",
+ "title": "P24 对第二次询问作答（选武器手套）：步骤列出的卡已经给完，回答接着选，这个步骤算执行完；同调召唤继续，停在“选表示形式”这个必须回答的决定上",
+ "origin": "2026-12-04 stored production plan s344: its step listed one Synchro Material, the engine asks for the materials one prompt at a time",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     4891376,
+     44508094
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 81846453,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 29071332,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 97268402,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 4891376,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 81846453,
+       "from": "mzone"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "answers": [
+   {
+    "decision": 3,
+    "choice": [
+     0
+    ]
+   }
+  ],
+  "ask_optional": true
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "not_reproduced"
+  },
+  {
+   "type": "failure",
+   "reason": "required_decision_pending",
+   "decision_kind": "select_position"
+  },
+  {
+   "type": "pending",
+   "required": true,
+   "decision_kind": "select_position",
+   "player": 0
+  },
+  {
+   "type": "card_count",
+   "card": 81846453,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 29071332,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "8121aa4dc76ae2f58fa4a61da30760360bab5e21f40bb79c08b4bc6124d43c30"
+}

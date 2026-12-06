@@ -1,0 +1,44 @@
+{
+  "id": "17548",
+  "kind": "official-qa",
+  "cards": [
+    "破坏剑-武器破坏之剑(38601126)",
+    "PSY骨架超载(36970611)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17548&request_locale=ja",
+  "ruling": "官方 17548：作为装备卡的「破坏剑-武器破坏之剑」②（这张卡装备中的场合，对方场上的已是表侧表示存在的魔法·陷阱卡不能把效果发动）适用中，对方仍然可以发动永续陷阱卡，也可以像「PSY骨架超载」那样，在那张卡发动的同一连锁块里发动它的效果。另外，「PSY骨架超载」发动之后，在魔法与陷阱区域表侧表示存在的「PSY骨架超载」不能再发动『那张卡里侧表示除外』的效果。",
+  "before": "修前：对方装备着「破坏剑-武器破坏之剑」时，自己发动盖着的「PSY骨架超载」，引擎不询问是否在同一连锁块里发动它的①（不装备时会询问）。",
+  "change": "「破坏剑-武器破坏之剑」脚本 c38601126.lua 第 66–70 行：限制写成『从魔法与陷阱区域发动、又不是卡的发动』的效果都不能发动，把『在卡发动的同一连锁块里发动的效果』也当成了已是表侧表示存在的卡的效果。加上一条：只限制效果已经开始适用（不是正在发动中）的卡（STATUS_EFFECT_ENABLED，「PSY骨架超载」自己的脚本也用这一条判断『同一连锁块』）。卡发动完成后再发动效果，仍然被限制。",
+  "files": [
+    "c38601126.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

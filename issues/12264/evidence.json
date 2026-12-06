@@ -1,0 +1,72 @@
+{
+  "id": "12264",
+  "kind": "official-qa",
+  "cards": [
+    "星霜之魔术师-宙读之魔术士(48171151)",
+    "刚炼装勇士·银金公主(24094258)",
+    "宙读之魔术士(76794549)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12264&request_locale=ja",
+  "ruling": "官方 12264：「刚炼装勇士·银金公主」②把灵摆区的「宙读之魔术士」破坏、它表侧加入额外卡组后，又被同一个效果加入手卡；连锁处理完后，手卡的「宙读之魔术士」能发动①把自己特殊召唤（但不能把自己当作『这回合被破坏的怪兽』去检索同名卡）。用银金公主②把场上表侧表示的「星霜之魔术师-宙读之魔术士」破坏后加入手卡时同样，连锁处理完后可以发动它的①（自己场上表侧表示的怪兽卡被破坏时，从手卡特殊召唤）。",
+  "before": "修前：银金公主②破坏场上的「星霜之魔术师-宙读之魔术士」并把它从额外卡组加入手卡后，连锁处理完时手卡的星霜之魔术师不能发动①。",
+  "change": "「星霜之魔术师-宙读之魔术士」脚本 c48171151.lua：①用通用函数登记『卡被破坏』，这个函数在这张卡自己也在被破坏的卡里时会把记录清掉；而且①的条件在发动时才检查被破坏的卡，那时这张卡已经从额外卡组回到手卡，『之前在场上』的信息已变成额外卡组。改成和「宙读之魔术士」脚本相同的做法：用全场效果在卡被破坏的当时检查『自己场上表侧表示的怪兽卡被战斗·效果破坏』，再发出这张卡专用的事件，①按这个事件发动（第 17–31 行、第 82–90 行）。",
+  "files": [
+    "c48171151.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-e.json",
+      "after": "auto-e-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-e-control1.json",
+      "after": "auto-e-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

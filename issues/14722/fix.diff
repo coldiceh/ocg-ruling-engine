@@ -1,0 +1,11 @@
+--- a/c81983656.lua
++++ b/c81983656.lua
+@@ -89,7 +89,7 @@
+ end
+ function c81983656.ceop(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) then
++	if tc:IsRelateToEffect(e) and Duel.CheckChainTarget(ev,tc) then
+ 		Duel.ChangeTargetCard(ev,Group.FromCards(tc))
+ 	end
+ end

@@ -1,0 +1,20 @@
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -3599,13 +3599,10 @@
+ 			}
+ 		} else {
+ 			if(reflect[damaged_player]) {
+-				if(!also[1 - damaged_player]) {
+-					core.battle_damage[1 - damaged_player] += core.battle_damage[damaged_player];
+-					core.battle_damage[damaged_player] = 0;
+-				} else {
+-					core.battle_damage[1 - damaged_player] += core.battle_damage[damaged_player];
+-					core.battle_damage[damaged_player] = core.battle_damage[1 - damaged_player];
+-				}
++				//the damage taken instead by the other player is not damage of this battle to that player:
++				//that player's "also" effect does not apply to it
++				core.battle_damage[1 - damaged_player] += core.battle_damage[damaged_player];
++				core.battle_damage[damaged_player] = 0;
+ 			} else if(also[damaged_player]) {
+ 				if(!reflect[1 - damaged_player]) {
+ 					core.battle_damage[1 - damaged_player] += core.battle_damage[damaged_player];

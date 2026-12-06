@@ -1,0 +1,106 @@
+{
+ "id": "R07",
+ "title": "同一次伤害计算连锁两张刚鬼 锁臂章鱼",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     85008676,
+     85008676
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 89631139,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 89631139,
+     "from": "mzone",
+     "seq": 2
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 85008676,
+     "from": "hand",
+     "desc": 1360138816
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 85008676,
+     "from": "hand",
+     "desc": 1360138816
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "chaining_count",
+   "card": 85008676,
+   "count": 2
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 6500
+  }
+ ],
+ "expected_log_sha256": "18f3571d0afbd49f73e998d6a9b1b351d83b7064e4f1945c5a4dbd61c413b75a"
+}

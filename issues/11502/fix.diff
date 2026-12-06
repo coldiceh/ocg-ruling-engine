@@ -1,0 +1,12 @@
+--- a/c57953380.lua
++++ b/c57953380.lua
+@@ -19,7 +19,8 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c57953380.gfilter(c,tp)
+-	return c:IsPreviousLocation(LOCATION_GRAVE) and c:IsPreviousControler(tp)
++	--it must have been a monster in the GY (a Trap Card Special Summoned from the GY as a monster does not count)
++	return c:IsPreviousLocation(LOCATION_GRAVE) and c:IsPreviousControler(tp) and c:GetOriginalType()&TYPE_MONSTER~=0
+ end
+ function c57953380.con(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c57953380.gfilter,1,nil,tp)

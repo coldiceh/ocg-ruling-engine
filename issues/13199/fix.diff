@@ -1,0 +1,11 @@
+--- a/c3814632.lua
++++ b/c3814632.lua
+@@ -37,7 +37,7 @@
+ end
+ function c3814632.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) then
++	if tc:IsRelateToEffect(e) and tc:IsControler(1-tp) then
+ 		if Duel.Destroy(tc,REASON_EFFECT)~=0 then
+ 			Duel.Damage(1-tp,1000,REASON_EFFECT)
+ 		end

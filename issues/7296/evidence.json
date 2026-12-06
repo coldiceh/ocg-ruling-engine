@@ -1,0 +1,54 @@
+{
+  "id": "7296",
+  "kind": "official-qa",
+  "cards": [
+    "降阶魔法-源数之落(71345905)",
+    "No.39 希望皇 霍普·源望(84124261)",
+    "禁忌的圣杯(25789292)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7296&request_locale=ja",
+  "ruling": "官方 7296：自己怪兽区域有因「降阶魔法-源数之落」的效果特殊召唤的「No.39 希望皇 霍普·源望」。以它为对象发动的「禁忌的圣杯」『①：以场上 1 只表侧表示怪兽为对象才能发动。直到回合结束时那只怪兽攻击力上升 400，效果无效化』适用的场合，它得到的『●这张卡和对方怪兽进行战斗的场合，只在战斗阶段内那只对方怪兽的效果无效化』效果变成被无效的状态。（这个『●』的效果仍保持得到的状态，之后「禁忌的圣杯」的效果不再适用时，可以再次适用。）",
+  "before": "修前：「No.39 希望皇 霍普·源望」被「禁忌的圣杯」无效时，和它战斗的对方怪兽仍然被无效。圣杯的效果结束后『●』的效果再次适用这点本来就对。",
+  "change": "「降阶魔法-源数之落」脚本 c71345905.lua 第 67–78 行：让对方怪兽效果无效的两条效果注册在特殊召唤的怪兽身上，但效果的主人是这张魔法卡，引擎在那只怪兽的效果被无效时不会停用它们。给这两条加上『那只怪兽的效果没有被无效』的条件（新增 discon2）：被无效期间不适用，不再被无效后恢复适用。",
+  "files": [
+    "c71345905.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "grant-battle.json",
+      "after": "grant-battle.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

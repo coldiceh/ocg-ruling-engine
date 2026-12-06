@@ -1,0 +1,35 @@
+{
+  "id": "21260",
+  "kind": "official-qa",
+  "cards": [
+    "旋风机 风神电子人(79176962)",
+    "敌人操纵器(98045062)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21260&request_locale=ja",
+  "ruling": "官方 21260：「旋风机 风神电子人」的怪兽效果适用于和它所在的怪兽区域同一纵列的对方场上的卡。对它的①效果（1 回合 1 次，丢弃 1 张手卡才能发动，和这张卡同一纵列的对方场上的卡全部回到持有者手卡）的发动，对方连锁发动「敌人操纵器」使它的控制权转移给对方的场合，效果适用于处理时它所在纵列的卡；回到手卡的是从发动效果的玩家来看的对方场上的卡，所以包括发动效果的「旋风机 风神电子人」自身在内，同一纵列的对方场上的卡回到持有者手卡。",
+  "before": "修前：控制权转移后，新纵列的对方的卡回到了手卡（这部分正确），但已经在对方场上、同一纵列的「旋风机 风神电子人」自身没有回到手卡。",
+  "change": "「旋风机 风神电子人」脚本 c79176962.lua 第 42–44 行（修后行号）：取『同一纵列的卡』时不包括这张卡自身，所以它在对方场上时也不会被选中。把它自身也加入这个范围；仍然只有发动者的对方场上的卡回到手卡，控制权没有转移时不受影响。",
+  "files": [
+    "c79176962.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

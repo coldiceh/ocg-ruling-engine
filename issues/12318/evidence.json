@@ -1,0 +1,108 @@
+{
+  "id": "12318",
+  "kind": "official-qa",
+  "cards": [
+    "真化护法 骑士(96872283)",
+    "超二重召唤(95750695)",
+    "效果遮蒙者(97268402)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12318&request_locale=ja",
+  "ruling": "官方 12318：①场上以通常怪兽对待的二重怪兽，不能作为「效果遮蒙者」效果的对象。②因为装备「超二重召唤」而处于再度召唤状态的「真化护法 骑士」，把装备的「超二重召唤」送去墓地发动效果的时点，骑士已经回到以通常怪兽对待的状态，所以不能连锁这次发动、对它发动「效果遮蒙者」。③已经得到效果的骑士先受到「效果遮蒙者」的效果，之后把装备的「超二重召唤」送去墓地发动效果的场合，『破坏对方场上 1 张卡』的效果被无效。也就是说，效果被无效的骑士仍可以付代价发动效果，只是效果在处理时被无效。",
+  "before": "修前：处于再度召唤状态的骑士被「效果遮蒙者」无效以后，引擎根本不让它发动效果（也就不能把「超二重召唤」送去墓地），和官方③不符。①②修前就和官方一致。",
+  "change": "「真化护法 骑士」脚本 c96872283.lua 第 11–12 行：●效果的发动条件用的是二重怪兽的公用函数 aux.IsDualState（procedure.lua 第 10–13 行），它要求『处于再度召唤状态，并且效果没有被无效』，所以效果一被无效就不给发动。改成这张卡自己的发动条件 c96872283.condition：只看是否处于再度召唤状态（Card.IsDualState）。这样效果被无效时仍可以付代价发动；处理时，由内核原有的规则把它无效（效果被无效的怪兽发动的效果，处理时无效），破坏不会发生。对不是二重怪兽的怪兽，引擎本来就是这样处理的（被无效的怪兽仍可以发动效果，处理时无效）。公用函数 aux.IsDualState 没有改，别的二重怪兽不受影响。",
+  "files": [
+    "c96872283.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "veiler-then-activate.json",
+      "after": "veiler-then-activate.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "summoned-again-veiler-axe.json",
+      "after": "summoned-again-veiler-axe.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "skill-drain-then-activate.json",
+      "after": "skill-drain-then-activate.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-negated-no-equip.json",
+      "after": "adj-negated-no-equip.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-normal-state-axe.json",
+      "after": "adj-normal-state-axe.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-card-trooper-veiler.json",
+      "after": "adj-card-trooper-veiler.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-gigaplant-no-veiler.json",
+      "after": "adj-gigaplant-no-veiler.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "9464",
+  "kind": "official-qa",
+  "cards": [
+    "黑面波波(76218643)",
+    "自然调整(62896588)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9464&request_locale=ja",
+  "ruling": "官方 9464：因「自然调整」等效果而当作调整的怪兽衍生物从场上离开时，「黑面波波」的效果也会发动，回复基本分。",
+  "before": "修前：被「自然调整」变成调整的衍生物从场上离开时，「黑面波波」的回复效果不发动。",
+  "change": "脚本 c76218643.lua 第 30 行在卡离场之后才查它是不是调整；由效果赋予的调整身份在离场时已经失去。改成查它在场上时的种类。",
+  "files": [
+    "c76218643.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

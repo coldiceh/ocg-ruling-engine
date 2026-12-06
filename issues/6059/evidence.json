@@ -1,0 +1,102 @@
+{
+  "id": "6059",
+  "kind": "official-qa",
+  "cards": [
+    "不幸的美少女(51275027)",
+    "宇宙耀变龙(21123811)",
+    "气象报告员(72053645)",
+    "不运的报告(19763315)",
+    "几星霜(27822206)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6059&request_locale=ja",
+  "ruling": "官方 6059：「不幸的美少女」的效果是“结束这个回合的战斗阶段”的效果，所以包括第 2 次战斗阶段在内，战斗阶段都结束，不能进行第 2 次战斗阶段。「宇宙耀变龙」的效果只是“结束战斗阶段”的效果，那次（第 1 次）战斗阶段结束，但之后可以进行第 2 次战斗阶段。（提问：由于「气象报告员」「不运的报告」「几星霜」的效果适用，自己可以进行 2 次战斗阶段。第 1 次战斗阶段中，对方发动的「不幸的美少女」或「宇宙耀变龙」的“结束战斗阶段”效果适用的场合，能进行第 2 次战斗阶段吗？）",
+  "before": "修前：「不幸的美少女」结束第 1 次战斗阶段后，玩家仍然进行了第 2 次战斗阶段。",
+  "change": "「不幸的美少女」脚本 c51275027.lua 第 15–26 行原来只跳过当前的战斗阶段；改成同时让那个玩家这个回合不能再进行战斗阶段。内核 processor.cpp 决定是否进行第 2 次战斗阶段的两处（原版第 2420、3273 行附近）原来不看“不能进行战斗阶段”的效果，补上这个检查。「宇宙耀变龙」只结束当前战斗阶段，之后照常进行第 2 次（分支 b、d、f 仍一致）。",
+  "files": [
+    "c51275027.lua",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-e.json",
+      "after": "auto-e-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-e-control1.json",
+      "after": "auto-e-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

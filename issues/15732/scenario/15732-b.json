@@ -1,0 +1,193 @@
+{
+ "qa_id": 15732,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     20721928,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     75141056,
+     97362768
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 31292357,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 93983867,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 2311603,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 75141056,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 31292357,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 20721928,
+       "from": "deck"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 31292357,
+     "from": "mzone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2311603,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 7,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 93983867,
+     "cmd": "chain"
+    }
+   },
+   {
+    "after": 4,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "card": 97362768,
+     "cmd": "activate",
+     "from": "hand"
+    },
+    "note": "evidence: Hat Tricker is treated as Sparkman (Spark Blaster can equip only to Sparkman)"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 75141056,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 20721928,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 31292357,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "battle",
+   "present": true
+  },
+  {
+   "type": "probe_offered",
+   "index": 1,
+   "value": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

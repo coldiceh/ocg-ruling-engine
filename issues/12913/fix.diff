@@ -1,0 +1,11 @@
+--- a/c36376145.lua
++++ b/c36376145.lua
+@@ -32,7 +32,7 @@
+ 		local e1=Effect.CreateEffect(e:GetHandler())
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_UPDATE_ATTACK)
+-		e1:SetValue(4000-Duel.GetLP(tp))
++		e1:SetValue(math.max(4000-Duel.GetLP(tp),0))
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END+RESET_OPPO_TURN)
+ 		tc:RegisterEffect(e1)
+ 	end

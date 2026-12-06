@@ -1,0 +1,58 @@
+--- a/c39823987.lua
++++ b/c39823987.lua
+@@ -50,7 +50,8 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetDescription(aux.Stringid(39823987,2))
+ 	e1:SetCategory(CATEGORY_SPECIAL_SUMMON)
+-	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)
++	--not treated as activated in the GY, the Extra Deck or any other location (official 9426)
++	e1:SetProperty(EFFECT_FLAG_CARD_TARGET,EFFECT_FLAG2_NO_ACTIVATION_LOCATION)
+ 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
+ 	e1:SetCode(EVENT_PHASE+PHASE_STANDBY)
+ 	e1:SetCountLimit(1)
+--- a/constant.lua
++++ b/constant.lua
+@@ -344,6 +344,7 @@
+ 
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
++EFFECT_FLAG2_NO_ACTIVATION_LOCATION	=0x00000800	--以玩家名义登记（Duel.RegisterEffect）的效果：不当作在任何区域（包括产生它的卡所在的区域）发动，发动位置为无
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
+ 
+--- a/effect.cpp
++++ b/effect.cpp
+@@ -851,6 +851,9 @@
+ 	card* phandler = get_handler();
+ 	active_location = phandler->current.location;
+ 	active_sequence = phandler->current.sequence;
++	// an effect registered to a player that is not treated as activated where the card that created it is (official 9426)
++	if(is_flag(EFFECT_FLAG_FIELD_ONLY) && (flag[1] & EFFECT_FLAG2_NO_ACTIVATION_LOCATION))
++		active_location = 0;
+ }
+ void effect::set_active_type() {
+ 	card* phandler = get_handler();
+--- a/effect.h
++++ b/effect.h
+@@ -227,6 +227,9 @@
+ 	EFFECT_FLAG2_WICKED					= 0x0004,
+ 	EFFECT_FLAG2_OPTION					= 0x0008,
+ };
++// added by this fixed engine (second flag word): an effect registered to a player (Duel.RegisterEffect) that is not treated as
++// activated in a location, in particular not where the card that created it is (official 9426): it has no activation location
++constexpr uint64_t EFFECT_FLAG2_NO_ACTIVATION_LOCATION = 0x00000800;
+ constexpr effect_flag operator|(effect_flag flag1, effect_flag flag2) {
+ 	return static_cast<effect_flag>(static_cast<uint64_t>(flag1) | static_cast<uint64_t>(flag2));
+ }
+--- a/field.cpp
++++ b/field.cpp
+@@ -35,6 +35,9 @@
+ 		triggering_location = LOCATION_SZONE | LOCATION_PZONE;
+ 	else
+ 		triggering_location = pcard->current.location;
++	// an effect registered to a player that is not treated as activated where the card that created it is (official 9426)
++	if(triggering_effect && triggering_effect->is_flag(EFFECT_FLAG_FIELD_ONLY) && (triggering_effect->flag[1] & EFFECT_FLAG2_NO_ACTIVATION_LOCATION))
++		triggering_location = 0;
+ 	triggering_sequence = pcard->current.sequence;
+ 	triggering_position = pcard->current.position;
+ 	triggering_state.code = pcard->get_code();

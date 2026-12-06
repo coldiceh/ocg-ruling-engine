@@ -1,0 +1,42 @@
+--- a/c24087580.lua
++++ b/c24087580.lua
+@@ -77,7 +77,6 @@
+ 	if chk==0 then return Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1) end
+ end
+ function c24087580.penop(e,tp,eg,ep,ev,re,r,rp)
+-	if not Duel.CheckLocation(tp,LOCATION_PZONE,0) and not Duel.CheckLocation(tp,LOCATION_PZONE,1) then return end
+ 	local c=e:GetHandler()
+ 	if c:IsRelateToEffect(e) then
+ 		Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+--- a/c64881644.lua
++++ b/c64881644.lua
+@@ -95,7 +95,7 @@
+ end
+ function c64881644.penop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if c:IsRelateToEffect(e) and (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1)) then
++	if c:IsRelateToEffect(e) then
+ 		Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+ 	end
+ end
+--- a/c90276649.lua
++++ b/c90276649.lua
+@@ -104,7 +104,7 @@
+ end
+ function c90276649.penop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if c:IsRelateToEffect(e) and (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1)) then
++	if c:IsRelateToEffect(e) then
+ 		Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+ 	end
+ end
+--- a/c97692972.lua
++++ b/c97692972.lua
+@@ -77,7 +77,6 @@
+ 	if chk==0 then return Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1) end
+ end
+ function c97692972.penop(e,tp,eg,ep,ev,re,r,rp)
+-	if not Duel.CheckLocation(tp,LOCATION_PZONE,0) and not Duel.CheckLocation(tp,LOCATION_PZONE,1) then return end
+ 	local c=e:GetHandler()
+ 	if c:IsRelateToEffect(e) then
+ 		Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)

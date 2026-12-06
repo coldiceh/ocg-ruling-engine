@@ -1,0 +1,134 @@
+{
+ "qa_id": 7793,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     52512994
+    ],
+    "mzone": [
+     {
+      "code": 52467217,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 32274490,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 37129797,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 52512994
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event",
+   "event": "spsummoning",
+   "present": true,
+   "card": 52512994
+  },
+  {
+   "type": "chaining_count",
+   "card": 52512994,
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 52467217,
+   "player": 0,
+   "location": "deck",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 32274490,
+   "player": 0,
+   "location": "deck",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 52512994,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2000
+  },
+  {
+   "type": "card_count",
+   "card": 37129797,
+   "player": 1,
+   "location": "extra",
+   "count": 1
+  }
+ ]
+}

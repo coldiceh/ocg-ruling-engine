@@ -1,0 +1,13 @@
+--- a/c91946859.lua
++++ b/c91946859.lua
+@@ -35,7 +35,9 @@
+ 	return ep==tp and (bit.band(r,REASON_BATTLE)~=0 or (bit.band(r,REASON_EFFECT)~=0 and rp==1-tp))
+ end
+ function c91946859.cfilter(c,e,tp)
+-	return c:GetType()&0x81==0x81 and c:IsSetCard(0x2093) and Duel.IsExistingMatchingCard(c91946859.spfilter,tp,LOCATION_HAND,0,1,c,e,tp)
++	--a monster already destroyed by battle (not yet sent to the GY) cannot be released
++	return c:GetType()&0x81==0x81 and c:IsSetCard(0x2093) and not c:IsStatus(STATUS_BATTLE_DESTROYED)
++		and Duel.IsExistingMatchingCard(c91946859.spfilter,tp,LOCATION_HAND,0,1,c,e,tp)
+ 		and Duel.GetMZoneCount(tp,c)>0
+ end
+ function c91946859.spfilter(c,e,tp)

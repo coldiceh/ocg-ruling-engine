@@ -1,0 +1,44 @@
+{
+  "id": "13854",
+  "kind": "official-qa",
+  "cards": [
+    "巨型病毒(95178994)",
+    "一时休战(33782437)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13854&request_locale=ja",
+  "ruling": "官方 13854：「一时休战」适用中，「巨型病毒」被战斗破坏送去墓地时，它的效果（给与对方 500 伤害；再可以从自己卡组把任意数量的「巨型病毒」表侧攻击表示特殊召唤）照常发动；但不能给与对方伤害，所以“从卡组特殊召唤”的处理不能进行。",
+  "before": "修前：伤害是 0，引擎仍询问是否从卡组特殊召唤「巨型病毒」，可以特殊召唤。",
+  "change": "「巨型病毒」脚本 c95178994.lua 第 27–29 行：给与伤害之后不管伤害有没有真的给与，都继续询问特殊召唤。改成伤害实际给与了（数值大于 0）才进行后面的特殊召唤。没有「一时休战」时照常给与 500 伤害并可以特殊召唤（对照 damage.json）。",
+  "files": [
+    "c95178994.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

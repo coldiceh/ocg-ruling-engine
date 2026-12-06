@@ -1,0 +1,11 @@
+--- a/c86532744.lua
++++ b/c86532744.lua
+@@ -44,7 +44,7 @@
+ 	return c:IsLocation(LOCATION_REMOVED) and not c:IsReason(REASON_REDIRECT)
+ end
+ function c86532744.operation(e,tp,eg,ep,ev,re,r,rp)
+-	local sg=Duel.GetMatchingGroup(c86532744.filter,tp,0,LOCATION_MZONE,nil)
++	local sg=Duel.GetMatchingGroup(Card.IsSummonType,tp,0,LOCATION_MZONE,nil,SUMMON_TYPE_SPECIAL)
+ 	Duel.Destroy(sg,REASON_EFFECT,LOCATION_REMOVED)
+ 	local ct=Duel.GetOperatedGroup():FilterCount(c86532744.ctfilter,nil)
+ 	if ct>0 then

@@ -1,0 +1,12 @@
+--- a/c99365553.lua
++++ b/c99365553.lua
+@@ -98,7 +98,8 @@
+ end
+ function c99365553.spop3(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) then
++	--the target must still be a Level 5 or higher DARK Dragon monster (e.g. not turned into a Zombie by Zombie World)
++	if tc:IsRelateToEffect(e) and tc:IsLevelAbove(5) and tc:IsAttribute(ATTRIBUTE_DARK) and tc:IsRace(RACE_DRAGON) then
+ 		Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)
+ 	end
+ end

@@ -1,0 +1,209 @@
+{
+  "id": "23975",
+  "kind": "official-qa",
+  "cards": [
+    "和平之像(14554127)",
+    "屋敷童(73642296)",
+    "闭锁世界的冥神(98127546)",
+    "伯吉斯异兽·高足杯虫(38761908)",
+    "珠泪哀歌族·鲁莎卡人鱼(84330567)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23975&request_locale=ja",
+  "ruling": "官方 23975：（A）对方发动墓地「伯吉斯异兽·高足杯虫」②（这张卡变成通常怪兽在怪兽区域特殊召唤，不当作陷阱卡使用）时，可以连锁发动「灵王的波动」或「珠泪哀歌族·鲁莎卡人鱼」②：这个效果包含特殊召唤怪兽的效果。（B）不能连锁「屋敷童」：它不当作『从墓地把怪兽特殊召唤的效果』。官方列出的其他效果同样不能连锁「屋敷童」和「闭锁世界的冥神」③，其中包括「和平之像」的●（把自己墓地·除外状态的 1 张永续陷阱卡当作通常怪兽特殊召唤，不当作陷阱卡使用）。 本引擎按卡文和问答 20310 保留「幻影骑士团 雾鸦爪」②的发动和「屋敷童」的连锁。",
+  "before": "修前：对方发动「和平之像」的●时，自己可以连锁「屋敷童」和「闭锁世界的冥神」③把它无效。",
+  "change": "「和平之像」脚本 c14554127.lua 第 50 行：●在效果信息里只写了『从墓地·除外状态特殊召唤』，「屋敷童」「闭锁世界的冥神」看到『从墓地』就当作从墓地特殊召唤怪兽的效果。实际被特殊召唤的是墓地或除外状态的永续陷阱卡（变成怪兽），不是墓地的怪兽。改成在效果信息里写明可以被特殊召唤的那些永续陷阱卡，这两张卡检查这组卡时就知道不是墓地的怪兽；「珠泪哀歌族·鲁莎卡人鱼」等看『包含特殊召唤』的卡不受影响。写法和名单里已经一致的「伯吉斯异兽」系列、「救护部队」等相同（效果信息里放的是被特殊召唤的陷阱卡本身）。",
+  "files": [
+    "c14554127.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-q.json",
+      "after": "auto-q.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-l-control1.json",
+      "after": "auto-l-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-l-control2.json",
+      "after": "auto-l-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-q-control1.json",
+      "after": "auto-q-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-q-control2.json",
+      "after": "auto-q-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-g-adjacent.json",
+      "after": "auto-g-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-h-adjacent.json",
+      "after": "auto-h-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-i-adjacent.json",
+      "after": "auto-i-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-j-adjacent.json",
+      "after": "auto-j-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-k-adjacent.json",
+      "after": "auto-k-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-m-adjacent.json",
+      "after": "auto-m-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-n-adjacent.json",
+      "after": "auto-n-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-o-adjacent.json",
+      "after": "auto-o-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-p-adjacent.json",
+      "after": "auto-p-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "ghost-belle-negates-mist-claws.json",
+      "after": "ghost-belle-negates-mist-claws.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

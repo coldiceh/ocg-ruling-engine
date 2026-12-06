@@ -1,0 +1,25 @@
+--- a/c72332074.lua
++++ b/c72332074.lua
+@@ -30,16 +30,21 @@
+ end
+ function c72332074.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsAbleToDeck,tp,0,LOCATION_ONFIELD,1,nil)
+-		and Duel.GetFieldGroupCount(tp,0,LOCATION_EXTRA)>0 and Duel.IsPlayerCanSpecialSummon(1-tp) end
++		and Duel.GetFieldGroupCount(tp,0,LOCATION_EXTRA)>0 and Duel.IsPlayerCanSpecialSummon(1-tp)
++		and Duel.IsExistingMatchingCard(c72332074.spcfilter,tp,0,LOCATION_EXTRA,1,nil,e,1-tp) end
+ 	local g=Duel.GetMatchingGroup(Card.IsAbleToDeck,tp,0,LOCATION_ONFIELD,nil)
+ 	Duel.SetOperationInfo(0,CATEGORY_TODECK,g,g:GetCount(),0,0)
+ end
++function c72332074.spcfilter(c,e,tp)
++	return c:IsType(TYPE_MONSTER) and c:IsCanBeSpecialSummoned(e,0,tp,true,true)
++end
+ function c72332074.spfilter(c,e,tp)
+ 	return c:IsType(TYPE_MONSTER) and c:IsCanBeSpecialSummoned(e,0,tp,true,false)
+ end
+ function c72332074.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(Card.IsAbleToDeck,tp,0,LOCATION_ONFIELD,nil)
+ 	if Duel.SendtoDeck(g,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)~=0
++		and Duel.GetOperatedGroup():IsExists(Card.IsLocation,1,nil,LOCATION_DECK+LOCATION_EXTRA)
+ 		and Duel.GetLocationCount(1-tp,LOCATION_MZONE)>0
+ 		and Duel.IsExistingMatchingCard(c72332074.spfilter,1-tp,LOCATION_EXTRA,0,1,nil,e,1-tp) then
+ 		Duel.BreakEffect()

@@ -1,0 +1,44 @@
+{
+  "id": "9061",
+  "kind": "official-qa",
+  "cards": [
+    "闪光No.39 希望皇 霍普一(86532744)",
+    "王宫的铁壁(30459350)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9061&request_locale=ja",
+  "ruling": "官方 9061：「王宫的铁壁」的效果适用中，不能发动「闪光No.39 希望皇 霍普一」的效果（『自己基本分比对方少 3000 以上的场合，把这张卡 3 个超量素材取除，把基本分支付到变成 10 才能发动。对方场上的特殊召唤的怪兽全部破坏并除外。那之后，给与对方这个效果除外的怪兽数量×300 伤害』）。另外，对这个效果的发动连锁发动了「王宫的铁壁」的场合，对方怪兽区域的特殊召唤的怪兽全部被破坏，但因为「王宫的铁壁」的效果适用中，不除外，送去墓地。『那之后给与伤害』的处理也不适用，效果在破坏怪兽的处理完成时结束。",
+  "before": "修前：对这个效果连锁发动「王宫的铁壁」后，效果处理时对方的特殊召唤的怪兽一只都没有被破坏，留在场上。",
+  "change": "「闪光No.39 希望皇 霍普一」脚本 c86532744.lua 第 47 行：处理时重新取『对方场上能除外的特殊召唤的怪兽』来破坏。连锁发动的「王宫的铁壁」适用后，没有一只能除外，于是取到空组，什么也没破坏。改成处理时取『对方场上的特殊召唤的怪兽』全部破坏（目的地仍是除外，不能除外的由引擎改为送去墓地）；伤害仍只按实际除外的数量计算。发动时的检查（要有能除外的怪兽）没有改，铁壁已适用时照旧不能发动。",
+  "files": [
+    "c86532744.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

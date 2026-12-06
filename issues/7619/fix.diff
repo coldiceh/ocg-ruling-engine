@@ -1,0 +1,16 @@
+--- a/c73575650.lua
++++ b/c73575650.lua
+@@ -47,9 +47,12 @@
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+ 		local g1=Duel.SelectMatchingCard(tp,c73575650.tgfilter1,tp,LOCATION_HAND+LOCATION_MZONE,0,1,1,nil,tp)
+ 		local tc1=g1:GetFirst()
++		--the attribute and name the monster had when it was sent (a Trap Monster has no attribute in the GY)
++		local att,code=0,0
++		if tc1 then att,code=tc1:GetAttribute(),tc1:GetCode() end
+ 		if tc1 and Duel.SendtoGrave(tc1,REASON_EFFECT)~=0 and tc1:IsLocation(LOCATION_GRAVE) then
+ 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+-			local g2=Duel.SelectMatchingCard(tp,c73575650.thfilter1,tp,LOCATION_DECK,0,1,1,nil,tc1:GetAttribute(),tc1:GetCode())
++			local g2=Duel.SelectMatchingCard(tp,c73575650.thfilter1,tp,LOCATION_DECK,0,1,1,nil,att,code)
+ 			if g2:GetCount()>0 then
+ 				Duel.SendtoHand(g2,nil,REASON_EFFECT)
+ 				Duel.ConfirmCards(1-tp,g2)

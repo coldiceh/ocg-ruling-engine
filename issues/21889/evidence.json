@@ -1,0 +1,35 @@
+{
+  "id": "21889",
+  "kind": "official-qa",
+  "cards": [
+    "No.90 银河眼光子卿(8165596)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21889&request_locale=ja",
+  "ruling": "官方 21889：自己发动「No.90 银河眼光子卿」的③效果（对方回合才能发动，从卡组选 1 张「光子」卡或「银河」卡，加入手卡或在这张卡下面重叠作为超量素材），对方连锁发动「强制脱出装置」使「No.90 银河眼光子卿」回到额外卡组、不在场上的场合，处理时把从卡组选的「光子」卡或「银河」卡加入手卡。",
+  "before": "修前：「No.90 银河眼光子卿」已经回到额外卡组时，处理时仍然可以选『作为超量素材』，选了之后那张卡被重叠到额外卡组里的这张卡下面。",
+  "change": "「No.90 银河眼光子卿」脚本 c8165596.lua 第 72、79–85 行：处理时只看这张卡是不是超量怪兽，就提供『作为超量素材』的选择。改成只有这张卡还在场上（和这个效果有关联）时才能选作为超量素材；不在场时选的卡加入手卡（从卡组选卡时也只能选能加入手卡的卡）。",
+  "files": [
+    "c8165596.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

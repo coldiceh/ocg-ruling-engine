@@ -1,0 +1,11 @@
+--- a/c5641251.lua
++++ b/c5641251.lua
+@@ -52,7 +52,7 @@
+ 	local bc=Duel.GetAttackTarget()
+ 	if not bc then return false end
+ 	if tc:IsControler(1-tp) then bc,tc=tc,bc end
+-	return bc:IsFaceup() and tc:IsFaceup() and tc:IsSetCard(0x107)
++	return bc:IsFaceup() and tc:IsFaceup() and tc:IsSetCard(0x107) and tc:IsHasLevel()
+ end
+ function c5641251.lvlop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

@@ -1,0 +1,109 @@
+{
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "seed": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     48130397,
+     83764718
+    ],
+    "extra": [
+     33166263
+    ],
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 23204029,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 60461804,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "opening",
+    "before_step": 0
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 0,
+   "match": {
+    "kind": "idle",
+    "phase": "main1",
+    "player": 0
+   }
+  },
+  {
+   "type": "card_state",
+   "player": 1,
+   "location": "mzone",
+   "card": 23204029,
+   "field": "attribute",
+   "value": 48,
+   "snapshot": "opening"
+  },
+  {
+   "type": "card_state",
+   "player": 1,
+   "location": "mzone",
+   "card": 60461804,
+   "field": "attribute",
+   "value": 32,
+   "snapshot": "opening"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "cmd": "activate",
+   "card": 48130397,
+   "step": 0,
+   "value": false
+  }
+ ],
+ "related_faq_id": 22877,
+ "upstream_pr": 3307
+}

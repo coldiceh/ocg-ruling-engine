@@ -1,0 +1,36 @@
+{
+  "id": "9433",
+  "kind": "official-qa",
+  "cards": [
+    "救世魔龙(67030233)",
+    "伟大魔兽 加泽特(47942531)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9433&request_locale=ja",
+  "ruling": "官方 9433：「救世魔龙」的效果，是先把作为对象的怪兽的效果无效，之后自身攻击力上升那只怪兽的攻击力数值。所以把攻击力因上级召唤时解放的怪兽的原本攻击力 2 倍而变化的「伟大魔兽 加泽特」的效果无效的场合，加泽特的攻击力变成 0，「救世魔龙」的攻击力不上升。",
+  "before": "修前：对方解放「青眼白龙」上级召唤「伟大魔兽 加泽特」（攻击力 6000）。自己的「救世魔龙」把加泽特的效果无效后，加泽特的攻击力变成 0，救世魔龙的攻击力却按无效之前的 6000 上升，变成 10000。",
+  "change": "「救世魔龙」脚本 c67030233.lua 第 78–103 行：③处理时，在把对象怪兽的效果无效之前就记下了它的攻击力，再用这个数值上升自身攻击力。改成先无效对象怪兽的效果、让引擎立即更新它的状态（Duel.AdjustInstantly），再读取它此时的攻击力（第 92–94 行），用这个数值上升自身攻击力。攻击力不受自身效果影响的怪兽（无效前后相同）结果不变。",
+  "files": [
+    "c67030233.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

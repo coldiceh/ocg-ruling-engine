@@ -1,0 +1,109 @@
+{
+ "qa_id": 11533,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 9634146,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "szone": [
+     {
+      "code": 1918087,
+      "seq": 1,
+      "position": "faceup"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 1918087
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 9634146
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 1918087,
+   "count": 1,
+   "player": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_order",
+   "first": {
+    "event": "chaining",
+    "card": 1918087,
+    "fields": {
+     "player": 1
+    }
+   },
+   "then": {
+    "event": "chaining",
+    "card": 9634146,
+    "fields": {
+     "player": 0
+    }
+   }
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 7500
+  }
+ ]
+}

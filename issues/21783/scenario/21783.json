@@ -1,0 +1,48 @@
+{
+ "qa_id": 21783,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1784619, 32864],
+    "mzone": [
+     {"seq": 2, "code": 50383626, "position": "faceup_attack"}
+    ],
+    "szone": [
+     {"seq": 1, "code": 85555787, "position": "facedown"}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [],
+    "deck": [2118022, 2311603, 2468169, 2483611, 1761063]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [
+   {"after": 0, "player": 0, "decision_kind": "idle", "target": {"cmd": "activate", "card": 85555787, "from": "szone"}}
+  ]
+ },
+ "evidence": [
+  {"type": "card_state", "card": 50383626, "player": 0, "location": "mzone", "field": "attack", "value": 3000},
+  {"type": "card_state", "card": 50383626, "player": 0, "location": "mzone", "field": "attribute", "value": 32},
+  {"type": "card_count", "card": 85555787, "player": 0, "location": "szone", "count": 1},
+  {"type": "card_count", "card": 2118022, "player": 1, "location": "deck", "count": 1},
+  {"type": "card_count", "card": 2311603, "player": 1, "location": "deck", "count": 1},
+  {"type": "card_count", "card": 2468169, "player": 1, "location": "deck", "count": 1},
+  {"type": "card_count", "card": 2483611, "player": 1, "location": "deck", "count": 1},
+  {"type": "card_count", "card": 1761063, "player": 1, "location": "deck", "count": 1},
+  {"type": "phase", "value": "main1"}
+ ],
+ "assertions": [
+  {"type": "probe_offered", "index": 0, "value": true}
+ ]
+}

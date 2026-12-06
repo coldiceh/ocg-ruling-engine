@@ -1,0 +1,36 @@
+{
+  "id": "20845",
+  "kind": "official-qa",
+  "cards": [
+    "霸王眷龙 异色眼(96733134)",
+    "雾动机龙突进(41554273)",
+    "雾动机龙·霸王龙(63251695)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20845&request_locale=ja",
+  "ruling": "官方 20845：「霸王眷龙 异色眼」②（自己的灵摆怪兽和对方怪兽进行战斗的场合，给与对方的战斗伤害变成 2 倍）不是怪兽受到的效果。所以用「雾动机龙突进」①特殊召唤、不受其他卡的效果影响的「雾动机龙·霸王龙」给与对方战斗伤害的场合，伤害也变成 2 倍。",
+  "before": "修前：用雾动机龙突进特殊召唤的霸王龙（攻 2400）攻击攻 1500 的怪兽，对方只受到 900 伤害，没有变成 2 倍；用「死者苏生」苏生的霸王龙则是 1800。",
+  "change": "「霸王眷龙 异色眼」脚本 c96733134.lua 第 25–32 行：②写成作用于自己场上灵摆怪兽的场地效果（EFFECT_CHANGE_BATTLE_DAMAGE），不受其他卡效果影响的怪兽不会被它作用，伤害就没有翻倍。加上 EFFECT_FLAG_IGNORE_IMMUNE（第 28–29 行），让它不看对象怪兽是否免疫；上游「御用守护者」(c98637386.lua) 的战斗伤害变更也是这样写的。",
+  "files": [
+    "c96733134.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "15845",
+  "kind": "official-qa",
+  "cards": [
+    "漫画之手(33453260)",
+    "削魂的死灵(23205979)",
+    "卡通王国(43175858)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15845&request_locale=ja",
+  "ruling": "官方 15845：自己的场地区域有表侧表示的「卡通王国」，以对方场上表侧表示的「削魂的死灵」为对象发动「漫画之手」。漫画之手处理后，削魂的死灵的控制权转移到自己，并当作卡通怪兽使用；控制权转移过来时，削魂的死灵『成为效果的对象的场合破坏』的效果适用。这时可以适用 1 次「卡通王国」④（自己场上的卡通怪兽被战斗·效果破坏的场合，可以作为代替把卡组最上面的卡里侧表示除外），但削魂的死灵破坏自己的效果马上再次适用，结果还是被破坏。",
+  "before": "修前：漫画之手处理完的当下，削魂的死灵还在对方场上就被破坏了（控制权根本没有转移过来），卡通王国④也无从适用。",
+  "change": "「漫画之手」脚本 c33453260.lua：控制权是用装备效果（EFFECT_SET_CONTROL）给的，引擎要等到下一次调整才真正转移；而削魂的死灵在漫画之手处理完毕的当下就破坏自己，比调整早。改成装备成功后立即调用 Duel.AdjustAll()（第 72–73 行新增；这是上游脚本里在效果处理中途立即反映效果的现成写法），让控制权和『当作卡通怪兽』在这次处理中就生效。之后削魂的死灵的破坏在自己场上发生，卡通王国④可以代替 1 次，随后它再次被破坏。",
+  "files": [
+    "c33453260.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

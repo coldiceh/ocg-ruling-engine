@@ -1,0 +1,163 @@
+{
+ "id": "R13",
+ "title": "灵摆召唤（手卡和额外卡组各一只）被神之宣告无效",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     16178681
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "extra_faceup": [
+     16178681
+    ],
+    "pzone": [
+     {
+      "code": 94415058
+     },
+     {
+      "code": 20409757
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 41420027,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 94415058,
+     "from": "szone",
+     "seq": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 16178681,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 16178681,
+       "from": "extra"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 5
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 41420027,
+     "from": "szone",
+     "desc": 0,
+     "seq": 0
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "card_count",
+   "card": 16178681,
+   "player": 0,
+   "location": "grave",
+   "count": 2
+  },
+  {
+   "type": "card_count",
+   "card": 16178681,
+   "player": 0,
+   "location": "extra",
+   "count": 0
+  },
+  {
+   "type": "lp",
+   "player": 1,
+   "value": 4000
+  }
+ ],
+ "expected_log_sha256": "c309cf09d61c4133134ce47cebf6977077e8d5cac0b48a0a39c814b580a11f37"
+}

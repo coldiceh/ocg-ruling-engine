@@ -1,0 +1,89 @@
+--- a/c95448692.lua
++++ b/c95448692.lua
+@@ -45,6 +45,6 @@
+ end
+ function c95448692.val(e,re,dam,r,rp,rc)
+ 	if c95448692[e:GetOwnerPlayer()]==1 or bit.band(r,REASON_EFFECT)~=0 then
+-		return math.floor(dam/2)
++		return HALF_DAMAGE
+ 	else return dam end
+ end
+--- a/field.h
++++ b/field.h
+@@ -305,6 +305,7 @@
+ 	int32_t summon_count[2]{};
+ 	uint8_t extra_summon[2]{};
+ 	int32_t spe_effect[2]{};
++	uint8_t battle_damage_halved[2]{};	// this damage calculation halved the player's battle damage (HALF_DAMAGE): a HALF_DAMAGE damage change does not halve it again
+ 	int32_t last_select_hint[2]{ 0 };
+ 	uint32_t duel_options{ 0 };
+ 	int32_t duel_rule{ CURRENT_RULE };
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -1751,6 +1751,7 @@
+ 	if(check && pduel->game_field->core.battle_damage[playerid] == 0)
+ 		return 0;
+ 	pduel->game_field->core.battle_damage[playerid] = dam;
++	pduel->game_field->core.battle_damage_halved[playerid] = 0;
+ 	return 0;
+ }
+ int32_t scriptlib::duel_change_target(lua_State *L) {
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -486,6 +486,14 @@
+ 			}
+ 		}
+ 		int32_t val = amount;
++		// halving the damage a player takes does not stack: a damage change that returns HALF_DAMAGE halves it only if
++		// nothing has halved it yet (the damage calculation's HALF_DAMAGE counts for the battle damage it calculated)
++		bool halved = false;
++		if(reason == REASON_BATTLE) {
++			uint8_t calc_player = core.units.begin()->value1 ? 1 - playerid : playerid;
++			halved = !core.units.begin()->value1 && core.battle_damage_halved[calc_player];
++			core.battle_damage_halved[calc_player] = 0;
++		}
+ 		eset.clear();
+ 		filter_player_effect(playerid, EFFECT_CHANGE_DAMAGE, &eset);
+ 		for(effect_set::size_type i = 0; i < eset.size(); ++i) {
+@@ -494,7 +502,14 @@
+ 			pduel->lua->add_param(reason, PARAM_TYPE_INT);
+ 			pduel->lua->add_param(reason_player, PARAM_TYPE_INT);
+ 			pduel->lua->add_param(reason_card, PARAM_TYPE_CARD);
+-			val = eset[i]->get_value(5);
++			int32_t cval = eset[i]->get_value(5);
++			if(cval == HALF_DAMAGE) {
++				if(!halved) {
++					val /= 2;
++					halved = true;
++				}
++			} else
++				val = cval;
+ 			returns.ivalue[0] = val;
+ 			if(val == 0)
+ 				return TRUE;
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -3372,6 +3372,7 @@
+ 	effect* damchange = nullptr;
+ 	card* reason_card = nullptr;
+ 	uint8_t bd[2] = {FALSE, FALSE};
++	core.battle_damage_halved[0] = core.battle_damage_halved[1] = 0;
+ 	bool pierce = false;
+ 	core.battle_damage[0] = core.battle_damage[1] = 0;
+ 	if(core.attacker->is_position(POS_FACEUP_DEFENSE)) {
+@@ -3528,6 +3529,7 @@
+ 							double_dam = false;
+ 							half_dam = false;
+ 						}
++						core.battle_damage_halved[p] = half_dam && dam_value < 0;
+ 						if(double_dam)
+ 							core.battle_damage[p] *= 2;
+ 						if(half_dam)
+@@ -3654,6 +3656,7 @@
+ 				double_dam = false;
+ 				half_dam = false;
+ 			}
++			core.battle_damage_halved[p] = half_dam && dam_value < 0;
+ 			if(double_dam)
+ 				core.battle_damage[p] *= 2;
+ 			if(half_dam)

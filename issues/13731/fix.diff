@@ -1,0 +1,48 @@
+--- a/c42338879.lua
++++ b/c42338879.lua
+@@ -22,6 +22,8 @@
+ function c42338879.spop(e,tp,eg,ep,ev,re,r,rp,c)
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
++	-- Special Summoned as a Level 3/4 monster: other effects apply on top of that Level (official Q&A 13731)
++	e1:SetProperty(0,EFFECT_FLAG2_SPSUMMON_BASE)
+ 	e1:SetCode(EFFECT_CHANGE_LEVEL)
+ 	if Duel.GetFieldGroupCount(tp,LOCATION_MZONE,LOCATION_MZONE)==0 then
+ 		e1:SetValue(3)
+--- a/constant.lua
++++ b/constant.lua
+@@ -340,6 +340,7 @@
+ EFFECT_FLAG_IMMEDIATELY_APPLY	=0x80000000	--卡在发动时效果就立即适用
+ EFFECT_FLAG_COIN			=0x100000000	--
+ EFFECT_FLAG_DICE			=0x200000000	--
++EFFECT_FLAG2_SPSUMMON_BASE	=0x02000000	--作为特殊召唤的一部分给与怪兽的单体效果（如“当作3星怪兽特殊召唤”“这个效果特殊召唤的怪兽变成不死族”）：和怪兽自身的效果一样排在最前，先于它到场时已经在适用的效果套用
+ EFFECT_FLAG_FUSION_SUMMON	=0x400000000	--
+ 
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
+--- a/effect.cpp
++++ b/effect.cpp
+@@ -13,8 +13,9 @@
+ #include "interpreter.h"
+ 
+ bool effect_sort_id(const effect* e1, const effect* e2) {
+-	int32_t is_single1 = e1->is_initial_single();
+-	int32_t is_single2 = e2->is_initial_single();
++	// a single effect given as part of a Special Summon (EFFECT_FLAG2_SPSUMMON_BASE) is ordered with the monster's own effects
++	int32_t is_single1 = e1->is_initial_single() || ((e1->type & EFFECT_TYPE_SINGLE) && (e1->flag[1] & EFFECT_FLAG2_SPSUMMON_BASE));
++	int32_t is_single2 = e2->is_initial_single() || ((e2->type & EFFECT_TYPE_SINGLE) && (e2->flag[1] & EFFECT_FLAG2_SPSUMMON_BASE));
+ 	if (is_single1 != is_single2)
+ 		return is_single1 > is_single2;
+ 	return e1->id < e2->id;
+--- a/effect.h
++++ b/effect.h
+@@ -27,6 +27,10 @@
+ enum code_type : int32_t;
+ 
+ bool is_continuous_event(uint32_t code);
++// added by this fixed engine (second flag word): a single effect given to a monster as part of its Special Summon
++// ("Special Summon this card as a Level 3 monster", "the monster Special Summoned by this effect becomes a Zombie"):
++// it is applied like the monster's own effects, before the effects that were already applying when it came to the field
++constexpr uint64_t EFFECT_FLAG2_SPSUMMON_BASE = 0x02000000;
+ 
+ class effect {
+ public:

@@ -1,0 +1,145 @@
+{
+  "id": "16916",
+  "kind": "official-qa",
+  "cards": [
+    "琰魔龙王 红莲魔·厄(62242678)",
+    "阿匹卜之化神(28649820)",
+    "盟军·次世代三力人(52709508)",
+    "觉醒之魔导剑士(59123194)",
+    "破灭之美神 露茵(13518809)",
+    "死狱乡演员·镜框舞台龙(18666161)",
+    "魔键凭神-阿斯塔尔图(26988374)",
+    "元素英雄 闪光新宇翼侠(56733747)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16916&request_locale=ja",
+  "ruling": "官方 16916：「琰魔龙王 红莲魔·厄」战斗破坏当作怪兽卡的「阿匹卜之化神」的场合，『这张卡战斗破坏怪兽的场合发动，给与对方那只怪兽的原本攻击力数值的伤害』的条件『这张卡战斗破坏了怪兽』满足，效果发动，处理时给与对方「阿匹卜之化神」的原本攻击力 1600 的伤害。以下卡的效果也同样：战斗破坏作为怪兽特殊召唤的陷阱卡的场合也能发动，按它的原本攻击力或守备力给与伤害——「盟军·次世代三力人」「觉醒之魔导剑士」「破灭之美神 露茵」「死狱乡演员·镜框舞台龙」「魔键凭神-阿斯塔尔图」「元素英雄 闪光新宇翼侠」。",
+  "before": "修前：战斗破坏当作怪兽的「阿匹卜之化神」后，「琰魔龙王 红莲魔·厄」「破灭之美神 露茵」「元素英雄 闪光新宇翼侠」的效果发动了但伤害是 0；「盟军·次世代三力人」「死狱乡演员·镜框舞台龙」「魔键凭神-阿斯塔尔图」的效果不发动。「觉醒之魔导剑士」修前就正确。",
+  "change": "被战斗破坏的陷阱怪兽送去墓地后是陷阱卡，引擎对它取『原本攻击力／守备力』得到 0。名单上这 6 张卡的脚本都用『原本攻击力』（或要求它在墓地是怪兽卡）计算或判断，所以伤害为 0 或不能发动；「觉醒之魔导剑士」用的是卡面记载的攻击力，所以正确。改法：被破坏的卡在墓地仍是怪兽卡时照旧取原本攻击力（守备力）；已不是怪兽卡时取它卡面记载的数值。涉及 c62242678.lua 第 73–75 行、c13518809.lua 第 64–65 行、c56733747.lua 第 82–84 行、c18666161.lua 第 69–73 行（原本攻击力和原本守备力之内较高的一方）、c26988374.lua 第 35–38 行等（发动条件『原本攻击力大于 0』也按同样方法取值）、c52709508.lua 第 93–95 行（去掉『在墓地是怪兽卡』的条件，数值同样处理）。",
+  "files": [
+    "c13518809.lua",
+    "c18666161.lua",
+    "c26988374.lua",
+    "c52709508.lua",
+    "c56733747.lua",
+    "c62242678.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-d.json",
+      "after": "auto-d.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-e.json",
+      "after": "auto-e-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-f.json",
+      "after": "auto-f-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-g.json",
+      "after": "auto-g.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-d-control1.json",
+      "after": "auto-d-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-e-control1.json",
+      "after": "auto-e-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-f-control1.json",
+      "after": "auto-f-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-g-control1.json",
+      "after": "auto-g-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/c32120116.lua
++++ b/c32120116.lua
+@@ -17,6 +17,8 @@
+ 	Duel.SetTargetCard(eg)
+ 	local g=eg:Filter(c32120116.filter,nil,1-tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
++	--the effect includes Special Summoning from the hand/Deck, even if it cannot be applied later
++	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_HAND+LOCATION_DECK)
+ end
+ function c32120116.filter2(c,e,tp)
+ 	return c:IsSummonPlayer(tp) and c:IsRelateToEffect(e)

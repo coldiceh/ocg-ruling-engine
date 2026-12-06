@@ -1,0 +1,44 @@
+{
+  "id": "10333",
+  "kind": "official-qa",
+  "cards": [
+    "超念力枪手(95526884)",
+    "芙莉嘉的苹果(42671151)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10333&request_locale=ja",
+  "ruling": "官方 10333：攻击力 3000 的「超念力枪手」攻击由「芙莉嘉的苹果」特殊召唤的守备力 2000 的「邪精衍生物」时，伤害计算时给与对方 1000 贯穿伤害；之后伤害步骤结束时，被战斗破坏的衍生物从场上消失，「超念力枪手」的回复效果发动，自己回复 1000 基本分。",
+  "before": "修前：同样的战斗，伤害步骤结束时「超念力枪手」回复了 3000 基本分（把已经消失的衍生物的守备力当成 0 来算）。",
+  "change": "脚本 c95526884.lua 第 23–31 行在伤害步骤结束时才读被攻击怪兽的守备力，那时衍生物已经离场，读到的是 0。改成在伤害计算刚结束、被攻击怪兽还在场上时记下攻击力和守备力的差值，伤害步骤结束时用记下的数值回复。",
+  "files": [
+    "c95526884.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

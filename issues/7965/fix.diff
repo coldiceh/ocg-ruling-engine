@@ -1,0 +1,531 @@
+--- a/c13821299.lua
++++ b/c13821299.lua
+@@ -18,16 +18,18 @@
+ 	e2:SetOperation(c13821299.spop)
+ 	c:RegisterEffect(e2)
+ end
+-function c13821299.spfilter(c)
++function c13821299.spfilter(c,sc,tp)
+ 	return c:IsFaceup() and c:IsType(TYPE_TRAP) and c:IsAbleToGraveAsCost()
++		--official Q&A 7965: not a card whose leaving would make a "cannot Special Summon" effect apply again to this Special Summon
++		and not Duel.IsSpecialSummonBlockedAfterLeave(sc,tp,0,c)
+ end
+ function c13821299.spcon(e,c)
+ 	if c==nil then return true end
+ 	return Duel.GetLocationCount(c:GetControler(),LOCATION_MZONE)>0
+-		and Duel.IsExistingMatchingCard(c13821299.spfilter,c:GetControler(),0,LOCATION_ONFIELD,1,nil)
++		and Duel.IsExistingMatchingCard(c13821299.spfilter,c:GetControler(),0,LOCATION_ONFIELD,1,nil,c,c:GetControler())
+ end
+ function c13821299.sptg(e,tp,eg,ep,ev,re,r,rp,chk,c)
+-	local g=Duel.GetMatchingGroup(c13821299.spfilter,tp,0,LOCATION_ONFIELD,nil)
++	local g=Duel.GetMatchingGroup(c13821299.spfilter,tp,0,LOCATION_ONFIELD,nil,c,tp)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+ 	local tc=g:SelectUnselect(nil,tp,false,true,1,1)
+ 	if tc then
+--- a/c22386234.lua
++++ b/c22386234.lua
+@@ -5,7 +5,8 @@
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+-	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	--official Q&A 7965: also checked as if the cost/material cards of a Special Summon had already left the field
++	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET,EFFECT_FLAG2_REAPPLY_AFTER_LEAVE)
+ 	e1:SetTargetRange(1,1)
+ 	c:RegisterEffect(e1)
+ 	--destroy
+--- a/c42009836.lua
++++ b/c42009836.lua
+@@ -5,7 +5,8 @@
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+-	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	--official Q&A 7965: also checked as if the cost/material cards of a Special Summon had already left the field
++	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET,EFFECT_FLAG2_REAPPLY_AFTER_LEAVE)
+ 	e1:SetTargetRange(1,1)
+ 	c:RegisterEffect(e1)
+ 	--destroy
+--- a/c47084486.lua
++++ b/c47084486.lua
+@@ -12,7 +12,8 @@
+ 	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetRange(LOCATION_MZONE)
+ 	e2:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+-	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	--official Q&A 7965: also checked as if the cost/material cards of a Special Summon had already left the field
++	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET,EFFECT_FLAG2_REAPPLY_AFTER_LEAVE)
+ 	e2:SetTargetRange(1,1)
+ 	c:RegisterEffect(e2)
+ end
+--- a/c59509952.lua
++++ b/c59509952.lua
+@@ -15,7 +15,8 @@
+ 	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetRange(LOCATION_MZONE)
+ 	e2:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+-	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	--official Q&A 7965: also checked as if the cost/material cards of a Special Summon had already left the field
++	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET,EFFECT_FLAG2_REAPPLY_AFTER_LEAVE)
+ 	e2:SetTargetRange(1,1)
+ 	c:RegisterEffect(e2)
+ 	--redirect
+--- a/c72270339.lua
++++ b/c72270339.lua
+@@ -43,13 +43,17 @@
+ function s.cfilter(c,tp,f)
+ 	return f(c) and Duel.GetMZoneCount(tp,c)>0
+ end
++--official Q&A 7965: not a card whose leaving would make a "cannot Special Summon" effect apply again to this Special Summon
++function s.sprfilter(c,tp,sc)
++	return s.cfilter(c,tp,Card.IsAbleToGraveAsCost) and not Duel.IsSpecialSummonBlockedAfterLeave(sc,tp,0,c)
++end
+ function s.sprcon(e,c)
+ 	if c==nil then return true end
+ 	local tp=c:GetControler()
+-	return Duel.IsExistingMatchingCard(s.cfilter,tp,LOCATION_HAND+LOCATION_ONFIELD,0,1,c,tp,Card.IsAbleToGraveAsCost)
++	return Duel.IsExistingMatchingCard(s.sprfilter,tp,LOCATION_HAND+LOCATION_ONFIELD,0,1,c,tp,c)
+ end
+ function s.sprtg(e,tp,eg,ep,ev,re,r,rp,chk,c)
+-	local g=Duel.GetMatchingGroup(s.cfilter,tp,LOCATION_HAND+LOCATION_ONFIELD,0,c,tp,Card.IsAbleToGraveAsCost)
++	local g=Duel.GetMatchingGroup(s.sprfilter,tp,LOCATION_HAND+LOCATION_ONFIELD,0,c,tp,c)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+ 	local tc=g:SelectUnselect(nil,tp,false,true,1,1)
+ 	if tc then
+--- a/c84171830.lua
++++ b/c84171830.lua
+@@ -10,7 +10,8 @@
+ 	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+ 	e2:SetRange(LOCATION_FZONE)
+-	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	--official Q&A 7965: also checked as if the cost/material cards of a Special Summon had already left the field
++	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET,EFFECT_FLAG2_REAPPLY_AFTER_LEAVE)
+ 	e2:SetTargetRange(0,1)
+ 	e2:SetCondition(c84171830.discon)
+ 	e2:SetTarget(c84171830.splimit)
+--- a/constant.lua
++++ b/constant.lua
+@@ -368,6 +368,7 @@
+ EFFECT_CANNOT_SUMMON			=20		--不能召唤怪兽
+ EFFECT_CANNOT_FLIP_SUMMON		=21		--不能翻转召唤怪兽
+ EFFECT_CANNOT_SPECIAL_SUMMON	=22		--不能特殊召唤怪兽
++EFFECT_FLAG2_REAPPLY_AFTER_LEAVE	=0x00040000	--（官方问答7965）带这个属性的“不能特殊召唤”效果：作为代价或素材的卡离场后会重新适用的场合，也不能这样特殊召唤（检查见Duel.IsSpecialSummonBlockedAfterLeave）
+ EFFECT_CANNOT_MSET				=23		--不能覆盖怪兽
+ EFFECT_CANNOT_SSET				=24		--不能覆盖魔陷
+ EFFECT_CANNOT_DRAW				=25		--不能抽卡
+--- a/procedure.lua
++++ b/procedure.lua
+@@ -98,11 +98,14 @@
+ 					if minc>maxc then return false end
+ 				end
+ 				local g=nil
++				--official Q&A 7965: the whole material group must not make a "cannot Special Summon" effect apply again; otherwise select again
++				repeat
+ 				if smat and smat:IsTuner(c) and (not f1 or f1(smat)) then
+ 					g=Duel.SelectTunerMaterial(c:GetControler(),c,smat,f1,f2,minc,maxc,mg)
+ 				else
+ 					g=Duel.SelectSynchroMaterial(c:GetControler(),c,f1,f2,minc,maxc,smat,mg)
+ 				end
++				until not g or not Duel.IsSpecialSummonBlockedAfterLeave(c,c:GetControler(),SUMMON_TYPE_SYNCHRO,g)
+ 				if g then
+ 					g:KeepAlive()
+ 					e:SetLabelObject(g)
+@@ -420,6 +423,8 @@
+ 		or not g:CheckWithSumEqual(Auxiliary.GetSynchroLevelFlowerCardian,syncard:GetLevel(),g:GetCount(),g:GetCount(),syncard))
+ 		then return false end
+ 	if not (mgchk or Auxiliary.SynMixHandCheck(g,tp,syncard)) then return false end
++	--official Q&A 7965: the whole material group must not make a "cannot Special Summon" effect apply again
++	if Duel.IsSpecialSummonBlockedAfterLeave(syncard,tp,SUMMON_TYPE_SYNCHRO,g) then return false end
+ 	for c in Auxiliary.Next(g) do
+ 		local le,lf,lloc,lmin,lmax=c:GetTunerLimit()
+ 		if le then
+@@ -534,6 +539,8 @@
+ end
+ function Auxiliary.Xyz2XMaterialGoal(g,tp,xyzc,minc)
+ 	if Duel.GetLocationCountFromEx(tp,tp,g,xyzc)<=0 then return false end
++	--official Q&A 7965: the whole material group must not make a "cannot Special Summon" effect apply again
++	if Duel.IsSpecialSummonBlockedAfterLeave(xyzc,tp,SUMMON_TYPE_XYZ,g) then return false end
+ 	local lg=g:Filter(Card.IsHasEffect,nil,EFFECT_XYZ_MIN_COUNT,tp)
+ 	for c in Auxiliary.Next(lg) do
+ 		local le=c:IsHasEffect(EFFECT_XYZ_MIN_COUNT)
+@@ -619,7 +626,10 @@
+ 						g=mg:SelectSubGroup(tp,Auxiliary.Xyz2XMaterialGoal,cancel,2,maxc,tp,c,minc)
+ 						Auxiliary.GCheckAdditional=nil
+ 					else
++						--official Q&A 7965: the whole material group must not make a "cannot Special Summon" effect apply again; otherwise select again
++						repeat
+ 						g=Duel.SelectXyzMaterial(tp,c,f,lv,minc,maxc,og)
++						until not g or not Duel.IsSpecialSummonBlockedAfterLeave(c,tp,SUMMON_TYPE_XYZ,g)
+ 					end
+ 				end
+ 				if g then
+@@ -712,6 +722,8 @@
+ function Auxiliary.XyzLevelFreeGoal(g,tp,xyzc,gf)
+ 	if Duel.GetLocationCountFromEx(tp,tp,g,xyzc)<=0 then return false end
+ 	if gf and not gf(g,xyzc,tp) then return false end
++	--official Q&A 7965: the whole material group must not make a "cannot Special Summon" effect apply again
++	if Duel.IsSpecialSummonBlockedAfterLeave(xyzc,tp,SUMMON_TYPE_XYZ,g) then return false end
+ 	local lg=g:Filter(Card.IsHasEffect,nil,EFFECT_XYZ_MIN_COUNT)
+ 	for c in Auxiliary.Next(lg) do
+ 		local le=c:IsHasEffect(EFFECT_XYZ_MIN_COUNT)
+@@ -973,6 +985,8 @@
+ 	return sg:IsExists(Auxiliary.FCheckMix,1,nil,sg,g,fc,sub,...) and (chkf==PLAYER_NONE or Duel.GetLocationCountFromEx(tp,tp,sg,fc)>0)
+ 		and (not Auxiliary.FCheckAdditional or Auxiliary.FCheckAdditional(tp,sg,fc))
+ 		and (not Auxiliary.FGoalCheckAdditional or Auxiliary.FGoalCheckAdditional(tp,sg,fc))
++		--official Q&A 7965: the materials leaving the field must not make a "cannot Special Summon" effect apply again to this summon
++		and (chkf==PLAYER_NONE or not Duel.IsSpecialSummonBlockedAfterLeave(fc,tp,not_fusion and 0 or SUMMON_TYPE_FUSION,sg))
+ end
+ 
+ ---Fusion monster, mixed material * minc to maxc + material + ...
+@@ -1104,6 +1118,8 @@
+ 	if not not_fusion and sg:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,sg,EFFECT_TUNE_MAGICIAN_F) then return false end
+ 	if not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
+ 	if Auxiliary.FGoalCheckAdditional and not Auxiliary.FGoalCheckAdditional(tp,sg,fc) then return false end
++	--official Q&A 7965: the materials leaving the field must not make a "cannot Special Summon" effect apply again to this summon
++	if chkfnf&0xff~=PLAYER_NONE and Duel.IsSpecialSummonBlockedAfterLeave(fc,tp,not_fusion and 0 or SUMMON_TYPE_FUSION,sg) then return false end
+ 	return true
+ end
+ function Auxiliary.FCheckMixRepGoal(tp,sg,fc,sub,chkfnf,fun1,minc,maxc,...)
+@@ -1368,6 +1384,8 @@
+ 	return ((Auxiliary.FShaddollFilter1(c) and Auxiliary.FShaddollFilter2(mc,attr))
+ 		or (Auxiliary.FShaddollFilter2(c,attr) and Auxiliary.FShaddollFilter1(mc)))
+ 		and (chkf==PLAYER_NONE or Duel.GetLocationCountFromEx(tp,tp,sg,fc)>0)
++		--official Q&A 7965: the materials leaving the field must not make a "cannot Special Summon" effect apply again to this summon
++		and (chkf==PLAYER_NONE or not Duel.IsSpecialSummonBlockedAfterLeave(fc,tp,SUMMON_TYPE_FUSION,sg))
+ end
+ function Auxiliary.FShaddollCondition(attr)
+ 	return 	function(e,g,gc,chkf)
+@@ -1791,6 +1809,8 @@
+ 	end
+ 	return Auxiliary["RitualCheck"..greater_or_equal](g,c,lv) and (not c.mat_group_check or c.mat_group_check(g,tp))
+ 		and (not Auxiliary.RCheckAdditional or Auxiliary.RCheckAdditional(tp,g,c))
++		--official Q&A 7965: the monsters released must not make a "cannot Special Summon" effect apply again to this summon
++		and not Duel.IsSpecialSummonBlockedAfterLeave(c,tp,SUMMON_TYPE_RITUAL,g)
+ end
+ function Auxiliary.RitualCheckAdditionalLevel(c,rc)
+ 	local raw_level=c:GetRitualLevel(rc)
+@@ -2182,6 +2202,8 @@
+ 		and Duel.GetLocationCountFromEx(tp,tp,sg,lc)>0 and (not gf or gf(sg,lc,tp))
+ 		and not sg:IsExists(Auxiliary.LUncompatibilityFilter,1,nil,sg,lc,tp)
+ 		and (not lmat or sg:IsContains(lmat))
++		--official Q&A 7965: the materials leaving the field must not make a "cannot Special Summon" effect apply again to this summon
++		and not Duel.IsSpecialSummonBlockedAfterLeave(lc,tp,SUMMON_TYPE_LINK,sg)
+ end
+ function Auxiliary.LExtraMaterialCount(mg,lc,tp)
+ 	for tc in Auxiliary.Next(mg) do
+--- a/card.cpp
++++ b/card.cpp
+@@ -1523,6 +1523,9 @@
+ 	}
+ }
+ int32_t card::is_treated_as_not_on_field() const {
++	// Official Q&A 7965: while a Special Summon is checked as if its cost/material cards had already left the field (field::is_spsummon_blocked_after_leave)
++	if(!pduel->game_field->core.hypo_leave.empty() && pduel->game_field->core.hypo_leave.count(const_cast<card*>(this)))
++		return TRUE;
+ 	return get_status(STATUS_SUMMONING | STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED | STATUS_SPSUMMON_STEP);
+ }
+ void card::equip(card* target, uint32_t send_msg) {
+@@ -4120,6 +4123,12 @@
+ 	for(effect_set::size_type i = 0; i < eset.size(); ++i)
+ 		if(eset[i]->get_value(scard))
+ 			return FALSE;
++	// Official Q&A 7965: not a monster whose leaving the field would make a "cannot Special Summon" effect apply again to this Synchro Summon
++	if(scard && (current.location & LOCATION_ONFIELD) && pduel->game_field->is_spsummon_blocked_after_leave(scard, scard->current.controler, SUMMON_TYPE_SYNCHRO, card_set{ this }))
++		return FALSE;
++	// Official Q&A 7965: kept on the field while field::check_material_keep_one tries the groups that leave this monster
++	if(pduel->game_field->core.material_exclude.count(this))
++		return FALSE;
+ 	return TRUE;
+ }
+ int32_t card::is_can_be_ritual_material(card* scard) {
+@@ -4147,6 +4156,12 @@
+ 	for(effect_set::size_type i = 0; i < eset.size(); ++i)
+ 		if(eset[i]->get_value(scard))
+ 			return FALSE;
++	// Official Q&A 7965: not a monster whose leaving the field would make a "cannot Special Summon" effect apply again to this Xyz Summon
++	if(scard && (current.location & LOCATION_ONFIELD) && pduel->game_field->is_spsummon_blocked_after_leave(scard, scard->current.controler, SUMMON_TYPE_XYZ, card_set{ this }))
++		return FALSE;
++	// Official Q&A 7965: kept on the field while field::check_material_keep_one tries the groups that leave this monster
++	if(pduel->game_field->core.material_exclude.count(this))
++		return FALSE;
+ 	return TRUE;
+ }
+ int32_t card::is_can_be_link_material(card* scard) {
+--- a/effect.h
++++ b/effect.h
+@@ -297,6 +297,8 @@
+ #define EFFECT_CANNOT_SUMMON			20	//
+ #define EFFECT_CANNOT_FLIP_SUMMON		21	//
+ #define EFFECT_CANNOT_SPECIAL_SUMMON	22	//
++// Official Q&A 7965: a "cannot Special Summon" effect with this flag that would apply again once the cost/material cards have left the field also blocks that Special Summon
++constexpr uint64_t EFFECT_FLAG2_REAPPLY_AFTER_LEAVE = 0x00040000;
+ #define EFFECT_CANNOT_MSET				23	//
+ #define EFFECT_CANNOT_SSET				24	//
+ #define EFFECT_CANNOT_DRAW				25	//
+--- a/field.cpp
++++ b/field.cpp
+@@ -3317,6 +3317,130 @@
+ 	}
+ 	return check_spsummon_counter(playerid, count);
+ }
++// Official Q&A 7965: a "cannot Special Summon" effect with EFFECT_FLAG2_REAPPLY_AFTER_LEAVE that does not apply now but would apply again
++// once the cards in leave (cost or material of this Special Summon) have left the field (its handler is negated only by those cards,
++// or its condition holds without them) blocks the Special Summon, so those cards cannot be chosen for it
++int32_t field::is_spsummon_blocked_after_leave(card* pcard, uint8_t playerid, uint32_t sumtype, const card_set& leave) {
++	if(!pcard || leave.empty() || playerid > 1)
++		return FALSE;
++	std::vector<std::pair<effect*, int32_t>> candidates;
++	auto rg = effects.aura_effect.equal_range(EFFECT_CANNOT_SPECIAL_SUMMON);
++	for(auto it = rg.first; it != rg.second; ++it) {
++		effect* peffect = it->second;
++		if(!(peffect->flag[1] & EFFECT_FLAG2_REAPPLY_AFTER_LEAVE))
++			continue;
++		card* phandler = peffect->get_handler();
++		if(leave.find(phandler) != leave.end() || !peffect->is_target_player(playerid))
++			continue;
++		// applying now: the ordinary checks already deal with it
++		if(peffect->is_available())
++			continue;
++		// negated now: it applies again only if every effect negating its card leaves with these cards
++		int32_t freed = FALSE;
++		if(phandler->is_status(STATUS_DISABLED)) {
++			effect_set dis;
++			phandler->filter_effect(EFFECT_DISABLE, &dis, FALSE);
++			if(dis.size() == 0)
++				continue;
++			bool all_leave = true;
++			for(effect_set::size_type i = 0; i < dis.size(); ++i) {
++				card* src = dis[i]->get_handler();
++				if(src == phandler || leave.find(src) == leave.end()) {
++					all_leave = false;
++					break;
++				}
++			}
++			if(!all_leave)
++				continue;
++			freed = TRUE;
++		}
++		candidates.emplace_back(peffect, freed);
++	}
++	if(candidates.empty())
++		return FALSE;
++	card_set saved_leave;
++	saved_leave.swap(core.hypo_leave);
++	core.hypo_leave.insert(leave.begin(), leave.end());
++	int32_t blocked = FALSE;
++	for(auto& cand : candidates) {
++		effect* peffect = cand.first;
++		const uint32_t sv_id = peffect->id;
++		const uint16_t sv_status = peffect->status;
++		int32_t avail = peffect->is_available(cand.second);
++		peffect->id = sv_id;
++		peffect->status = sv_status;
++		if(!avail)
++			continue;
++		if(!peffect->target) {
++			blocked = TRUE;
++			break;
++		}
++		pduel->lua->add_param(peffect, PARAM_TYPE_EFFECT);
++		pduel->lua->add_param(pcard, PARAM_TYPE_CARD);
++		pduel->lua->add_param(playerid, PARAM_TYPE_INT);
++		pduel->lua->add_param(sumtype | SUMMON_TYPE_SPECIAL, PARAM_TYPE_INT);
++		pduel->lua->add_param(POS_FACEUP, PARAM_TYPE_INT);
++		pduel->lua->add_param(playerid, PARAM_TYPE_INT);
++		pduel->lua->add_param(core.reason_effect, PARAM_TYPE_EFFECT);
++		if(pduel->lua->check_condition(peffect->target, 7)) {
++			blocked = TRUE;
++			break;
++		}
++	}
++	core.hypo_leave.swap(saved_leave);
++	return blocked;
++}
++// Official Q&A 7965 (B): the whole material group must leave a monster on the field so that a flagged "cannot Special Summon" effect
++// does not apply again. The pool is the summoning player's monsters (handlers of such effects: see below). If all of them leaving would
++// not block, the search is unchanged. Otherwise a minimal blocking set is found (more monsters leaving never unblocks these effects),
++// any legal group keeps at least one of its monsters, and the search is tried once with each of them kept on the field.
++int32_t field::check_material_keep_one(card* pcard, uint8_t playerid, uint32_t sumtype, const std::function<int32_t()>& search) {
++	if(!pcard || playerid > 1)
++		return search();
++	card_set handlers;
++	auto rg = effects.aura_effect.equal_range(EFFECT_CANNOT_SPECIAL_SUMMON);
++	for(auto it = rg.first; it != rg.second; ++it) {
++		if(it->second->flag[1] & EFFECT_FLAG2_REAPPLY_AFTER_LEAVE)
++			handlers.insert(it->second->get_handler());
++	}
++	if(handlers.empty())
++		return search();
++	// Official Q&A 7965 (B): a handler leaves like any other monster (as a Tribute Summoned monster it can make the Domain apply again);
++	// it stays out of the pool only if its own negated effect could be freed by the summoning player's monsters leaving (not monotone)
++	auto freeable = [&](card* ph) -> bool {
++		if(!ph->is_status(STATUS_DISABLED))
++			return true;
++		effect_set dis;
++		ph->filter_effect(EFFECT_DISABLE, &dis, FALSE);
++		for(effect_set::size_type i = 0; i < dis.size(); ++i) {
++			card* src = dis[i]->get_handler();
++			if(src == ph || src->current.controler != playerid || src->current.location != LOCATION_MZONE)
++				return false;
++		}
++		return dis.size() != 0;
++	};
++	card_set pool;
++	for(auto& pm : player[playerid].list_mzone) {
++		if(pm && pm != pcard && !(handlers.count(pm) && freeable(pm)) && !core.material_exclude.count(pm))
++			pool.insert(pm);
++	}
++	if(pool.empty() || !is_spsummon_blocked_after_leave(pcard, playerid, sumtype, pool))
++		return search();
++	card_set keep(pool);
++	for(auto& pm : pool) {
++		keep.erase(pm);
++		if(!is_spsummon_blocked_after_leave(pcard, playerid, sumtype, keep))
++			keep.insert(pm);
++	}
++	for(auto& pm : keep) {
++		core.material_exclude.insert(pm);
++		int32_t ret = check_material_keep_one(pcard, playerid, sumtype, search);
++		core.material_exclude.erase(pm);
++		if(ret)
++			return TRUE;
++	}
++	return FALSE;
++}
+ int32_t field::is_player_can_place_counter(uint8_t playerid, card * pcard, uint16_t countertype, uint16_t count) {
+ 	effect_set eset;
+ 	filter_player_effect(playerid, EFFECT_CANNOT_PLACE_COUNTER, &eset);
+--- a/field.h
++++ b/field.h
+@@ -18,6 +18,7 @@
+ #include <list>
+ #include <unordered_map>
+ #include <unordered_set>
++#include <functional>
+ 
+ #define MAX_COIN_COUNT	20
+ 
+@@ -245,6 +246,10 @@
+ 	card_set battle_destroy_rep;
+ 	card_set fusion_materials;
+ 	card_set synchro_materials;
++	// Official Q&A 7965: cards treated as having already left the field while field::is_spsummon_blocked_after_leave checks a Special Summon
++	card_set hypo_leave;
++	// Official Q&A 7965: monsters kept on the field (not usable as material) while field::check_material_keep_one tries a material search
++	card_set material_exclude;
+ 	card_set operated_set;
+ 	card_set discarded_set;
+ 	card_set destroy_canceled;
+@@ -498,6 +503,10 @@
+ 	int32_t is_player_can_flipsummon(uint8_t playerid, card* pcard);
+ 	int32_t is_player_can_spsummon_monster(uint8_t playerid, uint8_t toplayer, uint8_t sumpos, uint32_t sumtype, card_data* pdata);
+ 	int32_t is_player_can_spsummon_count(uint8_t playerid, uint32_t count);
++	// Official Q&A 7965: whether a flagged "cannot Special Summon" effect would apply again to this Special Summon after the cards in leave have left the field
++	int32_t is_spsummon_blocked_after_leave(card* pcard, uint8_t playerid, uint32_t sumtype, const card_set& leave);
++	// Official Q&A 7965: a material search where the whole material group leaving must not make a flagged "cannot Special Summon" effect apply again
++	int32_t check_material_keep_one(card* pcard, uint8_t playerid, uint32_t sumtype, const std::function<int32_t()>& search);
+ 	int32_t is_player_can_release(uint8_t playerid, card* pcard, uint32_t reason);
+ 	int32_t is_player_can_place_counter(uint8_t playerid, card* pcard, uint16_t countertype, uint16_t count);
+ 	int32_t is_player_can_remove_counter(uint8_t playerid, card* pcard, uint8_t s, uint8_t o, uint16_t countertype, uint16_t count, uint32_t reason);
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -3286,7 +3286,8 @@
+ 	card_set select_cards;
+ 	if (mg) {
+ 		for (auto& pm : mg->container) {
+-			if (pduel->game_field->check_tuner_material(L, pcard, pm, 3, 4, min, max, nullptr, mg))
++			// Official Q&A 7965: offer only tuners with a material group that keeps a flagged "cannot Special Summon" effect from applying again
++			if (pduel->game_field->check_material_keep_one(pcard, pcard->current.controler, SUMMON_TYPE_SYNCHRO, [&]() { return pduel->game_field->check_tuner_material(L, pcard, pm, 3, 4, min, max, nullptr, mg); }))
+ 				select_cards.insert(pm);
+ 		}
+ 		pduel->game_field->core.select_cards.assign(select_cards.begin(), select_cards.end());
+@@ -3296,7 +3297,8 @@
+ 		card_set material;
+ 		pduel->game_field->get_synchro_material(playerid, &material);
+ 		for (auto& tuner : material) {
+-			if (pduel->game_field->check_tuner_material(L, pcard, tuner, 3, 4, min, max, smat, nullptr))
++			// Official Q&A 7965: offer only tuners with a material group that keeps a flagged "cannot Special Summon" effect from applying again
++			if (pduel->game_field->check_material_keep_one(pcard, pcard->current.controler, SUMMON_TYPE_SYNCHRO, [&]() { return pduel->game_field->check_tuner_material(L, pcard, tuner, 3, 4, min, max, smat, nullptr); }))
+ 				select_cards.insert(tuner);
+ 		}
+ 		pduel->game_field->core.select_cards.assign(select_cards.begin(), select_cards.end());
+@@ -3325,7 +3327,8 @@
+ 		check_param(L, PARAM_TYPE_GROUP, 7);
+ 		mg = *(group**) lua_touserdata(L, 7);
+ 	}
+-	lua_pushboolean(L, pduel->game_field->check_synchro_material(L, pcard, 2, 3, min, max, smat, mg));
++	// Official Q&A 7965: the whole material group must not make a flagged "cannot Special Summon" effect apply again
++	lua_pushboolean(L, pduel->game_field->check_material_keep_one(pcard, pcard->current.controler, SUMMON_TYPE_SYNCHRO, [&]() { return pduel->game_field->check_synchro_material(L, pcard, 2, 3, min, max, smat, mg); }));
+ 	return 1;
+ }
+ int32_t scriptlib::duel_select_tuner_material(lua_State *L) {
+@@ -3377,7 +3380,8 @@
+ 		check_param(L, PARAM_TYPE_GROUP, 7);
+ 		mg = *(group**) lua_touserdata(L, 7);
+ 	}
+-	lua_pushboolean(L, pduel->game_field->check_tuner_material(L, pcard, tuner, 3, 4, min, max, nullptr, mg));
++	// Official Q&A 7965: the whole material group must not make a flagged "cannot Special Summon" effect apply again
++	lua_pushboolean(L, pduel->game_field->check_material_keep_one(pcard, pcard->current.controler, SUMMON_TYPE_SYNCHRO, [&]() { return pduel->game_field->check_tuner_material(L, pcard, tuner, 3, 4, min, max, nullptr, mg); }));
+ 	return 1;
+ }
+ int32_t scriptlib::duel_get_ritual_material(lua_State *L) {
+@@ -3649,7 +3653,8 @@
+ 		check_param(L, PARAM_TYPE_GROUP, 6);
+ 		mg = *(group**) lua_touserdata(L, 6);
+ 	}
+-	lua_pushboolean(L, scard->pduel->game_field->check_xyz_material(L, scard, findex, lv, minc, maxc, mg));
++	// Official Q&A 7965: the whole material group must not make a flagged "cannot Special Summon" effect apply again
++	lua_pushboolean(L, scard->pduel->game_field->check_material_keep_one(scard, scard->current.controler, SUMMON_TYPE_XYZ, [&]() { return scard->pduel->game_field->check_xyz_material(L, scard, findex, lv, minc, maxc, mg); }));
+ 	return 1;
+ }
+ int32_t scriptlib::duel_select_xyz_material(lua_State *L) {
+@@ -4487,6 +4492,30 @@
+ 	lua_pushboolean(L, pduel->game_field->is_player_can_spsummon_count(playerid, count));
+ 	return 1;
+ }
++// Official Q&A 7965: Duel.IsSpecialSummonBlockedAfterLeave(card c, int sumplayer, int sumtype, Card|Group leave) -> whether a "cannot Special Summon"
++// effect with EFFECT_FLAG2_REAPPLY_AFTER_LEAVE would apply again to sumplayer's Special Summon of c once the cost/material cards in leave have left the field
++int32_t scriptlib::duel_is_spsummon_blocked_after_leave(lua_State * L) {
++	check_param_count(L, 4);
++	check_param(L, PARAM_TYPE_CARD, 1);
++	card* pcard = *(card**) lua_touserdata(L, 1);
++	int32_t playerid = (int32_t)lua_tointeger(L, 2);
++	uint32_t sumtype = (uint32_t)lua_tointeger(L, 3);
++	card_set leave;
++	if(check_param(L, PARAM_TYPE_CARD, 4, TRUE)) {
++		leave.insert(*(card**) lua_touserdata(L, 4));
++	} else if(check_param(L, PARAM_TYPE_GROUP, 4, TRUE)) {
++		group* pgroup = *(group**) lua_touserdata(L, 4);
++		leave.insert(pgroup->container.begin(), pgroup->container.end());
++	} else
++		return luaL_error(L, "Parameter %d should be \"Card\" or \"Group\".", 4);
++	if(playerid != 0 && playerid != 1) {
++		lua_pushboolean(L, 0);
++		return 1;
++	}
++	duel* pduel = interpreter::get_duel_info(L);
++	lua_pushboolean(L, pduel->game_field->is_spsummon_blocked_after_leave(pcard, playerid, sumtype, leave));
++	return 1;
++}
+ int32_t scriptlib::duel_is_player_can_release(lua_State * L) {
+ 	check_param_count(L, 1);
+ 	int32_t playerid = (int32_t)lua_tointeger(L, 1);
+@@ -5055,6 +5084,7 @@
+ 	{ "IsPlayerCanFlipSummon", scriptlib::duel_is_player_can_flipsummon },
+ 	{ "IsPlayerCanSpecialSummonMonster", scriptlib::duel_is_player_can_spsummon_monster },
+ 	{ "IsPlayerCanSpecialSummonCount", scriptlib::duel_is_player_can_spsummon_count },
++	{ "IsSpecialSummonBlockedAfterLeave", scriptlib::duel_is_spsummon_blocked_after_leave },
+ 	{ "IsPlayerCanRelease", scriptlib::duel_is_player_can_release },
+ 	{ "IsPlayerCanRemove", scriptlib::duel_is_player_can_remove },
+ 	{ "IsPlayerCanSendtoHand", scriptlib::duel_is_player_can_send_to_hand },
+--- a/scriptlib.h
++++ b/scriptlib.h
+@@ -625,6 +625,7 @@
+ 	static int32_t duel_is_player_can_flipsummon(lua_State *L);
+ 	static int32_t duel_is_player_can_spsummon_monster(lua_State *L);
+ 	static int32_t duel_is_player_can_spsummon_count(lua_State *L);
++	static int32_t duel_is_spsummon_blocked_after_leave(lua_State *L);
+ 	static int32_t duel_is_player_can_release(lua_State *L);
+ 	static int32_t duel_is_player_can_remove(lua_State *L);
+ 	static int32_t duel_is_player_can_send_to_hand(lua_State *L);

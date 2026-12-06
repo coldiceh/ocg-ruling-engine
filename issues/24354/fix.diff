@@ -1,0 +1,13 @@
+--- a/c21848500.lua
++++ b/c21848500.lua
+@@ -26,6 +26,10 @@
+ 	e2:SetLabelObject(e1)
+ 	e2:SetOperation(s.adjustop)
+ 	c:RegisterEffect(e2)
++	--re-check at once when a card moves (a linked monster can leave in the middle of a chain link's resolution)
++	local e4=e2:Clone()
++	e4:SetCode(EVENT_MOVE)
++	c:RegisterEffect(e4)
+ 	--special summon
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetDescription(aux.Stringid(id,1))

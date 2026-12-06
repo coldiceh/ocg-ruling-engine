@@ -1,0 +1,37 @@
+{
+  "id": "20696",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐伙伴 副手驴(15978426)",
+    "娱乐伙伴 障碍气球貘(71985676)",
+    "娱乐伙伴 纸牌守卫者(37256334)",
+    "重力解除(83133491)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20696&request_locale=ja",
+  "ruling": "官方 20696：自己怪兽区域有表侧守备表示的「娱乐伙伴 副手驴」和「娱乐伙伴 障碍气球貘」，自己以副手驴为对象发动「娱乐伙伴 纸牌守卫者」的灵摆效果（1 回合 1 次，以自己场上 1 只表侧守备表示怪兽为对象发动：那只怪兽的守备力变成自己场上全部表侧守备表示怪兽的原本守备力合计的数值）。对方连锁发动「重力解除」，双方场上表侧表示怪兽的表示形式全部变更。这种情况下，纸牌守卫者的灵摆效果处理时，自己怪兽区域已经没有表侧守备表示的怪兽，所以效果处理不适用（守备力数值不变）。",
+  "before": "修前：副手驴被翻成攻击表示后，纸牌守卫者照样处理，把它的守备力从 2000 设成了 0（场上已没有守备表示怪兽，合计是 0）。",
+  "change": "脚本 c37256334.lua（娱乐伙伴 纸牌守卫者）：灵摆效果的处理 defop（原文件第 36–50 行）只检查对象还在、还是表侧表示，没有检查它还是不是守备表示。改成要求对象仍是表侧守备表示，否则不处理（改第 40 行的 1 处）。",
+  "files": [
+    "c37256334.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

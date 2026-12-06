@@ -1,0 +1,12 @@
+--- a/c71703785.lua
++++ b/c71703785.lua
+@@ -50,7 +50,8 @@
+ function c71703785.atkcon(e)
+ 	local ph=Duel.GetCurrentPhase()
+ 	local bc=e:GetHandler():GetBattleTarget()
+-	return (ph==PHASE_DAMAGE or ph==PHASE_DAMAGE_CAL) and bc and bc:IsAttribute(ATTRIBUTE_DARK)
++	--a face-down monster's Attribute is not known: it applies once that monster is flipped face-up
++	return (ph==PHASE_DAMAGE or ph==PHASE_DAMAGE_CAL) and bc and bc:IsFaceup() and bc:IsAttribute(ATTRIBUTE_DARK)
+ end
+ function c71703785.atkval(e,c)
+ 	return e:GetHandler():GetAttack()*2

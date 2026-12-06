@@ -1,0 +1,12 @@
+--- a/c63571750.lua
++++ b/c63571750.lua
+@@ -11,7 +11,8 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c63571750.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return e:GetHandler():IsAbleToDeck() end
++	--only when this card itself is activated: effects that apply a Normal Trap's effect (without activating that card) cannot use it
++	if chk==0 then return e:GetHandler():IsAbleToDeck() and e:IsCostChecked() end
+ 	Duel.SetOperationInfo(0,CATEGORY_TODECK,e:GetHandler(),1,0,0)
+ end
+ function c63571750.activate(e,tp,eg,ep,ev,re,r,rp)

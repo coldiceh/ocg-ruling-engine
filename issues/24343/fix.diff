@@ -1,0 +1,11 @@
+--- a/c9608555.lua
++++ b/c9608555.lua
+@@ -43,7 +43,7 @@
+ end
+ function c9608555.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local c=e:GetHandler()
+-	if chk==0 then return c:IsReason(REASON_BATTLE+REASON_EFFECT) and not c:IsReason(REASON_REPLACE) and c:CheckRemoveOverlayCard(tp,1,REASON_EFFECT) end
++	if chk==0 then return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:CheckRemoveOverlayCard(tp,1,REASON_EFFECT) end
+ 	c:RemoveOverlayCard(tp,1,1,REASON_EFFECT)
+ 	return true
+ end

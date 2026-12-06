@@ -1,0 +1,33 @@
+--- a/c50088247.lua
++++ b/c50088247.lua
+@@ -7,8 +7,15 @@
+ 	e1:SetProperty(EFFECT_FLAG_UNCOPYABLE)
+ 	e1:SetRange(LOCATION_HAND)
+ 	e1:SetCondition(c50088247.spcon)
+-	e1:SetOperation(c50088247.spop)
++	e1:SetValue(SUMMON_VALUE_SELF)
+ 	c:RegisterEffect(e1)
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e3:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e3:SetCondition(c50088247.limcon)
++	e3:SetOperation(c50088247.spop)
++	c:RegisterEffect(e3)
+ 	--special summon
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetDescription(aux.Stringid(50088247,0))
+@@ -35,8 +42,11 @@
+ 		and Duel.GetLocationCount(tp,LOCATION_MZONE)>0
+ 		and Duel.IsExistingMatchingCard(c50088247.cfilter,tp,LOCATION_MZONE,0,1,nil)
+ end
+-function c50088247.spop(e,tp,eg,ep,ev,re,r,rp,c)
+-	local e1=Effect.CreateEffect(c)
++function c50088247.limcon(e,tp,eg,ep,ev,re,r,rp)
++	return e:GetHandler():GetSummonType()==SUMMON_TYPE_SPECIAL+SUMMON_VALUE_SELF
++end
++function c50088247.spop(e,tp,eg,ep,ev,re,r,rp)
++	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e1:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)

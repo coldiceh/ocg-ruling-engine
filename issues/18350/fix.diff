@@ -1,0 +1,13 @@
+--- a/c82734805.lua
++++ b/c82734805.lua
+@@ -21,7 +21,9 @@
+ 	c:RegisterEffect(e3)
+ end
+ function c82734805.valcheck(e,c)
+-	local ct=e:GetHandler():GetMaterial():GetClassCount(Card.GetCode)
++	--the kinds of monsters used as material are counted by their original names: a monster that is treated as another
++	--card while used as material (such as "Infernoid Decatron") still counts as its own kind
++	local ct=e:GetHandler():GetMaterial():GetClassCount(Card.GetOriginalCode)
+ 	e:GetLabelObject():SetLabel(ct)
+ end
+ function c82734805.con(e,tp,eg,ep,ev,re,r,rp)

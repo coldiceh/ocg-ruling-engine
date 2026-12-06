@@ -1,0 +1,12 @@
+--- a/c75366958.lua
++++ b/c75366958.lua
+@@ -22,7 +22,8 @@
+ 	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+ 	e1:SetCode(EFFECT_CANNOT_BE_LINK_MATERIAL)
+ 	e1:SetValue(c75366958.linklimit)
+-	e1:SetReset(RESET_EVENT+0xff0000)
++	--kept while its effects are negated (e.g. by Skill Drain): the limit comes from how it was summoned
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TOFIELD)
+ 	c:RegisterEffect(e1)
+ end
+ function c75366958.linklimit(e,c)

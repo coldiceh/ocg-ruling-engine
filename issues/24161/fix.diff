@@ -1,0 +1,14 @@
+--- a/c47330808.lua
++++ b/c47330808.lua
+@@ -49,6 +49,11 @@
+ 	if chk==0 then return Duel.IsExistingTarget(c47330808.tgfilter,tp,LOCATION_GRAVE+LOCATION_REMOVED,LOCATION_GRAVE+LOCATION_REMOVED,2,nil) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
+ 	local g=Duel.SelectTarget(tp,c47330808.tgfilter,tp,LOCATION_GRAVE+LOCATION_REMOVED,LOCATION_GRAVE+LOCATION_REMOVED,2,2,nil)
++	if g:IsExists(Card.IsLocation,1,nil,LOCATION_GRAVE) then
++		e:SetCategory(CATEGORY_TOHAND+CATEGORY_TODECK+CATEGORY_GRAVE_ACTION)
++	else
++		e:SetCategory(CATEGORY_TOHAND+CATEGORY_TODECK)
++	end
+ 	if g:FilterCount(Card.IsAbleToHand,nil,e)~=g:GetCount() then
+ 		Duel.SetOperationInfo(0,CATEGORY_TODECK,g,2,0,0)
+ 	elseif g:FilterCount(Card.IsAbleToDeck,nil,e)~=g:GetCount() then

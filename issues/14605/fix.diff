@@ -1,0 +1,14 @@
+--- a/c66970385.lua
++++ b/c66970385.lua
+@@ -39,8 +39,9 @@
+ 	local tg=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS)
+ 	local ec=tg:GetFirst()
+ 	if ec==tc then ec=tg:GetNext() end
+-	if tc:IsRelateToEffect(e) and ec:IsRelateToEffect(e) and ec:CheckUniqueOnField(tp) and ec:CheckEquipTarget(tc)
+-		and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 then
++	--the monster is special summoned even when the equip spell is no longer there; it is equipped only when it still is
++	local eq=ec:IsRelateToEffect(e) and ec:CheckUniqueOnField(tp) and ec:CheckEquipTarget(tc)
++	if tc:IsRelateToEffect(e) and Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)>0 and eq then
+ 		Duel.Equip(tp,ec,tc)
+ 	end
+ end

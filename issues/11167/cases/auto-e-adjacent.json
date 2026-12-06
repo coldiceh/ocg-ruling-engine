@@ -1,0 +1,159 @@
+{
+ "qa_id": 11167,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3134241,
+     3606209
+    ],
+    "mzone": [
+     {
+      "code": 86676862,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 3606209,
+      "seq": 4,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 32543380,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 549481,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     70368879
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 549481
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32543380,
+       "seq": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "attack",
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "match": {
+    "kind": "select_card",
+    "player": 0
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 3,
+   "match": {
+    "player": 0,
+    "kind": "select_card",
+    "hint": {
+     "id": 549
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1,
+   "fields": {
+    "target": {
+     "player": 0,
+     "seq": 0
+    }
+   }
+  },
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "value": true,
+   "card": 32543380,
+   "seq": 0
+  },
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "value": true,
+   "card": 86676862,
+   "seq": 1
+  },
+  {
+   "type": "offered_at_step",
+   "step": 3,
+   "value": false,
+   "card": 3606209,
+   "seq": 4
+  }
+ ]
+}

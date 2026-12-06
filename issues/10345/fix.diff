@@ -1,0 +1,12 @@
+--- a/c60627999.lua
++++ b/c60627999.lua
+@@ -50,7 +50,8 @@
+ 	ct=ct+1
+ 	c:SetTurnCounter(ct)
+ 	if ct==2 then
+-		Duel.Destroy(c,REASON_EFFECT)
++		--destroying itself at the 2nd Standby Phase is not destruction by an effect
++		Duel.Destroy(c,REASON_RULE)
+ 	end
+ end
+ function c60627999.sdescon(e)

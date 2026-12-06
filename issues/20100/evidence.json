@@ -1,0 +1,44 @@
+{
+  "id": "20100",
+  "kind": "official-qa",
+  "cards": [
+    "超级量子必杀 阿尔方球(72332074)",
+    "替罪羊(73915051)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20100&request_locale=ja",
+  "ruling": "官方 20100：对手场上只有上一回合「替罪羊」特殊召唤的 4 只「羊衍生物」时，自己仍然可以发动「超级量子必杀 阿尔方球」。处理时适用『对方场上的卡全部回到持有者卡组』，但「羊衍生物」不会回到卡组，而是因为离开场上而消灭；这种情况下『那之后，对方从额外卡组把 1 只怪兽无视召唤条件特殊召唤』不适用。",
+  "before": "修前：对手场上只有 4 只「羊衍生物」时发动「超级量子必杀 阿尔方球」，衍生物全部消灭、没有一张卡回到卡组，引擎仍然让对手从额外卡组特殊召唤了 1 只怪兽。",
+  "change": "「超级量子必杀 阿尔方球」脚本 c72332074.lua 第 42 行：用 SendtoDeck 的返回值是否为 0 决定要不要进行『那之后』的特殊召唤。离开场上而消灭的衍生物也被算进这个返回值，所以对手场上只有衍生物时返回值不为 0，后续特殊召唤照样进行。改为再确认被处理的卡里至少有 1 张实际回到了卡组或额外卡组（第 43 行），才进行后续的特殊召唤；对手场上有实卡回到卡组时照常特殊召唤。",
+  "files": [
+    "c72332074.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

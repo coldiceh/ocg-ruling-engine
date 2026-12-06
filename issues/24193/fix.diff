@@ -1,0 +1,51 @@
+--- a/c22499034.lua
++++ b/c22499034.lua
+@@ -49,6 +49,7 @@
+ 			local tep=tc:GetControler()
+ 			local cost=te:GetCost()
+ 			if cost then cost(te,tep,eg,ep,ev,re,r,rp,1) end
++			Duel.RaiseEvent(tc,4179255,te,0,tp,tp,Duel.GetCurrentChain())
+ 		end
+ 	end
+ end
+--- a/c59400890.lua
++++ b/c59400890.lua
+@@ -42,6 +42,18 @@
+ 	e4:SetOperation(s.thop)
+ 	c:RegisterEffect(e4)
+ 	Duel.AddCustomActivityCounter(id,ACTIVITY_CHAIN,s.chainfilter)
++	if not s.global_check then
++		s.global_check=true
++		--a Spell Card activated by a card effect (without a chain link of its own) also counts
++		local ge1=Effect.CreateEffect(c)
++		ge1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++		ge1:SetCode(4179255)
++		ge1:SetOperation(s.checkop)
++		Duel.RegisterEffect(ge1,0)
++	end
++end
++function s.checkop(e,tp,eg,ep,ev,re,r,rp)
++	if re and re:IsActiveType(TYPE_SPELL) then Duel.RegisterFlagEffect(0,id+o,RESET_PHASE+PHASE_END,0,1) end
+ end
+ function s.chainfilter(re,tp,cid)
+ 	return not re:IsActiveType(TYPE_SPELL)
+@@ -58,7 +70,8 @@
+ 	return Duel.IsExistingMatchingCard(s.spfilter,tp,LOCATION_MZONE,0,1,nil,tp,c)
+ 		and Duel.GetFlagEffect(tp,id)==0
+ 		and (Duel.GetCustomActivityCount(id,tp,ACTIVITY_CHAIN)~=0
+-		or Duel.GetCustomActivityCount(id,1-tp,ACTIVITY_CHAIN)~=0)
++		or Duel.GetCustomActivityCount(id,1-tp,ACTIVITY_CHAIN)~=0
++		or Duel.GetFlagEffect(0,id+o)~=0)
+ end
+ function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk,c)
+ 	local g=Duel.GetMatchingGroup(s.spfilter,tp,LOCATION_MZONE,0,nil,tp,c)
+--- a/c73734821.lua
++++ b/c73734821.lua
+@@ -80,6 +80,7 @@
+ 			local cost=te:GetCost()
+ 			if cost then cost(te,tep,eg,ep,ev,re,r,rp,1) end
+ 			Duel.RaiseEvent(sc,73734821,te,0,tp,tp,Duel.GetCurrentChain())
++			Duel.RaiseEvent(sc,4179255,te,0,tp,tp,Duel.GetCurrentChain())
+ 		end
+ 	end
+ end

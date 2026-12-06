@@ -1,0 +1,119 @@
+{
+ "qa_id": 15899,
+ "note": "正对照：沌徽（有No.69作素材）得到的效果第1次可发动，对方同名沌徽在对象候选里。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 11522979,
+      "seq": 2,
+      "position": "faceup_attack",
+      "overlay": [
+       2407234,
+       1184620,
+       1784619
+      ]
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 11522979,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 11522979,
+     "controller": 0,
+     "desc": 184367665
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "overlay"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 11522979,
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 11522979,
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "cmd": "activate",
+   "card": 11522979,
+   "controller": 0,
+   "desc": 184367665,
+   "value": true
+  },
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 11522979,
+   "controller": 1,
+   "location": "mzone",
+   "value": true
+  }
+ ]
+}

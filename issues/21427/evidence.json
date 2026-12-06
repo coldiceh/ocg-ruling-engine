@@ -1,0 +1,35 @@
+{
+  "id": "21427",
+  "kind": "official-qa",
+  "cards": [
+    "天空圣骑士 阿克珀耳修斯(16261341)",
+    "升天之角笛(98069388)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21427&request_locale=ja",
+  "ruling": "官方 21427：把自己怪兽区域的「天空圣骑士 阿克珀耳修斯」解放，发动「升天之角笛」（反击陷阱：把自己场上 1 只怪兽解放才能发动，怪兽的召唤·反转召唤·特殊召唤无效并破坏）。角笛处理完之后，被解放送去墓地的阿克珀耳修斯不能发动①（这张卡在手卡·墓地存在，自己发动反击陷阱卡的场合……这张卡特殊召唤）：发动角笛的时点，阿克珀耳修斯既不在手卡也不在墓地。",
+  "before": "修前：角笛处理完之后，引擎询问是否发动墓地的阿克珀耳修斯①，可以把它特殊召唤。",
+  "change": "「天空圣骑士 阿克珀耳修斯」脚本 c16261341.lua 第 36–38 行：①的『自己发动反击陷阱卡的场合』在『连锁发动』事件时检查，而这个事件在代价支付之后才发出，那时作为代价被解放的阿克珀耳修斯已经在墓地，于是被当作满足条件。改成：作为这次发动的代价才被送去手卡·墓地的这张卡，不算满足这个条件。①的另一个条件（自己把发动无效的场合）不变：例如官方 21426，从手卡丢弃作为「天罚」的代价，无效发动时它已经在墓地，仍然可以发动。",
+  "files": [
+    "c16261341.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

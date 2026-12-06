@@ -1,0 +1,12 @@
+--- a/c92559258.lua
++++ b/c92559258.lua
+@@ -133,7 +133,8 @@
+ 	return c:IsPreviousLocation(LOCATION_MZONE) and c:IsFaceup()
+ end
+ function c92559258.pentg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1) end
++	if chk==0 then return (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1))
++		and Duel.IsCanAddCounter(tp,0x1,1,e:GetHandler()) end
+ end
+ function c92559258.penop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

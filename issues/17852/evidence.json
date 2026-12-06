@@ -1,0 +1,54 @@
+{
+  "id": "17852",
+  "kind": "official-qa",
+  "cards": [
+    "左腕的代偿(86541496)",
+    "阿匹卜之化神(28649820)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17852&request_locale=ja",
+  "ruling": "官方 17852：发动「左腕的代偿」的回合，那名玩家不能盖放魔法·陷阱卡。用自身效果（发动后变成通常怪兽特殊召唤到怪兽区域，也当作陷阱卡使用）当作怪兽卡的「阿匹卜之化神」也当作陷阱卡，所以这个回合发动「月之书」时，不能选当作怪兽卡的「阿匹卜之化神」为对象。（场上没有其他表侧表示的怪兽时，自己连「月之书」都不能发动。）",
+  "before": "修前：发动「左腕的代偿」的回合，自己发动「月之书」时仍可以选当作怪兽的「阿匹卜之化神」为对象；场上只有它一只表侧怪兽时也能发动「月之书」。",
+  "change": "引擎把陷阱怪兽变成里侧表示时，会把它放回控制者的魔法与陷阱区域盖放；但判断『这张卡能不能变成里侧表示』的内核函数（card.cpp 的 is_capable_turn_set）没有考虑这一点。在内核这个函数里加一条（card.cpp 第 4022–4026 行）：陷阱怪兽在怪兽区域、而它的控制者现在不能盖放魔法·陷阱卡（或这张卡自己不能被盖放）时，它不能变成里侧表示。只按『陷阱怪兽』这个类型判断，不涉及具体卡号。",
+  "files": [
+    "card.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

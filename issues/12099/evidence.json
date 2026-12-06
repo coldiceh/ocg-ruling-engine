@@ -1,0 +1,55 @@
+{
+  "id": "12099",
+  "kind": "official-qa",
+  "cards": [
+    "神星领域(86825483)",
+    "DNA移植手术(56769674)",
+    "星圣·昴星团(73964868)",
+    "天罚(49010598)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12099&request_locale=ja",
+  "ruling": "官方 12099：场上表侧表示的「神星领域」的效果适用时，因「DNA移植手术」等效果在场上当作光属性怪兽、原本属性不是光属性的怪兽，它的效果的发动也不会被无效。另一方面，因「DNA移植手术」等效果在场上当作光属性以外的怪兽、原本属性是光属性的怪兽，它的效果的发动不适用「神星领域」的效果。",
+  "before": "修前：原本是光属性的「星圣·昴星团」被「DNA移植手术」当作暗属性时发动效果、对方连锁「天罚」：天罚把发动无效、把昴星团破坏送去墓地，但轮到昴星团的效果处理时，效果仍然照常处理，把对象卡弹回了手卡。",
+  "change": "「神星领域」脚本 c86825483.lua 第 15–19 行：判断『这是不是光属性怪兽的效果的发动』时，只看发动效果的怪兽『现在的属性』。引擎在处理那条连锁时还会再查一次能否被无效；这时昴星团已经被破坏、在墓地里恢复成光属性，于是被当成受保护，先前的无效被抵消。改为：怪兽还在发动时的位置就按现在的属性判断，已经离开发动时的位置就按发动时的属性判断（连锁信息里记录的发动时属性）。",
+  "files": [
+    "c86825483.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+--- a/c11801343.lua
++++ b/c11801343.lua
+@@ -15,10 +15,11 @@
+ function c11801343.thfilter(c,e,tp)
+ 	return c:IsFaceup() and c:IsRace(RACE_CYBERSE) and c:IsAbleToHand()
+ 		and Duel.GetMZoneCount(tp,c)>0 and c:GetOriginalType()&TYPE_MONSTER>0 and not c:IsType(TYPE_TOKEN)
+-		and Duel.IsExistingMatchingCard(c11801343.spfilter,tp,LOCATION_DECK,0,1,nil,e,tp,c)
++		--official Q&A 12645: compared with the Level the monster will have once it returns to the hand
++		and Duel.IsExistingMatchingCard(c11801343.spfilter,tp,LOCATION_DECK,0,1,nil,e,tp,c,aux.GetLevelInHand(c))
+ end
+-function c11801343.spfilter(c,e,tp,tc)
+-	return c:IsRace(RACE_CYBERSE) and c:IsLevel(tc:GetLevel())
++function c11801343.spfilter(c,e,tp,tc,lv)
++	return c:IsRace(RACE_CYBERSE) and c:IsLevel(lv or tc:GetLevel())
+ 		and not c:IsCode(tc:GetCode()) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ end
+ function c11801343.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+--- a/c23265313.lua
++++ b/c23265313.lua
+@@ -31,6 +31,15 @@
+ 	e2:SetReset(RESET_PHASE+PHASE_END)
+ 	e2:SetOperation(c23265313.hlvop)
+ 	Duel.RegisterEffect(e2,tp)
++	--official Q&A 12645: declares the Level change of monsters added to the hand this turn, so it can be read in advance (aux.GetLevelInHand)
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_FIELD)
++	e3:SetCode(EFFECT_UPDATE_HAND_LEVEL)
++	e3:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	e3:SetTargetRange(1,0)
++	e3:SetValue(-2)
++	e3:SetReset(RESET_PHASE+PHASE_END)
++	Duel.RegisterEffect(e3,tp)
+ end
+ function c23265313.hlvfilter(c,tp)
+ 	return c:IsLevelAbove(1) and c:IsControler(tp)
+--- a/constant.lua
++++ b/constant.lua
+@@ -462,6 +462,7 @@
+ EFFECT_CHANGE_ATTRIBUTE			=127	--改变属性
+ EFFECT_UPDATE_LEVEL				=130	--改变等级
+ EFFECT_CHANGE_LEVEL				=131	--设置等级
++EFFECT_UPDATE_HAND_LEVEL		=950	--（官方问答12645）玩家效果：之后加入这名玩家手卡的怪兽等级变化value（如「代价降低」），供aux.GetLevelInHand预先读出“回到手卡后的等级”
+ EFFECT_UPDATE_RANK				=132	--改变阶级
+ EFFECT_CHANGE_RANK				=133	--设置阶级
+ EFFECT_UPDATE_LSCALE			=134	--改变左刻度
+--- a/utility.lua
++++ b/utility.lua
+@@ -600,6 +600,38 @@
+ function Auxiliary.IsInGroup(c,g)
+ 	return g:IsContains(c)
+ end
++--official Q&A 12645: the Level monster c will have once it is added to its owner's hand, for checks that need it in advance:
++--if effects change the Level of monsters added to the owner's hand (EFFECT_UPDATE_HAND_LEVEL), its original Level with those
++--changes (at least 1); otherwise, or for a card in the hand or one that goes to the Extra Deck, its current Level
++function Auxiliary.GetLevelInHand(c)
++	local eset={Duel.IsPlayerAffectedByEffect(c:GetOwner(),EFFECT_UPDATE_HAND_LEVEL)}
++	--official Q&A 12645: always the Level it will have in the hand: Level changes that apply only on the field do not go with it
++	if c:IsLocation(LOCATION_HAND) or c:GetOriginalType()&(TYPE_FUSION+TYPE_SYNCHRO+TYPE_XYZ+TYPE_LINK)~=0
++		or c:GetOriginalLevel()<=0 then
++		return c:GetLevel()
++	end
++	local lv=c:GetOriginalLevel()
++	for _,te in ipairs(eset) do lv=lv+te:GetValue() end
++	--official Q&A 12645: a continuous Level change that also reaches the owner's hand (e.g. "A Legendary Ocean") goes with it
++	local p=c:GetOwner()
++	for _,te in ipairs({c:IsHasEffect(EFFECT_UPDATE_LEVEL)}) do
++		local inhand=false
++		if te:IsHasType(EFFECT_TYPE_FIELD) then
++			local s,o=te:GetTargetRange()
++			local own
++			if te:IsHasProperty(EFFECT_FLAG_ABSOLUTE_TARGET) then own=(p==0) else own=(p==te:GetHandlerPlayer()) end
++			inhand=(own and s or o)&LOCATION_HAND~=0
++		elseif te:IsHasType(EFFECT_TYPE_SINGLE) and te:IsHasProperty(EFFECT_FLAG_SINGLE_RANGE) then
++			inhand=te:IsHasRange(LOCATION_HAND)
++		end
++		if inhand then
++			local v=te:GetValue()
++			if type(v)=="function" then v=v(te,c) end
++			lv=lv+v
++		end
++	end
++	return math.max(lv,1)
++end
+ --Get the row index (from the viewpoint of controller)
+ function Auxiliary.GetLocalRow(location,sequence)
+ 	if location==LOCATION_SZONE then
+--- a/libeffect.cpp
++++ b/libeffect.cpp
+@@ -421,6 +421,15 @@
+ int32_t scriptlib::effect_get_range(lua_State* L) {
+ 	return get_effect_property(L, MEMBER_RANGE);
+ }
++// Official Q&A 12645: read-only target range (s_range, o_range), so a script can tell whether a continuous effect also reaches the hand
++int32_t scriptlib::effect_get_target_range(lua_State* L) {
++	check_param_count(L, 1);
++	check_param(L, PARAM_TYPE_EFFECT, 1);
++	effect* peffect = *(effect**) lua_touserdata(L, 1);
++	lua_pushinteger(L, peffect->s_range);
++	lua_pushinteger(L, peffect->o_range);
++	return 2;
++}
+ int32_t scriptlib::effect_get_owner(lua_State *L) {
+ 	check_param_count(L, 1);
+ 	check_param(L, PARAM_TYPE_EFFECT, 1);
+@@ -639,6 +648,7 @@
+ 	{ "GetLabelObject", scriptlib::effect_get_label_object },
+ 	{ "GetCategory", scriptlib::effect_get_category },
+ 	{ "GetRange", scriptlib::effect_get_range },
++	{ "GetTargetRange", scriptlib::effect_get_target_range },
+ 	{ "GetOwner", scriptlib::effect_get_owner },
+ 	{ "GetHandler", scriptlib::effect_get_handler },
+ 	{ "GetCondition", scriptlib::effect_get_condition },
+--- a/scriptlib.h
++++ b/scriptlib.h
+@@ -349,6 +349,7 @@
+ 	static int32_t effect_get_label_object(lua_State *L);
+ 	static int32_t effect_get_category(lua_State *L);
+ 	static int32_t effect_get_range(lua_State* L);
++	static int32_t effect_get_target_range(lua_State* L);
+ 	static int32_t effect_get_owner(lua_State *L);
+ 	static int32_t effect_get_handler(lua_State *L);
+ 	static int32_t effect_get_owner_player(lua_State *L);

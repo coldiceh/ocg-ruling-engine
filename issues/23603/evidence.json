@@ -1,0 +1,129 @@
+{
+  "id": "23603",
+  "kind": "official-qa",
+  "cards": [
+    "王家的财宝(63571750)",
+    "黑暗中的陷阱(79766336)",
+    "伪羽(22628574)",
+    "事务回滚(6351147)",
+    "拉比林斯迷宫连环阵(68779682)",
+    "废品收集者(58242947)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23603&request_locale=ja",
+  "ruling": "官方 23603：这些卡都不能发动。另外，也不能以「王家的财宝」为对象发动「事务回滚」的②，或者把「王家的财宝」除外来发动「废品收集者」的效果。（提问：能以带有“这张卡发动后，不送去墓地，以表侧表示加入自己卡组洗切。用这个效果加入卡组的这张卡抽到时，把这张卡送去墓地，选择这张卡以外的自己墓地 1 张卡加入手卡”效果的「王家的财宝」为对象，发动「黑暗中的陷阱」「伪羽」「事务回滚」吗？另外，能对「王家的财宝」连锁发动「拉比林斯迷宫连环阵」吗？）",
+  "before": "修前：「黑暗中的陷阱」「伪羽」「事务回滚」「拉比林斯迷宫连环阵」「废品收集者」都可以选「王家的财宝」来适用它的效果。",
+  "change": "「王家的财宝」脚本 c63571750.lua 第 14 行（发动时的检查）原来只看这张卡能不能回到卡组。加上内核本来就有的“这次检查是不是这张卡自己的发动”的判断（不付代价、只适用效果的检查为否），这些卡就都不能选它。用这些卡适用「强欲之瓶」的对照局面照常可以。",
+  "files": [
+    "c63571750.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b3-after.json",
+      "after": "auto-b3-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b4-after.json",
+      "after": "auto-b4-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b5-after.json",
+      "after": "auto-b5-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b6-after.json",
+      "after": "auto-b6-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b5-control1.json",
+      "after": "auto-b5-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b6-control1.json",
+      "after": "auto-b6-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

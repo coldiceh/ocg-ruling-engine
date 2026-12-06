@@ -1,0 +1,53 @@
+{
+  "id": "23157",
+  "kind": "official-qa",
+  "cards": [
+    "千年的血族(5130393)",
+    "D.D.乌鸦(24508238)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23157&request_locale=ja",
+  "ruling": "官方 23157：「千年的血族」②效果处理时，作为对象的墓地怪兽已经不在墓地的场合，对方仍然可以进行『从卡组选 1 只攻击力「？」以外的怪兽』的处理。对方不选的话，因为无法特殊召唤对象怪兽，效果处理结束；对方选了的话，属于『那以外的场合』，对方把选的怪兽加入手卡。",
+  "before": "修前：②效果发动后连锁「D.D.乌鸦」把对象怪兽除外，处理时直接什么都不做，对方没有从卡组选怪兽的机会。",
+  "change": "脚本 c5130393.lua 第 58 行在对象已经和效果无关时直接结束处理。改成照常让对方选择；对象已不在时不特殊召唤，对方选了怪兽就加入手卡（第 58、72、79–82 行）。",
+  "files": [
+    "c5130393.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "gone-choose.json",
+      "after": "gone-choose.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "gone-decline.json",
+      "after": "gone-decline.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "0.json",
+      "after": "0.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

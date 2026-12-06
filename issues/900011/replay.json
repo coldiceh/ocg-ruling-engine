@@ -1,0 +1,26 @@
+{
+  "case_before": "release-takes-equip.json",
+  "case_after": "release-takes-equip.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "engine_error",
+    "verdict": "NOT_REPLAYED",
+    "responses": 24,
+    "reproduced_script_error": true,
+    "yrp_sha256": "08fec37e9ee435de037c864a2732ebebcc27ba718aa2e99e1502545363734992",
+    "lua_sha256": "f6239f12b5909a6a718467c2e361cb30314455133ee63239f4eb81cb2ec30b7b",
+    "log_sha256": "afb9d0abaf7c568e5e3a66e472e2f0c18d4701ef98ee8f94eaffab0cee007f4b",
+    "state_sha256": "3da6c62de23e0b33747f07c29c00a7ef763ad42496007f26c8039b3cd0c78c10"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 26,
+    "reproduced_script_error": false,
+    "yrp_sha256": "dc62161ebae79110da5a6fc2ac21420c3e9229fc59e46876af87880a7cfaff9a",
+    "lua_sha256": "f6239f12b5909a6a718467c2e361cb30314455133ee63239f4eb81cb2ec30b7b",
+    "log_sha256": "df312a67e8686b93cf04fdb46adb141a8f0ee039fcbc067980f89b72cc18ced9",
+    "state_sha256": "3da6c62de23e0b33747f07c29c00a7ef763ad42496007f26c8039b3cd0c78c10"
+  }
+}

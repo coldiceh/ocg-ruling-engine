@@ -1,0 +1,23 @@
+--- a/c70342110.lua
++++ b/c70342110.lua
+@@ -23,7 +23,19 @@
+ end
+ function c70342110.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and tc:IsAttackable() and not tc:IsStatus(STATUS_ATTACK_CANCELED) then
++	if tc:IsRelateToEffect(e) and c70342110.attacking(tc) then
+ 		Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)
+ 	end
+ end
++--still the attacking monster. An effect applied during this chain that only makes it unable to attack (such as
++--"Fiendish Chain") does not stop it from being the attacking monster until the chain has resolved, although the
++--attack is already marked as cancelled after that chain link; anything else that ends the attack still counts
++function c70342110.attacking(c)
++	if c:IsHasEffect(EFFECT_CANNOT_ATTACK) then
++		return c:IsControler(Duel.GetTurnPlayer())
++			and (c:IsPosition(POS_FACEUP_ATTACK) or c:IsPosition(POS_FACEUP_DEFENSE) and c:IsHasEffect(EFFECT_DEFENSE_ATTACK))
++			and not c:IsStatus(STATUS_FORBIDDEN) and not c:IsHasEffect(EFFECT_ATTACK_DISABLED)
++			and not Duel.IsPlayerAffectedByEffect(Duel.GetTurnPlayer(),EFFECT_SKIP_BP)
++	end
++	return c:IsAttackable() and not c:IsStatus(STATUS_ATTACK_CANCELED)
++end

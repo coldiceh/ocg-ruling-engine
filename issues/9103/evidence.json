@@ -1,0 +1,36 @@
+{
+  "id": "9103",
+  "kind": "official-qa",
+  "cards": [
+    "纳祭之魔(64631466)",
+    "百眼龙(95453143)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9103&request_locale=ja",
+  "ruling": "官方 9103：得到「纳祭之魔」效果的「百眼龙」装备了对方怪兽之后，回合结束时「百眼龙」得到的效果不再适用的场合，「百眼龙」不能再装备怪兽，所以装备在它上面的那只怪兽被破坏。",
+  "before": "修前：回合结束、「百眼龙」复制来的「纳祭之魔」效果和卡名都恢复以后，对方的「青眼白龙」仍作为装备卡留在自己的魔法与陷阱区域。",
+  "change": "「纳祭之魔」脚本 c64631466.lua：给被装备的怪兽加的装备限制（eqlimit，原版第 59–61 行）只要求装备对象是这个效果的主人，「百眼龙」失去复制来的效果以后仍然成立，所以装备不会被规则破坏。在「纳祭之魔」的效果里加一个『能保持用这个效果装备的怪兽』的标记（原版第 40 行之后）：复制「纳祭之魔」的效果时它会一起被复制，复制结束时一起消失；装备限制改成装备对象是效果主人、并且主人身上还有这个标记。复制结束后装备限制不再满足，引擎按规则破坏那只怪兽。标记设为不会被无效，「纳祭之魔」的效果被无效时的处理和修前相同。",
+  "files": [
+    "c64631466.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "own-effect-stays.json",
+      "after": "own-effect-stays.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+--- a/c67030233.lua
++++ b/c67030233.lua
+@@ -79,7 +79,6 @@
+ 	local tc=Duel.GetFirstTarget()
+ 	local c=e:GetHandler()
+ 	if tc:IsFaceup() and tc:IsRelateToEffect(e) then
+-		local atk=tc:GetAttack()
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_DISABLE)
+@@ -90,6 +89,9 @@
+ 		e2:SetCode(EFFECT_DISABLE_EFFECT)
+ 		e2:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 		tc:RegisterEffect(e2)
++		--the ATK gained is that monster's ATK after its effects are negated
++		Duel.AdjustInstantly(tc)
++		local atk=tc:GetAttack()
+ 		if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+ 		local e3=Effect.CreateEffect(c)
+ 		e3:SetType(EFFECT_TYPE_SINGLE)

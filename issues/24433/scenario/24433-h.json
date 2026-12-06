@@ -1,0 +1,144 @@
+{
+ "qa_id": 24433,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "szone": [
+     {
+      "seq": 1,
+      "code": 983995,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     101307008
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 66889139,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 101307008,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 66889139,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 2,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 983995,
+     "from": "szone"
+    },
+    "note": "P1 activated Seductive Dance effect 2 targeting its own WIND Fusion monster: can P0 chain Rebound? (official: no)"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 101307008,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "fields": {
+    "cards": [
+     {
+      "player": 1,
+      "location": "mzone",
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 66889139,
+   "player": 1,
+   "location": "extra",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

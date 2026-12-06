@@ -1,0 +1,23 @@
+--- a/c10065487.lua
++++ b/c10065487.lua
+@@ -43,9 +43,12 @@
+ function c10065487.endop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_CARD,0,10065487)
+ 	local p=Duel.GetTurnPlayer()
++	--the turn player decides first, then the opponent decides knowing that; when both Special Summon,
++	--the 2 monsters are Special Summoned at the same time
+ 	c10065487.spop(e,p)
+ 	p=1-p
+ 	c10065487.spop(e,p)
++	Duel.SpecialSummonComplete()
+ end
+ function c10065487.spfilter(c,e,tp)
+ 	return c:IsType(TYPE_FUSION) and aux.IsMaterialListCode(c,68468459)
+@@ -56,6 +59,6 @@
+ 		and Duel.SelectYesNo(p,aux.Stringid(10065487,1)) then
+ 		Duel.Hint(HINT_SELECTMSG,p,HINTMSG_SPSUMMON)
+ 		local g=Duel.SelectMatchingCard(p,c10065487.spfilter,p,LOCATION_EXTRA,0,1,1,nil,e,p)
+-		Duel.SpecialSummon(g,0,p,p,false,false,POS_FACEUP)
++		Duel.SpecialSummonStep(g:GetFirst(),0,p,p,false,false,POS_FACEUP)
+ 	end
+ end

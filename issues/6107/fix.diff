@@ -1,0 +1,16 @@
+--- a/c8964854.lua
++++ b/c8964854.lua
+@@ -16,7 +16,12 @@
+ 	return (Duel.GetCurrentPhase()>=PHASE_BATTLE_START and Duel.GetCurrentPhase()<=PHASE_BATTLE)
+ end
+ function c8964854.filter(c,e,tp)
+-	return c:GetAttackAnnouncedCount()>0 and Duel.IsExistingMatchingCard(c8964854.eqfilter,tp,LOCATION_SZONE,0,1,nil,e,tp,c)
++	if c:GetAttackAnnouncedCount()==0 then return false end
++	--the equipped Union monsters that can be Special Summoned must all be summoned: there must be a free Monster Zone for each of them
++	local g=Duel.GetMatchingGroup(c8964854.eqfilter,tp,LOCATION_SZONE,0,nil,e,tp,c)
++	if #g==0 then return false end
++	if #g>1 and Duel.IsPlayerAffectedByEffect(tp,59822133) then return false end
++	return Duel.GetLocationCount(c:GetOwner(),LOCATION_MZONE)>=#g
+ end
+ function c8964854.eqfilter(c,e,tp,ec)
+ 	local op=c:GetOwner()

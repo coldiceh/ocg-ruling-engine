@@ -1,0 +1,45 @@
+{
+  "id": "20164",
+  "kind": "official-qa",
+  "cards": [
+    "花札卫-五光-(87460579)",
+    "神兽王 巴巴罗斯(78651105)",
+    "突进(70046172)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20164&request_locale=ja",
+  "ruling": "官方 20164：里侧守备表示的「花札卫-五光-」被对方怪兽攻击的场合，伤害步骤开始时五光的怪兽效果还没有适用；但伤害计算前五光会反转成为表侧守备表示，那个时候②（自己的「花札卫」怪兽和对方怪兽进行战斗的场合，只在战斗阶段内那只对方怪兽的效果无效化）适用，对方怪兽的效果只在战斗阶段内无效化。",
+  "before": "修前：对方不解放通常召唤「神兽王 巴巴罗斯」（这样召唤的原本攻击力变成 1900），用它攻击里侧守备表示的「花札卫-五光-」。伤害计算前五光翻成表侧守备表示，但巴巴罗斯的效果没有被无效，伤害计算时它的攻击力仍是 1900。",
+  "change": "「花札卫-五光-」脚本 c87460579.lua：②的做法是在『攻击宣言时』和『成为攻击对象时』这两个时点，给和表侧「花札卫」怪兽战斗的对方怪兽做标记，再无效被标记的怪兽的效果。五光里侧被攻击时，这两个时点它都还是里侧，效果不适用；之后在伤害步骤翻开，也没有地方再补做标记，所以②一直没适用。在第 31–34 行加一个同样的处理，挂在『伤害计算前、攻击对象被翻开之后』的时点（战斗确认时）：这时和表侧「花札卫」怪兽战斗的对方怪兽也会被标记，效果无效到战斗阶段结束。伤害步骤开始时（五光还是里侧）不适用，这一点不变。",
+  "files": [
+    "c87460579.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

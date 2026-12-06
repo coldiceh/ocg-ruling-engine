@@ -1,0 +1,38 @@
+{
+  "id": "900011",
+  "kind": "code-scan",
+  "cards": [
+    "道化鸟 欢笑海鹦(80275707)",
+    "镜子幻象鸟(2863439)",
+    "恶魔之斧(40619825)",
+    "和平使者(44656491)",
+    "硬毛鼠(549481)"
+  ],
+  "official_url": null,
+  "ruling": "扫描发现 11（没有对应的官方问答）：「道化鸟 欢笑海鹦」②：把自己场上1只鸟兽族怪兽解放，以场上1张表侧表示的魔法·陷阱卡为对象才能发动，那张卡回到持有者手卡。解放的怪兽身上装备着魔法卡、而那张装备卡是场上唯一表侧表示的魔法·陷阱卡时，解放后装备卡也离场，就没有可以作为对象的卡了。不管这种情况下该不该允许发动（见 notes），处理时都不应出现脚本错误：没有对象时什么也不做。",
+  "before": "修前：发动后没有选到对象，处理时引擎报脚本错误（c80275707.lua 第 84 行 attempt to index a nil value (local 'tc')）。局面 release-takes-equip.json：通常召唤「镜子幻象鸟」并给它装备「恶魔之斧」，用①从手卡特殊召唤欢笑海鹦，再把镜子幻象鸟解放发动②。",
+  "change": "「道化鸟 欢笑海鹦」脚本 c80275707.lua 第 84 行，处理时取对象的那一句没有考虑“没有对象”的情况，直接对空值调用 IsRelateToEffect。它的代价检查排除了被解放的那只怪兽本身，但没有考虑装备在它身上的卡会跟着离场。改成先判断对象存在（if tc and tc:IsRelateToEffect(e) ...）。",
+  "files": [
+    "c80275707.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "release-takes-equip.json",
+      "after": "release-takes-equip.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "other-card-left.json",
+      "after": "other-card-left.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+ "qa_id": 20948,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 30000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 22862454,
+      "seq": 2,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 91152256,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 1639384,
+      "seq": 4,
+      "position": "faceup_attack",
+      "overlay": [
+       32864
+      ]
+     }
+    ],
+    "hand": [
+     19230407,
+     19230407,
+     70368879
+    ]
+   },
+   {
+    "lp": 30000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 69073023,
+      "seq": 3,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 67835547,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 70368879,
+     "controller": 0,
+     "from": "hand",
+     "seq": 2,
+     "desc": 0,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 1639384,
+     "controller": 0,
+     "from": "mzone",
+     "seq": 4,
+     "desc": 26230144,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32864,
+       "seq": 4,
+       "from": "overlay",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 91152256,
+       "seq": 1,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "card": 22862454,
+     "controller": 0,
+     "from": "mzone",
+     "seq": 2,
+     "cmd": "attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 69073023,
+       "seq": 3,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "before-fight",
+    "before_step": 7
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 70368879,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 1639384,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "card_state",
+   "player": 0,
+   "card": 91152256,
+   "location": "mzone",
+   "field": "position",
+   "value": "faceup_attack",
+   "snapshot": "before-fight"
+  },
+  {
+   "type": "event_count",
+   "event": "attack",
+   "count": 1,
+   "fields": {
+    "attacker": {
+     "player": 0,
+     "seq": 2
+    },
+    "target": {
+     "player": 1,
+     "seq": 3
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 91152256,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ]
+}

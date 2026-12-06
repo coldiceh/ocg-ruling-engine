@@ -1,0 +1,15 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.lua text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.zip binary
+*.gz binary
+*.yrp binary
+*.mp4 binary
+*.gif binary
+*.png binary
+*.diff -text
+fixed/current/** -text
+issues/*/qa*.lua -text
+issues/*/scenario/** -text

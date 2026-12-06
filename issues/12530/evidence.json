@@ -1,0 +1,54 @@
+{
+  "id": "12530",
+  "kind": "official-qa",
+  "cards": [
+    "翻倍机会(94770493)",
+    "混沌战士 -开辟的使者-(72989439)",
+    "魔法筒(62279055)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12530&request_locale=ja",
+  "ruling": "官方 12530：「混沌战士 -开辟的使者-」用自身②进行第 2 次攻击时，那次攻击被「魔法筒」等效果无效的场合，可以发动「翻倍机会」（这次战斗阶段中那只怪兽可以再 1 次攻击），让它进行第 3 次攻击。这第 3 次攻击不必紧接着进行，可以先让别的怪兽攻击，之后再用「混沌战士 -开辟的使者-」攻击。",
+  "before": "修前：「翻倍机会」处理后，「混沌战士 -开辟的使者-」仍不能再攻击（战斗阶段的攻击选项里没有它）。",
+  "change": "「翻倍机会」脚本 c94770493.lua 第 25–26 行：给的是“1 次额外攻击”（这次战斗阶段一共可以攻击 2 次），而「混沌战士 -开辟的使者-」已经宣言过 2 次攻击，所以等于没给。改成按这只怪兽这个回合已经宣言攻击的次数再多给 1 次（写法和「联合攻击」等现有脚本相同）。第 1 次攻击被无效后发动的场合和原来一样，只多 1 次（对照 first_negated.json）。",
+  "files": [
+    "c94770493.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

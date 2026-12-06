@@ -1,0 +1,36 @@
+{
+  "id": "21362",
+  "kind": "official-qa",
+  "cards": [
+    "秘旋谍装备-特级臂甲(73828446)",
+    "次元的裂缝(81674782)",
+    "秘旋谍-花公子(41091257)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21362&request_locale=ja",
+  "ruling": "官方 21362：对方的「次元的裂缝」（双方送去墓地的怪兽不去墓地而除外）适用中，装备「秘旋谍装备-特级臂甲」的自己的「秘旋谍-花公子」战斗破坏对方怪兽的场合，被战斗破坏的怪兽在伤害步骤结束时不去墓地而被除外，“把破坏的怪兽除外”无法适用，所以「秘旋谍装备-特级臂甲」②不能发动。",
+  "before": "修前：「次元的裂缝」适用中，战斗破坏的怪兽已经被除外，仍可以发动「秘旋谍装备-特级臂甲」②。",
+  "change": "「秘旋谍装备-特级臂甲」脚本 c73828446.lua 第 68–72 行（②的发动条件）没有排除“被破坏的怪兽已经不能除外”的情况。加上条件：被战斗破坏的对象不是已经被除外的怪兽（也不是离场后消失的衍生物，对应题 21364）。没有「次元的裂缝」时照常发动（对照 fissure-false.json）。",
+  "files": [
+    "c73828446.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

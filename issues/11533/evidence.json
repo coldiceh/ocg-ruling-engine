@@ -1,0 +1,431 @@
+{
+  "id": "11533",
+  "kind": "official-qa",
+  "cards": [
+    "烙印龙 白界龙(87746184)",
+    "S：P小夜骑士(29301450)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11533&request_locale=ja",
+  "ruling": "官方 11533：各阶段开始时先拥有优先权的是回合玩家，所以回合玩家可以先发动·进行处理；想进行的处理有好几个时，可以按喜欢的顺序进行。接着回合玩家放弃优先权、对方得到优先权时，对方同样可以按喜欢的顺序发动·进行处理。之后双方都放弃了优先权时，如果有必须进行的处理，要从回合玩家起发动·进行那些处理。必须进行的处理全部完成以后，如果还有可以任意进行的处理，拥有优先权的玩家可以发动·进行。例：自己的回合，自己墓地有这个回合送去墓地的「烙印龙 白界龙」，对方用「S：P小夜骑士」②把它自己除外了。结束阶段时优先权在回合玩家（自己），先决定是否发动白界龙的效果；不发动时告诉对方、放弃优先权。接着对方得到优先权，决定是否进行让小夜骑士回到场上的处理；对方也可以放弃优先权，告诉自己暂时不让小夜骑士回场。这时优先权又回到自己，再决定是否发动白界龙（它不是必发效果，这时仍可以不发动而放弃）。那样的话对方再次得到优先权，必须进行让小夜骑士回场的处理。之后优先权回到自己时，自己可以发动白界龙的效果。",
+  "before": "修前：阶段开始时，只要当前玩家有必须进行的处理，引擎就不让他放弃（选择窗口里那些处理标为强制）；只有 1 个必须的持续处理、别的都没有时直接自动执行。例中回合玩家放弃发动白界龙后，对方不能先不让「S：P小夜骑士」回场（有「强欲之瓶」可发动时窗口也不能放弃；只有小夜骑士时直接回场），回合玩家也就没有在小夜骑士回场之前再决定一次的机会。双方在同一阶段开始时都有必须进行的处理时（例如双方各有被「亚空间物质传送装置」除外、要在结束阶段回场的怪兽），回合玩家也不能先放弃让对方先处理，只能从回合玩家起。",
+  "change": "内核 processor.cpp 的 process_phase_event（各阶段开始时的处理）：原来第 0 步把必须进行的处理（必发的诱发效果、阶段里的持续处理、控制权归还）都标成强制（CHAIN_FORCED），选择窗口不能放弃；只有 1 个必须的持续处理、没有别的可选时，不询问直接执行。改法：这个处理单元的 arg2 原来记着『对方刚放弃过』(0x1) 和『现在是非回合玩家』(0x2)，另加三个状态位（processor.cpp 里的常量）：PHASE_MANDATORY_STAGE (0x4) 表示双方已经连续放弃、进入必须处理的阶段；PHASE_PASSED_WITH_MANDATORY (0x8) 表示刚放弃的那个玩家当时还有必须进行的处理；PHASE_WINDOW_MANDATORY (0x10) 表示这次给的窗口允许带着必须进行的处理放弃。第 0 步：阶段开始时（不含战斗阶段结束时、手卡调整之后），双方连续放弃之前，如果当前玩家有必须进行的处理，而对方此刻还有必须进行的处理没做（新加的函数 phase_has_mandatory 判断：阶段里的必发诱发效果、阶段里的持续处理、结束阶段的控制权归还，和第 0 步标成强制的是同一批），或者对方此刻有可以任意进行的事（阶段里的任意诱发效果，或可以自由发动的卡和效果；新加的函数 phase_has_optional 判断），这些必须进行的处理就不标成强制，窗口可以放弃；只有 1 个必须的持续处理时也给出询问，不直接执行。对方此刻既没有必须进行的处理、也没有可以任意进行的事时，先放弃再回来处理和直接处理没有区别，就照原来那样处理。第 2 步：双方连续放弃时如果还有必须进行的处理，就进入必须处理的阶段，优先权回到回合玩家；之后和原来完全一样：有必须进行的处理的玩家不能放弃，只有 1 个时直接执行。必须进行的处理都完成、双方再连续放弃，这个阶段的处理结束。这是官方说明的各阶段开始时的一般程序，不是某张卡的性质，所以没有给卡加标记；内核里没有按卡号的判断。",
+  "files": [
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "official-pass-pass-then-return.json",
+      "after": "official-pass-pass-then-return.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "official-albion-before-return.json",
+      "after": "official-albion-before-return.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-tp-pass-ntp-pass-tp-first.json",
+      "after": "ep-tp-pass-ntp-pass-tp-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-tp-pass-ntp-pass-tp-first-zones.json",
+      "after": "ep-tp-pass-ntp-pass-tp-first-zones.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-tp-pass-ntp-first.json",
+      "after": "ep-tp-pass-ntp-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-window-ntp-passable.json",
+      "after": "ep-window-ntp-passable.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-earthbound-ntp-first.json",
+      "after": "ep-earthbound-ntp-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-earthbound-ntp-first-cylinder.json",
+      "after": "ep-earthbound-ntp-first-cylinder.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-earthbound-ntp-first-zone4.json",
+      "after": "ep-earthbound-ntp-first-zone4.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-earthbound-both-pass.json",
+      "after": "ep-earthbound-both-pass.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-earthbound-both-pass-jar.json",
+      "after": "ep-earthbound-both-pass-jar.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-two-lone-ntp-first.json",
+      "after": "ep-two-lone-ntp-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-two-lone-ntp-first-zones.json",
+      "after": "ep-two-lone-ntp-first-zones.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-two-lone-ntp-first-opp-activated-first.json",
+      "after": "ep-two-lone-ntp-first-opp-activated-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-two-lone-both-pass.json",
+      "after": "ep-two-lone-both-pass.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-two-lone-both-pass-zones.json",
+      "after": "ep-two-lone-both-pass-zones.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-two-lone-both-pass-opp-activated-first.json",
+      "after": "ep-two-lone-both-pass-opp-activated-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-tp-two-same-name-pick-second.json",
+      "after": "ep-tp-two-same-name-pick-second.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-tp-two-same-name-pick-first-swapped-zones.json",
+      "after": "ep-tp-two-same-name-pick-first-swapped-zones.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-ntp-two-same-name-one-then-pass.json",
+      "after": "ep-ntp-two-same-name-one-then-pass.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-ntp-two-same-name-both-first.json",
+      "after": "ep-ntp-two-same-name-both-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ep-control-ntp-first.json",
+      "after": "ep-control-ntp-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "sp-tp-pass-ntp-first-signal.json",
+      "after": "sp-tp-pass-ntp-first-signal.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "sp-tp-pass-ntp-first-peace.json",
+      "after": "sp-tp-pass-ntp-first-peace.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "sp-both-pass-signal.json",
+      "after": "sp-both-pass-signal.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "sp-both-pass-peace.json",
+      "after": "sp-both-pass-peace.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "bp-tp-pass-ntp-first.json",
+      "after": "bp-tp-pass-ntp-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "bp-both-pass.json",
+      "after": "bp-both-pass.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "review-same-board-jar-turn-player-first.json",
+      "after": "review-same-board-jar-turn-player-first.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "review-reference-board-jar.json",
+      "after": "review-reference-board-jar.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "review-both-sides-have-options-then-pass.json",
+      "after": "review-both-sides-have-options-then-pass.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-tp-lone-return.json",
+      "after": "adj-tp-lone-return.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-standby-maintenance.json",
+      "after": "adj-standby-maintenance.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-both-lone-returns.json",
+      "after": "adj-both-lone-returns.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-tp-lone-return-opp-optional.json",
+      "after": "adj-tp-lone-return-opp-optional.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "ep-earthbound-default.json",
+      "after": "ep-earthbound-default.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "ep-control-default.json",
+      "after": "ep-control-default.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-default-signal.json",
+      "after": "sp-default-signal.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-default-peace.json",
+      "after": "sp-default-peace.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "bp-default.json",
+      "after": "bp-default.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "bp-end-unchanged.json",
+      "after": "bp-end-unchanged.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+--- a/c38379052.lua
++++ b/c38379052.lua
+@@ -85,6 +85,16 @@
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return end
+ 	local c=e:GetHandler()
+ 	if c:IsRelateToEffect(e) then
+-		Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
++		local chs={}
++		for i=1,Duel.GetCurrentChain()-1 do
++			local te,tg=Duel.GetChainInfo(i,CHAININFO_TRIGGERING_EFFECT,CHAININFO_TARGET_CARDS)
++			if tg and tg:IsContains(c) and c:IsRelateToEffect(te) then chs[#chs+1]=i end
++		end
++		if Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then
++			--still the same card on the field: keep being the target of chain links whose target condition still holds
++			for _,i in ipairs(chs) do
++				if Duel.CheckChainTarget(i,c) then c:CreateEffectRelation(Duel.GetChainInfo(i,CHAININFO_TRIGGERING_EFFECT)) end
++			end
++		end
+ 	end
+ end
+--- a/c65889305.lua
++++ b/c65889305.lua
+@@ -90,6 +90,16 @@
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return end
+ 	local c=e:GetHandler()
+ 	if c:IsRelateToEffect(e) then
+-		Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
++		local chs={}
++		for i=1,Duel.GetCurrentChain()-1 do
++			local te,tg=Duel.GetChainInfo(i,CHAININFO_TRIGGERING_EFFECT,CHAININFO_TARGET_CARDS)
++			if tg and tg:IsContains(c) and c:IsRelateToEffect(te) then chs[#chs+1]=i end
++		end
++		if Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then
++			--still the same card on the field: keep being the target of chain links whose target condition still holds
++			for _,i in ipairs(chs) do
++				if Duel.CheckChainTarget(i,c) then c:CreateEffectRelation(Duel.GetChainInfo(i,CHAININFO_TRIGGERING_EFFECT)) end
++			end
++		end
+ 	end
+ end
+--- a/c91284003.lua
++++ b/c91284003.lua
+@@ -82,6 +82,16 @@
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return end
+ 	local c=e:GetHandler()
+ 	if c:IsRelateToEffect(e) then
+-		Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
++		local chs={}
++		for i=1,Duel.GetCurrentChain()-1 do
++			local te,tg=Duel.GetChainInfo(i,CHAININFO_TRIGGERING_EFFECT,CHAININFO_TARGET_CARDS)
++			if tg and tg:IsContains(c) and c:IsRelateToEffect(te) then chs[#chs+1]=i end
++		end
++		if Duel.MoveToField(c,tp,tp,LOCATION_SZONE,POS_FACEUP,true) then
++			--still the same card on the field: keep being the target of chain links whose target condition still holds
++			for _,i in ipairs(chs) do
++				if Duel.CheckChainTarget(i,c) then c:CreateEffectRelation(Duel.GetChainInfo(i,CHAININFO_TRIGGERING_EFFECT)) end
++			end
++		end
+ 	end
+ end

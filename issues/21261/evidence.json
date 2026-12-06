@@ -1,0 +1,62 @@
+{
+  "id": "21261",
+  "kind": "official-qa",
+  "cards": [
+    "卫生兵 肌肉大汉(4848423)",
+    "娱乐伙伴 飞毯鼯鼠(20281581)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21261&request_locale=ja",
+  "ruling": "官方 21261：对方的灵摆区域有「娱乐伙伴 飞毯鼯鼠」，它的灵摆效果②（自己受到的战斗伤害变成一半）适用中。自己攻击力 2200 的「卫生兵 肌肉大汉」直接攻击对方：因为肌肉大汉的①，这次战斗伤害改为让对方回复基本分，对方没有受到战斗伤害，所以飞毯鼯鼠的灵摆效果不适用，对方回复 2200。",
+  "before": "修前：引擎先按飞毯鼯鼠把战斗伤害减半成 1100，再按肌肉大汉的效果改为回复，对方只回复 1100。",
+  "change": "内核 processor.cpp 的战斗伤害计算（calculate_battle_damage）先套用以玩家为对象的『受到的战斗伤害』变化（EFFECT_CHANGE_BATTLE_DAMAGE：减半、加倍、变成某个数值），之后真正给伤害时（operations.cpp 的 field::damage）才检查『改为回复』（EFFECT_REVERSE_DAMAGE）。改法：计算战斗伤害时，先按 field::damage 里同样的条件检查这个玩家的战斗伤害会不会被『改为回复』的效果变成回复（processor.cpp 函数开头新加的检查，以及两处套用变化的循环前后）；会的话，以这个玩家为对象的战斗伤害变化不再适用（这些效果说的是『受到的战斗伤害』，变成回复就没有受到战斗伤害）。怪兽自身的『给与的战斗伤害』变化（不以玩家为对象的）照旧适用。这是一般规则，不针对任何卡号。",
+  "files": [
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "medic-attacked-own-squirrel.json",
+      "after": "medic-attacked-own-squirrel.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "normal-attacker-halved.json",
+      "after": "normal-attacker-halved.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "squirrel-on-medic-side.json",
+      "after": "squirrel-on-medic-side.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

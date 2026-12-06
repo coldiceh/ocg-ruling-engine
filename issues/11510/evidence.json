@@ -1,0 +1,36 @@
+{
+  "id": "11510",
+  "kind": "official-qa",
+  "cards": [
+    "女神的加护(47060347)",
+    "超重武者 盗人-10(14756848)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11510&request_locale=ja",
+  "ruling": "官方 11510：用「超重武者 盗人-10」的效果把对方盖着的「女神的加护」破坏并盖到自己的魔法与陷阱区域，之后自己发动它回复了 3000 基本分。这张原本持有者是对方的「女神的加护」被「旋风」破坏离开场上时，『自己场上表侧表示存在的这张卡从场上离开时，自己受到 3000 伤害』受到伤害的是发动了「女神的加护」的自己，不是原本持有者的对方。",
+  "before": "修前：上面的「女神的加护」被「旋风」破坏后，双方都没有受到伤害。",
+  "change": "「女神的加护」脚本 c47060347.lua 第 43–46 行：离场时的处理用『现在的控制者』当作受伤害的玩家，并要求它也是这张卡离场前的控制者。卡离场后回到原本持有者（对方）的墓地，现在的控制者变成了对方，和离场前的控制者（自己）对不上，于是谁都没受伤害。改成直接让离场前控制这张卡的玩家受到 3000 伤害。",
+  "files": [
+    "c47060347.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

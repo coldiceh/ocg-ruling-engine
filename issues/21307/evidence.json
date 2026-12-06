@@ -1,0 +1,53 @@
+{
+  "id": "21307",
+  "kind": "official-qa",
+  "cards": [
+    "魔弹-无尽内啡肽(67901914)",
+    "魔弹射手 医生(68246154)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21307&request_locale=ja",
+  "ruling": "官方 21307：「魔弹射手 医生」宣言直接攻击后，对方场上出现怪兽发生卷回，改为攻击对方怪兽时，可以以「魔弹射手 医生」为对象发动「魔弹-无尽内啡肽」；正在进行直接攻击时不能选它为对象。",
+  "before": "修前：宣言过直接攻击、卷回后改为攻击对方怪兽的「魔弹射手 医生」，不能被选为「魔弹-无尽内啡肽」的对象。",
+  "change": "脚本 c67901914.lua 第 30–32 行用『宣言过直接攻击』的记号排除对象，记号在宣言时就打上，卷回后改攻怪兽也不撤销。改成按实际情况判断：这个回合真的进行过直接攻击的、或者现在正在直接攻击的怪兽不能选。",
+  "files": [
+    "c67901914.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

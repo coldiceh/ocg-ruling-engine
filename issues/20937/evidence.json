@@ -1,0 +1,63 @@
+{
+  "id": "20937",
+  "kind": "official-qa",
+  "cards": [
+    "抢救代理驱动员(62306203)",
+    "解码语者(1861629)",
+    "神圣防护罩 -反射镜力-(44095762)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20937&request_locale=ja",
+  "ruling": "官方 20937：自己场上表侧攻击表示的「解码语者」和「抢救代理驱动员」，在「解码语者」攻击宣言时被对方发动的「神圣防护罩 -反射镜力-」同时破坏送去墓地。「抢救代理驱动员」①（『这张卡在手卡·墓地存在，自己场上的电子界族连接怪兽被对方破坏的场合才能发动。这张卡特殊召唤』）是这张卡在电子界族连接怪兽被对方的效果破坏之前就已经在手卡或墓地时才能发动的效果，所以和连接怪兽同时被破坏送去墓地的「抢救代理驱动员」不能发动这个效果。",
+  "before": "修前：「解码语者」和「抢救代理驱动员」同时被「神圣防护罩 -反射镜力-」破坏送去墓地后，引擎会询问是否发动墓地「抢救代理驱动员」①的效果，选发动就能特殊召唤。",
+  "change": "「抢救代理驱动员」脚本 c62306203.lua 第 34 行：①的发动条件只检查『被破坏的卡里有自己场上的电子界族连接怪兽』（并且不把自己算作那只连接怪兽），没有排除『自己也在这次被破坏的卡里』的情形。加上『这次被破坏的卡里不包含这张卡』，也就是破坏发生时它已经在手卡或墓地。这也是很多同类卡脚本的常规写法。",
+  "files": [
+    "c62306203.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "both-destroyed-probe.json",
+      "after": "both-destroyed-probe-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "1.json",
+      "after": "1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "2.json",
+      "after": "2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "in-grave-probe-control.json",
+      "after": "in-grave-probe-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

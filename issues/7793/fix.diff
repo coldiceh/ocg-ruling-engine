@@ -1,0 +1,11 @@
+--- a/c52512994.lua
++++ b/c52512994.lua
+@@ -40,7 +40,7 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_TODECK,g,g:GetCount(),0,0)
+ end
+ function c52512994.rfilter(c)
+-	return c:IsLocation(LOCATION_DECK+LOCATION_EXTRA) and c:IsRace(RACE_ZOMBIE) and c:IsPreviousPosition(POS_FACEUP)
++	return c:IsLocation(LOCATION_DECK) and c:IsRace(RACE_ZOMBIE) and c:IsPreviousPosition(POS_FACEUP)
+ end
+ function c52512994.tdop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

@@ -1,0 +1,11 @@
+--- a/c97396380.lua
++++ b/c97396380.lua
+@@ -30,7 +30,7 @@
+ end
+ function c97396380.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc and tc:IsRelateToEffect(e) and Duel.Destroy(tc,REASON_EFFECT)>0 then
++	if tc and tc:IsRelateToEffect(e) and tc:IsFaceup() and Duel.Destroy(tc,REASON_EFFECT)>0 then
+ 		Duel.Damage(1-tp,500,REASON_EFFECT)
+ 	end
+ end

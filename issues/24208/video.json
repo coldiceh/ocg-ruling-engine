@@ -1,0 +1,61 @@
+{
+ "id": "24208",
+ "before": {
+  "engine_profile": "upstream-original",
+  "mode": "puzzle",
+  "source_yrp_sha256": "950a2496c1ae2c4f927a389e6bfab131cdcf95880261c18a4ddffa7dbb6fb8f6",
+  "source_lua_sha256": "aec4f84a9b905fb7af9dec51ad563a9e89902ecc457205b2f4bcd40350c9f46a",
+  "recorded_sha256": {
+   "client": "aea0971be2f901f9f3cbeba1f673d8709207757a90fdfbdd82d747073dba9a2b",
+   "card_scripts": "0e93da289f10b648db8e7e2d4611645cb32271f22e26042c28c9399fd085e95f",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "source_tree": "f4c1330f3fd1acf590f7eeca20699aec140bf8971bd444abdbcf46101689ccea",
+   "native_core": "5afc57a4f04a03c7952114fbbcdcf449354e3ba4ad38493bff51a5d468c08124"
+  },
+  "files": {
+   "before.mp4": {
+    "sha256": "b3234cc5a931d3dd64d0d299bda5d167a691a8020b6079a1948156792b4016a2",
+    "bytes": 818827
+   },
+   "before.gif": {
+    "sha256": "a4b48677932c479dc2710b281e5b44dff29a1425d871638a3d21467350c535df",
+    "bytes": 1692598
+   }
+  },
+  "gif_source_file": "before.mp4",
+  "gif_start_seconds": 0,
+  "gif_length_seconds": 22.32,
+  "gif_source_length_seconds": 22.3,
+  "gif_playback_rate": 1
+ },
+ "after": {
+  "engine_profile": "upstream-replay-20261205",
+  "mode": "puzzle",
+  "source_yrp_sha256": "2e9e36926dad2ee56fe45861ebfbaad62f7256caaf0976bac34e3a0fcffa2b4e",
+  "source_lua_sha256": "aec4f84a9b905fb7af9dec51ad563a9e89902ecc457205b2f4bcd40350c9f46a",
+  "recorded_sha256": {
+   "client": "1b6077b28cee2d92759ce8084ce6d983d3f789d9fe6e490e20699a3c757b1aee",
+   "card_scripts": "30fbfe4c0f817cdca54e034be43e9086b6526561ba72ba2a5ff9a489fc888dab",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "source_tree": "a02a4a2aa35d25b8ba420bfc12077f59136097a60906ba0321b126f06630853e",
+   "native_core": "10bcadc45a5181a2b45f0c1ffd5145971593e13c775ce40b07cb7fe6110b6c0e"
+  },
+  "files": {
+   "after.mp4": {
+    "sha256": "302ff733ef86d7d8f46708194e97c2408f9e960f3e42ee82d8a39996eb6d1e1b",
+    "bytes": 2041887
+   },
+   "after.gif": {
+    "sha256": "60dc731220037b3f99753e3562ecbd816cae1c3c2f7596fa5037dc83665ead4a",
+    "bytes": 4166286
+   }
+  },
+  "gif_source_file": "after.mp4",
+  "gif_start_seconds": 0,
+  "gif_length_seconds": 31.92,
+  "gif_source_length_seconds": 31.934,
+  "gif_playback_rate": 1
+ }
+}

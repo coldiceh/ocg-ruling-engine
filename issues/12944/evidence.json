@@ -1,0 +1,36 @@
+{
+  "id": "12944",
+  "kind": "official-qa",
+  "cards": [
+    "锤鲨(17201174)",
+    "传说之都 亚特兰蒂斯(295517)",
+    "妖怪的恶作剧(29795530)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12944&request_locale=ja",
+  "ruling": "官方 12944：场地区域有「传说之都 亚特兰蒂斯」（原本 4 星的「锤鲨」因此等级下降 1）时，对「锤鲨」的效果（这张卡的等级下降 1，从手卡把 1 只水属性·3 星以下的怪兽特殊召唤）连锁发动「妖怪的恶作剧」让场上怪兽等级下降 2 的场合，「锤鲨」的等级已经是 1，“等级下降 1”不能进行，所以“从手卡特殊召唤”也不适用。",
+  "before": "修前：「锤鲨」已经是 1 星，处理时仍从手卡特殊召唤水属性怪兽。",
+  "change": "「锤鲨」脚本 c17201174.lua 第 24–28 行（效果处理）不管等级能不能下降，都继续进行特殊召唤。加上判断：处理时这张卡的等级已经是 1 以下（不能再下降）时，什么都不做。等级能下降时照常特殊召唤（对照 False.json）。",
+  "files": [
+    "c17201174.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

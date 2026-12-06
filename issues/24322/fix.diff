@@ -1,0 +1,46 @@
+--- a/c14307929.lua
++++ b/c14307929.lua
+@@ -3,6 +3,12 @@
+ function s.initial_effect(c)
+ 	aux.AddSynchroProcedure(c,nil,aux.NonTuner(nil),1)
+ 	c:EnableReviveLimit()
++	--material check
++	local e0=Effect.CreateEffect(c)
++	e0:SetType(EFFECT_TYPE_SINGLE)
++	e0:SetCode(EFFECT_MATERIAL_CHECK)
++	e0:SetValue(s.valcheck)
++	c:RegisterEffect(e0)
+ 	--
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetCategory(CATEGORY_TOHAND)
+@@ -13,6 +19,7 @@
+ 	e1:SetCondition(s.thcon)
+ 	e1:SetTarget(s.thtg)
+ 	e1:SetOperation(s.thop)
++	e1:SetLabelObject(e0)
+ 	c:RegisterEffect(e1)
+ 	--
+ 	local e2=Effect.CreateEffect(c)
+@@ -31,9 +38,20 @@
+ function s.cfilter(c)
+ 	return bit.band(c:GetType(),TYPE_SYNCHRO+TYPE_TUNER)==TYPE_SYNCHRO+TYPE_TUNER
+ end
++--a Synchro Tuner among the materials counts only when it was used as the Tuner: when another material could only be the
++--Tuner (it cannot be treated as a non-Tuner), the Synchro Tuner was treated as a non-Tuner
++--(checked while the materials are still on the field, where effects that let them be treated as non-Tuners apply)
++function s.valcheck(e,c)
++	local g=c:GetMaterial()
++	local tg=g:Filter(s.mustfilter,nil,c)
++	if #tg==0 then tg=g:Filter(Card.IsTuner,nil,c) end
++	e:SetLabel(tg:IsExists(s.cfilter,1,nil) and 1 or 0)
++end
++function s.mustfilter(c,sc)
++	return c:IsTuner(sc) and not c:IsNotTuner(sc)
++end
+ function s.thcon(e,tp,eg,ep,ev,re,r,rp)
+-	local g=e:GetHandler():GetMaterial()
+-	return e:GetHandler():IsSummonType(SUMMON_TYPE_SYNCHRO) and g:IsExists(s.cfilter,1,nil)
++	return e:GetHandler():IsSummonType(SUMMON_TYPE_SYNCHRO) and e:GetLabelObject():GetLabel()==1
+ end
+ function s.filter(c)
+ 	return c:IsType(TYPE_SPELL+TYPE_TRAP) and c:IsAbleToHand()

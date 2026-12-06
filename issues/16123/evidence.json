@@ -1,0 +1,44 @@
+{
+  "id": "16123",
+  "kind": "official-qa",
+  "cards": [
+    "同归于尽(14057297)",
+    "手札对换(5556668)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16123&request_locale=ja",
+  "ruling": "官方 16123：即使由于「手札对换」的效果，自己的手卡里有原本持有者是对方的卡，也能发动「同归于尽」。“双方把手卡全部以喜欢的顺序回到卡组最下面”的处理时，手卡的卡各自回到持有者的卡组最下面（因此，由「手札对换」的效果加入自己手卡的对方的卡，回到对方卡组的最下面）。（提问：由于「手札对换」的效果，自己手卡里有原本持有者是对方的卡的场合，能发动「同归于尽」吗？）",
+  "before": "修前：由「手札对换」换到自己手卡里的对方的卡，虽然回到了对方卡组，却留在对方卡组最上面；同时自己卡组最上面一张原本的卡反而被移到了卡组最下面，之后双方抽到的卡不对。",
+  "change": "「同归于尽」脚本 c14057297.lua 第 30–41 行：把一名玩家的手卡送回卡组后，按“回到卡组的张数”去移动这名玩家自己卡组最上面的卡，没有考虑有的卡回到了对方卡组。改成按每张卡实际回到的卡组（持有者的卡组）分别计数，各自把那几张从卡组最上面移到最下面；只有 1 张时不用排序。对照：双方手卡都是自己的卡时，结果和修前一样。",
+  "files": [
+    "c14057297.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

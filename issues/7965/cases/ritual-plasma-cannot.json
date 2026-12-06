@@ -1,0 +1,118 @@
+{
+ "qa_id": 7965,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 47084486,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 83965310,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     41426869,
+     64631466
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "before-procedure",
+    "before_step": 0
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "decision_at_step",
+   "step": 0,
+   "match": {
+    "player": 1,
+    "kind": "idle"
+   }
+  },
+  {
+   "type": "card_state",
+   "card": 47084486,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": true,
+   "snapshot": "before-procedure"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 0,
+   "cmd": "activate",
+   "card": 41426869,
+   "value": false
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 0,
+   "card": 64631466,
+   "fields": {
+    "from": {
+     "player": 1,
+     "location": "hand"
+    },
+    "to": {
+     "location": "mzone"
+    }
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 83965310,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  }
+ ]
+}

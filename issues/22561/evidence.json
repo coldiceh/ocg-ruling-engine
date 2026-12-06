@@ -1,0 +1,45 @@
+{
+  "id": "22561",
+  "kind": "official-qa",
+  "cards": [
+    "DMZ龙(98371278)",
+    "麻醉弹丸龙(53266486)",
+    "刺刀枪管龙(85289965)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22561&request_locale=ja",
+  "ruling": "官方 22561：用「DMZ龙」①的效果把「麻醉弹丸龙」当作装备卡装备给了「刺刀枪管龙」。同一回合「刺刀枪管龙」用自身②的效果（这个回合 1 次战斗阶段中可以作 2 次攻击）进行了第 2 次攻击，在这次攻击的伤害步骤结束时，可以发动墓地「DMZ龙」②的效果（除外自身：那只怪兽的装备卡全部破坏，破坏的场合，那只怪兽只再 1 次可以继续攻击）。装备着的「麻醉弹丸龙」会被破坏，但「刺刀枪管龙」不会因此能进行第 3 次攻击。",
+  "before": "修前：「刺刀枪管龙」第 2 次攻击后的伤害步骤结束时，引擎不询问是否发动墓地「DMZ龙」的效果，不能发动，装备卡也就不会被破坏。（同一回合第 1 次攻击后同样不询问。）",
+  "change": "「DMZ龙」脚本 c98371278.lua 第 72 行：②的发动条件除了『攻击的是自己的怪兽、装着装备卡』，还要求『那只怪兽还能继续攻击』（IsChainAttackable）。已经作了第 2 次攻击、或者正适用『可以作 2 次攻击』效果的怪兽不满足这一条，效果就不能发动。按官方回答，能不能继续攻击是效果处理的结果，不是发动条件。改为：发动条件去掉这一条；处理时（第 82 行）破坏了装备卡之后，那只怪兽还能继续攻击才让它再攻击 1 次，所以第 2 次攻击后发动时装备卡被破坏、不会出现第 3 次攻击。",
+  "files": [
+    "c98371278.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "control-chain.json",
+      "after": "control-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

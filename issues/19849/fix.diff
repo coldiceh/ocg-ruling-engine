@@ -1,0 +1,11 @@
+--- a/c37780349.lua
++++ b/c37780349.lua
+@@ -36,6 +36,8 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,PLAYER_ALL,1000)
+ end
+ function c37780349.dmop(e,tp,eg,ep,ev,re,r,rp)
++	--"the battle damage you take becomes 0" cannot be applied when it is already 0 (e.g. another copy of this effect resolved first): then the 1000 damage is not applied either
++	if Duel.IsPlayerAffectedByEffect(tp,EFFECT_AVOID_BATTLE_DAMAGE) then return end
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_AVOID_BATTLE_DAMAGE)

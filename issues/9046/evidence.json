@@ -1,0 +1,44 @@
+{
+  "id": "9046",
+  "kind": "official-qa",
+  "cards": [
+    "粗人舞导(50696588)",
+    "活死人的呼声(97077563)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9046&request_locale=ja",
+  "ruling": "官方 9046：「粗人舞导」的效果是『只要指定的区域可以使用，对方在主要怪兽区域把怪兽通常召唤·特殊召唤的场合，只能使用那个区域』。对方发动「粗人舞导」指定自己中央的主要怪兽区域，自己连锁发动「活死人的呼声」把怪兽特殊召唤到那个区域、效果处理时那个区域已经被使用的场合，「粗人舞导」的效果不进行处理。不过对方算是适用过「粗人舞导」的效果，这场决斗中对方不能再发动第 2 张「粗人舞导」。",
+  "before": "修前：指定的区域在处理时已被占用、效果没有处理之后，同一名玩家在这场决斗中仍然可以发动第 2 张「粗人舞导」。",
+  "change": "「粗人舞导」脚本 c50696588.lua 第 25–27 行：处理时先检查指定的区域，已被使用就结束，『这场决斗已适用过』的记录要在这之后才写。改成先写下这个记录、再检查区域。",
+  "files": [
+    "c50696588.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

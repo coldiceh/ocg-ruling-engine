@@ -1,0 +1,22 @@
+--- a/c89928517.lua
++++ b/c89928517.lua
+@@ -43,13 +43,13 @@
+ 	elseif tc1:IsType(TYPE_SPELL) and tc2:IsType(TYPE_SPELL) then
+ 		Duel.Draw(tp,2,REASON_EFFECT)
+ 		Duel.Draw(1-tp,2,REASON_EFFECT)
+-	elseif tc1:IsType(TYPE_TRAP) and tc2:IsType(TYPE_TRAP)
+-		and Duel.IsExistingMatchingCard(Card.IsAbleToGrave,tp,LOCATION_DECK,0,2,nil)
+-		and Duel.IsExistingMatchingCard(Card.IsAbleToGrave,tp,0,LOCATION_DECK,2,nil) then
++	elseif tc1:IsType(TYPE_TRAP) and tc2:IsType(TYPE_TRAP) then
+ 		for p=0,1 do
+-			Duel.Hint(HINT_SELECTMSG,p,HINTMSG_TOGRAVE)
+-			local g=Duel.SelectMatchingCard(p,Card.IsAbleToGrave,p,LOCATION_DECK,0,2,2,nil)
+-			Duel.SendtoGrave(g,REASON_EFFECT)
++			if Duel.IsExistingMatchingCard(Card.IsAbleToGrave,p,LOCATION_DECK,0,2,nil) then
++				Duel.Hint(HINT_SELECTMSG,p,HINTMSG_TOGRAVE)
++				local g=Duel.SelectMatchingCard(p,Card.IsAbleToGrave,p,LOCATION_DECK,0,2,2,nil)
++				Duel.SendtoGrave(g,REASON_EFFECT)
++			end
+ 		end
+ 	end
+ 	Duel.ShuffleHand(tp)

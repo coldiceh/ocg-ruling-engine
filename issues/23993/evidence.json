@@ -1,0 +1,138 @@
+{
+  "id": "23993",
+  "kind": "official-qa",
+  "cards": [
+    "淘气仙星扩散融合(63181559)",
+    "战吼造育(19275188)",
+    "闪刀姬-飒天(8491308)",
+    "斗神的虚像(28168628)",
+    "双穹之骑士 阿斯特拉姆(21887175)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23993&request_locale=ja",
+  "ruling": "官方 23993：（A）「双穹之骑士 阿斯特拉姆」『对方不能选择其他怪兽作为攻击对象』只限制以怪兽为攻击对象，不限制以对方玩家为攻击对象，所以可以直接攻击的「闪刀姬-飒天」能直接攻击；（B）「斗神的虚像」『对方只能选择……作为攻击对象』限制的是攻击对象的选择本身，直接攻击也被限制。官方列出的同类卡有：「治安战警队 乱破小夜丸」「变形斗士·磁铁U」「三形金字塔的斯芬克斯」「码丽丝梦游地下界」「肃声之结界」「淘气仙星扩散融合」「圣像骑士的圣战」「耀圣之诗～狂奏之狂想曲～」「战吼造育」。",
+  "before": "修前：对方发动了「淘气仙星扩散融合」②（这个回合只能选择作为对象的那只怪兽作为攻击对象）或在自己回合发动了「战吼造育」（特殊召唤的那只怪兽在场期间只能选择它作为攻击对象）以后，「闪刀姬-飒天」仍然可以直接攻击。",
+  "change": "「淘气仙星扩散融合」脚本 c63181559.lua 第 134 行起、「战吼造育」脚本 c19275188.lua 第 41 行起：只加了『不能选择其他怪兽作为攻击对象』，没有像已经一致的「斗神的虚像」「治安战警队 乱破小夜丸」那样再加上『不能直接攻击』。两张卡各补上一个『不能直接攻击』的效果，适用期间和清除条件与原来那条相同。",
+  "files": [
+    "c19275188.lua",
+    "c63181559.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b8.json",
+      "after": "auto-b8-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b11.json",
+      "after": "auto-b11-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b11-control1.json",
+      "after": "auto-b11-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b8-control1.json",
+      "after": "auto-b8-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b6-adjacent.json",
+      "after": "auto-b6-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b7-adjacent.json",
+      "after": "auto-b7-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b9-adjacent.json",
+      "after": "auto-b9-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b10-adjacent.json",
+      "after": "auto-b10-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

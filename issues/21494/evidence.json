@@ -1,0 +1,43 @@
+{
+  "id": "21494",
+  "kind": "official-qa",
+  "cards": [
+    "魔导兽 刻耳柏洛斯尊主(53842431)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21494&request_locale=ja",
+  "ruling": "官方 21494：「魔导兽 刻耳柏洛斯尊主」的③效果以对方的怪兽衍生物为对象时，衍生物离场时消灭，结果上没有被除外，所以『这张卡的攻击力上升除外的那只怪兽的原本攻击力数值』的处理不适用。",
+  "before": "修前：③效果把攻击力 2000 的衍生物除外（消灭）后，「刻耳柏洛斯尊主」的攻击力仍然上升了 2000（变成 4800）。",
+  "change": "脚本 c53842431.lua 第 106 行只查『除外的处理进行了』，没有查那张卡是否真的到了除外区。加上这个检查。",
+  "files": [
+    "c53842431.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

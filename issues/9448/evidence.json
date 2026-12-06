@@ -1,0 +1,43 @@
+{
+  "id": "9448",
+  "kind": "official-qa",
+  "cards": [
+    "血泪食人魔(82670878)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9448&request_locale=ja",
+  "ruling": "官方 9448：对方宣言第 2 次直接攻击时，即使第 1 次直接攻击的怪兽已经不在场上，也可以从手卡特殊召唤「血泪食人魔」。用自己的效果特殊召唤时『变成和第 1 次直接攻击的怪兽相同的攻击力·守备力』的效果会发动，但那只怪兽已经不存在，效果不适用，攻击力·守备力是 0。",
+  "before": "修前：第 1 次直接攻击的怪兽已经被破坏离场，「血泪食人魔」特殊召唤后仍然变成那只怪兽的攻击力·守备力（1400/1200）。",
+  "change": "脚本 c82670878.lua 第 87 行判断『第 1 次直接攻击的怪兽还在场上』时，把标记的个数直接当真假用——个数是 0 时也被当成『有』。改成个数不为 0 才算。",
+  "files": [
+    "c82670878.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

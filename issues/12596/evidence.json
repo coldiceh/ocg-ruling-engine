@@ -1,0 +1,45 @@
+{
+  "id": "12596",
+  "kind": "official-qa",
+  "cards": [
+    "青色眼睛的激临(29432790)",
+    "王家长眠之谷(47355498)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12596&request_locale=ja",
+  "ruling": "官方 12596：自己的场地区域有表侧表示的「王家长眠之谷」时，可以发动「青色眼睛的激临」（『包含这张卡的自己的手卡·场上·墓地的卡全部里侧表示除外，从卡组把最多 3 只「青眼白龙」特殊召唤』）。不过处理时「王家长眠之谷」的效果适用中、自己墓地有卡的场合，「青色眼睛的激临」的效果成为『涉及墓地的卡的效果』，这个效果被无效。",
+  "before": "修前：「王家长眠之谷」适用中、自己墓地有卡时，「青色眼睛的激临」照常处理：手卡·场上的卡被除外（「王家长眠之谷」也被除外），从卡组特殊召唤了「青眼白龙」。",
+  "change": "「王家长眠之谷」在效果处理时，只把『操作信息里的位置正好是墓地』或『以墓地的卡为对象』的效果判为涉及墓地而无效（『从手卡或墓地』这类效果在它适用时照常处理，只是不能选墓地的卡）。「青色眼睛的激临」脚本 c29432790.lua 登记的除外信息位置是『手卡·场上·墓地』，又不取对象，所以没有被判出来；实际上它要把墓地的卡全部除外，没有选择的余地。改法：发动时自己墓地有卡的话，另外登记一条『离开墓地』的操作信息，位置就是墓地、数量是墓地的卡数（第 46–50 行，很多脚本都这样登记）。这样「王家长眠之谷」能判出它涉及墓地。",
+  "files": [
+    "c29432790.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

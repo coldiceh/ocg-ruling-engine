@@ -1,0 +1,14 @@
+--- a/c98777036.lua
++++ b/c98777036.lua
+@@ -107,6 +107,11 @@
+ 	local tc=Duel.GetFirstTarget()
+ 	local c=e:GetHandler()
+ 	if tc:IsRelateToEffect(e) and c:IsFaceup() and c:IsRelateToEffect(e) then
++		-- "its Level becomes X" overwrites for good the Level increases/decreases applied to it before by resolved effects:
++		-- they do not apply again when this effect stops applying (official Q&A 8984)
++		for _,te in ipairs({c:IsHasEffect(EFFECT_UPDATE_LEVEL)}) do
++			if te:IsHasType(EFFECT_TYPE_SINGLE) and not te:IsHasProperty(EFFECT_FLAG_SINGLE_RANGE) then te:Reset() end
++		end
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_CHANGE_LEVEL)

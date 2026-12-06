@@ -1,0 +1,66 @@
+--- a/c1637760.lua
++++ b/c1637760.lua
+@@ -25,5 +25,6 @@
+ 	Duel.BreakEffect()
+ 	Duel.Draw(1-tp,1,REASON_EFFECT)
+ 	Duel.BreakEffect()
+-	Duel.SkipPhase(1-tp,Duel.GetCurrentPhase(),RESET_PHASE+PHASE_END,1)
++	--the opponent's Main Phase ends during this resolution (value 1): what was triggered is activated in the next phase (official Q&A 16682)
++	Duel.SkipPhase(1-tp,Duel.GetCurrentPhase(),RESET_PHASE+PHASE_END,1,1)
+ end
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -1291,9 +1291,35 @@
+ 	}
+ 	return TRUE;
+ }
++// EFFECT_SKIP_M1 / EFFECT_SKIP_M2 given with value 1 (Duel.SkipPhase's 5th argument, as for ending the Battle Phase): an effect
++// ended the turn player's Main Phase in progress during a resolution. What was triggered there is activated at the start of
++// the next phase (process_point_event leaves it pending, process_turn keeps it for the Battle Phase), and there is no more
++// open game state in that Main Phase.
++static bool is_main_phase_ended_now(field* pfield) {
++	uint32_t code = 0;
++	if(pfield->infos.phase == PHASE_MAIN1)
++		code = EFFECT_SKIP_M1;
++	else if(pfield->infos.phase == PHASE_MAIN2)
++		code = EFFECT_SKIP_M2;
++	else
++		return false;
++	effect_set eset;
++	pfield->filter_player_effect(pfield->infos.turn_player, code, &eset);
++	for(effect_set::size_type i = 0; i < eset.size(); ++i) {
++		if(eset[i]->value)
++			return true;
++	}
++	return false;
++}
+ int32_t field::process_point_event(int16_t step, int32_t skip_trigger, int32_t skip_freechain, int32_t skip_new) {
+ 	switch(step) {
+ 	case 0: {
++		// the Main Phase was ended during the resolution just finished: what was triggered stays pending for the next phase
++		if(!core.current_chain.size() && is_main_phase_ended_now(this)) {
++			core.point_event.splice(core.point_event.end(), core.instant_event);
++			core.units.begin()->step = 9;
++			return FALSE;
++		}
+ 		core.select_chains.clear();
+ 		core.point_event.splice(core.point_event.end(), core.instant_event);
+ 		if(skip_trigger) {
+@@ -3871,9 +3897,17 @@
+ 			core.units.begin()->step = 14;
+ 			return FALSE;
+ 		}
++		// what was triggered when an effect ended Main Phase 1 (is_main_phase_ended_now) is activated at the start of the Battle Phase
++		chain_list kept_fchain, kept_ochain;
++		if(is_main_phase_ended_now(this)) {
++			kept_fchain.swap(core.new_fchain);
++			kept_ochain.swap(core.new_ochain);
++		}
+ 		infos.phase = PHASE_BATTLE_START;
+ 		core.new_fchain.clear();
+ 		core.new_ochain.clear();
++		core.new_fchain.splice(core.new_fchain.end(), kept_fchain);
++		core.new_ochain.splice(core.new_ochain.end(), kept_ochain);
+ 		core.quick_f_chain.clear();
+ 		core.delayed_quick_tmp.clear();
+ 		core.phase_action = FALSE;

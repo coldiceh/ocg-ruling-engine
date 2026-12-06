@@ -1,0 +1,75 @@
+--- a/c83965310.lua
++++ b/c83965310.lua
+@@ -37,6 +37,12 @@
+ 	e4:SetTargetRange(0,LOCATION_MZONE)
+ 	e4:SetCode(EFFECT_DISABLE)
+ 	c:RegisterEffect(e4)
++	--when this negation and another such negation negate each other, the one already applying is applied
++	local e5=Effect.CreateEffect(c)
++	e5:SetType(EFFECT_TYPE_SINGLE)
++	e5:SetCode(EFFECT_MUTUAL_DISABLE_ORDER)
++	e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
++	c:RegisterEffect(e5)
+ end
+ function c83965310.spcon(e,c)
+ 	if c==nil then return true end
+--- a/constant.lua
++++ b/constant.lua
+@@ -351,6 +351,7 @@
+ EFFECT_IMMUNE_EFFECT			=1		--效果免疫
+ EFFECT_DISABLE					=2		--效果无效（技能抽取）
+ EFFECT_CANNOT_DISABLE			=3		--卡的效果不能被无效
++EFFECT_MUTUAL_DISABLE_ORDER		=920	--（单体，标记）带这个效果的卡的EFFECT_DISABLE和另一张带这个效果的卡的互相无效对方时，已经在适用的那个优先、之后才开始适用的被无效：控制权转移的怪兽算重新开始适用（和召唤出场一样先检查它）
+ EFFECT_SET_CONTROL				=4		--设置控制权
+ EFFECT_CANNOT_CHANGE_CONTROL	=5		--不能改变控制权
+ EFFECT_CANNOT_ACTIVATE			=6		--玩家不能发动效果
+--- a/effect.h
++++ b/effect.h
+@@ -279,6 +279,11 @@
+ //========== Codes ==========
+ #define EFFECT_IMMUNE_EFFECT			1	//
+ #define EFFECT_DISABLE					2	//
++// rule: when two negation effects negate each other's cards, the one that is already applying is applied and the one that
++// starts to apply later is negated. A card with this single effect takes part: a monster whose control changes starts to
++// apply its effects anew, so if it has this effect and the EFFECT_DISABLE of another card with this effect is already
++// applying to it, it is checked first (field::get_control), as a monster that is summoned is (e.g. two "Destiny HERO - Plasma")
++#define EFFECT_MUTUAL_DISABLE_ORDER		920
+ #define EFFECT_CANNOT_DISABLE			3	//
+ #define EFFECT_SET_CONTROL				4	//
+ #define EFFECT_CANNOT_CHANGE_CONTROL	5	//
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -869,6 +869,20 @@
+ 	}
+ 	return TRUE;
+ }
++// rule (EFFECT_MUTUAL_DISABLE_ORDER): pcard, whose control has just changed, takes part in the rule, and the negation
++// (EFFECT_DISABLE) of another card that takes part is already applying to it
++static bool is_mutual_disable_restart(card* pcard) {
++	if(!pcard->single_effect.count(EFFECT_MUTUAL_DISABLE_ORDER))
++		return false;
++	effect_set eset;
++	pcard->filter_effect(EFFECT_DISABLE, &eset, FALSE);
++	for(auto& peffect : eset) {
++		card* phandler = peffect->get_handler();
++		if(phandler != pcard && phandler->single_effect.count(EFFECT_MUTUAL_DISABLE_ORDER))
++			return true;
++	}
++	return false;
++}
+ int32_t field::get_control(uint16_t step, effect* reason_effect, uint8_t reason_player, group* targets, uint8_t playerid, uint16_t reset_phase, uint8_t reset_count, uint32_t zone) {
+ 	switch(step) {
+ 	case 0: {
+@@ -951,6 +965,12 @@
+ 			pcard->set_status(STATUS_ATTACK_CANCELED, TRUE);
+ 			set_control(pcard, playerid, reset_phase, reset_count);
+ 			pcard->reset(RESET_CONTROL, RESET_EVENT);
++			// rule: of two negations that negate each other, the one already applying wins (EFFECT_MUTUAL_DISABLE_ORDER): check this card first
++			if(is_mutual_disable_restart(pcard)) {
++				effects.disable_check_list.remove(pcard);
++				effects.disable_check_list.push_front(pcard);
++				effects.disable_check_set.insert(pcard);
++			}
+ 			pcard->filter_disable_related_cards();
+ 			++targets->it;
+ 			core.units.begin()->step = 2;

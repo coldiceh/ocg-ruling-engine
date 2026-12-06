@@ -1,0 +1,28 @@
+{
+  "case_before": "gaius-same-field.json",
+  "case_after": "gaius-same-field.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 15,
+    "reproduced_script_error": false,
+    "decoded_script_error": null,
+    "yrp_sha256": "37d4491b946a6e31c7bc14eca83009651a8352649c9183824ed341d6d1f588fc",
+    "lua_sha256": "f0197a874c2d44c0a48b7eacac36687d047b225a806449de2c8b21bf2a632d56",
+    "log_sha256": "6b4e2dd6b2fe5188b09e3fa4f672c104d8bf578338a6a7dbafddca22eece582f",
+    "state_sha256": "64a81094ef7bc9bdb2f5085c7fd026bcc70afe8752a8343f00e4a32e8148f4b3"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 14,
+    "reproduced_script_error": false,
+    "decoded_script_error": null,
+    "yrp_sha256": "ec12cca324167bfdf1b02469ecee8770c2ce0697a9bd0e1d13ebc3870fd795a8",
+    "lua_sha256": "f0197a874c2d44c0a48b7eacac36687d047b225a806449de2c8b21bf2a632d56",
+    "log_sha256": "6b4e2dd6b2fe5188b09e3fa4f672c104d8bf578338a6a7dbafddca22eece582f",
+    "state_sha256": "64a81094ef7bc9bdb2f5085c7fd026bcc70afe8752a8343f00e4a32e8148f4b3"
+  }
+}

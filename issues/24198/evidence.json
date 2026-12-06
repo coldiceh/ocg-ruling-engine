@@ -1,0 +1,35 @@
+{
+  "id": "24198",
+  "kind": "official-qa",
+  "cards": [
+    "巨石遗物·诺特拉·普鲁拉(44293356)",
+    "S：P小夜骑士(29301450)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24198&request_locale=ja",
+  "ruling": "官方 24198：对方以自己的「巨石遗物·诺特拉·普鲁拉」为对象发动「S：P小夜骑士」①，连锁 2 自己发动「巨石遗物·诺特拉·普鲁拉」②（对方把卡的效果发动时才能发动：那个发动无效并破坏；这个效果把以场上的卡为对象的效果的发动无效的场合，可以再把对方场上 1 只怪兽解放），连锁 3 对方以自身和「诺特拉·普鲁拉」为对象发动「S：P小夜骑士」②（那 2 只怪兽直到结束阶段除外）。这时「诺特拉·普鲁拉」②处理时，被无效的「小夜骑士」①的对象「诺特拉·普鲁拉」已经不再是对象，但仍可以进行『再把对方场上 1 只怪兽解放』的处理。",
+  "before": "修前：『再解放 1 只』要求被无效的卡还在场上、并且被破坏，这个局面里「小夜骑士」已被自身②除外，破坏不成立，追加解放的询问不出现。",
+  "change": "「巨石遗物·诺特拉·普鲁拉」脚本 c44293356.lua 第 79 行起的处理，把『再解放』接在『无效成功、被无效的卡仍在原位、并且破坏成功』之后。卡文的条件只是『把以场上的卡为对象的效果的发动无效』（发动时已记下）。改成：无效成功后，被无效的卡仍在原位就破坏；是否可以再解放只看发动时记下的这个条件。",
+  "files": [
+    "c44293356.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

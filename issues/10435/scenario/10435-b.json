@@ -1,0 +1,48 @@
+{
+ "qa_id": 10435,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [40640057, 40640057, 40640057],
+    "mzone": [
+     {"seq": 2, "code": 54702678, "position": "faceup_attack", "summon": {"type": "fusion", "from": "extra"}}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [40640057, 40640057, 40640057],
+    "szone": [
+     {"seq": 2, "code": 28649820, "position": "facedown"}
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_bp"}},
+   {"player": 1, "decision": "chain", "choose": {"card": 28649820, "from": "szone", "seq": 2}, "note": "主要阶段1结束前对方发动阿匹卜之化神"},
+   {"player": 1, "decision": "select_place", "choose": {"place": {"player": 1, "zone": "mzone", "seq": 2}}},
+   {"player": 1, "decision": "select_position", "choose": {"position": "faceup_defense"}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_bp"}},
+   {"player": 0, "decision": "battle", "choose": {"cmd": "attack", "card": 54702678, "from": "mzone", "seq": 2}, "note": "战神机人攻击宣言"},
+   {"player": 0, "decision": "select_card", "choose": {"cards": [{"card": 28649820, "controller": 1, "from": "mzone"}]}, "note": "攻击对象：当作怪兽的阿匹卜之化神（守备表示）"}
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 28649820, "player": 1, "count": 1},
+  {"type": "event_match", "event": "move", "fields": {"card": 28649820, "reason": ["destroy", "battle"]}, "present": true},
+  {"type": "card_count", "card": 28649820, "player": 1, "location": "grave", "count": 1}
+ ],
+ "assertions": [
+  {"type": "event_match", "event": "chaining", "fields": {"card": 54702678, "desc": 875242849}, "present": true},
+  {"type": "lp", "player": 1, "value": 7000}
+ ]
+}

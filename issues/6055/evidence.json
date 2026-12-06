@@ -1,0 +1,44 @@
+{
+  "id": "6055",
+  "kind": "official-qa",
+  "cards": [
+    "天邪鬼的诅咒(77622396)",
+    "金属化·魔法反射装甲(68540058)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6055&request_locale=ja",
+  "ruling": "官方 6055：「天邪鬼的诅咒」适用中，「金属化·魔法反射装甲」『攻击力·守备力上升 300』反过来变成下降 300；『只在向怪兽攻击的伤害计算时，装备怪兽的攻击力上升攻击对象怪兽攻击力一半的数值』也反过来，伤害计算时变成下降那个数值。",
+  "before": "修前：『上升 300』正确地变成了下降 300，但伤害计算时那次『上升攻击对象攻击力一半』没有反过来，仍按上升计算（例：攻击力 2700 的装备怪兽攻击攻击力 1400 的怪兽，伤害计算时按 3400 计算，应为 2000）。",
+  "change": "内核 src/core/card.cpp 的 card::get_atk_def()（第 893–898 行）：『伤害计算时上升攻击对象攻击力一半』这类效果带 EFFECT_FLAG2_REPEAT_UPDATE 标记，要在其他攻击力变化都算完之后再单独加上。这一段一律把数值加上去，没有像前面普通的上升·下降那样，在受「天邪鬼的诅咒」（EFFECT_REVERSE_UPDATE）影响时改为减去。改成受影响时减去。",
+  "files": [
+    "card.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

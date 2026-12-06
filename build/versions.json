@@ -1,0 +1,42 @@
+{
+  "schema": "ocg-repro-versions/v1",
+  "core": {
+    "repository": "https://github.com/mycard/ygopro-core",
+    "commit": "ba5fb41c07d1141d610e2f852d634a9cd45303ca",
+    "date": "2026-11-27",
+    "license": "MIT"
+  },
+  "scripts": {
+    "repository": "https://github.com/mycard/ygopro-scripts",
+    "commit": "d9b3e876f8d38cd3793c8e9f2eacf17329fe6470",
+    "date": "2026-11-30",
+    "license": "GPL-2.0"
+  },
+  "database": {
+    "repository": "https://code.moenext.com/mycard/ygopro-database",
+    "branch": "master",
+    "commit": "91d921597cbef26a8acccc6e07921989b3829b6d",
+    "date": "2026-11-26",
+    "files": [
+      "locales/zh-CN/cards.cdb",
+      "locales/zh-CN/strings.conf"
+    ],
+    "sha256": {
+      "locales/zh-CN/cards.cdb": "549e2ba224b0e30cb177181d1f4da9aa84c874d21096352402a1e84d2ffdce19",
+      "locales/zh-CN/strings.conf": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7"
+    }
+  },
+  "lua": {
+    "version": "5.4.8",
+    "url": "https://www.lua.org/ftp/lua-5.4.8.tar.gz",
+    "copy": "build/vendor/lua-5.4.8.tar.gz",
+    "sha256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae"
+  },
+  "client_check": {
+    "date": "2026-11-30",
+    "client": "b2aaeaf943e2de6dd7d0a61f09599eb1e6a8f7c1",
+    "server": "ca3f921bed80237327663a3a33c3a738267b1083",
+    "server_pins_match": true,
+    "note": "core and scripts are the submodule commits of the MyCard client (mycard/ygopro master; its server branch pins the same). The client CI takes cards.cdb/strings.conf from code.moenext.com/mycard/ygopro-database (the GitHub copy can be ahead with merged PRs). 2026-11-10 to 11-13 the pool also carried MyCard's pre-release setup (ygopro-scripts-888 4e6a080 and pre-release-database-cdb 16afb08); the user dropped the pre-release cards on 2026-11-13, so the pool is the stable one MyCard's ladder runs."
+  }
+}

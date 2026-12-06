@@ -1,0 +1,2079 @@
+diff -ruN ./c10000020.lua ./c10000020.lua
+--- ./c10000020.lua
++++ ./c10000020.lua
+@@ -57,6 +57,7 @@
+ 	e8:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F)
+ 	e8:SetRange(LOCATION_MZONE)
+ 	e8:SetCode(EVENT_SUMMON_SUCCESS)
++	e8:SetCondition(c10000020.atkcon)
+ 	e8:SetTarget(c10000020.atktg)
+ 	e8:SetOperation(c10000020.atkop)
+ 	c:RegisterEffect(e8)
+@@ -99,6 +100,9 @@
+ function c10000020.atkfilter(c,tp)
+ 	return c:IsControler(tp) and c:IsPosition(POS_FACEUP_ATTACK)
+ end
++function c10000020.atkcon(e,tp,eg,ep,ev,re,r,rp)
++	return not eg:IsContains(e:GetHandler())
++end
+ function c10000020.atktg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return eg:IsExists(c10000020.atkfilter,1,e:GetHandler(),1-tp) end
+ 	local g=eg:Filter(c10000020.atkfilter,e:GetHandler(),1-tp)
+diff -ruN ./c1149109.lua ./c1149109.lua
+--- ./c1149109.lua
++++ ./c1149109.lua
+@@ -21,6 +21,7 @@
+ 	e3:SetRange(LOCATION_SZONE)
+ 	e3:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+ 	e3:SetTargetRange(LOCATION_DECK,LOCATION_DECK)
++	e3:SetTarget(aux.TargetBoolFunction(Card.IsType,TYPE_MONSTER))
+ 	c:RegisterEffect(e3)
+ end
+ function c1149109.target(e,tp,eg,ep,ev,re,r,rp,chk)
+diff -ruN ./c11522979.lua ./c11522979.lua
+--- ./c11522979.lua
++++ ./c11522979.lua
+@@ -44,8 +44,10 @@
+ 	return e:GetHandler():GetOverlayGroup():IsExists(Card.IsCode,1,nil,2407234)
+ end
+ function c11522979.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return e:GetHandler():CheckRemoveOverlayCard(tp,1,REASON_COST) end
+-	e:GetHandler():RemoveOverlayCard(tp,1,1,REASON_COST)
++	local c=e:GetHandler()
++	if chk==0 then return c:GetFlagEffect(11522979)==0 and c:CheckRemoveOverlayCard(tp,1,REASON_COST) end
++	c:RemoveOverlayCard(tp,1,1,REASON_COST)
++	c:RegisterFlagEffect(11522979,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ end
+ function c11522979.filter(c)
+ 	return c:IsFaceup() and c:IsType(TYPE_XYZ)
+diff -ruN ./c11911336.lua ./c11911336.lua
+--- ./c11911336.lua
++++ ./c11911336.lua
+@@ -29,13 +29,13 @@
+ end
+ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local g=Duel.GetMatchingGroup(s.thfilter,tp,LOCATION_DECK+LOCATION_GRAVE+LOCATION_REMOVED,0,nil)
+-	if chk==0 then return g:GetClassCount(Card.GetAttribute)>=4 end
++	if chk==0 then return g:CheckSubGroup(aux.dabcheck,4,4) end
+ 	Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,4,tp,LOCATION_DECK+LOCATION_GRAVE+LOCATION_REMOVED)
+ 	Duel.SetOperationInfo(0,CATEGORY_TODECK,nil,2,tp,LOCATION_HAND)
+ end
+ function s.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(aux.NecroValleyFilter(s.thfilter),tp,LOCATION_DECK+LOCATION_GRAVE+LOCATION_REMOVED,0,nil)
+-	if g:GetClassCount(Card.GetAttribute)<4 then return end
++	if not g:CheckSubGroup(aux.dabcheck,4,4) then return end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+ 	local sg=g:SelectSubGroup(tp,aux.dabcheck,false,4,4)
+ 	if Duel.SendtoHand(sg,nil,REASON_EFFECT)>0 then
+diff -ruN ./c12197543.lua ./c12197543.lua
+--- ./c12197543.lua
++++ ./c12197543.lua
+@@ -10,7 +10,7 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c12197543.condition(e,tp,eg,ep,ev,re,r,rp)
+-	return ep~=tp and r==REASON_RULE
++	return ep~=tp and r==REASON_RULE and eg:GetFirst():IsLocation(LOCATION_HAND)
+ end
+ function c12197543.dfilter(c)
+ 	return c:IsType(TYPE_SPELL+TYPE_TRAP)
+diff -ruN ./c1287123.lua ./c1287123.lua
+--- ./c1287123.lua
++++ ./c1287123.lua
+@@ -19,7 +19,9 @@
+ end
+ function c1287123.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	if e:GetHandler():IsStatus(STATUS_BATTLE_DESTROYED) or not Duel.IsChainNegatable(ev) then return false end
+-	if not re:IsActiveType(TYPE_MONSTER) or re:IsHasCategory(CATEGORY_NEGATE) then return false end
++	if not re:IsActiveType(TYPE_MONSTER) then return false end
++	if re:IsHasCategory(CATEGORY_NEGATE)
++		and Duel.GetChainInfo(ev-1,CHAININFO_TRIGGERING_EFFECT):IsHasType(EFFECT_TYPE_ACTIVATE) then return false end
+ 	local ex,tg,tc=Duel.GetOperationInfo(ev,CATEGORY_DESTROY)
+ 	return ex and tg~=nil and tc+tg:FilterCount(c1287123.filter,nil)-tg:GetCount()>0
+ end
+diff -ruN ./c13536606.lua ./c13536606.lua
+--- ./c13536606.lua
++++ ./c13536606.lua
+@@ -52,13 +52,14 @@
+ 	local ct=tc:GetLink()
+ 	if tc:IsRelateToEffect(e) and not tc:IsImmuneToEffect(e) and Duel.Release(tc,REASON_EFFECT)>0 then
+ 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+-		if ft<ct or (ft>1 and Duel.IsPlayerAffectedByEffect(tp,59822133)) then return end
+-		if not Duel.IsPlayerCanSpecialSummonMonster(tp,13536607,0,TYPES_TOKEN_MONSTER,0,0,1,RACE_CYBERSE,ATTRIBUTE_LIGHT) then return end
+-		for i=1,ct do
+-			local token=Duel.CreateToken(tp,13536607)
+-			Duel.SpecialSummonStep(token,0,tp,tp,false,false,POS_FACEUP)
++		if ft>=ct and not (ft>1 and Duel.IsPlayerAffectedByEffect(tp,59822133))
++			and Duel.IsPlayerCanSpecialSummonMonster(tp,13536607,0,TYPES_TOKEN_MONSTER,0,0,1,RACE_CYBERSE,ATTRIBUTE_LIGHT) then
++			for i=1,ct do
++				local token=Duel.CreateToken(tp,13536607)
++				Duel.SpecialSummonStep(token,0,tp,tp,false,false,POS_FACEUP)
++			end
++			Duel.SpecialSummonComplete()
+ 		end
+-		Duel.SpecialSummonComplete()
+ 	end
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+diff -ruN ./c1516510.lua ./c1516510.lua
+--- ./c1516510.lua
++++ ./c1516510.lua
+@@ -54,6 +54,9 @@
+ function c1516510.lvfilter(c,fc)
+ 	return c:IsCode(16178681) or c:CheckFusionSubstitute(fc)
+ end
++function c1516510.lvfilter2(c)
++	return c:IsRace(RACE_SPELLCASTER) and not c:IsCode(16178681)
++end
+ function c1516510.imfilter(c)
+ 	return c:IsLocation(LOCATION_MZONE) and c:IsSummonType(SUMMON_TYPE_PENDULUM)
+ end
+@@ -63,11 +66,12 @@
+ 	if g:GetCount()==2 then
+ 		local lv=0
+ 		local lg1=g:Filter(c1516510.lvfilter,nil,c)
+-		local lg2=g:Filter(Card.IsRace,nil,RACE_SPELLCASTER)
++		--a material named "Odd-Eyes Pendulum Dragon" is never the other material
++		local lg2=g:Filter(c1516510.lvfilter2,nil)
+ 		if lg1:GetCount()==2 then
+-			lv=lg2:GetFirst():GetOriginalLevel()
+-			local lc=lg2:GetNext()
+-			if lc then lv=math.max(lv,lc:GetOriginalLevel()) end
++			for lc in aux.Next(lg2) do
++				lv=math.max(lv,lc:GetOriginalLevel())
++			end
+ 		else
+ 			local lc=g:GetFirst()
+ 			if lc==lg1:GetFirst() then lc=g:GetNext() end
+diff -ruN ./c15947754.lua ./c15947754.lua
+--- ./c15947754.lua
++++ ./c15947754.lua
+@@ -41,7 +41,7 @@
+ 		--equip limit
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+-		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++		e1:SetProperty(EFFECT_FLAG_OWNER_RELATE)
+ 		e1:SetCode(EFFECT_EQUIP_LIMIT)
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 		e1:SetValue(s.eqlimit)
+diff -ruN ./c16008155.lua ./c16008155.lua
+--- ./c16008155.lua
++++ ./c16008155.lua
+@@ -29,15 +29,23 @@
+ 	e4:SetOperation(c16008155.desop3)
+ 	e4:SetLabelObject(e2)
+ 	c:RegisterEffect(e4)
+-	--cannot summon
+ 	local e5=Effect.CreateEffect(c)
+-	e5:SetType(EFFECT_TYPE_FIELD)
+-	e5:SetCode(EFFECT_CANNOT_SUMMON)
++	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 	e5:SetRange(LOCATION_MZONE)
+-	e5:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+-	e5:SetTargetRange(1,1)
+-	e5:SetValue(1)
++	e5:SetCode(EVENT_CHAIN_END)
++	e5:SetOperation(c16008155.clearop)
++	e5:SetLabelObject(e2)
+ 	c:RegisterEffect(e5)
++	--cannot summon
++	local e6=Effect.CreateEffect(c)
++	e6:SetType(EFFECT_TYPE_FIELD)
++	e6:SetCode(EFFECT_CANNOT_SUMMON)
++	e6:SetRange(LOCATION_MZONE)
++	e6:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	e6:SetTargetRange(1,1)
++	e6:SetValue(1)
++	c:RegisterEffect(e6)
++
+ end
+ function c16008155.sdcon(e)
+ 	return e:GetHandler():GetOwnerTargetCount()>0
+@@ -52,7 +60,8 @@
+ end
+ function c16008155.desop2(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if re==e:GetLabelObject():GetLabelObject() and c:IsRelateToEffect(re) then
++	if re==e:GetLabelObject():GetLabelObject() and c:IsFaceup() then
++		e:GetLabelObject():SetLabelObject(nil)
+ 		if Duel.GetCurrentPhase()==PHASE_DAMAGE and not Duel.IsDamageCalculated() then
+ 			e:GetLabelObject():SetLabel(1)
+ 		else
+@@ -60,6 +69,9 @@
+ 		end
+ 	end
+ end
++function c16008155.clearop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetLabelObject():SetLabelObject(nil)
++end
+ function c16008155.desop3(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local des=e:GetLabelObject():GetLabel()
+diff -ruN ./c16255173.lua ./c16255173.lua
+--- ./c16255173.lua
++++ ./c16255173.lua
+@@ -55,7 +55,7 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_SINGLE)
+ 	e2:SetCode(EFFECT_EQUIP_LIMIT)
+-	e2:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e2:SetProperty(EFFECT_FLAG_OWNER_RELATE)
+ 	e2:SetValue(c16255173.eqlimit)
+ 	e2:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 	tc:RegisterEffect(e2)
+diff -ruN ./c18940556.lua ./c18940556.lua
+--- ./c18940556.lua
++++ ./c18940556.lua
+@@ -74,7 +74,8 @@
+ 	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsType,tp,LOCATION_HAND+LOCATION_MZONE,0,1,nil,TYPE_MONSTER)
+ 		and Duel.IsExistingMatchingCard(c18940556.posfilter,tp,0,LOCATION_MZONE,1,nil) end
+ 	local g=Duel.GetMatchingGroup(c18940556.posfilter,tp,0,LOCATION_MZONE,nil)
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,1,tp,LOCATION_HAND+LOCATION_MZONE)
++	local dg=Duel.GetMatchingGroup(Card.IsType,tp,LOCATION_HAND+LOCATION_MZONE,0,nil,TYPE_MONSTER)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,dg,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_POSITION,g,g:GetCount(),0,0)
+ end
+ function c18940556.desop(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c2122975.lua ./c2122975.lua
+--- ./c2122975.lua
++++ ./c2122975.lua
+@@ -22,12 +22,16 @@
+ 		e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+ 		e1:SetCode(EVENT_TO_GRAVE)
+ 		e1:SetOperation(c2122975.thop)
+-		e1:SetReset(RESET_EVENT+0x17a0000)
++		e1:SetReset(RESET_EVENT+RESET_TURN_SET+RESET_REMOVE+RESET_TEMP_REMOVE+RESET_TOHAND+RESET_TODECK+RESET_OVERLAY)
+ 		re:GetHandler():RegisterEffect(e1)
+ 	end
+ end
+ function c2122975.thop(e,tp,eg,ep,ev,re,r,rp)
+-	if not e:GetHandler():IsHasEffect(EFFECT_NECRO_VALLEY) then
+-		Duel.SendtoHand(e:GetHandler(),tp,REASON_EFFECT)
++	e:Reset()
++	local c=e:GetHandler()
++	--a Trap Monster that was not treated as a Trap Card while on the field is not returned (Q&A 6182)
++	if c:IsPreviousLocation(LOCATION_ONFIELD) and (c:GetPreviousTypeOnField()&TYPE_TRAP)~=0
++		and not c:IsHasEffect(EFFECT_NECRO_VALLEY) then
++		Duel.SendtoHand(c,tp,REASON_EFFECT)
+ 	end
+ end
+diff -ruN ./c23205979.lua ./c23205979.lua
+--- ./c23205979.lua
++++ ./c23205979.lua
+@@ -45,6 +45,13 @@
+ 	e6:SetOperation(c23205979.desop3)
+ 	e6:SetLabelObject(e4)
+ 	c:RegisterEffect(e6)
++	local e7=Effect.CreateEffect(c)
++	e7:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e7:SetRange(LOCATION_MZONE)
++	e7:SetCode(EVENT_CHAIN_END)
++	e7:SetOperation(c23205979.clearop)
++	e7:SetLabelObject(e4)
++	c:RegisterEffect(e7)
+ end
+ function c23205979.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return ep~=tp and Duel.GetAttackTarget()==nil
+@@ -71,7 +78,9 @@
+ end
+ function c23205979.desop2(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if re==e:GetLabelObject():GetLabelObject() and c:IsRelateToEffect(re) then
++	--it was targeted when the effect was activated: destroyed even if the target was changed since
++	if re==e:GetLabelObject():GetLabelObject() and c:IsFaceup() then
++		e:GetLabelObject():SetLabelObject(nil)
+ 		if Duel.GetCurrentPhase()==PHASE_DAMAGE and not Duel.IsDamageCalculated() then
+ 			e:GetLabelObject():SetLabel(1)
+ 		else
+@@ -80,6 +89,9 @@
+ 		end
+ 	end
+ end
++function c23205979.clearop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetLabelObject():SetLabelObject(nil)
++end
+ function c23205979.desop3(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local des=e:GetLabelObject():GetLabel()
+diff -ruN ./c2347656.lua ./c2347656.lua
+--- ./c2347656.lua
++++ ./c2347656.lua
+@@ -80,7 +80,8 @@
+ end
+ function c2347656.destg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetFieldGroupCount(tp,0,LOCATION_ONFIELD+LOCATION_HAND)>0 end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,1,1-tp,LOCATION_ONFIELD+LOCATION_HAND)
++	local g=Duel.GetFieldGroup(tp,0,LOCATION_ONFIELD+LOCATION_HAND)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ end
+ function c2347656.desop(e,tp,eg,ep,ev,re,r,rp)
+ 	local hg=Duel.GetFieldGroup(tp,0,LOCATION_HAND)
+diff -ruN ./c23924608.lua ./c23924608.lua
+--- ./c23924608.lua
++++ ./c23924608.lua
+@@ -14,6 +14,9 @@
+ end
+ function c23924608.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetActivityCount(tp,ACTIVITY_BATTLE_PHASE)==0 end
++	c23924608.bplimit(e,tp)
++end
++function c23924608.bplimit(e,tp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_CANNOT_BP)
+@@ -24,7 +27,11 @@
+ end
+ function c23924608.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsOnField() and chkc:IsType(TYPE_SPELL+TYPE_TRAP) and chkc~=e:GetHandler() end
+-	if chk==0 then return Duel.IsExistingTarget(Card.IsType,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,e:GetHandler(),TYPE_SPELL+TYPE_TRAP) end
++	--copied by a card activation (cost neglected): the activation-turn restriction still applies
++	local copied=e:IsHasType(EFFECT_TYPE_ACTIVATE) and not e:IsCostChecked()
++	if chk==0 then return (not copied or Duel.GetActivityCount(tp,ACTIVITY_BATTLE_PHASE)==0)
++		and Duel.IsExistingTarget(Card.IsType,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,e:GetHandler(),TYPE_SPELL+TYPE_TRAP) end
++	if copied then c23924608.bplimit(e,tp) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+ 	local g=Duel.SelectTarget(tp,Card.IsType,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,2,e:GetHandler(),TYPE_SPELL+TYPE_TRAP)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,g:GetCount(),0,0)
+diff -ruN ./c23931679.lua ./c23931679.lua
+--- ./c23931679.lua
++++ ./c23931679.lua
+@@ -68,7 +68,9 @@
+ end
+ function c23931679.sumlimit(e,c,sump,sumtype,sumpos,targetp)
+ 	if sumpos and bit.band(sumpos,POS_FACEDOWN)>0 then return false end
+-	return c:IsNonAttribute(ATTRIBUTE_WATER) and c23931679[targetp or sump]==1
++	local p=targetp or sump
++	return c:IsNonAttribute(ATTRIBUTE_WATER) and (c23931679[p]==1
++		or Duel.IsExistingMatchingCard(c23931679.wtfilter,p,LOCATION_MZONE,0,1,nil))
+ end
+ function c23931679.wtfilter(c)
+ 	return c:IsNonAttribute(ATTRIBUTE_WATER) and c:IsFaceup()
+diff -ruN ./c24566654.lua ./c24566654.lua
+--- ./c24566654.lua
++++ ./c24566654.lua
+@@ -32,20 +32,27 @@
+ 	e2:SetCode(EFFECT_CHANGE_DAMAGE)
+ 	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e2:SetTargetRange(0,1)
+-	e2:SetLabel(cid)
++	e2:SetLabel(0)
+ 	e2:SetValue(c24566654.dammul)
+ 	e2:SetReset(RESET_CHAIN)
+ 	Duel.RegisterEffect(e2,tp)
++	e1:SetLabelObject(e2)
+ end
+ function c24566654.refcon(e,re,val,r,rp,rc)
+ 	local cc=Duel.GetCurrentChain()
+ 	if cc==0 or bit.band(r,REASON_EFFECT)==0 then return end
+ 	local cid=Duel.GetChainInfo(0,CHAININFO_CHAIN_ID)
+-	return cid==e:GetLabel()
++	if cid~=e:GetLabel() then return false end
++	e:GetLabelObject():SetLabel(cid)
++	return true
+ end
+ function c24566654.dammul(e,re,val,r,rp,rc)
+ 	local cc=Duel.GetCurrentChain()
+ 	if cc==0 or bit.band(r,REASON_EFFECT)==0 then return end
+ 	local cid=Duel.GetChainInfo(0,CHAININFO_CHAIN_ID)
+-	return cid==e:GetLabel() and val*2 or val
++	if cid==e:GetLabel() then
++		e:SetLabel(0)
++		return val*2
++	end
++	return val
+ end
+diff -ruN ./c25067275.lua ./c25067275.lua
+--- ./c25067275.lua
++++ ./c25067275.lua
+@@ -25,19 +25,20 @@
+ function c25067275.tcfilter(tc,ec)
+ 	return tc:IsFaceup() and ec:CheckEquipTarget(tc)
+ end
+-function c25067275.ecfilter(c)
+-	return c:IsType(TYPE_EQUIP) and Duel.IsExistingTarget(c25067275.tcfilter,0,LOCATION_MZONE,LOCATION_MZONE,1,nil,c)
++function c25067275.ecfilter(c,tp)
++	return c:IsType(TYPE_EQUIP) and c:CheckUniqueOnField(tp,LOCATION_SZONE)
++		and Duel.IsExistingTarget(c25067275.tcfilter,0,LOCATION_MZONE,LOCATION_MZONE,1,nil,c)
+ end
+ function c25067275.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return false end
+ 	if chk==0 then
+-		if not Duel.IsExistingTarget(c25067275.ecfilter,tp,LOCATION_GRAVE,0,1,nil) then return false end
++		if not Duel.IsExistingTarget(c25067275.ecfilter,tp,LOCATION_GRAVE,0,1,nil,tp) then return false end
+ 		if e:GetHandler():IsLocation(LOCATION_HAND) then
+ 			return Duel.GetLocationCount(tp,LOCATION_SZONE)>1
+ 		else return Duel.GetLocationCount(tp,LOCATION_SZONE)>0 end
+ 	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(25067275,0))
+-	local g=Duel.SelectTarget(tp,c25067275.ecfilter,tp,LOCATION_GRAVE,0,1,1,nil)
++	local g=Duel.SelectTarget(tp,c25067275.ecfilter,tp,LOCATION_GRAVE,0,1,1,nil,tp)
+ 	local ec=g:GetFirst()
+ 	e:SetLabelObject(ec)
+ 	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(25067275,1))
+diff -ruN ./c25341652.lua ./c25341652.lua
+--- ./c25341652.lua
++++ ./c25341652.lua
+@@ -47,6 +47,7 @@
+ end
+ function c25341652.repfilter(c,tp)
+ 	return c:IsFaceup() and c:IsControler(tp) and c:IsLocation(LOCATION_MZONE) and c:IsSetCard(0x6d) and c:CheckRemoveOverlayCard(tp,1,REASON_EFFECT)
++		and not c:IsReason(REASON_REPLACE)
+ end
+ function c25341652.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return eg:IsExists(c25341652.repfilter,1,nil,tp) end
+diff -ruN ./c25704359.lua ./c25704359.lua
+--- ./c25704359.lua
++++ ./c25704359.lua
+@@ -49,6 +49,7 @@
+ function c25704359.cfilter(c,tp)
+ 	return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:GetOriginalAttribute()~=0
+ 		and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousControler(tp)
++		and c:IsFaceup()
+ end
+ function c25704359.spcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c25704359.cfilter,1,nil,tp) and e:GetHandler():IsStatus(STATUS_EFFECT_ENABLED)
+diff -ruN ./c28617139.lua ./c28617139.lua
+--- ./c28617139.lua
++++ ./c28617139.lua
+@@ -33,12 +33,12 @@
+ end
+ function c28617139.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local g=Duel.GetMatchingGroup(c28617139.thfilter,tp,LOCATION_DECK,0,nil)
+-	if chk==0 then return g:GetClassCount(Card.GetAttribute)>=2 end
++	if chk==0 then return g:CheckSubGroup(aux.dabcheck,2,2) end
+ 	Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,2,tp,LOCATION_DECK)
+ end
+ function c28617139.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(c28617139.thfilter,tp,LOCATION_DECK,0,nil)
+-	if g:GetClassCount(Card.GetAttribute)<2 then return end
++	if not g:CheckSubGroup(aux.dabcheck,2,2) then return end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+ 	local sg=g:SelectSubGroup(tp,aux.dabcheck,false,2,2)
+ 	Duel.SendtoHand(sg,nil,REASON_EFFECT)
+diff -ruN ./c30291086.lua ./c30291086.lua
+--- ./c30291086.lua
++++ ./c30291086.lua
+@@ -37,7 +37,8 @@
+ 		e:SetCategory(0)
+ 		local g=Duel.GetMatchingGroup(s.costfilter,tp,LOCATION_HAND+LOCATION_GRAVE,0,nil)
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+-		local sg=g:SelectSubGroup(tp,aux.dabcheck,false,1,2)
++		--属性各1只：保持原判定
++		local sg=g:SelectSubGroup(tp,function(g) return g:GetClassCount(Card.GetAttribute)==#g end,false,1,2)
+ 		Duel.Remove(sg,POS_FACEUP,REASON_COST)
+ 		e:SetLabel(#sg)
+ 		e:SetOperation(s.lvop1)
+@@ -46,7 +47,8 @@
+ 		e:SetCategory(CATEGORY_TOGRAVE)
+ 		local g=Duel.GetMatchingGroup(s.tgfilter,tp,LOCATION_REMOVED,0,nil)
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+-		local sg=g:SelectSubGroup(tp,aux.dabcheck,false,1,2)
++		--属性各1只：保持原判定
++		local sg=g:SelectSubGroup(tp,function(g) return g:GetClassCount(Card.GetAttribute)==#g end,false,1,2)
+ 		Duel.SetTargetCard(sg)
+ 		e:SetOperation(s.lvop2)
+ 		Duel.SetOperationInfo(0,CATEGORY_TOGRAVE,g,1,0,0)
+diff -ruN ./c30539496.lua ./c30539496.lua
+--- ./c30539496.lua
++++ ./c30539496.lua
+@@ -40,7 +40,7 @@
+ 	if chk==0 then return c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_EARTH)
+ 		and (ft>0 or g:IsExists(c30539496.locfilter,-ft+1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,2,tp,loc)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c30539496.spop(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c30907810.lua ./c30907810.lua
+--- ./c30907810.lua
++++ ./c30907810.lua
+@@ -41,17 +41,12 @@
+ 	e6:SetCode(EVENT_CHAINING)
+ 	e6:SetRange(LOCATION_MZONE)
+ 	e6:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+-	e6:SetLabelObject(e5)
+ 	e6:SetOperation(c30907810.regop)
+ 	c:RegisterEffect(e6)
+ 	local e7=e6:Clone()
+ 	e7:SetCode(EVENT_CHAIN_NEGATED)
+ 	e7:SetOperation(c30907810.regop2)
+ 	c:RegisterEffect(e7)
+-	local e8=e6:Clone()
+-	e8:SetCode(EVENT_PHASE_START+PHASE_DRAW)
+-	e8:SetOperation(c30907810.clearop)
+-	c:RegisterEffect(e8)
+ end
+ function c30907810.otfilter(c,tp)
+ 	return c:IsSetCard(0x108) and (c:IsControler(tp) or c:IsFaceup())
+@@ -69,26 +64,30 @@
+ 	Duel.Release(sg,REASON_SUMMON+REASON_MATERIAL)
+ end
+ function c30907810.regop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
+ 	if re:GetHandler():IsSetCard(0x108) and rp==tp and re:IsHasType(EFFECT_TYPE_ACTIVATE) then
+-		local val=e:GetLabelObject():GetLabel()
+-		e:GetLabelObject():SetLabel(val+1)
++		local flag=c:GetFlagEffectLabel(30907810)
++		if flag then
++			c:SetFlagEffectLabel(30907810,flag+1)
++		else
++			c:RegisterFlagEffect(30907810,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1,1)
++		end
+ 	end
+ end
+ function c30907810.regop2(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
+ 	if re:GetHandler():IsSetCard(0x108) and rp==tp and re:IsHasType(EFFECT_TYPE_ACTIVATE) then
+-		local val=e:GetLabelObject():GetLabel()
+-		if val==0 then val=1 end
+-		e:GetLabelObject():SetLabel(val-1)
++		local flag=c:GetFlagEffectLabel(30907810)
++		if flag and flag>0 then
++			c:SetFlagEffectLabel(30907810,flag-1)
++		end
+ 	end
+ end
+-function c30907810.clearop(e,tp,eg,ep,ev,re,r,rp)
+-	e:GetLabelObject():SetLabel(0)
+-end
+ function c30907810.drcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.GetTurnPlayer()~=tp
+ end
+ function c30907810.drtg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	local d=e:GetLabel()
++	local d=e:GetHandler():GetFlagEffectLabel(30907810) or 0
+ 	if chk==0 then return d>0 and Duel.IsPlayerCanDraw(tp,d) end
+ 	Duel.SetTargetPlayer(tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,d)
+@@ -96,7 +95,7 @@
+ function c30907810.drop(e,tp,eg,ep,ev,re,r,rp)
+ 	if not e:GetHandler():IsRelateToEffect(e) then return end
+ 	local p=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER)
+-	local d=e:GetLabel()
++	local d=e:GetHandler():GetFlagEffectLabel(30907810) or 0
+ 	if d>0 then
+ 		Duel.Draw(p,d,REASON_EFFECT)
+ 	end
+diff -ruN ./c30922149.lua ./c30922149.lua
+--- ./c30922149.lua
++++ ./c30922149.lua
+@@ -19,8 +19,7 @@
+ 	local p=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER)
+ 	if not Duel.IsPlayerCanDraw(p) then return end
+ 	local ct=Duel.GetFieldGroupCount(p,LOCATION_DECK,0)
+-	local ac=0
+-	if ct==1 then ac=1 end
++	local ac=1
+ 	if ct>1 then
+ 		Duel.Hint(HINT_SELECTMSG,p,aux.Stringid(30922149,0))
+ 		if ct==2 then ac=Duel.AnnounceNumber(p,1,2)
+diff -ruN ./c31111109.lua ./c31111109.lua
+--- ./c31111109.lua
++++ ./c31111109.lua
+@@ -38,7 +38,9 @@
+ 	return c:IsSetCard(0x9,0x1f,0x8) and c:IsType(TYPE_MONSTER) and c:IsAbleToRemoveAsCost()
+ end
+ function c31111109.copycost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.IsExistingMatchingCard(c31111109.filter,tp,LOCATION_GRAVE,0,1,nil) end
++	if chk==0 then return e:GetHandler():GetFlagEffect(31111109)==0
++		and Duel.IsExistingMatchingCard(c31111109.filter,tp,LOCATION_GRAVE,0,1,nil) end
++	e:GetHandler():RegisterFlagEffect(31111109,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_REMOVE)
+ 	local g=Duel.SelectMatchingCard(tp,c31111109.filter,tp,LOCATION_GRAVE,0,1,1,nil)
+ 	local tc=g:GetFirst()
+diff -ruN ./c32999573.lua ./c32999573.lua
+--- ./c32999573.lua
++++ ./c32999573.lua
+@@ -20,7 +20,7 @@
+ 	return e:GetHandler():GetFlagEffect(32999573+ep)==0
+ 		and bit.band(r,REASON_COST)~=0 and re:IsActivated() and re:IsActiveType(TYPE_XYZ)
+ 		and re:GetHandler():GetOverlayCount()>=ev-1
+-		and Duel.IsExistingMatchingCard(Card.IsAbleToRemove,tp,LOCATION_HAND,0,1,nil,tp,POS_FACEDOWN)
++		and Duel.IsExistingMatchingCard(Card.IsAbleToRemove,ep,LOCATION_HAND,0,1,nil,ep,POS_FACEDOWN)
+ end
+ function c32999573.rop(e,tp,eg,ep,ev,re,r,rp)
+ 	e:GetHandler():RegisterFlagEffect(32999573+ep,RESET_PHASE+PHASE_END,0,1)
+diff -ruN ./c33396948.lua ./c33396948.lua
+--- ./c33396948.lua
++++ ./c33396948.lua
+@@ -6,8 +6,20 @@
+ 	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE+EFFECT_FLAG_DELAY)
+ 	e1:SetCode(EVENT_TO_HAND)
+ 	e1:SetRange(LOCATION_HAND)
++	e1:SetCondition(c33396948.wincon)
+ 	e1:SetOperation(c33396948.operation)
+ 	c:RegisterEffect(e1)
++	--opening hands: checked at the start of the first turn's Draw Phase, after both hands are dealt
++	local e2=e1:Clone()
++	e2:SetCode(EVENT_PREDRAW)
++	e2:SetCondition(c33396948.startcon)
++	c:RegisterEffect(e2)
++end
++function c33396948.wincon(e,tp,eg,ep,ev,re,r,rp)
++	return Duel.GetTurnCount()>0
++end
++function c33396948.startcon(e,tp,eg,ep,ev,re,r,rp)
++	return Duel.GetTurnCount()==1
+ end
+ function c33396948.filter(c)
+ 	return c:IsCode(8124921,44519536,70903634,7902349,33396948)
+diff -ruN ./c33453260.lua ./c33453260.lua
+--- ./c33453260.lua
++++ ./c33453260.lua
+@@ -52,7 +52,7 @@
+ 	return Duel.IsExistingMatchingCard(c33453260.cfilter,tp,LOCATION_ONFIELD,0,1,nil)
+ end
+ function c33453260.filter(c)
+-	return c:IsFaceup()
++	return c:IsFaceup() and c:IsAbleToChangeControler()
+ end
+ function c33453260.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(1-tp) and c33453260.filter(chkc) end
+diff -ruN ./c33609093.lua ./c33609093.lua
+--- ./c33609093.lua
++++ ./c33609093.lua
+@@ -20,7 +20,7 @@
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetDescription(aux.Stringid(33609093,1))
+ 	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+-	e3:SetProperty(EFFECT_FLAG_DELAY)
++	e3:SetProperty(EFFECT_FLAG_DELAY+EFFECT_FLAG_ACTIVATE_CONDITION)
+ 	e3:SetCode(EVENT_TO_GRAVE)
+ 	e3:SetCountLimit(1,33609094)
+ 	e3:SetCondition(c33609093.tfcon)
+diff -ruN ./c35371948.lua ./c35371948.lua
+--- ./c35371948.lua
++++ ./c35371948.lua
+@@ -52,7 +52,8 @@
+ 	Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(35371948,2))
+ 	local g=Duel.SelectTarget(tp,c35371948.cfilter,tp,0,LOCATION_SZONE,1,1,e:GetHandler())
+ 	local cid=Duel.GetChainInfo(0,CHAININFO_CHAIN_ID)
+-	g:GetFirst():RegisterFlagEffect(35371949,RESET_EVENT+RESETS_STANDARD+RESET_CHAIN,0,1,cid)
++	--a target activated in this chain and Set again (e.g. Subterror Final Battle) is still the target
++	g:GetFirst():RegisterFlagEffect(35371949,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_CHAIN,0,1,cid)
+ end
+ function c35371948.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+@@ -162,8 +163,16 @@
+ 	return ep~=tp and Duel.GetLP(1-tp)>0 and eg:GetFirst():IsSetCard(0xfb)
+ end
+ function c35371948.damcon2(e,tp,eg,ep,ev,re,r,rp)
+-	return ep~=tp and Duel.GetLP(1-tp)>0 and bit.band(r,REASON_BATTLE)==0 and re
+-		and re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsSetCard(0xfb)
++	if not (ep~=tp and Duel.GetLP(1-tp)>0 and bit.band(r,REASON_BATTLE)==0 and re
++		and re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsSetCard(0xfb)) then return false end
++	local rc=re:GetHandler()
++	--the damage must come from a "Trickster" monster on your field:
++	--an activated effect must have been activated in your Monster Zone (not e.g. from the GY),
++	--a non-activated effect must be applied by a face-up monster you control
++	if re:IsActivated() then
++		return rp==tp and re:GetActivateLocation()==LOCATION_MZONE
++	end
++	return rc:IsFaceup() and rc:IsLocation(LOCATION_MZONE) and rc:IsControler(tp)
+ end
+ function c35371948.damop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_CARD,0,35371948)
+diff -ruN ./c35877582.lua ./c35877582.lua
+--- ./c35877582.lua
++++ ./c35877582.lua
+@@ -31,13 +31,16 @@
+ 	local ph=Duel.GetCurrentPhase()
+ 	return ph==PHASE_MAIN1 or ph==PHASE_MAIN2
+ end
++function c35877582.eqfilter(c,tp)
++	return c:IsFaceup() and (c:IsControler(tp) or c:IsAbleToChangeControler())
++end
+ function c35877582.eqtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	local c=e:GetHandler()
+-	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsFaceup() and chkc~=c end
++	if chkc then return chkc:IsLocation(LOCATION_MZONE) and c35877582.eqfilter(chkc,tp) and chkc~=c end
+ 	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_SZONE)>0
+-		and Duel.IsExistingTarget(Card.IsFaceup,tp,LOCATION_MZONE,LOCATION_MZONE,1,c) end
++		and Duel.IsExistingTarget(c35877582.eqfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,c,tp) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
+-	local g=Duel.SelectTarget(tp,Card.IsFaceup,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,c)
++	local g=Duel.SelectTarget(tp,c35877582.eqfilter,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,c,tp)
+ 	Duel.SetOperationInfo(0,CATEGORY_EQUIP,c,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_CONTROL,g,0,0,0)
+ end
+diff -ruN ./c36708764.lua ./c36708764.lua
+--- ./c36708764.lua
++++ ./c36708764.lua
+@@ -26,7 +26,9 @@
+ 		Duel.SetLP(tp,math.ceil(lp/2))
+ 		return
+ 	elseif dc==2 then
+-		Duel.ChangeAttackTarget(nil)
++		if c36708764.atkcheck(Duel.GetAttacker(),e) then
++			Duel.ChangeAttackTarget(nil)
++		end
+ 		return
+ 	elseif dc==3 then
+ 		local bc=Duel.GetAttackTarget()
+@@ -35,7 +37,7 @@
+ 			Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(36708764,0))
+ 			local tc=g:Select(tp,1,1,nil):GetFirst()
+ 			local at=Duel.GetAttacker()
+-			if at:IsAttackable() and not at:IsImmuneToEffect(e) and not tc:IsImmuneToEffect(e) then
++			if c36708764.atkcheck(at,e) then
+ 				Duel.CalculateDamage(at,tc)
+ 			end
+ 		end
+@@ -47,21 +49,25 @@
+ 			Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(36708764,0))
+ 			local tc=g:Select(tp,1,1,nil):GetFirst()
+ 			local at=Duel.GetAttacker()
+-			if at:IsAttackable() and not at:IsImmuneToEffect(e) and not tc:IsImmuneToEffect(e) then
++			if c36708764.atkcheck(at,e) and not tc:IsImmuneToEffect(e) then
+ 				Duel.CalculateDamage(at,tc)
+ 			end
+ 		end
+ 		return
+ 	elseif dc==5 then
+ 		local at=Duel.GetFirstTarget()
+-		if at:IsRelateToEffect(e) and Duel.NegateAttack() and at:GetAttack()>0 then
++		if at:IsRelateToEffect(e) and c36708764.atkcheck(at,e) and Duel.NegateAttack() and at:GetAttack()>0 then
+ 			Duel.Damage(1-tp,at:GetAttack(),REASON_EFFECT)
+ 		end
+ 		return
+ 	elseif dc==6 then
+ 		local at=Duel.GetFirstTarget()
+-		if at:IsRelateToEffect(e) and at:IsControler(1-tp) and at:IsType(TYPE_MONSTER) then
++		if at:IsRelateToEffect(e) and at:IsType(TYPE_MONSTER) then
+ 			Duel.Destroy(at,REASON_EFFECT)
+ 		end
+ 	end
+ end
++--2~5 apply to "that attack": not applied once the attack has stopped (e.g. the attacker's control switched) or the attacker is unaffected
++function c36708764.atkcheck(at,e)
++	return at and at:IsAttackable() and not at:IsStatus(STATUS_ATTACK_CANCELED) and not at:IsImmuneToEffect(e)
++end
+diff -ruN ./c3814632.lua ./c3814632.lua
+--- ./c3814632.lua
++++ ./c3814632.lua
+@@ -37,7 +37,7 @@
+ end
+ function c3814632.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) then
++	if tc:IsRelateToEffect(e) and tc:IsControler(1-tp) then
+ 		if Duel.Destroy(tc,REASON_EFFECT)~=0 then
+ 			Duel.Damage(1-tp,1000,REASON_EFFECT)
+ 		end
+diff -ruN ./c38606913.lua ./c38606913.lua
+--- ./c38606913.lua
++++ ./c38606913.lua
+@@ -40,7 +40,9 @@
+ 	if g:GetCount()==0 then return end
+ 	for i=1,ct do
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_COUNTER)
+-		local tc=g:Select(tp,1,1,nil):GetFirst()
++		local sg=g:Select(tp,i==1 and 1 or 0,1,nil)
++		if #sg==0 then break end
++		local tc=sg:GetFirst()
+ 		tc:AddCounter(0x1038,1)
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+@@ -69,36 +71,50 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if tc:IsFaceup() and tc:IsRelateToEffect(e) then
++		--record that the battle target leaves the field with a counter
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 		e1:SetCode(EVENT_LEAVE_FIELD_P)
+ 		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+-		e1:SetTargetRange(0,LOCATION_MZONE)
+-		e1:SetRange(LOCATION_MZONE)
++		e1:SetLabel(tc:GetFieldID(),0)
++		e1:SetLabelObject(tc)
+ 		e1:SetOperation(c38606913.regop)
+-		tc:RegisterEffect(e1)
++		e1:SetReset(RESET_PHASE+PHASE_END)
++		Duel.RegisterEffect(e1,tp)
++		--damage, also when the target monster is destroyed in the same battle
+ 		local e2=Effect.CreateEffect(c)
+-		e2:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+-		e2:SetRange(LOCATION_MZONE)
++		e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 		e2:SetCode(EVENT_BATTLE_DESTROYING)
+-		e2:SetOperation(c38606913.damop2)
+-		e2:SetReset(RESET_EVENT+RESETS_STANDARD+EVENT_PHASE+PHASE_END)
++		e2:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 		e2:SetLabelObject(e1)
+-		tc:RegisterEffect(e2)
+-		tc:RegisterFlagEffect(38606913,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++		e2:SetCondition(c38606913.damcon2)
++		e2:SetOperation(c38606913.damop2)
++		e2:SetReset(RESET_PHASE+PHASE_END)
++		Duel.RegisterEffect(e2,tp)
+ 	end
+ end
+ function c38606913.regop(e,tp,eg,ep,ev,re,r,rp)
+-	local c=eg:GetFirst()
+-	local ct=c:GetCounter(0x1038)
+-	e:SetLabel(ct)
++	local fid=e:GetLabel()
++	local tc=e:GetLabelObject()
++	if tc:GetFieldID()~=fid then return end
++	local bc=tc:GetBattleTarget()
++	if bc and eg:IsContains(bc) and bc:IsReason(REASON_BATTLE) and bc:GetCounter(0x1038)>0 then
++		e:SetLabel(fid,1)
++	end
++end
++function c38606913.damcon2(e,tp,eg,ep,ev,re,r,rp)
++	local te=e:GetLabelObject()
++	local _,ct=te:GetLabel()
++	return ct==1 and eg:IsContains(te:GetLabelObject())
+ end
+ function c38606913.damop2(e,tp,eg,ep,ev,re,r,rp)
+-	local c=e:GetHandler()
+-	local tc=c:GetBattleTarget()
+-	local ct=e:GetLabelObject():GetLabel()
+-	if c:GetFlagEffect(38606913)>0 and ct>0 then
+-		local atk=tc:GetBaseAttack()
+-		Duel.Damage(1-tp,atk,REASON_EFFECT)
++	local te=e:GetLabelObject()
++	local tc=te:GetLabelObject()
++	te:SetLabel(te:GetLabel(),0)
++	--the destroyed monster's original ATK where it is now
++	local bc=Duel.GetAttacker()
++	if bc==tc then bc=Duel.GetAttackTarget() end
++	if bc then
++		Duel.Damage(1-tp,bc:GetBaseAttack(),REASON_EFFECT)
+ 	end
+ end
+diff -ruN ./c39973386.lua ./c39973386.lua
+--- ./c39973386.lua
++++ ./c39973386.lua
+@@ -57,9 +57,11 @@
+ function c39973386.tdtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_GRAVE) and chkc:IsControler(tp) and c39973386.tdfilter(chkc,e) end
+ 	local g=Duel.GetMatchingGroup(c39973386.tdfilter,tp,LOCATION_GRAVE,0,nil,e)
+-	if chk==0 then return g:CheckSubGroup(aux.dabcheck,2,2) and Duel.IsPlayerCanDraw(tp,1) end
++	--属性各1只：保持原判定
++	if chk==0 then return g:CheckSubGroup(function(g) return g:GetClassCount(Card.GetAttribute)==#g end,2,2) and Duel.IsPlayerCanDraw(tp,1) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
+-	local sg=g:SelectSubGroup(tp,aux.dabcheck,false,2,2)
++	--属性各1只：保持原判定
++	local sg=g:SelectSubGroup(tp,function(g) return g:GetClassCount(Card.GetAttribute)==#g end,false,2,2)
+ 	Duel.SetTargetCard(sg)
+ 	Duel.SetOperationInfo(0,CATEGORY_TODECK,sg,2,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)
+diff -ruN ./c39987164.lua ./c39987164.lua
+--- ./c39987164.lua
++++ ./c39987164.lua
+@@ -75,8 +75,10 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,e:GetLabelObject(),1,0,0)
+ end
+ function c39987164.desop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
+ 	local dt=e:GetLabelObject()
+-	if dt:IsRelateToBattle() then
++	if c:IsRelateToEffect(e) and dt:IsRelateToBattle()
++		and c:GetEquipGroup():IsExists(c39987164.desfilter,1,nil,dt:GetAttribute()) then
+ 		Duel.Destroy(dt,REASON_EFFECT)
+ 	end
+ end
+diff -ruN ./c40551410.lua ./c40551410.lua
+--- ./c40551410.lua
++++ ./c40551410.lua
+@@ -47,7 +47,7 @@
+ 	local token=Duel.CreateToken(tp,40551411)
+ 	if Duel.SpecialSummonStep(token,0,tp,tp,false,false,POS_FACEUP) then
+ 		local tc=Duel.GetFirstTarget()
+-		if tc:IsRelateToEffect(e) then
++		if tc:IsRelateToEffect(e) and tc:IsFaceup() then
+ 			local lv=tc:GetLevel()
+ 			local e1=Effect.CreateEffect(e:GetHandler())
+ 			e1:SetType(EFFECT_TYPE_SINGLE)
+diff -ruN ./c41373230.lua ./c41373230.lua
+--- ./c41373230.lua
++++ ./c41373230.lua
+@@ -13,7 +13,6 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+ 	e2:SetCode(EVENT_SPSUMMON_SUCCESS)
+-	e2:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 	e2:SetCondition(c41373230.imcon)
+ 	e2:SetOperation(c41373230.imop)
+ 	c:RegisterEffect(e2)
+diff -ruN ./c41517789.lua ./c41517789.lua
+--- ./c41517789.lua
++++ ./c41517789.lua
+@@ -30,13 +30,24 @@
+ 	e4:SetCondition(c41517789.immcon)
+ 	e4:SetValue(c41517789.efilter)
+ 	c:RegisterEffect(e4)
++	--the immunity starts at the attack declaration, not while the attack target is being chosen
++	local e5=Effect.CreateEffect(c)
++	e5:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e5:SetCode(EVENT_ATTACK_ANNOUNCE)
++	e5:SetOperation(c41517789.regop)
++	c:RegisterEffect(e5)
+ end
+ function c41517789.sumsuc(e,tp,eg,ep,ev,re,r,rp)
+ 	if not e:GetHandler():IsSummonType(SUMMON_TYPE_SYNCHRO) then return end
+ 	Duel.SetChainLimitTillChainEnd(aux.FALSE)
+ end
++function c41517789.regop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetHandler():RegisterFlagEffect(41517789,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_DAMAGE,0,1)
++end
+ function c41517789.immcon(e)
+-	return Duel.GetAttacker()==e:GetHandler()
++	local c=e:GetHandler()
++	return Duel.GetAttacker()==c and c:GetFlagEffect(41517789)>0
+ end
+ function c41517789.efilter(e,te)
+ 	return te:GetOwner()~=e:GetOwner()
+diff -ruN ./c43237273.lua ./c43237273.lua
+--- ./c43237273.lua
++++ ./c43237273.lua
+@@ -7,10 +7,15 @@
+ 	e1:SetType(EFFECT_TYPE_IGNITION)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetCountLimit(1)
++	e1:SetCost(c43237273.cost)
+ 	e1:SetTarget(c43237273.target)
+ 	e1:SetOperation(c43237273.operation)
+ 	c:RegisterEffect(e1)
+ end
++function c43237273.cost(e,tp,eg,ep,ev,re,r,rp,chk)
++	if chk==0 then return e:GetHandler():GetFlagEffect(43237273)==0 end
++	e:GetHandler():RegisterFlagEffect(43237273,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++end
+ function c43237273.filter(c)
+ 	return c:IsFaceup() and not c:IsType(TYPE_TOKEN)
+ end
+diff -ruN ./c43959432.lua ./c43959432.lua
+--- ./c43959432.lua
++++ ./c43959432.lua
+@@ -46,9 +46,14 @@
+ function c43959432.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	if not Duel.IsPlayerCanSpecialSummonMonster(tp,43959432,0,TYPES_EFFECT_TRAP_MONSTER,1000,1000,4,RACE_ROCK,ATTRIBUTE_EARTH) then return end
+-	c:AddMonsterAttribute(TYPE_EFFECT+TYPE_TRAP)
+-	if Duel.SpecialSummon(c,SUMMON_VALUE_SELF,tp,tp,true,false,POS_FACEUP)==0 then return end
+ 	local tc=Duel.GetFirstTarget()
++	--"then equip ... This card is also still a Trap" is not applied if the target cannot be equipped (e.g. it is unaffected)
++	if tc:IsRelateToEffect(e) and tc:IsFaceup() and not tc:IsImmuneToEffect(e) then
++		c:AddMonsterAttribute(TYPE_EFFECT+TYPE_TRAP)
++	else
++		c:AddMonsterAttribute(TYPE_EFFECT)
++	end
++	if Duel.SpecialSummon(c,SUMMON_VALUE_SELF,tp,tp,true,false,POS_FACEUP)==0 then return end
+ 	if tc:IsRelateToEffect(e) and tc:IsFaceup() then
+ 		Duel.BreakEffect()
+ 		if not Duel.Equip(tp,tc,c,false) then return end
+diff -ruN ./c43986064.lua ./c43986064.lua
+--- ./c43986064.lua
++++ ./c43986064.lua
+@@ -19,7 +19,7 @@
+ 	if chk==0 then return Duel.IsExistingTarget(c43986064.filter,tp,LOCATION_MZONE,LOCATION_MZONE,1,nil) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FACEUP)
+ 	Duel.SelectTarget(tp,c43986064.filter,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,nil)
+-	if e:IsHasType(EFFECT_TYPE_ACTIVATE) then
++	if e:IsCostChecked() and e:IsHasType(EFFECT_TYPE_ACTIVATE) then
+ 		Duel.SetChainLimit(c43986064.chainlm)
+ 	end
+ end
+diff -ruN ./c44968687.lua ./c44968687.lua
+--- ./c44968687.lua
++++ ./c44968687.lua
+@@ -114,14 +114,24 @@
+ 		e2:SetCode(EFFECT_CHANGE_BATTLE_DAMAGE)
+ 		e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 		e2:SetTargetRange(0,1)
++		e2:SetCondition(c44968687.bdcon)
+ 		e2:SetValue(DOUBLE_DAMAGE)
+-		e2:SetReset(RESET_PHASE+PHASE_DAMAGE_CAL+PHASE_END)
++		e2:SetReset(RESET_PHASE+PHASE_END)
+ 		Duel.RegisterEffect(e2,tp)
+ 	end
+ end
++function c44968687.bdcon(e)
++	return Duel.GetFlagEffect(e:GetHandlerPlayer(),44968687)>0
++end
+ function c44968687.damval(e,re,val,r,rp,rc)
+ 	local tp=e:GetHandlerPlayer()
+-	if Duel.GetFlagEffect(tp,44968687)==0 or bit.band(r,REASON_EFFECT)==0 then return val end
++	if Duel.GetFlagEffect(tp,44968687)==0 then return val end
++	if bit.band(r,REASON_BATTLE)~=0 then
++		--battle damage was already doubled by EFFECT_CHANGE_BATTLE_DAMAGE, only use up the "once"
++		Duel.ResetFlagEffect(tp,44968687)
++		return val
++	end
++	if bit.band(r,REASON_EFFECT)==0 then return val end
+ 	Duel.ResetFlagEffect(tp,44968687)
+ 	return val*2
+ end
+diff -ruN ./c45247637.lua ./c45247637.lua
+--- ./c45247637.lua
++++ ./c45247637.lua
+@@ -44,7 +44,7 @@
+ 	Duel.Remove(g,POS_FACEUP,REASON_COST)
+ end
+ function c45247637.filter(c)
+-	return c:IsFaceup()
++	return c:IsFaceup() and c:IsAbleToChangeControler()
+ end
+ function c45247637.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(1-tp) and c45247637.filter(chkc) end
+diff -ruN ./c45948430.lua ./c45948430.lua
+--- ./c45948430.lua
++++ ./c45948430.lua
+@@ -31,7 +31,8 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_HAND+LOCATION_GRAVE)
+ end
+ function c45948430.check(g)
+-	return aux.dabcheck(g) and g:GetClassCount(Card.GetLocation)==#g and g:GetSum(Card.GetLevel)==8
++	--属性各1只：保持原判定
++	return g:GetClassCount(Card.GetAttribute)==#g and g:GetClassCount(Card.GetLocation)==#g and g:GetSum(Card.GetLevel)==8
+ end
+ function c45948430.mfilter(c,rc)
+ 	return c:IsLevelBelow(7) and c:IsAttribute(ATTRIBUTE_LIGHT+ATTRIBUTE_DARK) and c:IsAbleToGrave() and c:IsCanBeRitualMaterial(rc)
+diff -ruN ./c46232525.lua ./c46232525.lua
+--- ./c46232525.lua
++++ ./c46232525.lua
+@@ -24,13 +24,19 @@
+ 	return c:IsType(TYPE_FUSION) and c.material_race and c:IsCanBeSpecialSummoned(e,0,tp,true,false) and race==c.material_race
+ 		and Duel.GetLocationCountFromEx(tp,tp,mc,c)>0
+ end
++function c46232525.matfilter(c,tp)
++	return c:IsType(TYPE_MONSTER) and Duel.IsExistingMatchingCard(c46232525.exfilter,tp,LOCATION_EXTRA,0,1,nil,c:GetRace())
++end
++function c46232525.exfilter(c,race)
++	return c:IsType(TYPE_FUSION) and c.material_race and race==c.material_race
++end
+ function c46232525.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c46232525.tgfilter,tp,LOCATION_HAND+LOCATION_MZONE,0,1,nil,e,tp) end
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_EXTRA)
+ end
+ function c46232525.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FMATERIAL)
+-	local g=Duel.SelectMatchingCard(tp,c46232525.tgfilter,tp,LOCATION_HAND+LOCATION_MZONE,0,1,1,nil,e,tp)
++	local g=Duel.SelectMatchingCard(tp,c46232525.matfilter,tp,LOCATION_HAND+LOCATION_MZONE,0,1,1,nil,tp)
+ 	local tc=g:GetFirst()
+ 	if tc and not tc:IsImmuneToEffect(e) then
+ 		if tc:IsOnField() and tc:IsFacedown() then Duel.ConfirmCards(1-tp,tc) end
+diff -ruN ./c47387961.lua ./c47387961.lua
+--- ./c47387961.lua
++++ ./c47387961.lua
+@@ -11,11 +11,16 @@
+ 	e1:SetCountLimit(1)
+ 	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)
+ 	e1:SetRange(LOCATION_MZONE)
++	e1:SetCost(c47387961.cost)
+ 	e1:SetTarget(c47387961.target)
+ 	e1:SetOperation(c47387961.operation)
+ 	c:RegisterEffect(e1)
+ end
+ aux.xyz_number[47387961]=8
++function c47387961.cost(e,tp,eg,ep,ev,re,r,rp,chk)
++	if chk==0 then return e:GetHandler():GetFlagEffect(47387961)==0 end
++	e:GetHandler():RegisterFlagEffect(47387961,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++end
+ function c47387961.filter(c)
+ 	return c:IsFaceup() and c:IsType(TYPE_XYZ)
+ end
+diff -ruN ./c48130397.lua ./c48130397.lua
+--- ./c48130397.lua
++++ ./c48130397.lua
+@@ -28,12 +28,23 @@
+ 	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsDiscardable,tp,LOCATION_HAND,0,1,e:GetHandler()) end
+ 	Duel.DiscardHand(tp,Card.IsDiscardable,1,1,REASON_COST+REASON_DISCARD)
+ end
++function c48130397.fcheck(tp,sg,fc)
++	if Duel.IsPlayerAffectedByEffect(tp,EFFECT_KAISER_COLOSSEUM) then
++		local self_field_monsters=Duel.GetFieldGroup(tp,LOCATION_MZONE,0)
++		local opp_field_monsters=Duel.GetFieldGroup(tp,0,LOCATION_MZONE)
++		if #opp_field_monsters>0 then
++			return #(self_field_monsters-sg) < #(opp_field_monsters-sg)
++		end
++	end
++	return true
++end
+ function c48130397.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then
+ 		local chkf=tp
+ 		local mg1=Duel.GetFusionMaterial(tp):Filter(Card.IsOnField,nil)
+ 		local mg2=Duel.GetMatchingGroup(c48130397.filter0,tp,0,LOCATION_MZONE,nil)
+ 		mg1:Merge(mg2)
++		aux.FCheckAdditional=c48130397.fcheck
+ 		local res=Duel.IsExistingMatchingCard(c48130397.filter2,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg1,nil,chkf)
+ 		if not res then
+ 			local ce=Duel.GetChainMaterial(tp)
+@@ -44,6 +55,7 @@
+ 				res=Duel.IsExistingMatchingCard(c48130397.filter2,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg3,mf,chkf)
+ 			end
+ 		end
++		aux.FCheckAdditional=nil
+ 		return res
+ 	end
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_EXTRA)
+diff -ruN ./c48422921.lua ./c48422921.lua
+--- ./c48422921.lua
++++ ./c48422921.lua
+@@ -49,6 +49,9 @@
+ 	return tp==e:GetOwnerPlayer() and tc and tc:IsControler(1-tp) and tc:IsAttribute(e:GetLabel())
+ end
+ function c48422921.desop(e,tp,eg,ep,ev,re,r,rp)
+-	local tc=e:GetHandler():GetBattleTarget()
+-	Duel.Destroy(tc,REASON_EFFECT)
++	local c=e:GetHandler()
++	local tc=c:GetBattleTarget()
++	if c:IsRelateToBattle() and tc and tc:IsRelateToBattle() and c48422921.descon(e,tp,eg,ep,ev,re,r,rp) then
++		Duel.Destroy(tc,REASON_EFFECT)
++	end
+ end
+diff -ruN ./c49511705.lua ./c49511705.lua
+--- ./c49511705.lua
++++ ./c49511705.lua
+@@ -78,7 +78,14 @@
+ end
+ function c49511705.coincon1(e,tp,eg,ep,ev,re,r,rp)
+ 	local ex,eg,et,cp,ct=Duel.GetOperationInfo(ev,CATEGORY_COIN)
+-	if ex and ct>1 then
++	if not ex then
++		return false
++	end
++	local tot=ct
++	if cp==PLAYER_ALL then
++		tot=ct*2
++	end
++	if tot>1 then
+ 		e:SetLabelObject(re)
+ 		return true
+ 	else return false end
+@@ -87,7 +94,6 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 	e1:SetCode(EVENT_TOSS_COIN_NEGATE)
+-	e1:SetCountLimit(1)
+ 	e1:SetCondition(c49511705.coincon2)
+ 	e1:SetOperation(c49511705.coinop2)
+ 	e1:SetLabelObject(e:GetLabelObject())
+diff -ruN ./c49514333.lua ./c49514333.lua
+--- ./c49514333.lua
++++ ./c49514333.lua
+@@ -9,18 +9,26 @@
+ 	e1:SetTarget(c49514333.target)
+ 	e1:SetOperation(c49514333.activate)
+ 	c:RegisterEffect(e1)
+-	--send replace
++	--set instead of sending to the GY: the destroyed card leaves the field first, then is Set (as with "Crystal Beast" monsters)
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e2:SetCode(EVENT_LEAVE_FIELD_P)
+ 	e2:SetRange(LOCATION_MZONE)
+-	e2:SetCode(EFFECT_SEND_REPLACE)
+ 	e2:SetCondition(c49514333.repcon)
+-	e2:SetTarget(c49514333.reptg)
+-	e2:SetValue(c49514333.repval)
++	e2:SetOperation(c49514333.regop)
+ 	c:RegisterEffect(e2)
++	--send replace (your trap monsters controlled by the opponent: the redirect above only uses the controller's zones)
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e3:SetRange(LOCATION_MZONE)
++	e3:SetCode(EFFECT_SEND_REPLACE)
++	e3:SetCondition(c49514333.repcon)
++	e3:SetTarget(c49514333.reptg)
++	e3:SetValue(c49514333.repval)
++	c:RegisterEffect(e3)
+ 	local g=Group.CreateGroup()
+ 	g:KeepAlive()
+-	e2:SetLabelObject(g)
++	e3:SetLabelObject(g)
+ end
+ function c49514333.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:IsCostChecked()
+@@ -41,15 +49,27 @@
+ 	return c:IsLocation(LOCATION_MZONE) and c:IsFaceup() and c:GetDestination()==LOCATION_GRAVE and c:GetLeaveFieldDest()==0 and c:IsReason(REASON_DESTROY)
+ 		and c:GetReasonPlayer()==1-tp and c:GetOwner()==tp and bit.band(c:GetOriginalType(),TYPE_TRAP)~=0 and c:IsCanTurnSet()
+ end
++function c49514333.regop(e,tp,eg,ep,ev,re,r,rp)
++	local g=eg:Filter(c49514333.repfilter,e:GetHandler(),tp):Filter(Card.IsControler,nil,tp)
++	for tc in aux.Next(g) do
++		--handled by the core like the "Crystal Beast" redirect; the value makes it Set the card
++		local e1=Effect.CreateEffect(e:GetHandler())
++		e1:SetType(EFFECT_TYPE_SINGLE)
++		e1:SetCode(EFFECT_TO_GRAVE_REDIRECT_CB)
++		e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++		e1:SetValue(POS_FACEDOWN)
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
++		tc:RegisterEffect(e1,true)
++	end
++end
+ function c49514333.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
++	local g=eg:Filter(c49514333.repfilter,e:GetHandler(),tp):Filter(Card.IsControler,nil,1-tp)
+ 	if chk==0 then
+-		local count=eg:FilterCount(c49514333.repfilter,e:GetHandler(),tp)
+-		return count>0 and Duel.GetLocationCount(tp,LOCATION_SZONE)>=count
++		return #g>0 and Duel.GetLocationCount(tp,LOCATION_SZONE)>=#g
+ 	end
+ 	if Duel.SelectYesNo(tp,aux.Stringid(49514333,0)) then
+ 		local container=e:GetLabelObject()
+ 		container:Clear()
+-		local g=eg:Filter(c49514333.repfilter,e:GetHandler(),tp)
+ 		local tc=g:GetFirst()
+ 		while tc do
+ 			Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
+diff -ruN ./c50855622.lua ./c50855622.lua
+--- ./c50855622.lua
++++ ./c50855622.lua
+@@ -6,7 +6,6 @@
+ 	--unaffected
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+-	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 	e1:SetCode(EVENT_SPSUMMON_SUCCESS)
+ 	e1:SetCondition(c50855622.regcon)
+ 	e1:SetOperation(c50855622.regop)
+diff -ruN ./c51316684.lua ./c51316684.lua
+--- ./c51316684.lua
++++ ./c51316684.lua
+@@ -81,7 +81,8 @@
+ 	g:DeleteGroup()
+ end
+ function c51316684.rmcon(e,tp,eg,ep,ev,re,r,rp)
+-	return Duel.GetTurnPlayer()==tp and e:GetHandler():GetBattledGroup():GetCount()>0
++	local c=e:GetHandler()
++	return c:GetBattledGroup():IsExists(aux.IsInGroup,1,nil,c:GetAttackedGroup())
+ end
+ function c51316684.rmtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsAbleToRemove,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,nil) end
+diff -ruN ./c5325155.lua ./c5325155.lua
+--- ./c5325155.lua
++++ ./c5325155.lua
+@@ -25,7 +25,7 @@
+ 		and (c:IsReason(REASON_BATTLE) or (rp==1-tp and c:IsReason(REASON_EFFECT)))
+ end
+ function c5325155.spcon(e,tp,eg,ep,ev,re,r,rp)
+-	return eg:IsExists(c5325155.cfilter,1,nil,tp,rp)
++	return eg:IsExists(c5325155.cfilter,1,nil,tp,rp) and not eg:IsContains(e:GetHandler())
+ end
+ function c5325155.spcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetCustomActivityCount(5325155,tp,ACTIVITY_SPSUMMON)==0 end
+diff -ruN ./c54702678.lua ./c54702678.lua
+--- ./c54702678.lua
++++ ./c54702678.lua
+@@ -24,7 +24,7 @@
+ 	e3:SetCode(EVENT_BATTLE_DESTROYING)
+ 	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
+ 	e3:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+-	e3:SetCondition(c54702678.damcon)
++	e3:SetCondition(aux.bdocon)
+ 	e3:SetTarget(c54702678.damtg)
+ 	e3:SetOperation(c54702678.damop)
+ 	c:RegisterEffect(e3)
+@@ -53,10 +53,6 @@
+ 	e2:SetReset(RESET_EVENT+0x57a0000)
+ 	bc:RegisterEffect(e2)
+ end
+-function c54702678.damcon(e,tp,eg,ep,ev,re,r,rp)
+-	local c=e:GetHandler()
+-	return c:IsRelateToBattle() and c:GetBattleTarget():IsType(TYPE_MONSTER)
+-end
+ function c54702678.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+ 	Duel.SetTargetPlayer(1-tp)
+diff -ruN ./c56832966.lua ./c56832966.lua
+--- ./c56832966.lua
++++ ./c56832966.lua
+@@ -37,7 +37,12 @@
+ 	return c:IsFaceup() and c:IsSetCard(0x107f) and c:IsType(TYPE_XYZ) and c:IsRank(4)
+ end
+ function c56832966.actcon(e)
+-	return Duel.GetAttacker()==e:GetHandler() or Duel.GetAttackTarget()==e:GetHandler()
++	local c=e:GetHandler()
++	local a=Duel.GetAttacker()
++	if not a or (a~=c and Duel.GetAttackTarget()~=c) then return false end
++	--an attack negated before the damage step (e.g. at the attack declaration) means this card no longer battles
++	local ph=Duel.GetCurrentPhase()
++	return ph==PHASE_DAMAGE or ph==PHASE_DAMAGE_CAL or not a:IsStatus(STATUS_ATTACK_CANCELED)
+ end
+ function c56832966.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():GetBattleTarget()~=nil and e:GetHandler():GetOverlayGroup():IsExists(Card.IsSetCard,1,nil,0x107f)
+diff -ruN ./c57554544.lua ./c57554544.lua
+--- ./c57554544.lua
++++ ./c57554544.lua
+@@ -50,7 +50,8 @@
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c57554544.filter1,tp,LOCATION_HAND+LOCATION_MZONE,0,1,nil)
+ 		and Duel.IsExistingMatchingCard(c57554544.filter2,tp,LOCATION_DECK,0,1,nil) end
+ 	Duel.Hint(HINT_OPSELECTED,1-tp,e:GetDescription())
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,1,tp,LOCATION_HAND+LOCATION_MZONE)
++	local g=Duel.GetMatchingGroup(c57554544.filter1,tp,LOCATION_HAND+LOCATION_MZONE,0,nil)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
+ end
+ function c57554544.operation(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c5852388.lua ./c5852388.lua
+--- ./c5852388.lua
++++ ./c5852388.lua
+@@ -50,7 +50,8 @@
+ end
+ function c5852388.dsptg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c5852388.desfilter,tp,LOCATION_HAND+LOCATION_MZONE,0,1,nil,e,tp) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,1,tp,LOCATION_HAND+LOCATION_MZONE)
++	local g=Duel.GetMatchingGroup(c5852388.desfilter,tp,LOCATION_HAND+LOCATION_MZONE,0,nil,e,tp)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,nil,1,tp,LOCATION_HAND+LOCATION_DECK)
+ end
+ function c5852388.dspop(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c59604521.lua ./c59604521.lua
+--- ./c59604521.lua
++++ ./c59604521.lua
+@@ -21,6 +21,27 @@
+ 	e2:SetCondition(c59604521.damcon)
+ 	e2:SetOperation(c59604521.damop)
+ 	c:RegisterEffect(e2)
++	--cards banished as the procedure of a summon: the damage is applied when that summon succeeds,
++	--or, if the summon is negated, after the negating effect has resolved
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e3:SetRange(LOCATION_MZONE)
++	e3:SetLabelObject(e2)
++	e3:SetCondition(c59604521.sdamcon)
++	e3:SetOperation(c59604521.sdamop)
++	c:RegisterEffect(e3)
++	local e4=e3:Clone()
++	e4:SetCode(EVENT_SUMMON_SUCCESS)
++	c:RegisterEffect(e4)
++	local e5=e3:Clone()
++	e5:SetProperty(EFFECT_FLAG_DELAY)
++	e5:SetCode(EVENT_SPSUMMON_NEGATED)
++	e5:SetCondition(c59604521.ndamcon)
++	c:RegisterEffect(e5)
++	local e6=e5:Clone()
++	e6:SetCode(EVENT_SUMMON_NEGATED)
++	c:RegisterEffect(e6)
+ end
+ function c59604521.cfilter(c)
+ 	return c:IsSetCard(0xfb) and c:IsDiscardable()
+@@ -52,8 +73,45 @@
+ function c59604521.damcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c59604521.damfilter,1,nil,tp)
+ end
++function c59604521.isproc(re)
++	if not re then return false end
++	local code=re:GetCode()
++	return code==EFFECT_SPSUMMON_PROC or code==EFFECT_SUMMON_PROC or code==EFFECT_LIMIT_SUMMON_PROC
++end
+ function c59604521.damop(e,tp,eg,ep,ev,re,r,rp)
+-	Duel.Hint(HINT_CARD,0,59604521)
++	local c=e:GetHandler()
+ 	local ct=eg:FilterCount(c59604521.damfilter,nil,tp)
++	if c59604521.isproc(re) then
++		--banished as the procedure of a summon: wait until that summon is completed
++		if e:GetLabelObject()~=re then
++			c:ResetFlagEffect(59604521)
++			e:SetLabelObject(re)
++		end
++		for i=1,ct do
++			c:RegisterFlagEffect(59604521,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++		end
++		return
++	end
++	Duel.Hint(HINT_CARD,0,59604521)
++	Duel.Damage(1-tp,ct*200,REASON_EFFECT)
++end
++function c59604521.sdamcon(e,tp,eg,ep,ev,re,r,rp)
++	local proc=e:GetLabelObject():GetLabelObject()
++	return e:GetHandler():GetFlagEffect(59604521)>0 and proc and re==proc
++end
++function c59604521.nfilter(c,proc)
++	return c:GetReasonEffect()==proc
++end
++function c59604521.ndamcon(e,tp,eg,ep,ev,re,r,rp)
++	local proc=e:GetLabelObject():GetLabelObject()
++	return e:GetHandler():GetFlagEffect(59604521)>0 and proc and eg:IsExists(c59604521.nfilter,1,nil,proc)
++end
++function c59604521.sdamop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	local ct=c:GetFlagEffect(59604521)
++	c:ResetFlagEffect(59604521)
++	e:GetLabelObject():SetLabelObject(nil)
++	if ct==0 then return end
++	Duel.Hint(HINT_CARD,0,59604521)
+ 	Duel.Damage(1-tp,ct*200,REASON_EFFECT)
+ end
+diff -ruN ./c60883493.lua ./c60883493.lua
+--- ./c60883493.lua
++++ ./c60883493.lua
+@@ -21,7 +21,8 @@
+ 	local g=Duel.GetMatchingGroup(s.cfilter,tp,LOCATION_HAND,0,nil)
+ 	if chk==0 then return #g>0 end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_CONFIRM)
+-	local sg=g:SelectSubGroup(tp,aux.dabcheck,false,1,3)
++	--属性各1只：保持原判定
++	local sg=g:SelectSubGroup(tp,function(g) return g:GetClassCount(Card.GetAttribute)==#g end,false,1,3)
+ 	Duel.ConfirmCards(1-tp,sg)
+ 	if e:GetHandler():IsSetCard(0x195) then Duel.RaiseEvent(sg,EVENT_CUSTOM+9091064,e,REASON_COST,tp,tp,0) end
+ 	Duel.ShuffleHand(tp)
+diff -ruN ./c61320914.lua ./c61320914.lua
+--- ./c61320914.lua
++++ ./c61320914.lua
+@@ -1,5 +1,7 @@
+ --V・HERO ミニマム・レイ
+ function c61320914.initial_effect(c)
++	--same effect send this card to grave and inflict damage check
++	local e0=aux.AddThisCardInGraveAlreadyCheck(c)
+ 	--to field
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetDescription(aux.Stringid(61320914,0))
+@@ -8,6 +10,7 @@
+ 	e1:SetProperty(EFFECT_FLAG_DAMAGE_STEP+EFFECT_FLAG_DAMAGE_CAL+EFFECT_FLAG_DELAY)
+ 	e1:SetRange(LOCATION_GRAVE)
+ 	e1:SetCountLimit(1,61320914)
++	e1:SetLabelObject(e0)
+ 	e1:SetCondition(c61320914.condition)
+ 	e1:SetTarget(c61320914.target)
+ 	e1:SetOperation(c61320914.operation)
+@@ -40,7 +43,9 @@
+ 	c:RegisterEffect(e3)
+ end
+ function c61320914.condition(e,tp,eg,ep,ev,re,r,rp)
++	local se=e:GetLabelObject():GetLabelObject()
+ 	return ep==tp and bit.band(r,REASON_BATTLE+REASON_EFFECT)~=0
++		and (se==nil or re~=se)
+ end
+ function c61320914.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_SZONE)>0 end
+diff -ruN ./c63251695.lua ./c63251695.lua
+--- ./c63251695.lua
++++ ./c63251695.lua
+@@ -102,7 +102,7 @@
+ 			sg=g2:Select(tp,1,1,nil)
+ 		end
+ 		Duel.SendtoDeck(sg,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
+-		if sg:GetFirst():IsLocation(LOCATION_DECK) and c:IsRelateToEffect(e) and c:IsFaceup() then
++		if sg:GetFirst():IsLocation(LOCATION_DECK+LOCATION_EXTRA) and c:IsRelateToEffect(e) and c:IsFaceup() then
+ 			Duel.BreakEffect()
+ 			local e1=Effect.CreateEffect(c)
+ 			e1:SetType(EFFECT_TYPE_SINGLE)
+diff -ruN ./c63767246.lua ./c63767246.lua
+--- ./c63767246.lua
++++ ./c63767246.lua
+@@ -76,6 +76,8 @@
+ function c63767246.atkfilter1(c,tp)
+ 	return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:IsType(TYPE_XYZ) and c:GetBaseAttack()>0
+ 		and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousControler(tp)
++		--the destroyed monster's original ATK must be public (e.g. not face-down in the Extra Deck)
++		and c:IsFaceup()
+ end
+ function c63767246.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=eg:Filter(c63767246.atkfilter1,nil,tp)
+diff -ruN ./c64398890.lua ./c64398890.lua
+--- ./c64398890.lua
++++ ./c64398890.lua
+@@ -35,7 +35,7 @@
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK_ANNOUNCE)
+ 	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+-	e1:SetProperty(EFFECT_FLAG_OATH)
++	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_OATH)
+ 	e:GetHandler():RegisterEffect(e1)
+ end
+ function c64398890.desfilter(c)
+diff -ruN ./c67526112.lua ./c67526112.lua
+--- ./c67526112.lua
++++ ./c67526112.lua
+@@ -11,25 +11,28 @@
+ 	e1:SetOperation(c67526112.activate)
+ 	c:RegisterEffect(e1)
+ end
+-function c67526112.filter1(c,e)
+-	return c:IsOnField() and not c:IsImmuneToEffect(e) and c:IsDestructable(e)
++function c67526112.matfilter1(c,e)
++	return c:IsOnField() and c:IsDestructable(e)
+ end
+-function c67526112.filter2(c,e,tp,m,f,chkf)
++function c67526112.matfilter2(c,e)
++	return c:IsOnField() and c:IsDestructable(e) and not c:IsImmuneToEffect(e)
++end
++function c67526112.fusfilter(c,e,tp,m,f,chkf)
+ 	return c:IsType(TYPE_FUSION) and (not f or f(c))
+ 		and c:IsCanBeSpecialSummoned(e,SUMMON_TYPE_FUSION,tp,false,false) and c:CheckFusionMaterial(m,nil,chkf)
+ end
+ function c67526112.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then
+ 		local chkf=tp
+-		local mg1=Duel.GetFusionMaterial(tp):Filter(Card.IsOnField,nil)
+-		local res=Duel.IsExistingMatchingCard(c67526112.filter2,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg1,nil,chkf)
++		local mg1=Duel.GetFusionMaterial(tp):Filter(c67526112.matfilter1,nil,e)
++		local res=Duel.IsExistingMatchingCard(c67526112.fusfilter,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg1,nil,chkf)
+ 		if not res then
+ 			local ce=Duel.GetChainMaterial(tp)
+ 			if ce~=nil then
+ 				local fgroup=ce:GetTarget()
+ 				local mg2=fgroup(ce,e,tp)
+ 				local mf=ce:GetValue()
+-				res=Duel.IsExistingMatchingCard(c67526112.filter2,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg2,mf,chkf)
++				res=Duel.IsExistingMatchingCard(c67526112.fusfilter,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg2,mf,chkf)
+ 			end
+ 		end
+ 		return res
+@@ -40,8 +43,8 @@
+ function c67526112.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local chkf=tp
+-	local mg1=Duel.GetFusionMaterial(tp):Filter(c67526112.filter1,nil,e)
+-	local sg1=Duel.GetMatchingGroup(c67526112.filter2,tp,LOCATION_EXTRA,0,nil,e,tp,mg1,nil,chkf)
++	local mg1=Duel.GetFusionMaterial(tp):Filter(c67526112.matfilter2,nil,e)
++	local sg1=Duel.GetMatchingGroup(c67526112.fusfilter,tp,LOCATION_EXTRA,0,nil,e,tp,mg1,nil,chkf)
+ 	local mg2=nil
+ 	local sg2=nil
+ 	local ce=Duel.GetChainMaterial(tp)
+@@ -49,7 +52,7 @@
+ 		local fgroup=ce:GetTarget()
+ 		mg2=fgroup(ce,e,tp)
+ 		local mf=ce:GetValue()
+-		sg2=Duel.GetMatchingGroup(c67526112.filter2,tp,LOCATION_EXTRA,0,nil,e,tp,mg2,mf,chkf)
++		sg2=Duel.GetMatchingGroup(c67526112.fusfilter,tp,LOCATION_EXTRA,0,nil,e,tp,mg2,mf,chkf)
+ 	end
+ 	if sg1:GetCount()>0 or (sg2~=nil and sg2:GetCount()>0) then
+ 		local sg=sg1:Clone()
+diff -ruN ./c71133680.lua ./c71133680.lua
+--- ./c71133680.lua
++++ ./c71133680.lua
+@@ -36,8 +36,8 @@
+ 	return c:IsFaceup() and c:IsAttribute(ATTRIBUTE_WATER)
+ 		and Duel.IsExistingMatchingCard(c71133680.desfilter,tp,LOCATION_MZONE+LOCATION_HAND,0,1,Group.FromCards(c,e:GetHandler()))
+ end
+-function c71133680.desfilter(c)
+-	return c:IsAttribute(ATTRIBUTE_WATER) and (c:GetBaseAttack()>0 or c:GetBaseDefense()>0)
++function c71133680.desfilter(c,zero)
++	return c:IsAttribute(ATTRIBUTE_WATER) and (zero or c:GetBaseAttack()>0 or c:GetBaseDefense()>0)
+ end
+ function c71133680.atktg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsControler(tp) and chkc:IsLocation(LOCATION_MZONE) and c71133680.atkfilter(chkc,e,tp) end
+@@ -48,8 +48,10 @@
+ end
+ function c71133680.atkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
++	--if only monsters whose original ATK/DEF are both 0 remain, one of them is destroyed
++	local zero=not Duel.IsExistingMatchingCard(c71133680.desfilter,tp,LOCATION_MZONE+LOCATION_HAND,0,1,tc)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+-	local dc=Duel.SelectMatchingCard(tp,c71133680.desfilter,tp,LOCATION_MZONE+LOCATION_HAND,0,1,1,tc):GetFirst()
++	local dc=Duel.SelectMatchingCard(tp,c71133680.desfilter,tp,LOCATION_MZONE+LOCATION_HAND,0,1,1,tc,zero):GetFirst()
+ 	if dc and Duel.Destroy(dc,REASON_EFFECT)~=0 then
+ 		if tc:IsFacedown() or not tc:IsRelateToEffect(e) then return end
+ 		local atk=dc:GetBaseAttack()
+diff -ruN ./c75620895.lua ./c75620895.lua
+--- ./c75620895.lua
++++ ./c75620895.lua
+@@ -17,8 +17,10 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c75620895.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return e:GetHandler():CheckRemoveOverlayCard(tp,1,REASON_COST) end
+-	e:GetHandler():RemoveOverlayCard(tp,1,1,REASON_COST)
++	local c=e:GetHandler()
++	if chk==0 then return c:GetFlagEffect(75620895)==0 and c:CheckRemoveOverlayCard(tp,1,REASON_COST) end
++	c:RemoveOverlayCard(tp,1,1,REASON_COST)
++	c:RegisterFlagEffect(75620895,RESET_EVENT+RESETS_STANDARD,0,1)
+ end
+ function c75620895.filter(c)
+ 	return c:IsFaceup() and c:IsType(TYPE_XYZ)
+diff -ruN ./c79861914.lua ./c79861914.lua
+--- ./c79861914.lua
++++ ./c79861914.lua
+@@ -35,7 +35,7 @@
+ 	Duel.PayLPCost(tp,800)
+ end
+ function c79861914.cfilter(c,tp)
+-	return c:IsSetCard(0xb3) and c:IsPreviousControler(tp)
++	return c:IsSetCard(0xb3) and c:IsPreviousSetCard(0xb3) and c:IsPreviousControler(tp)
+ 		and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousPosition(POS_FACEUP)
+ end
+ function c79861914.condition(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c80254726.lua ./c80254726.lua
+--- ./c80254726.lua
++++ ./c80254726.lua
+@@ -24,7 +24,7 @@
+ 	return ep~=tp and loc==LOCATION_MZONE and re:IsActiveType(TYPE_MONSTER) and Duel.IsChainNegatable(ev)
+ end
+ function c80254726.discfilter(c)
+-	return c:IsFaceup() and c:IsSetCard(0x33) and c:IsAbleToGraveAsCost()
++	return c:IsFaceup() and c:IsSetCard(0x33) and c:IsAbleToGraveAsCost() and not c:IsStatus(STATUS_BATTLE_DESTROYED)
+ end
+ function c80254726.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c80254726.discfilter,tp,LOCATION_MZONE,0,1,nil) end
+diff -ruN ./c80722024.lua ./c80722024.lua
+--- ./c80722024.lua
++++ ./c80722024.lua
+@@ -35,7 +35,8 @@
+ end
+ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(s.dfilter,tp,LOCATION_HAND+LOCATION_MZONE,0,1,nil,e,tp) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,1,tp,LOCATION_HAND+LOCATION_MZONE)
++	local g=Duel.GetMatchingGroup(s.dfilter,tp,LOCATION_HAND+LOCATION_MZONE,0,nil,e,tp)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,1,0,0)
+ end
+ function s.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+diff -ruN ./c82321037.lua ./c82321037.lua
+--- ./c82321037.lua
++++ ./c82321037.lua
+@@ -38,7 +38,7 @@
+ 	if chk==0 then return c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_WATER)
+ 		and (ft>0 or g:IsExists(c82321037.locfilter,-ft+1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,2,tp,loc)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c82321037.rmfilter(c)
+diff -ruN ./c83743222.lua ./c83743222.lua
+--- ./c83743222.lua
++++ ./c83743222.lua
+@@ -62,7 +62,7 @@
+ end
+ function c83743222.negop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if Duel.NegateEffect(ev,true) then
++	if Duel.NegateEffect(ev,true) or Duel.IsChainDisabled(ev) then
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_EQUIP)
+ 		e1:SetCode(EFFECT_EXTRA_ATTACK)
+diff -ruN ./c8387138.lua ./c8387138.lua
+--- ./c8387138.lua
++++ ./c8387138.lua
+@@ -32,6 +32,7 @@
+ end
+ aux.xyz_number[8387138]=27
+ function c8387138.regop(e,tp,eg,ep,ev,re,r,rp)
++	if not e:GetHandler():IsFaceup() then return end
+ 	e:GetHandler():RegisterFlagEffect(8387138,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_BATTLE,0,1)
+ end
+ function c8387138.spcon(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c84565800.lua ./c84565800.lua
+--- ./c84565800.lua
++++ ./c84565800.lua
+@@ -24,6 +24,7 @@
+ 	e3:SetCode(EVENT_BE_BATTLE_TARGET)
+ 	e3:SetProperty(EFFECT_FLAG_CARD_TARGET)
+ 	e3:SetCountLimit(1)
++	e3:SetCost(c84565800.cpcost)
+ 	e3:SetTarget(c84565800.cptg)
+ 	e3:SetOperation(c84565800.cpop)
+ 	c:RegisterEffect(e3)
+@@ -44,6 +45,10 @@
+ 		Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)
+ 	end
+ end
++function c84565800.cpcost(e,tp,eg,ep,ev,re,r,rp,chk)
++	if chk==0 then return e:GetHandler():GetFlagEffect(84565800)==0 end
++	e:GetHandler():RegisterFlagEffect(84565800,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++end
+ function c84565800.cpfilter(c)
+ 	return c:IsType(TYPE_EFFECT)
+ end
+diff -ruN ./c84677654.lua ./c84677654.lua
+--- ./c84677654.lua
++++ ./c84677654.lua
+@@ -16,7 +16,7 @@
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_LVRANK)
+ 	local lv=Duel.AnnounceLevel(tp)
+ 	Duel.SetTargetParam(lv)
+-	Duel.SetOperationInfo(0,CATEGORY_COIN,nil,0,PLAYER_ALL,2)
++	Duel.SetOperationInfo(0,CATEGORY_COIN,nil,0,PLAYER_ALL,1)
+ end
+ function c84677654.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local lv=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
+diff -ruN ./c85555787.lua ./c85555787.lua
+--- ./c85555787.lua
++++ ./c85555787.lua
+@@ -11,22 +11,21 @@
+ 	e1:SetOperation(c85555787.activate)
+ 	c:RegisterEffect(e1)
+ end
+-function c85555787.costfilter(c,matk)
+-	return c:IsAttribute(ATTRIBUTE_DARK) and c:IsAttackBelow(matk)
++function c85555787.costfilter(c)
++	return c:IsAttribute(ATTRIBUTE_DARK) and c:IsAttackBelow(3000)
+ end
+ function c85555787.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	e:SetLabel(100)
+ 	return true
+ end
+ function c85555787.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	local dc=Duel.GetFieldGroupCount(tp,0,LOCATION_HAND+LOCATION_DECK)
+-	local matk=math.min(3000,dc*500)
+ 	if chk==0 then
+ 		if e:GetLabel()~=100 then return false end
+ 		e:SetLabel(0)
+-		return matk>0 and Duel.CheckReleaseGroup(tp,c85555787.costfilter,1,nil,matk)
++		return Duel.GetFieldGroupCount(tp,0,LOCATION_HAND+LOCATION_DECK)>0
++			and Duel.CheckReleaseGroup(tp,c85555787.costfilter,1,nil)
+ 	end
+-	local g=Duel.SelectReleaseGroup(tp,c85555787.costfilter,1,1,nil,matk)
++	local g=Duel.SelectReleaseGroup(tp,c85555787.costfilter,1,1,nil)
+ 	local atk=g:GetFirst():GetAttack()
+ 	e:SetLabel(atk)
+ 	Duel.Release(g,REASON_COST)
+diff -ruN ./c85684223.lua ./c85684223.lua
+--- ./c85684223.lua
++++ ./c85684223.lua
+@@ -48,11 +48,18 @@
+ 	e6:SetOperation(c85684223.desop3)
+ 	e6:SetLabelObject(e4)
+ 	c:RegisterEffect(e6)
+-	--direct attack
+ 	local e7=Effect.CreateEffect(c)
+-	e7:SetType(EFFECT_TYPE_SINGLE)
+-	e7:SetCode(EFFECT_DIRECT_ATTACK)
++	e7:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e7:SetRange(LOCATION_MZONE)
++	e7:SetCode(EVENT_CHAIN_END)
++	e7:SetOperation(c85684223.clearop)
++	e7:SetLabelObject(e4)
+ 	c:RegisterEffect(e7)
++	--direct attack
++	local e8=Effect.CreateEffect(c)
++	e8:SetType(EFFECT_TYPE_SINGLE)
++	e8:SetCode(EFFECT_DIRECT_ATTACK)
++	c:RegisterEffect(e8)
+ end
+ function c85684223.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return ep~=tp and Duel.GetAttackTarget()==nil
+@@ -79,7 +86,8 @@
+ end
+ function c85684223.desop2(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if re==e:GetLabelObject():GetLabelObject() and c:IsRelateToEffect(re) then
++	if re==e:GetLabelObject():GetLabelObject() and :IsFaceup() then
++		e:GetLabelObject():SetLabelObject(nil)
+ 		if Duel.GetCurrentPhase()==PHASE_DAMAGE and not Duel.IsDamageCalculated() then
+ 			e:GetLabelObject():SetLabel(1)
+ 		else
+@@ -87,6 +95,9 @@
+ 		end
+ 	end
+ end
++function c85684223.clearop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetLabelObject():SetLabelObject(nil)
++end
+ function c85684223.desop3(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local des=e:GetLabelObject():GetLabel()
+diff -ruN ./c87046457.lua ./c87046457.lua
+--- ./c87046457.lua
++++ ./c87046457.lua
+@@ -54,7 +54,7 @@
+ 	ct=ct+1
+ 	c:SetTurnCounter(ct)
+ 	if ct==2 then
+-		Duel.Destroy(c,REASON_EFFECT)
++		Duel.Destroy(c,REASON_RULE)
+ 	end
+ end
+ function c87046457.filter(c,e,tp)
+diff -ruN ./c89355716.lua ./c89355716.lua
+--- ./c89355716.lua
++++ ./c89355716.lua
+@@ -51,7 +51,7 @@
+ 	if tc:IsControler(tp) and tc:IsRelateToEffect(e) and Duel.Release(tc,REASON_EFFECT)>0
+ 		and Duel.GetLocationCount(tp,LOCATION_MZONE)>0 then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+-		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(c89355716.spfilter),tp,LOCATION_HAND+LOCATION_GRAVE,0,1,1,nil,e,tp,tc:GetCode())
++		local g=Duel.SelectMatchingCard(tp,aux.NecroValleyFilter(c89355716.spfilter),tp,LOCATION_HAND+LOCATION_GRAVE,0,1,1,nil,e,tp,tc:GetPreviousCodeOnField())
+ 		if g:GetCount()>0 then
+ 			Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)
+ 		end
+diff -ruN ./c9030160.lua ./c9030160.lua
+--- ./c9030160.lua
++++ ./c9030160.lua
+@@ -20,7 +20,7 @@
+ 	e3:SetType(EFFECT_TYPE_FIELD)
+ 	e3:SetRange(LOCATION_SZONE)
+ 	e3:SetCode(EFFECT_UNRELEASABLE_SUM)
+-	e3:SetProperty(EFFECT_FLAG_SET_AVAILABLE)
++	e3:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE+EFFECT_FLAG_SET_AVAILABLE)
+ 	e3:SetTargetRange(LOCATION_MZONE,LOCATION_MZONE)
+ 	e3:SetCondition(c9030160.condition)
+ 	e3:SetValue(c9030160.sumlimit)
+diff -ruN ./c91034681.lua ./c91034681.lua
+--- ./c91034681.lua
++++ ./c91034681.lua
+@@ -38,7 +38,7 @@
+ end
+ function c91034681.damcon2(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	return (c:IsReason(REASON_BATTLE) or (c:GetReasonPlayer()==1-tp and c:IsReason(REASON_EFFECT)))
++	return (c:IsReason(REASON_BATTLE) or (c:GetReasonPlayer()==1-tp and c:IsPreviousControler(tp) and c:IsReason(REASON_EFFECT)))
+ 		and c:IsPreviousPosition(POS_FACEUP)
+ end
+ function c91034681.damfilter(c)
+diff -ruN ./c91073013.lua ./c91073013.lua
+--- ./c91073013.lua
++++ ./c91073013.lua
+@@ -102,9 +102,11 @@
+ end
+ function c91073013.descost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local g=Duel.GetMatchingGroup(c91073013.descfilter,tp,LOCATION_HAND,0,nil)
+-	if chk==0 then return g:CheckSubGroup(aux.dabcheck,3,3) end
++	--属性各1只：保持原判定
++	if chk==0 then return g:CheckSubGroup(function(g) return g:GetClassCount(Card.GetAttribute)==#g end,3,3) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_CONFIRM)
+-	local sg=g:SelectSubGroup(tp,aux.dabcheck,false,3,3)
++	--属性各1只：保持原判定
++	local sg=g:SelectSubGroup(tp,function(g) return g:GetClassCount(Card.GetAttribute)==#g end,false,3,3)
+ 	Duel.ConfirmCards(1-tp,sg)
+ 	if e:GetHandler():IsSetCard(0x195) then Duel.RaiseEvent(sg,EVENT_CUSTOM+9091064,e,REASON_COST,tp,tp,0) end
+ 	Duel.ShuffleHand(tp)
+diff -ruN ./c91407982.lua ./c91407982.lua
+--- ./c91407982.lua
++++ ./c91407982.lua
+@@ -61,9 +61,18 @@
+ function c91407982.damop(e,tp,eg,ep,ev,re,r,rp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+-	e1:SetCode(EFFECT_AVOID_BATTLE_DAMAGE)
++	e1:SetCode(EFFECT_CHANGE_DAMAGE)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e1:SetTargetRange(1,0)
+-	e1:SetReset(RESET_PHASE+PHASE_DAMAGE_CAL+PHASE_END)
++	e1:SetValue(c91407982.damval)
++	e1:SetReset(RESET_PHASE+PHASE_END)
+ 	Duel.RegisterEffect(e1,tp)
+ end
++function c91407982.damval(e,re,val,r,rp,rc)
++	local c=e:GetHandler()
++	if bit.band(r,REASON_BATTLE)~=0 and c:GetFlagEffect(91407982)==0 then
++		c:RegisterFlagEffect(91407982,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++		return 0
++	end
++	return val
++end
+diff -ruN ./c91677585.lua ./c91677585.lua
+--- ./c91677585.lua
++++ ./c91677585.lua
+@@ -15,8 +15,10 @@
+ 	return Duel.GetTurnPlayer()==tp and (Duel.GetCurrentPhase()>=PHASE_BATTLE_START and Duel.GetCurrentPhase()<=PHASE_BATTLE)
+ end
+ function c91677585.filter(c)
++	--has battled and declared exactly 1 attack; a monster that can already attack twice may be targeted
++	--(EFFECT_EXTRA_ATTACK values do not stack, so it still cannot attack 3 times)
+ 	return c:IsFaceup() and c:IsType(TYPE_XYZ)
+-		and c:GetBattledGroupCount()==1 and c:GetEffectCount(EFFECT_EXTRA_ATTACK)==0
++		and c:GetBattledGroupCount()>0 and c:GetAttackAnnouncedCount()==1
+ end
+ function c91677585.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c91677585.filter(chkc) end
+diff -ruN ./c93983867.lua ./c93983867.lua
+--- ./c93983867.lua
++++ ./c93983867.lua
+@@ -13,7 +13,7 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c93983867.cfilter(c,tp)
+-	return c:IsSetCard(0xc6) and c:IsReason(REASON_DESTROY) and c:IsPreviousPosition(POS_FACEUP)
++	return c:IsSetCard(0xc6) and c:IsPreviousSetCard(0xc6) and c:IsReason(REASON_DESTROY) and c:IsPreviousPosition(POS_FACEUP)
+ 		and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousControler(tp)
+ end
+ function c93983867.condition(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c94160895.lua ./c94160895.lua
+--- ./c94160895.lua
++++ ./c94160895.lua
+@@ -46,7 +46,7 @@
+ 	if chk==0 then return ft>-2 and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_WIND)
+ 		and (ft~=0 or g:IsExists(c94160895.mzfilter,1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,2,tp,LOCATION_MZONE)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c94160895.spop(e,tp,eg,ep,ev,re,r,rp)
+diff -ruN ./c94207108.lua ./c94207108.lua
+--- ./c94207108.lua
++++ ./c94207108.lua
+@@ -83,7 +83,7 @@
+ 	return
+ 		function (e,tp,eg,ep,ev,re,r,rp)
+ 			local tc=e:GetLabelObject()
+-			if mc:GetFlagEffectLabel(94207108)~=e:GetLabel() or tc:GetFlagEffectLabel(94207108)~=e:GetLabel() then
++			if tc:GetFlagEffectLabel(94207108)~=e:GetLabel() then
+ 				e:Reset()
+ 				return false
+ 			else return true end
+@@ -93,6 +93,12 @@
+ 	return
+ 		function (e,tp,eg,ep,ev,re,r,rp)
+ 			local tc=e:GetLabelObject()
++			if mc:GetFlagEffectLabel(94207108)~=e:GetLabel() then
++				--this card left the field: the summoned monster cannot be equipped and is sent to the GY
++				Duel.SendtoGrave(tc,REASON_RULE)
++				e:Reset()
++				return
++			end
+ 			if not Duel.Equip(tp,tc,mc) then return end
+ 			local e1=Effect.CreateEffect(mc)
+ 			e1:SetType(EFFECT_TYPE_SINGLE)
+diff -ruN ./c94944637.lua ./c94944637.lua
+--- ./c94944637.lua
++++ ./c94944637.lua
+@@ -35,7 +35,7 @@
+ 	local tc=g:GetFirst()
+ 	if tc then
+ 		if Duel.SpecialSummon(tc,0,tp,tp,false,false,POS_FACEUP)==0 then return end
+-		if c:IsFaceup() and c:IsRelateToEffect(e) then c:SetCardTarget(tc) end
++		if c:IsFaceup() and c:IsDualState() and c:IsRelateToEffect(e) then c:SetCardTarget(tc) end
+ 	end
+ end
+ function c94944637.desfilter(c,rc)
+diff -ruN ./c96012004.lua ./c96012004.lua
+--- ./c96012004.lua
++++ ./c96012004.lua
+@@ -22,7 +22,7 @@
+ end
+ function c96012004.coincon(e,tp,eg,ep,ev,re,r,rp)
+ 	local ex,eg,et,cp,ct=Duel.GetOperationInfo(ev,CATEGORY_COIN)
+-	if ex and ct==1 and re:IsActiveType(TYPE_MONSTER) then
++	if ex and cp~=PLAYER_ALL and ct==1 and re:IsActiveType(TYPE_MONSTER) then
+ 		e:SetLabelObject(re)
+ 		return true
+ 	else return false end
+@@ -34,7 +34,7 @@
+ 	if cc==1 then return end
+ 	local te=Duel.GetChainInfo(cc-1,CHAININFO_TRIGGERING_EFFECT)
+ 	local ex,eg,et,cp,ct=Duel.GetOperationInfo(cc-1,CATEGORY_COIN)
+-	if ex and ct==1 and te:IsActiveType(TYPE_MONSTER) and Duel.SelectYesNo(tp,94) then
++	if ex and cp~=PLAYER_ALL and ct==1 and te:IsActiveType(TYPE_MONSTER) and Duel.SelectYesNo(tp,94) then
+ 		e:SetLabel(1)
+ 		e:SetLabelObject(te)
+ 	end
+diff -ruN ./c96746083.lua ./c96746083.lua
+--- ./c96746083.lua
++++ ./c96746083.lua
+@@ -44,7 +44,7 @@
+ 	if chk==0 then return ft>-2 and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
+ 		and g:GetCount()>=2 and g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_FIRE)
+ 		and (ft~=0 or g:IsExists(c96746083.mzfilter,1,nil,tp)) end
+-	Duel.SetOperationInfo(0,CATEGORY_DESTROY,nil,2,tp,LOCATION_MZONE)
++	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,2,0,0)
+ 	Duel.SetOperationInfo(0,CATEGORY_SPECIAL_SUMMON,c,1,0,0)
+ end
+ function c96746083.rmfilter(c)
+diff -ruN ./c97120394.lua ./c97120394.lua
+--- ./c97120394.lua
++++ ./c97120394.lua
+@@ -30,5 +30,5 @@
+ 	Duel.RegisterEffect(e1,tp)
+ end
+ function c97120394.aclimit(e,re,tp)
+-	return re:IsActiveType(TYPE_SPELL+TYPE_TRAP)
++	return re:IsActiveType(TYPE_SPELL+TYPE_TRAP) and not re:IsActiveType(TYPE_MONSTER)
+ end
+diff -ruN ./c97170107.lua ./c97170107.lua
+--- ./c97170107.lua
++++ ./c97170107.lua
+@@ -19,7 +19,7 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c97170107.filter(c,e,tp)
+-	return c:IsFaceup() and c:IsControler(1-tp) and c:GetAttack()>0 and (not e or c:IsRelateToEffect(e))
++	return c:IsFaceup() and c:IsSummonPlayer(1-tp) and c:GetAttack()>0 and (not e or c:IsRelateToEffect(e))
+ end
+ function c97170107.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():CheckRemoveOverlayCard(tp,1,REASON_COST) end
+diff -ruN ./c98076754.lua ./c98076754.lua
+--- ./c98076754.lua
++++ ./c98076754.lua
+@@ -65,7 +65,7 @@
+ 	return Duel.GetMatchingGroup(c98076754.cfilter,tp,LOCATION_EXTRA,0,nil):GetClassCount(Card.GetCode)==10
+ end
+ function c98076754.tdcost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return e:GetHandler():IsAbleToGraveAsCost() end
++	if chk==0 then return e:GetHandler():IsStatus(STATUS_EFFECT_ENABLED) and e:GetHandler():IsAbleToGraveAsCost() end
+ 	Duel.SendtoGrave(e:GetHandler(),REASON_COST)
+ end
+ function c98076754.tdtg(e,tp,eg,ep,ev,re,r,rp,chk)
+diff -ruN ./c98229575.lua ./c98229575.lua
+--- ./c98229575.lua
++++ ./c98229575.lua
+@@ -58,7 +58,7 @@
+ 		e1:SetValue(-800)
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 		c:RegisterEffect(e1)
+-		if at:IsFaceup() and at:IsRelateToBattle() then
++		if at:IsFaceup() and at:IsRelateToBattle() and not at:IsStatus(STATUS_ATTACK_CANCELED) then
+ 			local e2=e1:Clone()
+ 			e2:SetValue(800)
+ 			at:RegisterEffect(e2)
+diff -ruN ./c99004583.lua ./c99004583.lua
+--- ./c99004583.lua
++++ ./c99004583.lua
+@@ -21,7 +21,7 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c99004583.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.GetFlagEffect(tp,99004583)==0 or Duel.GetFlagEffect(1-tp,99004583)==0 end
++	if chk==0 then return Duel.GetFlagEffect(tp,99004583)==0 and Duel.GetFlagEffect(1-tp,99004583)==0 end
+ end
+ function c99004583.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+diff -ruN ./procedure.lua ./procedure.lua
+--- ./procedure.lua
++++ ./procedure.lua
+@@ -968,7 +968,8 @@
+ 	local chkf=chkfnf&0xff
+ 	local not_fusion=chkfnf&(0x100|0x200)>0
+ 	if not not_fusion and sg:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,sg,EFFECT_TUNE_MAGICIAN_F) then return false end
+-	if not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
++	--"must be used as Fusion Material" only restricts Fusion Summons
++	if not not_fusion and not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
+ 	local g=Group.CreateGroup()
+ 	return sg:IsExists(Auxiliary.FCheckMix,1,nil,sg,g,fc,sub,...) and (chkf==PLAYER_NONE or Duel.GetLocationCountFromEx(tp,tp,sg,fc)>0)
+ 		and (not Auxiliary.FCheckAdditional or Auxiliary.FCheckAdditional(tp,sg,fc))
+@@ -1102,7 +1103,8 @@
+ function Auxiliary.FCheckMixRepGoalCheck(tp,sg,fc,chkfnf)
+ 	local not_fusion=chkfnf&(0x100|0x200)>0
+ 	if not not_fusion and sg:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,sg,EFFECT_TUNE_MAGICIAN_F) then return false end
+-	if not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
++	--"must be used as Fusion Material" only restricts Fusion Summons
++	if not not_fusion and not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
+ 	if Auxiliary.FGoalCheckAdditional and not Auxiliary.FGoalCheckAdditional(tp,sg,fc) then return false end
+ 	return true
+ end
+diff -ruN ./utility.lua ./utility.lua
+--- ./utility.lua
++++ ./utility.lua
+@@ -1143,7 +1143,16 @@
+ end
+ --check for cards with different attributes
+ function Auxiliary.dabcheck(g)
+-	return g:GetClassCount(Card.GetAttribute)==#g
++	local att,zero=0,false
++	for c in Auxiliary.Next(g) do
++		local a=c:GetAttribute()
++		if a==0 then
++			if zero then return false end
++			zero=true
++		elseif a&att~=0 then return false
++		else att=att|a end
++	end
++	return true
+ end
+ --check for cards with different races
+ function Auxiliary.drccheck(g)
+@@ -1755,9 +1764,13 @@
+ end
+ function Auxiliary.MergedDelayEventCheck1_ToSingleCard(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=e:GetLabelObject()
+-	g:Merge(eg)
+ 	local code,event=e:GetLabel()
+ 	local c=e:GetOwner()
++	-- a face-up card whose effects are not ready yet (e.g. its own activation is still on the chain)
++	-- must not be triggered by this event later, the same as the core's STATUS_EFFECT_ENABLED check for triggers
++	if not (c:IsOnField() and c:IsFaceup() and not c:IsStatus(STATUS_EFFECT_ENABLED)) then
++		g:Merge(eg)
++	end
+ 	-- clear if the owner card is in the event group
+ 	if eg:IsContains(c) then
+ 		g:Clear()

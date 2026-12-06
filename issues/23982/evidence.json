@@ -1,0 +1,47 @@
+{
+  "id": "23982",
+  "kind": "official-qa",
+  "cards": [
+    "铠装超量(73046708)",
+    "黑鳍条枪兵(74416224)",
+    "No.39 希望皇 霍普(84013237)",
+    "皇帝的新装(68400115)",
+    "旋风(5318639)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23982&request_locale=ja",
+  "ruling": "官方 23982：「铠装超量」的效果让「No.39 希望皇 霍普」当作装备魔法卡装备给「黑鳍条枪兵」。这张当作装备魔法卡使用的霍普的效果被无效时，它仍然拥有那 3 个●的效果，只是这些效果不再适用；被无效不会让它失去这些效果，所以之后无效状态解除时，3 个●的效果会再次适用。",
+  "before": "修前：「皇帝的新装」使装备卡的效果无效期间，「黑鳍条枪兵」的攻击力仍然变成霍普的攻击力 2500，并且仍然当作光属性（前两个●照常适用）。",
+  "change": "「铠装超量」脚本 c73046708.lua 第 49 行：给装备卡加前两个●（装备怪兽的攻击力变成和这张卡相同、属性也当作相同）时，效果是以「铠装超量」自己为来源创建的。引擎判断『这张卡的效果被无效』时只看来源就是这张卡的效果，所以霍普被无效后这两个效果照样适用。改为以装备卡本身为来源创建（第 49 行；第二个●由它复制而来）：霍普的效果被无效时这两个效果不再适用，无效解除后再次适用。同系列的「重铠装超量」(39733924) 本来就是这样写的。第三个●（伤害步骤结束时把这张卡送去墓地才能发动，再攻击 1 次）修前修后都是『可以发动、处理时被无效』，没有改动。",
+  "files": [
+    "c73046708.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "negated-three-effects.json",
+      "after": "negated-three-effects.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+--- a/c99585850.lua
++++ b/c99585850.lua
+@@ -84,10 +84,11 @@
+ function c99585850.rmop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local g=Duel.GetMatchingGroup(Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD,nil)
+-	if c:IsAbleToRemove() and c:IsRelateToEffect(e) then g:AddCard(c) end
++	local selfrm=c:IsAbleToRemove() and c:IsRelateToEffect(e)
++	if selfrm then g:AddCard(c) end
+ 	if Duel.Remove(g,POS_FACEUP,REASON_EFFECT)~=0 then
+ 		local op=Duel.GetOperatedGroup()
+-		if op:IsContains(c) then
++		if selfrm and op:IsContains(c) then
+ 			local owner_player=c:GetOwner()
+ 			local reset_flag=RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END
+ 			if owner_player==tp then

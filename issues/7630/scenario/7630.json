@@ -1,0 +1,119 @@
+{
+ "qa_id": 7630,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "fzone": {
+     "code": 99795159,
+     "position": "faceup"
+    },
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 2118022,
+      "position": "facedown_defense"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2468169,
+     2468169,
+     2468169
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 41517789,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "synchro",
+       "from": "extra"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 41517789,
+     "from": "mzone"
+    },
+    "note": "Stellar... attacks"
+   },
+   {
+    "player": 1,
+    "decision": "yesno",
+    "choose": {
+     "answer": true
+    },
+    "note": "战斗卷回：星态龙宣言直接攻击后不受鬼计之馆影响，直接攻击不成立，选择重新选攻击对象"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2118022,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "卷回后重选攻击对象：此时可以选里侧守备怪兽"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 99795159,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "attack",
+   "present": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 2118022,
+   "controller": 0,
+   "location": "mzone",
+   "value": false
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "11251",
+  "kind": "official-qa",
+  "cards": [
+    "斯蒂格马大日(10712320)",
+    "大日球体(75886890)",
+    "大日四面体(1281505)",
+    "大日星状体(38679204)",
+    "大日棱柱体(74064212)",
+    "大日超立方体(84313685)",
+    "大日五胞体(47228077)",
+    "欧米伽大日(93157004)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11251&request_locale=ja",
+  "ruling": "官方 11251：「斯蒂格马大日」的效果（1 回合 1 次，可以把自己场上 1 张「大日」装备卡转移给另一只正确对象的怪兽）：(A) 用自身效果当作装备魔法卡装备的「大日超立方体」「大日五胞体」可以转移给自己怪兽区域的其他正确对象的「大日」怪兽，转移后『这个效果当作装备卡的场合』的效果仍然适用；(B) 用自身效果当作装备魔法卡装备的「大日球体」「大日四面体」「大日星状体」「大日棱柱体」不能转移，它们的正确对象只有用那个效果装备的那只怪兽；(C)「欧米伽大日」的效果装备的装备卡，正确对象只有那只「欧米伽大日」自己，不能转移。",
+  "before": "修前：「大日球体」「大日四面体」「大日星状体」「大日棱柱体」用自身效果给自己的怪兽装备之后，引擎让「斯蒂格马大日」把它们转移给自己场上的其他怪兽（例如「斯蒂格马大日」自己）。",
+  "change": "「大日球体」c75886890.lua、「大日四面体」c1281505.lua、「大日星状体」c38679204.lua、「大日棱柱体」c74064212.lua 四个脚本的写法相同：用自身效果装备时登记的装备限制只要求『自己场上的怪兽』，所以任何自己的怪兽都算正确对象。改为装备时记下那只怪兽，装备限制在原来的条件上再要求『就是这只怪兽』（四个脚本各两处：登记装备限制时 SetLabelObject，eqlimit 函数加上对象检查）。",
+  "files": [
+    "c1281505.lua",
+    "c38679204.lua",
+    "c74064212.lua",
+    "c75886890.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b3-after.json",
+      "after": "auto-b3-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b4-after.json",
+      "after": "auto-b4-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b5-after.json",
+      "after": "auto-b5-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b6-after.json",
+      "after": "auto-b6-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b5-control1.json",
+      "after": "auto-b5-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b6-control1.json",
+      "after": "auto-b6-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b7-adjacent.json",
+      "after": "auto-b7-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

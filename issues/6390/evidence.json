@@ -1,0 +1,47 @@
+{
+  "id": "6390",
+  "kind": "official-qa",
+  "cards": [
+    "急袭猛禽-火刃焚烧猎鹰(96592102)",
+    "奇妙超量(73860462)",
+    "停战协定(36468556)",
+    "急袭猛禽-汽油弹火龙伯劳(60508057)",
+    "暗黑共鸣者(97021916)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6390&request_locale=ja",
+  "ruling": "官方 6390：对方基本分 6000、自己 4000 时，对方发动「停战协定」，自己连锁发动「奇妙超量」超量召唤「急袭猛禽-火刃焚烧猎鹰」。连锁 2 处理时超量召唤，之后连锁 1 的「停战协定」让自己受到 1000 伤害，变成对方 6000、自己 3000；这个连锁处理后，超量召唤成功的「急袭猛禽-火刃焚烧猎鹰」①（自己基本分比对方少 3000 以上，这张卡超量召唤成功的场合才能发动；攻击力上升 3000）可以发动。",
+  "before": "修前：超量召唤成功时基本分差还不到 3000，连锁处理完差到 3000 后引擎也不提供①的发动。",
+  "change": "「急袭猛禽-火刃焚烧猎鹰」脚本 c96592102.lua 第 11–13 行：①的条件（基本分比对方少 3000 以上）在超量召唤成功的那一刻检查，不满足就不再等到连锁处理后发动。给①加上“条件在发动时检查”的标记（EFFECT_FLAG_ACTIVATE_CONDITION），连锁处理后发动时才判断基本分差。召唤前差额已有 3000 的对照 gap-already-3000.json 照常发动；连锁处理后差额只有 2999 的对照 gap-2999.json 修后也不提供发动（直接查过没有询问）。",
+  "files": [
+    "c96592102.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

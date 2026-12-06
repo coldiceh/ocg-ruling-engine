@@ -1,0 +1,11 @@
+--- a/c9097866.lua
++++ b/c9097866.lua
+@@ -50,7 +50,7 @@
+ 	return a and d and a:IsRelateToBattle() and d:IsRelateToBattle() and a:IsType(TYPE_LINK) and d:IsType(TYPE_LINK)
+ end
+ function c9097866.atkfilter(c)
+-	return c:IsType(TYPE_LINK) and c:IsAttackAbove(0)
++	return c:IsType(TYPE_LINK) and c:IsAttackAbove(1)
+ end
+ function c9097866.atktg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_GRAVE) and chkc:IsControler(tp) and c9097866.atkfilter(chkc) end

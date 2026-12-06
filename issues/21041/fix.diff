@@ -1,0 +1,51 @@
+--- a/c53318263.lua
++++ b/c53318263.lua
+@@ -18,7 +18,8 @@
+ 	e3:SetDescription(aux.Stringid(53318263,1))
+ 	e3:SetCategory(CATEGORY_SUMMON+CATEGORY_MSET)
+ 	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O)
+-	e3:SetProperty(EFFECT_FLAG_DELAY)
++	--activated in the hand to Tribute Summon this card itself: only one such effect in the same chain (officials 21041, 23414)
++	e3:SetProperty(EFFECT_FLAG_DELAY,EFFECT_FLAG2_SUMMON_SELF)
+ 	e3:SetCode(EVENT_TO_HAND)
+ 	e3:SetRange(LOCATION_HAND)
+ 	e3:SetCondition(c53318263.sumcon)
+--- a/constant.lua
++++ b/constant.lua
+@@ -343,6 +343,7 @@
+ EFFECT_FLAG_FUSION_SUMMON	=0x400000000	--
+ 
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
++EFFECT_FLAG2_SUMMON_SELF			=0x20000000	--从手卡发动、通常召唤（上级召唤）这张卡自身的诱发效果：和特殊召唤自身的同样算作“手卡发动、让自身召唤的诱发效果”（同一连锁只能发动 1 个）
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
+--- a/effect.h
++++ b/effect.h
+@@ -223,6 +223,7 @@
+ };
+ enum effect_flag2 : uint64_t {
+ 	EFFECT_FLAG2_REPEAT_UPDATE			= 0x0001,
++	EFFECT_FLAG2_SUMMON_SELF			= 0x20000000,	// a trigger effect activated in the hand that Normal Summons/Sets this card itself (counts like one that Special Summons it)
+ 	EFFECT_FLAG2_COF					= 0x0002,
+ 	EFFECT_FLAG2_WICKED					= 0x0004,
+ 	EFFECT_FLAG2_OPTION					= 0x0008,
+--- a/field.cpp
++++ b/field.cpp
+@@ -3660,10 +3660,13 @@
+ int32_t field::check_spself_from_hand_trigger(const chain& ch) const {
+ 	effect* peffect = ch.triggering_effect;
+ 	uint8_t tp = ch.triggering_player;
+-	if((peffect->status & EFFECT_STATUS_SPSELF) && (ch.flag & CHAIN_HAND_TRIGGER)) {
+-		return std::none_of(core.current_chain.begin(), core.current_chain.end(), [tp](chain ch) {
++	// a trigger effect activated in the hand that summons this card itself: only one in the same chain; this counts the
++	// ones that Special Summon it (found by their checks) and the ones declared with EFFECT_FLAG2_SUMMON_SELF
++	auto summons_self = [](effect* e) { return (e->status & EFFECT_STATUS_SPSELF) || e->is_flag(EFFECT_FLAG2_SUMMON_SELF); };
++	if(summons_self(peffect) && (ch.flag & CHAIN_HAND_TRIGGER)) {
++		return std::none_of(core.current_chain.begin(), core.current_chain.end(), [tp, summons_self](chain ch) {
+ 			return ch.triggering_player == tp
+-				&& (ch.triggering_effect->status & EFFECT_STATUS_SPSELF) && (ch.flag & CHAIN_HAND_TRIGGER);
++				&& summons_self(ch.triggering_effect) && (ch.flag & CHAIN_HAND_TRIGGER);
+ 		});
+ 	}
+ 	return TRUE;

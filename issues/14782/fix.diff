@@ -1,0 +1,10 @@
+--- a/c11366199.lua
++++ b/c11366199.lua
+@@ -25,7 +25,6 @@
+ 	e4:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e4:SetRange(LOCATION_MZONE)
+ 	e4:SetTargetRange(0,1)
+-	e4:SetTarget(aux.TRUE)
+ 	c:RegisterEffect(e4)
+ 	local e5=e4:Clone()
+ 	e5:SetCode(EFFECT_CANNOT_SSET)

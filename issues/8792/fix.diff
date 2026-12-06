@@ -1,0 +1,63 @@
+--- a/c79798060.lua
++++ b/c79798060.lua
+@@ -38,7 +38,8 @@
+ end
+ function c79798060.descon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	return not c:IsReason(REASON_BATTLE) and re and re:GetOwner()~=c
++	--being destroyed by the "only 1 face-up" rule is not being destroyed by an effect (official 17229)
++	return not c:IsReason(REASON_BATTLE) and re and re:GetOwner()~=c and re:GetCode()~=EFFECT_UNIQUE_CHECK
+ end
+ function c79798060.destg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -1224,11 +1224,13 @@
+ 		card* mcard = core.select_cards[returns.bvalue[1]];
+ 		ucard->unique_fieldid = mcard->fieldid;
+ 		cset.erase(mcard);
++		// record the destroyed cards as destroyed by the rule of the card that stays, so ucard is never "destroyed by its own effect" (official 17229)
++		card* rcard = mcard->unique_effect ? mcard : ucard;
+ 		for(auto& pcard : cset) {
+ 			pcard->temp.reason_effect = pcard->current.reason_effect;
+ 			pcard->temp.reason_player = pcard->current.reason_player;
+-			pcard->current.reason_effect = ucard->unique_effect;
+-			pcard->current.reason_player = ucard->current.controler;
++			pcard->current.reason_effect = rcard->unique_effect;
++			pcard->current.reason_player = rcard->current.controler;
+ 		}
+ 		destroy(cset, 0, REASON_RULE, PLAYER_SELFDES);
+ 		return FALSE;
+@@ -4933,6 +4935,7 @@
+ 		card_set flips;
+ 		card_set ssets;
+ 		card_set pos_changed;
++		card_vector faceup_now;
+ 		card_vector cv(targets->container.begin(), targets->container.end());
+ 		if(cv.size() > 1)
+ 			std::sort(cv.begin(), cv.end(), card::card_operation_sort);
+@@ -4956,8 +4959,7 @@
+ 			if((opos & POS_FACEDOWN) && (npos & POS_FACEUP)) {
+ 				pcard->fieldid = infos.field_id++;
+ 				pcard->activate_count_id = pcard->fieldid;
+-				if(check_unique_onfield(pcard, pcard->current.controler, pcard->current.location))
+-					pcard->unique_fieldid = UINT_MAX;
++				faceup_now.push_back(pcard);
+ 				if(pcard->current.location == LOCATION_MZONE) {
+ 					raise_single_event(pcard, 0, EVENT_FLIP, reason_effect, 0, reason_player, 0, flag);
+ 					flips.insert(pcard);
+@@ -5008,6 +5010,14 @@
+ 				ssets.insert(pcard);
+ 			}
+ 		}
++		// "only 1 can be face-up on the field": the cards turned face-up by this one change become face-up at the same time,
++		// so one of them is not "the later one" because of the order they are processed in: each is checked against the
++		// field after all of them are face-up; when none was face-up before, the player picks the one to keep
++		// (official 8792; field::self_destroy)
++		for(auto& pcard : faceup_now) {
++			if(check_unique_onfield(pcard, pcard->current.controler, pcard->current.location))
++				pcard->unique_fieldid = UINT_MAX;
++		}
+ 		adjust_instant();
+ 		process_single_event();
+ 		if(flips.size())

@@ -1,0 +1,160 @@
+{
+ "id": "P22c",
+ "title": "P22 的局面去掉盖放的怪兽：没有可代替的卡，引擎不问；until 探测观察到连锁结束，结果是未出现",
+ "origin": "2026-12-04 the contrast to P22: the same plan, and the question does not come",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 36346532,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     73580471
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 63977008,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 73580471,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 63977008,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_sum",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 6,
+    "player": 0,
+    "decision_kind": "yesno",
+    "target": {
+     "card": 36346532
+    },
+    "until": "chain_end"
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "card_count",
+   "card": 36346532,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 73580471,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "f91ced0151d178ca45900cd0618c1e8cce5022cf8d3a08a0f94a34028a5fb13d"
+}

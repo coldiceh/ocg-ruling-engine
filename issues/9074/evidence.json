@@ -1,0 +1,27 @@
+{
+  "id": "9074",
+  "kind": "official-qa",
+  "cards": [
+    "野蛮斗技场(32391631)",
+    "外界异物(5257687)",
+    "蓝宝石龙(11091375)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9074&request_locale=ja",
+  "ruling": "官方 9074：场上有「野蛮斗技场」，自己的「蓝宝石龙」攻击对方里侧守备怪兽，翻开的「外界异物」的反转效果把进行攻击的「蓝宝石龙」的控制权夺走。这种情况下伤害步骤结束时「野蛮斗技场」的效果仍然发动，但回复 300 基本分的是当时控制着「蓝宝石龙」的对方玩家。",
+  "before": "修前：同样的情况，伤害步骤结束时回复 300 基本分的是回合玩家（原来的攻击方），不是现在控制「蓝宝石龙」的玩家。",
+  "change": "脚本 c32391631.lua 第 43–45 行把回复的玩家定为回合玩家。卡文是『那只怪兽的控制者回复』，改成发动时控制着攻击怪兽的玩家。",
+  "files": [
+    "c32391631.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

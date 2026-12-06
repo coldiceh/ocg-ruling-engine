@@ -1,0 +1,35 @@
+{
+  "id": "15142",
+  "kind": "official-qa",
+  "cards": [
+    "幻龙星-嘲风(19048328)",
+    "谜之剑士 LV6(60482781)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15142&request_locale=ja",
+  "ruling": "官方 15142：对方场上里侧守备表示的怪兽被「谜之剑士 LV6」的效果破坏，适用『这个效果破坏的怪兽可以不送去墓地，放到对方卡组最上面』，那只怪兽回到卡组时，不能发动「幻龙星-嘲风」③（1 回合 1 次，对方场上的怪兽被战斗·效果破坏时才能发动：原本属性和那 1 只怪兽相同的 1 只幻龙族怪兽从自己卡组守备表示特殊召唤）。",
+  "before": "修前：上面的情形里，引擎仍询问是否发动嘲风③，可以特殊召唤和那只怪兽原本属性相同的幻龙族怪兽。",
+  "change": "「幻龙星-嘲风」脚本 c19048328.lua 第 118–121 行：③的条件直接读取被破坏怪兽的原本属性，不管这个属性有没有公开过。这只怪兽在场上是里侧表示，破坏后又里侧放回卡组最上面，属性从来没有公开，不能作为参照。改成要求那只怪兽在场上时是表侧表示，或者现在处于表侧（公开）状态；被破坏后送去墓地的话照常可以发动。",
+  "files": [
+    "c19048328.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

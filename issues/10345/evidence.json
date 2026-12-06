@@ -1,0 +1,35 @@
+{
+  "id": "10345",
+  "kind": "official-qa",
+  "cards": [
+    "宫廷的规矩(9995766)",
+    "血之沼地(60627999)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10345&request_locale=ja",
+  "ruling": "官方 10345：「血之沼地」的『第 2 次的自己准备阶段时这张卡破坏』不算是被效果破坏。所以第 2 次的自己准备阶段时，即使「宫廷的规矩」（只要这张卡在场上存在，这张卡以外的场上表侧表示的永续陷阱卡不会被破坏）的效果正在适用，「血之沼地」也会被破坏。",
+  "before": "修前：宫廷的规矩在场时，血之沼地到第 2 次自己的准备阶段没有被破坏，一直留在场上。",
+  "change": "脚本 c60627999.lua（血之沼地）：第 2 次准备阶段的自我破坏 desop（原文件第 47–55 行）用的是『因效果破坏』（REASON_EFFECT），宫廷的规矩的『不会被效果破坏』（EFFECT_INDESTRUCTABLE_EFFECT）就挡住了它。改成按规则破坏（REASON_RULE，第 53 行改 1 处，新增 1 行注释），和「卡组封锁」「暗之护封剑」等同类文字的卡写法一致。",
+  "files": [
+    "c60627999.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

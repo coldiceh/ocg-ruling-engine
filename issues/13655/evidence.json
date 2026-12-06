@@ -1,0 +1,43 @@
+{
+  "id": "13655",
+  "kind": "official-qa",
+  "cards": [
+    "圆桌的圣骑士(55742055)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13655&request_locale=ja",
+  "ruling": "官方 13655：墓地有 12 种「圣骑士」怪兽时，结束阶段「圆桌的圣骑士」各个『●』效果不必按卡面顺序发动，比如可以先发动『●12 种类』，再按 6 种类、9 种类、3 种类的顺序发动；也不必全部发动。",
+  "before": "修前：场上有「圆桌的圣骑士」、墓地有 12 种「圣骑士」怪兽时，结束阶段只能发动 3、6、9 种类的效果，『●12 种类』的抽卡效果不出现。",
+  "change": "脚本 c55742055.lua 第 125 行要求场上和墓地的「圣骑士」卡种类数正好等于 12；场上的「圆桌的圣骑士」自己也算 1 种，墓地 12 种时合计是 13 种，条件不成立。改成 12 种以上。",
+  "files": [
+    "c55742055.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

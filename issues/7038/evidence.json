@@ -1,0 +1,35 @@
+{
+  "id": "7038",
+  "kind": "official-qa",
+  "cards": [
+    "混沌幻影(30312361)",
+    "究极封印神 艾克佐迪奥斯(13893596)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7038&request_locale=ja",
+  "ruling": "官方 7038：「混沌幻影」离开场上时，它得到的效果就不再适用；所以得到「究极封印神 艾克佐迪奥斯」卡名和效果的「混沌幻影」离开场上时，不会因为得到的『这张卡从场上离开的场合除外』而被除外。",
+  "before": "修前：得到「究极封印神 艾克佐迪奥斯」效果的「混沌幻影」被破坏时被除外了，没有送去墓地。",
+  "change": "引擎内核决定离场去向时（card.cpp 的 leave_field_redirect），把「混沌幻影」复制来的『这张卡从场上离开的场合除外』也算了进去；复制来的效果要等它真的移动之后才失效。改法：离场的卡自己复制得到的『离场时改送别处』效果，在它离场时不再适用（card.cpp 第 2295–2297 行）。只按『复制得到的效果』这个性质判断，不涉及具体卡号。",
+  "files": [
+    "card.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

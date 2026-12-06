@@ -1,0 +1,11 @@
+--- a/c19847532.lua
++++ b/c19847532.lua
+@@ -40,6 +40,8 @@
+ end
+ function c19847532.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local ct=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
++	--fewer Spells/Traps on the field than the banished monsters: none of them is destroyed
++	if Duel.GetMatchingGroupCount(c19847532.desfilter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,nil)<ct then return end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+ 	local g=Duel.SelectMatchingCard(tp,c19847532.desfilter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,ct,ct,nil)
+ 	Duel.HintSelection(g)

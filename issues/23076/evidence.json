@@ -1,0 +1,45 @@
+{
+  "id": "23076",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "兽烈之争(36809777)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23076&request_locale=ja",
+  "ruling": "官方 23076：「大宇宙」②（只要这张卡在魔法与陷阱区域存在，送去墓地的卡不去墓地而除外）适用中发动「兽烈之争」的场合，因『双方玩家在自身场上有相同种类（仪式·融合·同调·超量·连接）的怪兽 2 只以上存在的场合，必须把那个种类的怪兽送去墓地直到变成 1 只』而送去墓地的怪兽被「大宇宙」的效果除外。那之后，不进行『送去墓地的玩家从卡组抽出自身场上的怪兽种类数量的卡』。",
+  "before": "修前：怪兽被「大宇宙」除外了，那个玩家仍然抽卡。",
+  "change": "「兽烈之争」脚本 c36809777.lua 第 45–50 行只要有需要整理的怪兽就记下『这个玩家送去墓地了』，不管它们是不是真的到了墓地。改成：送去墓地的处理后，那些怪兽里有确实在墓地的，才算这个玩家送去墓地、之后抽卡。",
+  "files": [
+    "c36809777.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

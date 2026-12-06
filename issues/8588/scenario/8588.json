@@ -1,0 +1,42 @@
+{
+ "qa_id": 8588,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [40640057, 40640057, 40640057],
+    "szone": [
+     {"seq": 0, "code": 9995766, "position": "faceup"},
+     {"seq": 1, "code": 87046457, "position": "facedown"}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [40640057, 40640057, 40640057]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 87046457, "from": "szone"}, "note": "第1回合发动超越死线"},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_ep"}, "note": "第1次自己的结束阶段"},
+   {"player": 1, "decision": "idle", "choose": {"cmd": "to_ep"}},
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_ep"}, "note": "第3回合：第2次自己的结束阶段"}
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 87046457, "player": 0, "count": 1},
+  {"type": "card_count", "card": 9995766, "player": 0, "location": "szone", "count": 1},
+  {"type": "event_match", "event": "turn", "fields": {"turn": 4}, "present": true}
+ ],
+ "assertions": [
+  {"type": "card_count", "card": 87046457, "player": 0, "location": "grave", "count": 1}
+ ]
+}

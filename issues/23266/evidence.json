@@ -1,0 +1,85 @@
+{
+  "id": "23266",
+  "kind": "official-qa",
+  "cards": [
+    "电子暗黑嵌合体(5370235)",
+    "电子龙(70095154)",
+    "电子终结龙(1546123)",
+    "嵌合要塞龙(79229522)",
+    "坏星坏兽 席兹奇埃鲁(63941210)",
+    "铠皇龙-电子暗黑终结龙(37542782)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23266&request_locale=ja",
+  "ruling": "官方 23266：「电子暗黑嵌合体」①的『这个回合，自己只能把龙族·机械族的「电子」怪兽作为融合素材』适用中，为了特殊召唤「嵌合要塞龙」而送去墓地的怪兽当作融合素材。因此可以把怪兽区域的「电子」怪兽送去墓地特殊召唤「嵌合要塞龙」，但不能把「坏星坏兽 席兹奇埃鲁」这种「电子」以外的机械族怪兽、或者魔法与陷阱区域的「电子龙」作为融合素材送去墓地。「铠皇龙-电子暗黑终结龙」用●的方法特殊召唤时解放的怪兽也当作融合素材（种族被当作龙族·机械族以外、或者卡名不再是「电子」的话不能解放来特殊召唤）。",
+  "before": "修前：「电子暗黑嵌合体」的限制下，魔法与陷阱区域的「电子龙」仍可以作为「嵌合要塞龙」的素材送去墓地。",
+  "change": "「电子暗黑嵌合体」脚本 c5370235.lua 的限制（第 98–102 行）只看卡的种族和卡名字段，魔法与陷阱区域的「电子龙」按卡片资料仍是机械族「电子」怪兽，所以没被限制。改成：魔法与陷阱区域的卡不是怪兽，也不能作为融合素材。",
+  "files": [
+    "c5370235.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c-after.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

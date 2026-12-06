@@ -1,0 +1,12 @@
+--- a/c71187462.lua
++++ b/c71187462.lua
+@@ -57,7 +57,8 @@
+ 		local tg=g:SelectWithSumEqual(tp,Card.GetLevel,lv,1,99)
+ 		if #tg>0 then
+ 			tg:AddCard(c)
+-			if Duel.SendtoGrave(tg,REASON_EFFECT)>1 and tg:IsExists(Card.IsLocation,1,nil,LOCATION_GRAVE) then
++			--if this card or a monster from the Deck is banished instead of going to the GY, the effect ends there
++			if Duel.SendtoGrave(tg,REASON_EFFECT)>1 and tg:FilterCount(Card.IsLocation,nil,LOCATION_GRAVE)==#tg then
+ 				Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+ 				local sg=Duel.SelectMatchingCard(tp,c71187462.sfilter,tp,LOCATION_EXTRA,0,1,1,nil,e,tp,nil)
+ 				if sg:GetCount()>0 then

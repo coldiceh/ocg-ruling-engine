@@ -1,0 +1,12 @@
+--- a/c95697223.lua
++++ b/c95697223.lua
+@@ -10,7 +10,9 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c95697223.filter(c)
++	--a monster that cannot attack cannot be targeted
+ 	return c:IsFaceup() and c:IsRace(RACE_DRAGON) and c:IsStatus(STATUS_SPSUMMON_TURN)
++		and not c:IsHasEffect(EFFECT_CANNOT_ATTACK) and not c:IsHasEffect(EFFECT_CANNOT_ATTACK_ANNOUNCE)
+ end
+ function c95697223.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and c95697223.filter(chkc) end

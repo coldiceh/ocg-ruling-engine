@@ -1,0 +1,16 @@
+--- a/c78422252.lua
++++ b/c78422252.lua
+@@ -37,9 +37,10 @@
+ 	Duel.NegateAttack()
+ end
+ function c78422252.spcon(e,tp,eg,ep,ev,re,r,rp)
+-	local a=Duel.GetAttacker()
+-	local d=Duel.GetAttackTarget()
+-	return a==Duel.GetAttacker() and bit.band(d:GetBattlePosition(),POS_DEFENSE)~=0
++	--the monster this card destroyed by battle was in Defense Position (whichever of the two attacked)
++	local c=e:GetHandler()
++	local bc=c:GetBattleTarget()
++	return c:IsRelateToBattle() and bc and bc:IsType(TYPE_MONSTER) and bit.band(bc:GetBattlePosition(),POS_DEFENSE)~=0
+ end
+ function c78422252.filter(c,e,tp)
+ 	return c:IsSetCard(0x100d) and c:IsLevelBelow(4) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)

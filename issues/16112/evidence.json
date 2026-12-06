@@ -1,0 +1,64 @@
+{
+  "id": "16112",
+  "kind": "official-qa",
+  "cards": [
+    "No.81 超重型炮塔列车 优越多拉炮(49032236)",
+    "真闪珖龙 星尘·录(89474727)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16112&request_locale=ja",
+  "ruling": "官方 16112：「No.81 超重型炮塔列车 优越多拉炮」的①（直到回合结束时，作为对象的怪兽不受那只怪兽以外的卡的效果影响）适用中的「真闪珖龙 星尘·录」，不能发动自身的①（这张卡直到回合结束时不受其他卡的效果影响）。",
+  "before": "修前：优越多拉炮的①已经让真闪珖龙不受其他卡的效果影响以后，引擎仍然允许真闪珖龙发动①（除外墓地的同调怪兽作代价）。",
+  "change": "两张卡的免疫都是用 EFFECT_IMMUNE_EFFECT 加一个过滤函数写的（c49032236.lua 的 efilter、c89474727.lua 的 efilter），函数没法比较两个免疫是不是同一种，所以真闪珖龙①的发动检查不知道『发动了也不会改变什么』。改法：新加一个效果代码 EFFECT_UNAFFECTED_BY_OTHER_CARDS（970，constant.lua），它是一个标记，意思是『这只怪兽现在不受自身以外所有卡的效果影响』，和做到这件事的 EFFECT_IMMUNE_EFFECT 一起登记、期限相同。优越多拉炮①处理时给对象登记这个标记（c49032236.lua 第 38–41 行；要在免疫之前登记，因为对象一旦免疫，这次效果再登记的东西会被拒收）；真闪珖龙①处理时也给自己登记（c89474727.lua 第 58–61 行）。真闪珖龙①新加发动条件 c89474727.immcon（第 20–21、41–43 行）：已经有这个标记时不能发动。两张卡互不点名，只改了脚本，没有改内核。",
+  "files": [
+    "c49032236.lua",
+    "c89474727.lua",
+    "constant.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "dora-then-not-offered.json",
+      "after": "dora-then-not-offered.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-chain-to-dora.json",
+      "after": "adj-chain-to-dora.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-forbidden-lance.json",
+      "after": "adj-forbidden-lance.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-next-own-turn.json",
+      "after": "adj-next-own-turn.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

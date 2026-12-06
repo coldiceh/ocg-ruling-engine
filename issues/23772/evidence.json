@@ -1,0 +1,44 @@
+{
+  "id": "23772",
+  "kind": "official-qa",
+  "cards": [
+    "脆刃之剑(41927278)",
+    "守墓的从者(99690140)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23772&request_locale=ja",
+  "ruling": "官方 23772：装备「脆刃之剑」、攻击力 2700 的「守墓的从者」直接攻击对方时，对方受到 2700 效果伤害，自己受到 2700 战斗伤害。先看「脆刃之剑」的『装备怪兽的战斗发生的战斗伤害由双方玩家承受』——双方受到的都是「守墓的从者」给与的战斗伤害；再看「守墓的从者」的『这张卡给与对方玩家的战斗伤害当作效果伤害』——它只适用于给与对方的那一份。",
+  "before": "修前：同样的直接攻击，对方受到 2700 效果伤害，自己一点伤害都不受（基本分保持 8000，没有伤害事件）。",
+  "change": "内核 processor.cpp 计算战斗伤害时（calculate_battle_damage，第 3562 行起），只要给与伤害的怪兽有『战斗伤害当作效果伤害』的效果，就整段跳过『双方都受战斗伤害』的处理；发伤害时（第 3049 行起）也把两边都当效果伤害。改成：有『双方都受战斗伤害』时，控制者自己也受同样数值；发伤害时只有给与对方的那一份当效果伤害，控制者自己的那一份仍是战斗伤害（并照常发出战斗伤害前的事件）。",
+  "files": [
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

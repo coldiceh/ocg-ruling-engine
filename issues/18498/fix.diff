@@ -1,0 +1,14 @@
+--- a/c10441498.lua
++++ b/c10441498.lua
+@@ -58,7 +58,10 @@
+ 	end
+ end
+ function c10441498.thfilter2(c,tp)
+-	return c:IsType(TYPE_MONSTER) and c:IsPreviousLocation(LOCATION_ONFIELD+LOCATION_HAND) and c:IsPreviousControler(tp)
++	if not c:IsPreviousControler(tp) then return false end
++	--released from the field: it must have been a monster there (a Trap Card treated as a monster also counts)
++	if c:IsPreviousLocation(LOCATION_ONFIELD) then return c:GetPreviousTypeOnField()&TYPE_MONSTER~=0 end
++	return c:IsPreviousLocation(LOCATION_HAND) and c:IsType(TYPE_MONSTER)
+ end
+ function c10441498.thcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c10441498.thfilter2,1,e:GetHandler(),tp)

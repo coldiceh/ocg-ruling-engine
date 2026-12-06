@@ -1,0 +1,65 @@
+{
+  "id": "10214",
+  "kind": "official-qa",
+  "cards": [
+    "异热同心武器-阿修罗副腕(40941889)",
+    "No.39 希望皇 霍普(84013237)",
+    "工作列车 红色信号(34475451)",
+    "无赖特急 蝙蝠列车(24919805)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10214&request_locale=ja",
+  "ruling": "官方 10214：装备着「异热同心武器-阿修罗副腕」的自己的「No.39 希望皇 霍普」向对方的「无赖特急 蝙蝠列车」攻击宣言时，对方从手卡发动「工作列车 红色信号」的效果，把攻击对象转移为它并进行了伤害计算。这次战斗之后，这只霍普不能再向「工作列车 红色信号」攻击（已经和它进行过伤害计算）；但可以再向当初被选为攻击对象的「无赖特急 蝙蝠列车」攻击。",
+  "before": "修前：这次战斗之后，霍普再次攻击时「无赖特急 蝙蝠列车」不在可选的攻击对象里，只能选对方场上的其他怪兽。",
+  "change": "内核 processor.cpp：「工作列车 红色信号」用『由效果进行伤害计算』（Duel.CalculateDamage）来转移攻击对象。引擎在这次伤害计算开始时把红色信号记为『已攻击过的怪兽』（原有）；伤害计算结束、恢复原来那次攻击时（第 3353 行起），以及战斗流程随后收尾这次被取消的攻击时（第 2797 行起），又各把原来宣言的对象蝙蝠列车记为『已攻击过』。「阿修罗副腕」『装备怪兽可以向对方场上的全部怪兽各作 1 次攻击』正是按这份记录决定还能攻击哪些怪兽，于是蝙蝠列车被排除。改为：同一只攻击怪兽在效果进行的伤害计算里和另一只怪兽战斗过时，这次攻击算作对那只怪兽的攻击，不再把原来宣言的对象记为已攻击过（第 3319 行记下伤害计算确实进行了，第 3353–3368 行判断这种情况并留下标记，第 2801–2805 行据此不再记录；标记加在 field.h 第 270 行，每次攻击宣言时清零，第 2720 行）。伤害计算没有进行（怪兽已不在怪兽区域）、换成别的攻击怪兽，或者原来宣言的是直接攻击的情况，保持原来的记录方式（第 3353–3358 行的判断里要求原来宣言的对象是怪兽，参照官方 16016 (D)）。",
+  "files": [
+    "field.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "direct-redirect-truck-no-monster-attack.json",
+      "after": "direct-redirect-truck-no-monster-attack.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "plain-attacker-redirected-no-second-attack.json",
+      "after": "plain-attacker-redirected-no-second-attack.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

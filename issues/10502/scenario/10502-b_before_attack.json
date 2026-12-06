@@ -1,0 +1,165 @@
+{
+ "qa_id": 10502,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 64398890,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 44430454,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 82732705,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 5318639,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 64398890,
+     "from": "mzone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 5318639,
+       "from": "szone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 82732705,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 64398890
+    },
+    "note": "before-fix replay only: actually declare the attack the official answer forbids (direct attack, 1300 damage)"
+   }
+  ],
+  "probes": [
+   {
+    "after": 5,
+    "player": 0,
+    "decision_kind": "battle",
+    "target": {
+     "card": 64398890,
+     "cmd": "attack"
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 64398890,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 5318639,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "chaining_order",
+   "cards": [
+    64398890,
+    82732705
+   ]
+  },
+  {
+   "type": "card_state",
+   "card": 64398890,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": true
+  },
+  {
+   "type": "card_count",
+   "card": 82732705,
+   "player": 1,
+   "location": "szone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+--- a/procedure.lua
++++ b/procedure.lua
+@@ -394,16 +394,32 @@
+ 	local hg=g:Filter(Auxiliary.SynMixHandFilter,nil,tp,syncard)
+ 	local hct=hg:GetCount()
+ 	if hct>0 then
+-		local found=false
++		--each material in hand is added by one material on the field that allows it,
++		--and each of those adds at most its own number of materials from the hand
++		local prov={}
+ 		for c in Auxiliary.Next(g) do
+ 			local he,hf,hmin,hmax=c:GetHandSynchro()
+ 			if he then
+-				found=true
+-				if hf and hg:IsExists(Auxiliary.SynLimitFilter,1,c,hf,he,syncard) then return false end
+-				if (hmin and hct<hmin) or (hmax and hct>hmax) then return false end
++				if hmin and hct<hmin then return false end
++				prov[#prov+1]={he,hf,hmax or 99,0}
+ 			end
+ 		end
+-		if not found then return false end
++		if #prov==0 then return false end
++		local hl={}
++		for hc in Auxiliary.Next(hg) do hl[#hl+1]=hc end
++		local function assign(i)
++			if i>#hl then return true end
++			for _,p in ipairs(prov) do
++				if p[4]<p[3] and not Auxiliary.SynLimitFilter(hl[i],p[2],p[1],syncard) then
++					p[4]=p[4]+1
++					local ok=assign(i+1)
++					p[4]=p[4]-1
++					if ok then return true end
++				end
++			end
++			return false
++		end
++		if not assign(1) then return false end
+ 	end
+ 	return true
+ end

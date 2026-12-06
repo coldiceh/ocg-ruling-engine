@@ -1,0 +1,81 @@
+{
+ "id": "P06",
+ "title": "回合玩家宣言进入结束阶段时，对方的响应窗口",
+ "origin": "constructed for replay-rule and probe coverage (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 11091375,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "hand": [
+     4206964
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 1,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 4206964
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  },
+  {
+   "type": "probe_window",
+   "index": 0,
+   "kind": "chain",
+   "contains_target": false
+  }
+ ],
+ "expected_log_sha256": "c57793953a06b468eb97051b25f55c120d3a0f7a3fc6a1c43490bce5322356e1",
+ "note": "核心在主要阶段结束、进入下一阶段之前给对方一个响应窗口（0 选项的 SELECT_CHAIN），所以这里是“未出现”而不是“未到达”。"
+}

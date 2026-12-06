@@ -1,0 +1,12 @@
+--- a/c36704180.lua
++++ b/c36704180.lua
+@@ -27,7 +27,8 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c36704180.filter(c,tp)
+-	return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:IsSetCard(0x10db) and c:IsPreviousControler(tp)
++	--judged by how it was on the field: e.g. "Phantom of Chaos" that had a "The Phantom Knights" monster's name
++	return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:IsPreviousSetCard(0x10db) and c:IsPreviousControler(tp)
+ 		and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousPosition(POS_FACEUP)
+ end
+ function c36704180.condition(e,tp,eg,ep,ev,re,r,rp)

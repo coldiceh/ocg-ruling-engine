@@ -1,0 +1,222 @@
+{
+ "qa_id": 24336,
+ "note": "官方点名同样处理的代理龙（真实回合）：P0场上 剑击指挥(0号格，带1个素材)、代理龙(1号格，连接左右)、魔物狩人(3号格，不在连接区)。第1回合P0盖放雷破，第2回合P0发动雷破，丢弃机关炮装甲车、以自己的魔物狩人为对象；处理时P0适用代理龙，代替破坏选连接区的剑击指挥。官方：剑击指挥不能再适用自己的代替破坏效果，被破坏。探测从P0选完代替对象开始，到这条连锁结束为止，看P0有没有收到剑击指挥的代替破坏询问。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 25341652,
+      "seq": 0,
+      "position": "faceup_attack",
+      "overlay": [
+       2118022
+      ]
+     },
+     {
+      "code": 22862454,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 1184620,
+      "seq": 3,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     4178474,
+     2311603
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 1784619,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 4178474
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 4178474,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2311603,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 22862454,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 25341652,
+       "controller": 0
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 8,
+    "player": 0,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 25341652
+    },
+    "until": "chain_end",
+    "note": "P0用代理龙选中剑击指挥之后、这条连锁结束之前，P0是否收到剑击指挥的代替破坏询问"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 4178474,
+   "turn": 2,
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 6,
+   "match": {
+    "kind": "effect_yn",
+    "player": 0,
+    "card": {
+     "card": 22862454
+    },
+    "desc": 96,
+    "turn": 2
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 1184620,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  },
+  {
+   "type": "card_count",
+   "card": 25341652,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 25341652,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "effect",
+     "replace"
+    ]
+   },
+   "count": 1
+  }
+ ]
+}

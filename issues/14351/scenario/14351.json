@@ -1,0 +1,240 @@
+{
+ "qa_id": 14351,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 51316684,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "special",
+       "from": "hand"
+      }
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 2311603,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 2483611,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 98045062,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 83968380,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 51316684
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2311603,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    },
+    "note": "狱火机·巴力攻击对方怪兽"
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_m2"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 98045062,
+     "from": "szone"
+    },
+    "note": "战斗阶段中对方发动敌人操纵器"
+   },
+   {
+    "player": 1,
+    "decision": "select_option",
+    "choose": {
+     "option": 1568720993
+    },
+    "note": "选夺取控制权"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2483611,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    },
+    "note": "解放对方自己的怪兽"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 51316684,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    },
+    "note": "对象：巴力"
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 2
+     }
+    },
+    "note": "控制权转移的格子"
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "to_m2"
+    },
+    "note": "结束战斗阶段"
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 51316684,
+     "from": "mzone",
+     "controller": 1,
+     "desc": 821066944
+    },
+    "note": "修后录像多出的一步：战斗阶段结束时，取得控制权的对方（P1）发动巴力①"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 83968380,
+       "from": "szone",
+       "controller": 1
+      }
+     ]
+    },
+    "note": "修后录像多出的一步：①处理，选场上1张卡除外（选P1自己盖放的强欲之瓶，巴力留在场上，证据不变）"
+   }
+  ],
+  "probes": [
+   {
+    "after": 10,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 51316684
+    },
+    "note": "战斗阶段结束时，取得控制权的对方能否发动巴力①"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 98045062,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_match",
+   "event": "attack",
+   "fields": {
+    "attacker": {
+     "player": 0,
+     "location": "mzone",
+     "seq": 2,
+     "position": "faceup_attack"
+    }
+   },
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 51316684,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  }
+ ]
+}

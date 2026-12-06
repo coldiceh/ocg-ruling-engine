@@ -1,0 +1,44 @@
+{
+  "id": "20796",
+  "kind": "official-qa",
+  "cards": [
+    "DDD 命运王 零·拉普拉斯(21686473)",
+    "亚马逊剑士(94004268)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20796&request_locale=ja",
+  "ruling": "官方 20796：「DDD 命运王 零·拉普拉斯」的“那个时候，自己受到的战斗伤害变成 0”，是把「DDD 命运王 零·拉普拉斯」被战斗破坏时产生的、自己受到的战斗伤害变成 0 的效果。提问的状况里，被战斗破坏的不是「DDD 命运王 零·拉普拉斯」，而是对方的「亚马逊剑士」。这个场合，由于「亚马逊剑士」的“这张卡进行战斗让控制者受到的战斗伤害由对方代受”的效果，自己照常受到战斗伤害（不会变成 0）。（提问：用发动了②（伤害计算前，这张卡的攻击力直到伤害步骤结束时变成那只对方怪兽原本攻击力的 2 倍）的「DDD 命运王 零·拉普拉斯」攻击对方表侧攻击表示的「亚马逊剑士」，「亚马逊剑士」被战斗破坏，那次战斗伤害由自己代受。这时④（1 回合 1 次不会被战斗破坏，那个时候自己受到的战斗伤害变成 0）适用吗？）",
+  "before": "修前：「DDD 命运王 零·拉普拉斯」（攻击力 3000）战斗破坏「亚马逊剑士」（1500）时，被反弹给自己的 1500 战斗伤害变成了 0。",
+  "change": "「DDD 命运王 零·拉普拉斯」脚本 c21686473.lua 第 115–128 行（④“战斗伤害变成 0”的判断）只看这回合④是否已经用过，没用过就让这张卡参与的任何战斗都不给自己造成战斗伤害。改成：只有这次战斗里这张卡会被战斗破坏（④让它留在场上）时，自己受到的战斗伤害才变成 0。对照：不发动②、以攻击力 0 攻击「亚马逊剑士」被反过来战斗破坏时，它留在场上、自己不受伤害，修前修后一样。",
+  "files": [
+    "c21686473.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "laplace-loses-control.json",
+      "after": "laplace-loses-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+--- a/card.cpp
++++ b/card.cpp
+@@ -3999,12 +3999,18 @@
+ 		return FALSE;
+ 	return TRUE;
+ }
++// Card.IsCanTurnSet: may this card be chosen for, or count toward, an effect of playerid that turns it face-down?
++// Rules (Link, Token, already face-down) and restrictions on Setting decide this: field effects such as
++// "monsters cannot be Set" and player effects such as "your opponent cannot Set cards".
++// An EFFECT_CANNOT_TURN_SET that only protects this card (single, equip, target or Xyz-material effect,
++// "this face-up card cannot be changed to face-down") does not stop such an effect from being activated or
++// this card from being chosen; it only stops the change itself (field::change_position).
+ int32_t card::is_capable_turn_set(uint8_t playerid) {
+ 	if(data.type & (TYPE_LINK | TYPE_TOKEN))
+ 		return FALSE;
+ 	if(is_position(POS_FACEDOWN))
+ 		return FALSE;
+-	if(is_affected_by_effect(EFFECT_CANNOT_TURN_SET))
++	if(find_effect(pduel->game_field->effects.aura_effect, EFFECT_CANNOT_TURN_SET, default_aura_filter))
+ 		return FALSE;
+ 	if(pduel->game_field->is_player_affected_by_effect(playerid, EFFECT_CANNOT_TURN_SET))
+ 		return FALSE;
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -4855,7 +4855,8 @@
+ 				|| (pcard->data.type & TYPE_LINK)
+ 				|| pcard->get_status(STATUS_SUMMONING | STATUS_SPSUMMON_STEP)
+ 				|| !pcard->is_affect_by_effect(reason_effect) || npos == opos
+-				|| (!(pcard->data.type & TYPE_TOKEN) && (opos & POS_FACEUP) && (npos & POS_FACEDOWN) && !pcard->is_capable_turn_set(reason_player))
++				|| (!(pcard->data.type & TYPE_TOKEN) && (opos & POS_FACEUP) && (npos & POS_FACEDOWN)
++					&& (!pcard->is_capable_turn_set(reason_player) || pcard->is_affected_by_effect(EFFECT_CANNOT_TURN_SET)))
+ 				|| (reason_effect && pcard->is_affected_by_effect(EFFECT_CANNOT_CHANGE_POS_E))) {
+ 				cit = targets->container.erase(cit);
+ 			}

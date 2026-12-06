@@ -1,0 +1,99 @@
+{
+  "id": "20420",
+  "kind": "official-qa",
+  "cards": [
+    "黑色花园(71645242)",
+    "黑牙之魔术师(75672051)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20420&request_locale=ja",
+  "ruling": "官方 20420：「黑牙之魔术师」灵摆效果①（以对方场上 1 只表侧表示怪兽为对象，那只怪兽的攻击力直到回合结束时变成一半，那之后这张卡破坏）处理时，对象怪兽已经因别的效果变成里侧守备表示的话，攻击力变成一半的处理不能适用，所以之后破坏这张卡的处理也不进行。官方列出的其他效果同样：处理时适用效果的怪兽是里侧守备表示的场合，什么也不处理，其中包括「黑色花园」①（那些怪兽的攻击力变成一半，那之后那控制者在对方场上特殊召唤 1 只「蔷薇衍生物」）。",
+  "before": "修前：「黑色花园」①处理时，召唤的那只怪兽已经被「月之书」变成里侧守备表示，攻击力变成一半没有适用，但仍然在对方场上特殊召唤了「蔷薇衍生物」。",
+  "change": "「黑色花园」脚本 c71645242.lua 第 72–94 行：攻击力变成一半只对表侧表示的怪兽适用，但之后的特殊召唤衍生物不管有没有怪兽真的变成一半都会进行。改成记下哪一方的怪兽确实变成了一半，只为那一方进行之后的衍生物特殊召唤；一只也没有变成一半时什么也不处理。",
+  "files": [
+    "c71645242.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-f.json",
+      "after": "auto-f-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-f-control1.json",
+      "after": "auto-f-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-g-adjacent.json",
+      "after": "auto-g-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-h-adjacent.json",
+      "after": "auto-h-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

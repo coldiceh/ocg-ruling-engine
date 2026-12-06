@@ -1,0 +1,146 @@
+{
+ "qa_id": 19096,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 41589166,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "normal",
+       "from": "hand"
+      }
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 43959432,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 43959432,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 41589166,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 43959432,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_match",
+   "event": "become_target",
+   "fields": {
+    "cards": [
+     {
+      "player": 0,
+      "location": "mzone",
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   "present": true
+  },
+  {
+   "type": "event_match",
+   "event": "chain_solved",
+   "fields": {},
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 41589166,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 43959432,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 43959432,
+   "player": 0,
+   "location": "mzone",
+   "field": "type",
+   "has_bits": 1,
+   "lacks_bits": 4
+  }
+ ]
+}

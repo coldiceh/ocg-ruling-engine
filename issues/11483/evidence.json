@@ -1,0 +1,44 @@
+{
+  "id": "11483",
+  "kind": "official-qa",
+  "cards": [
+    "先史遗产技术(90951921)",
+    "过浅的墓穴(43434803)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11483&request_locale=ja",
+  "ruling": "官方 11483：用「过浅的墓穴」等效果把怪兽里侧守备表示特殊召唤的回合，不能发动「先史遗产技术」（这张卡发动的回合，自己不能把「先史遗产」怪兽以外的怪兽特殊召唤）；即使「过浅的墓穴」的对象是「先史遗产」怪兽，里侧守备表示特殊召唤的回合也不能发动。",
+  "before": "修前：「过浅的墓穴」把「先史遗产」怪兽里侧守备表示特殊召唤的回合，仍可以发动「先史遗产技术」。",
+  "change": "「先史遗产技术」脚本 c90951921.lua 第 16–18 行：统计“这个回合有没有特殊召唤过「先史遗产」以外的怪兽”时，里侧特殊召唤的「先史遗产」怪兽也被当成「先史遗产」。改成里侧表示特殊召唤的怪兽不算「先史遗产」怪兽。表侧表示特殊召唤「先史遗产」怪兽的对照 10.json 照常可以发动。",
+  "files": [
+    "c90951921.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+ "qa_id": 16474,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 16255173,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     32864,
+     91152256,
+     83764718
+    ],
+    "szone": [
+     {
+      "code": 82732705,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 18108166,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     84636823
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 16255173,
+     "controller": 0,
+     "from": "mzone",
+     "seq": 0,
+     "desc": 260082768,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 32864,
+       "seq": 0,
+       "from": "hand",
+       "controller": 0
+      },
+      {
+       "card": 91152256,
+       "seq": 1,
+       "from": "hand",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 18108166,
+       "seq": 0,
+       "from": "mzone",
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 82732705,
+     "controller": 0,
+     "from": "szone",
+     "seq": 0,
+     "desc": 0,
+     "cmd": "activate"
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "equipped",
+    "before_step": 4
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 16255173,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 18108166,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "szone"
+    }
+   }
+  },
+  {
+   "type": "card_state",
+   "player": 0,
+   "card": 16255173,
+   "location": "mzone",
+   "field": "attack",
+   "value": 4500,
+   "snapshot": "equipped"
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 82732705,
+   "fields": {
+    "link": 1
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "player": 0,
+   "card": 16255173,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2500
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 18108166,
+   "fields": {
+    "from": {
+     "location": "szone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "rule"
+    ]
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 18108166,
+   "player": 0,
+   "location": "szone",
+   "count": 0
+  }
+ ],
+ "note": "19273 对照 negate-jupiter.json 的改正副本（原文件未改）。原对照第 1 条断言『技能抽取无效宏大木星后幻壳龙仍在魔陷区』只是照抄修前引擎，和官方 16474（宏大木星在名单内：无效后装备卡被破坏、不算被效果破坏）相反；这里换成官方 16474 的结论，第 0 条攻击力 2500 保留。"
+}

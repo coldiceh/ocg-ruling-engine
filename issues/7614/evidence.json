@@ -1,0 +1,45 @@
+{
+  "id": "7614",
+  "kind": "official-qa",
+  "cards": [
+    "诱饵人偶(7165085)",
+    "白龙忍者(99212922)",
+    "奈落的落穴(29401950)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7614&request_locale=ja",
+  "ruling": "官方 7614：「诱饵人偶」的处理是把作为对象的卡翻开确认，那张卡是发动时机不正确的陷阱卡的场合，不让它发动而把它破坏。对方怪兽区域有表侧表示的「白龙忍者」（自己场上的魔法·陷阱卡不会被卡的效果破坏）、它的效果适用中时，那张卡不被破坏，以里侧表示留在魔法与陷阱区域。",
+  "before": "修前：对方有「白龙忍者」时，「诱饵人偶」翻开确认对方盖着的「奈落的落穴」（主要阶段发动时机不正确），破坏不了，引擎就把它按规则送去了墓地。",
+  "change": "「诱饵人偶」脚本 c7165085.lua 第 72–76 行：发动时机不正确的分支里，破坏失败时会改为按规则送去墓地。这个分支里那张卡只是被翻开确认，没有变成表侧表示，不被破坏时应该照原样盖着。去掉『破坏失败就送去墓地』，只保留破坏。（没有发动效果的陷阱卡那个分支会先把卡变成表侧，那里保留原写法。）",
+  "files": [
+    "c7165085.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "12870",
+  "kind": "official-qa",
+  "cards": [
+    "破坏城壁的大枪(242146)",
+    "沙漠之光(93747864)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12870&request_locale=ja",
+  "ruling": "官方 12870：装备了「破坏城壁的大枪」的怪兽宣言攻击时，攻击对象是里侧守备表示的话，「破坏城壁的大枪」的效果适用。所以在宣言攻击的战斗步骤发动「沙漠之光」，攻击对象从里侧守备变成表侧守备，『装备怪兽的攻击力上升 1500』的效果仍然适用。",
+  "before": "修前：对里侧守备怪兽宣言攻击后，战斗步骤里「沙漠之光」把它翻成表侧守备，伤害计算时装备怪兽的攻击力没有上升 1500。",
+  "change": "脚本 c242146.lua 第 12–18 行只看伤害步骤开始时攻击对象是不是里侧守备。加上：攻击宣言时记下攻击对象是里侧守备（第 9–11 行后新增），伤害计算时对象还是同一只怪兽的话同样上升 1500。",
+  "files": [
+    "c242146.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

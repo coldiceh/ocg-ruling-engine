@@ -1,0 +1,33 @@
+--- a/c32912040.lua
++++ b/c32912040.lua
+@@ -67,7 +67,7 @@
+ end
+ function c32912040.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and Duel.SendtoGrave(tc,REASON_EFFECT)~=0 then
++	if tc:IsRelateToEffect(e) and Duel.SendtoGrave(tc,REASON_EFFECT)~=0 and tc:IsLocation(LOCATION_GRAVE) then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
+ 		local g=Duel.SelectMatchingCard(tp,c32912040.filter,tp,LOCATION_DECK,0,1,1,nil,tp,tc:GetCode())
+ 		if g:GetCount()>0 then
+--- a/c69529337.lua
++++ b/c69529337.lua
+@@ -76,7 +76,7 @@
+ end
+ function c69529337.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and Duel.SendtoGrave(tc,REASON_EFFECT)~=0 then
++	if tc:IsRelateToEffect(e) and Duel.SendtoGrave(tc,REASON_EFFECT)~=0 and tc:IsLocation(LOCATION_GRAVE) then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
+ 		local g=Duel.SelectMatchingCard(tp,c69529337.filter,tp,LOCATION_DECK,0,1,1,nil,tp,tc:GetCode())
+ 		if g:GetCount()>0 then
+--- a/c95923441.lua
++++ b/c95923441.lua
+@@ -43,7 +43,7 @@
+ end
+ function c95923441.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsRelateToEffect(e) and Duel.SendtoGrave(tc,REASON_EFFECT)~=0 then
++	if tc:IsRelateToEffect(e) and Duel.SendtoGrave(tc,REASON_EFFECT)~=0 and tc:IsLocation(LOCATION_GRAVE) then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOFIELD)
+ 		local g=Duel.SelectMatchingCard(tp,c95923441.filter,tp,LOCATION_DECK,0,1,1,nil,tp,tc:GetCode())
+ 		if g:GetCount()>0 then

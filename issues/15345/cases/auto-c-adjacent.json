@@ -1,0 +1,96 @@
+{
+ "qa_id": 15345,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     53025096
+    ],
+    "hand": [
+     19221310
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 9272381,
+      "seq": 0,
+      "position": "faceup_attack",
+      "overlay": [
+       2311603
+      ]
+     }
+    ],
+    "szone": [],
+    "grave": []
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [
+   {
+    "after": 0,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "activate",
+     "card": 19221310
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 9272381,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 9272381,
+   "player": 1,
+   "location": "mzone",
+   "field": "overlay",
+   "value": [
+    {
+     "card": 2311603,
+     "name": "机关炮装甲车"
+    }
+   ]
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "absent"
+  }
+ ]
+}

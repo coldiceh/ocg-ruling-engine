@@ -1,0 +1,138 @@
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -992,6 +992,79 @@
+ 		return (peffect->hint_timing[0] & core.hint_timing[1]) || (peffect->hint_timing[1] & core.hint_timing[0]);
+ }
+ // core.spe_effect[p]: # of optional trigger effects, activate/quick effect with hints
++// process_phase_event, arg2 (besides 0x1 = the other player has just passed, 0x2 = the non-turn player has priority):
++// At the start of a phase the turn player, then the opponent, may act in any order or pass, also while they have
++// processes that must be performed; those must be performed, from the turn player, only once both players have passed
++// one after the other.
++constexpr uint32_t PHASE_MANDATORY_STAGE = 0x4;		// both players have passed: processes that must be performed are forced
++constexpr uint32_t PHASE_PASSED_WITH_MANDATORY = 0x8;	// the player who has just passed still had processes that must be performed
++constexpr uint32_t PHASE_WINDOW_MANDATORY = 0x10;		// the window being offered lets the player pass with such processes left
++// whether player p could now do something optional at this phase event (an optional trigger of the phase, or a card or
++// effect activated freely): only then can it matter that the other player leaves a process that must be performed for later
++static bool phase_has_optional(field* pfield, uint8_t p, const tevent& test_event) {
++	auto pr = pfield->effects.trigger_o_effect.equal_range(test_event.event_code);
++	for(auto eit = pr.first; eit != pr.second;) {
++		effect* peffect = eit->second;
++		++eit;
++		peffect->set_activate_location();
++		if(peffect->is_activateable(p, test_event))
++			return true;
++	}
++	pr = pfield->effects.activate_effect.equal_range(EVENT_FREE_CHAIN);
++	for(auto eit = pr.first; eit != pr.second;) {
++		effect* peffect = eit->second;
++		++eit;
++		peffect->set_activate_location();
++		if(peffect->is_chainable(p) && peffect->is_activateable(p, test_event))
++			return true;
++	}
++	pr = pfield->effects.quick_o_effect.equal_range(EVENT_FREE_CHAIN);
++	for(auto eit = pr.first; eit != pr.second;) {
++		effect* peffect = eit->second;
++		++eit;
++		peffect->set_activate_location();
++		if(peffect->is_chainable(p) && peffect->is_activateable(p, test_event))
++			return true;
++	}
++	pr = pfield->effects.continuous_effect.equal_range(EVENT_FREE_CHAIN);
++	for(auto eit = pr.first; eit != pr.second;) {
++		effect* peffect = eit->second;
++		++eit;
++		if(peffect->get_handler_player() == p && peffect->is_activateable(p, test_event))
++			return true;
++	}
++	return false;
++}
++// whether player p still has a process that must be performed at this phase event (a mandatory trigger of the phase, a
++// continuous process of the phase, the return of control in the End Phase): the ones step 0 marks as forced for p
++static bool phase_has_mandatory(field* pfield, uint8_t p, const tevent& test_event, int32_t phase) {
++	auto pr = pfield->effects.trigger_f_effect.equal_range(test_event.event_code);
++	for(auto eit = pr.first; eit != pr.second;) {
++		effect* peffect = eit->second;
++		++eit;
++		peffect->set_activate_location();
++		if(peffect->is_activateable(p, test_event))
++			return true;
++	}
++	pr = pfield->effects.continuous_effect.equal_range(test_event.event_code);
++	for(auto eit = pr.first; eit != pr.second;) {
++		effect* peffect = eit->second;
++		++eit;
++		if(peffect->get_handler_player() == p && peffect->is_activateable(p, test_event))
++			return true;
++	}
++	for(auto& peffect : pfield->effects.pheff) {
++		if(peffect->code != EFFECT_SET_CONTROL || !(peffect->reset_flag & phase) || peffect->get_handler_player() != p)
++			continue;
++		uint8_t tp = pfield->infos.turn_player;
++		if(!(((peffect->reset_flag & RESET_SELF_TURN) && p == tp) || ((peffect->reset_flag & RESET_OPPO_TURN) && p != tp)))
++			continue;
++		card* phandler = peffect->get_handler();
++		if(peffect->reset_count == 1 && peffect->get_value(phandler) == phandler->current.controler)
++			return true;
++	}
++	return false;
++}
+ int32_t field::process_phase_event(int16_t step, int32_t phase) {
+ 	tevent test_event;
+ 	test_event.event_code = EVENT_PHASE + phase;
+@@ -1132,11 +1205,24 @@
+ 				++fc_count;
+ 			}
+ 		}
++		// at the start of a phase (not the end of the Battle Phase, not after the hand size discard), until both players have
++		// passed, the processes that must be performed are not forced yet when the other player still has a process that must be
++		// performed or could do something optional in the meantime: the player may pass and leave them for later (a lone one is
++		// offered instead of being performed at once); when the other player has nothing at all, they are performed as before
++		const bool free_stage = !(core.units.begin()->arg2 & PHASE_MANDATORY_STAGE) && !core.hand_adjusted && phase != PHASE_BATTLE
++			&& (tf_count || cn_count) && (phase_has_optional(this, (uint8_t)(1 - check_player), test_event)
++			|| phase_has_mandatory(this, (uint8_t)(1 - check_player), test_event, phase));
++		core.units.begin()->arg2 &= ~PHASE_WINDOW_MANDATORY;
++		if(free_stage) {
++			core.units.begin()->arg2 |= PHASE_WINDOW_MANDATORY;
++			for(auto& ch : core.select_chains)
++				ch.flag &= ~CHAIN_FORCED;
++		}
+ 		if(core.select_chains.size() == 0) {
+ 			returns.ivalue[0] = -1;
+ 			core.units.begin()->step = 1;
+ 			return FALSE;
+-		} else if(tf_count == 0 && cn_count == 1 && to_count == 0 && fc_count == 0) {
++		} else if(tf_count == 0 && cn_count == 1 && to_count == 0 && fc_count == 0 && !free_stage) {
+ 			returns.ivalue[0] = 0;
+ 			core.units.begin()->step = 1;
+ 			return FALSE;
+@@ -1172,19 +1258,27 @@
+ 	case 2: {
+ 		int32_t priority_passed = core.units.begin()->arg2 & 0x1;
+ 		int32_t is_opponent = core.units.begin()->arg2 & 0x2;
++		const uint32_t stage = core.units.begin()->arg2 & PHASE_MANDATORY_STAGE;
++		const uint32_t pending = core.units.begin()->arg2 & (PHASE_PASSED_WITH_MANDATORY | PHASE_WINDOW_MANDATORY);
++		// both players have passed while processes that must be performed remain: they are performed now, from the turn player
++		if(returns.ivalue[0] == -1 && priority_passed && !stage && pending) {
++			core.units.begin()->arg2 = PHASE_MANDATORY_STAGE;
++			core.units.begin()->step = -1;
++			return FALSE;
++		}
+ 		if(returns.ivalue[0] == -1) {
+ 			if(priority_passed)
+ 				core.units.begin()->step = 19;
+ 			else {
+ 				priority_passed = 1;
+ 				is_opponent ^= 0x2;
+-				core.units.begin()->arg2 = is_opponent | priority_passed;
++				core.units.begin()->arg2 = is_opponent | priority_passed | stage | ((pending & PHASE_WINDOW_MANDATORY) ? PHASE_PASSED_WITH_MANDATORY : 0);
+ 				core.units.begin()->step = -1;
+ 			}
+ 			return FALSE;
+ 		}
+ 		priority_passed = 0;
+-		core.units.begin()->arg2 = is_opponent | priority_passed;
++		core.units.begin()->arg2 = is_opponent | priority_passed | stage;
+ 		chain newchain = core.select_chains[returns.ivalue[0]];
+ 		effect* peffect = newchain.triggering_effect;
+ 		card* phandler = peffect->get_handler();

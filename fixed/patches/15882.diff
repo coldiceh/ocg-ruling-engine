@@ -1,0 +1,11 @@
+--- a/c83743222.lua
++++ b/c83743222.lua
+@@ -62,7 +62,7 @@
+ end
+ function c83743222.negop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if Duel.NegateEffect(ev,true) then
++	if Duel.NegateEffect(ev,true) or Duel.IsChainDisabled(ev) then
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_EQUIP)
+ 		e1:SetCode(EFFECT_EXTRA_ATTACK)

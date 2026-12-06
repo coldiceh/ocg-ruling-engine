@@ -1,0 +1,55 @@
+{
+  "id": "10218",
+  "kind": "official-qa",
+  "cards": [
+    "龙脉之魔术师(15146890)",
+    "龙穴之魔术师(51531505)",
+    "黏丝坏兽 库莫古斯(29726552)",
+    "多次元坏兽 拉迪安(28674152)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10218&request_locale=ja",
+  "ruling": "官方 10218：「坏兽」怪兽在自己的怪兽区域只能有 1 只表侧表示存在。自己场上没有表侧表示的「坏兽」时，可以用灵摆召唤把手卡里多只「坏兽」同时特殊召唤；这时要破坏其他「坏兽」，只让其中 1 只留在自己场上。本题（灵摆区是龙脉之魔术师和龙穴之魔术师，手卡的黏丝坏兽 库莫古斯和多次元坏兽 拉迪安一起灵摆召唤）：从这两只里选 1 只破坏送去墓地。",
+  "before": "修前：两只坏兽一起灵摆召唤上场后，引擎不问玩家，直接留下原来在手卡里排在前面的那只、破坏另一只（和先选哪张、放在哪个格子都无关），玩家没法自己决定留哪只。",
+  "change": "内核 operations.cpp：「场上只能有 1 只」（SetUniqueOnField）的怪兽放上场时，如果和场上已有的卡冲突，就被标成『后来的』（field.cpp 放卡时把 unique_fieldid 设成 UINT_MAX）；之后按规则破坏时，『后来的』不会被列为可以留下的卡（operations.cpp 的 self_destroy）。灵摆召唤的一组怪兽是同时特殊召唤，但内核是一张张放上场的，第 2 张就被标成了『后来的』，于是不问玩家、直接留下第 1 张。改成：特殊召唤手续 special_summon_rule 的第 27 步（原文件第 3161 行起），在这组怪兽开始适用效果之前（原第 3170 行前），冲突只发生在同一组之内的卡清掉这个标记（新增 18 行），玩家就会被问留下哪一只；和这组以外、早已在场上的卡冲突的，仍按『后来的』处理。",
+  "files": [
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "keep-29726552-after.json",
+      "after": "keep-29726552-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

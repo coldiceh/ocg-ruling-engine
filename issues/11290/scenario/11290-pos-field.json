@@ -1,0 +1,135 @@
+{
+ "qa_id": 11290,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 1287123,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     2118022
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "fzone": {
+     "code": 35371948,
+     "position": "faceup"
+    }
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 22624373,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 22624373
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 35371948,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    },
+    "chain_links": 1
+   }
+  ],
+  "probes": []
+ },
+ "note": "正对照（按卡文；改自盲审对照 C1）：对方「光道魔术师 丽拉」①（不带 NEGATE 分类的怪兽效果）以自己场地区表侧的「淘气仙星的灯光舞台」为对象破坏，连锁2自己的「物质猎鹰」应被提供。说明场地区的魔法卡算进猎鹰的『场上的魔法·陷阱卡』，代价（手卡兵主部）也够。",
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 22624373,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "fields": {
+    "cards": [
+     {
+      "player": 0,
+      "location": "szone",
+      "seq": 5,
+      "position": "faceup"
+     }
+    ]
+   },
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 2,
+   "match": {
+    "kind": "chain",
+    "player": 0,
+    "chain_links": 1
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 1287123,
+   "value": true
+  }
+ ]
+}

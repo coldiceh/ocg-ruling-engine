@@ -1,0 +1,81 @@
+{
+  "id": "19468",
+  "kind": "official-qa",
+  "cards": [
+    "齿轮齿轮变形(29087919)",
+    "同盟紧急出动(39778366)",
+    "扰乱三人组(29843091)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19468&request_locale=ja",
+  "ruling": "官方 19468：以 3 只怪兽为对象发动「同盟紧急出动」，对方连锁「扰乱三人组」让自己可用的主要怪兽区域只剩 2 个时，从 3 只对象里决定 2 只特殊召唤（没能特殊召唤的 1 只从除外状态放到墓地）。以 3 只怪兽为对象发动「齿轮齿轮变形」、处理时可用的主要怪兽区域只剩 2 个的场合也一样：从 3 只对象里决定 2 只特殊召唤，只用这 2 只为素材进行超量召唤（只用这 2 只不能超量召唤时只进行特殊召唤）。",
+  "before": "修前：「齿轮齿轮变形」处理时可用的怪兽区域只剩 2 个，不让玩家从 3 只对象中选择特殊召唤哪 2 只，直接按顺序特殊召唤；之后超量召唤时，没能特殊召唤、还在墓地的第 3 只也被当作素材直接叠放。",
+  "change": "「齿轮齿轮变形」脚本 c29087919.lua 第 44–53 行：对象全部交给特殊召唤，空位不够时由引擎自行取舍；超量召唤的素材用的是全部对象而不是实际上场的怪兽。改成空位比对象少时先让玩家选出与空位数相同的对象（和「同盟紧急出动」的写法相同），超量召唤只用实际特殊召唤到怪兽区域的那些怪兽作为素材。",
+  "files": [
+    "c29087919.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b4.json",
+      "after": "auto-b4-after-order.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b6.json",
+      "after": "auto-b6-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b6-control1.json",
+      "after": "auto-b6-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

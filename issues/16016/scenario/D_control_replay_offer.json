@@ -1,0 +1,234 @@
+{
+ "qa_id": 16016,
+ "note": "正对照2：宣言直接攻击→旋风破坏流星之弓→战斗回卷，选择继续攻击时仍可在两只怪兽里重新选对象（修改不能挡住回卷后的这次攻击）。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 30000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 23288411,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     95638658
+    ],
+    "szone": [
+     {
+      "code": 94192409,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 30000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_defense",
+      "summon": {
+       "type": "special",
+       "from": "grave"
+      }
+     },
+     {
+      "code": 1784619,
+      "seq": 1,
+      "position": "faceup_defense",
+      "summon": {
+       "type": "special",
+       "from": "grave"
+      }
+     }
+    ],
+    "szone": [
+     {
+      "code": 5318639,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 97077563,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ],
+    "grave": [
+     1784619
+    ]
+   }
+  ],
+  "first_turn_attack": false
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 95638658
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 23288411
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 23288411
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": true
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 5318639
+    },
+    "at": "attack_declaration"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 95638658
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "attack",
+   "count": 1,
+   "fields": {
+    "target": null
+   },
+   "before": {
+    "step": 7
+   }
+  },
+  {
+   "type": "chaining_count",
+   "card": 5318639,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 9,
+   "match": {
+    "kind": "yesno",
+    "desc": 30
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 10,
+   "card": 1184620,
+   "value": true
+  },
+  {
+   "type": "offered_at_step",
+   "step": 10,
+   "card": 1784619,
+   "value": true
+  },
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1
+  }
+ ]
+}

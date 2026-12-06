@@ -1,0 +1,66 @@
+{
+  "id": "14397",
+  "kind": "official-qa",
+  "cards": [
+    "假魂的同化(60226558)",
+    "影牢之咒缚(81788994)",
+    "影依龙(77723643)",
+    "神影依·米德拉什(94977269)",
+    "骷髅寺院(732302)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14397&request_locale=ja",
+  "ruling": "官方 14397：发动「假魂的同化」②的效果融合召唤时，装备怪兽原则上必须在自己场上（装备给对方场上的怪兽时不能发动②）。不过，自己的场地区域有放置 3 个以上魔石指示物的「影牢之咒缚」存在的话，可以把对方场上 1 只怪兽作为融合素材，所以②可以发动。这时的处理是：从「影牢之咒缚」取除 3 个魔石指示物，对方场上的那只装备怪兽一定要作为融合素材，其余的融合素材从自己的手卡·场上选；照常特殊召唤「影依」融合怪兽。",
+  "before": "修前：「影牢之咒缚」上有 3 个魔石指示物、「假魂的同化」装备在对方场上的「影依龙」时，「假魂的同化」②的效果不能发动。",
+  "change": "两处。(1)「假魂的同化」脚本 c60226558.lua：②的发动检查（原第 70 行）和处理（原第 90 行）写着『装备怪兽由对方控制就不能发动 / 不处理』，不看「影牢之咒缚」。删去这两处判断，改由融合怪兽的素材条件决定能不能用。(2) 通用函数 procedure.lua 里「影依」融合怪兽的素材条件（Auxiliary.FShaddollCondition / FShaddollOperation）：指定了一定要用的素材（这里是装备怪兽）时，只在自己的手卡·场上找它，找不到就判不能。改成：指定的素材在对方场上、而且是「影牢之咒缚」③可以当作素材的怪兽时也可以（第 1385–1387 行）；处理时取除 3 个魔石指示物、用这只怪兽，另一只素材从自己的手卡·场上选（第 1404–1412 行）。魔石指示物不到 3 个时仍然不能发动。",
+  "files": [
+    "c60226558.lua",
+    "procedure.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control3.json",
+      "after": "auto-b-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

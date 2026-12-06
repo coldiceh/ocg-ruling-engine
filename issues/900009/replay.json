@@ -1,0 +1,28 @@
+{
+  "case_before": "copied-then-reset.json",
+  "case_after": "copied-then-reset.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "engine_error",
+    "verdict": "NOT_REPLAYED",
+    "responses": 38,
+    "reproduced_script_error": true,
+    "decoded_script_error": "Lua error: [string \"./script/c58858807.lua\"]:58: attempt to call a userdata value (local 'tg')",
+    "yrp_sha256": "12d96e504aa48807cac03905a402eb6053f9ec8ed2720bb629d0c01ca94de890",
+    "lua_sha256": "39eeb7f39bee73e53fa216880495a8cec6c1f54f5b690ffba7a0fbe110d5d771",
+    "log_sha256": "82ef1f6de45a854b00dc7e30a7002991ec21201c8252b071bca55cfb962ea283",
+    "state_sha256": "09bc61e69117b55eaf50f1c9bf5f8e76c3c172cb0d0e8a770cd0faeef653c55b"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 38,
+    "reproduced_script_error": false,
+    "decoded_script_error": null,
+    "yrp_sha256": "f1191f2d425e12ae47f17a63232b553ffaa37cfe2f089f61ecca4817706240e5",
+    "lua_sha256": "39eeb7f39bee73e53fa216880495a8cec6c1f54f5b690ffba7a0fbe110d5d771",
+    "log_sha256": "82ef1f6de45a854b00dc7e30a7002991ec21201c8252b071bca55cfb962ea283",
+    "state_sha256": "09bc61e69117b55eaf50f1c9bf5f8e76c3c172cb0d0e8a770cd0faeef653c55b"
+  }
+}

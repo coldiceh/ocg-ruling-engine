@@ -1,0 +1,151 @@
+{
+ "id": "R25",
+ "title": "魂之接力特召的怪兽离场：决斗结束，胜利原因写进日志",
+ "origin": "2026-12-02 rerun of the 2026-11-26 audit sections (stored plan of the section)",
+ "scenario": {
+  "first_player": 0,
+  "players": [
+   {
+    "hand": [
+     33396948,
+     13179332,
+     756652,
+     1761063,
+     1184620
+    ],
+    "deck": [
+     70903634,
+     7902349,
+     8124921,
+     44519536,
+     549481,
+     13179332,
+     756652,
+     1761063,
+     1184620
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 42776960,
+      "position": "facedown"
+     },
+     {
+      "seq": 1,
+      "code": 72892473,
+      "position": "facedown"
+     },
+     {
+      "seq": 2,
+      "code": 94192409,
+      "position": "facedown"
+     }
+    ],
+    "lp": 8000,
+    "draw_count": 0
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   }
+  ],
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026
+ },
+ "actions": {
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 42776960,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 33396948,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 72892473,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 94192409,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 33396948,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   }
+  ],
+  "schema": "ocg-repro-actions/v1",
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "event",
+   "event": "win",
+   "present": true
+  }
+ ],
+ "expected_log_sha256": "c10e4c460d8bbb0b9fbe4d00fe8bc2664d0c072535a4970f1c6be750d783dc34",
+ "note": "日志的 win 事件带 reason（strings.conf !victory 的文字，这里是「魂之接力」特殊胜利）；助手的短说明据此写出决斗结束和原因。"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "103",
+  "kind": "official-qa",
+  "cards": [
+    "新空间侠界限(81913510)",
+    "大宇宙(30241314)",
+    "新空间侠·水波海豚(17955766)",
+    "新空间侠·海洋海豚(78734254)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=103&request_locale=ja",
+  "ruling": "官方 103：对方的「大宇宙」（送去墓地的卡不去墓地而是除外）适用中，可以发动「新空间侠界限」。这时作为对象的「新空间侠」怪兽不会送去墓地，而是因「大宇宙」的效果被除外，所以『从额外卡组把当作和送去墓地的卡同名的 4 星怪兽特殊召唤』的处理不适用。",
+  "before": "修前：对方的「大宇宙」适用中，「新空间侠界限」把「新空间侠·水波海豚」除外后，仍然从额外卡组特殊召唤了「新空间侠·海洋海豚」。",
+  "change": "「新空间侠界限」脚本 c81913510.lua 第 31 行：只看『送去墓地』这个操作有没有处理到卡（返回值不为 0），被「大宇宙」改成除外也算处理到了。加上『那张卡确实在墓地』的判断，没进墓地就不进行之后的特殊召唤。",
+  "files": [
+    "c81913510.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

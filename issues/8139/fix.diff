@@ -1,0 +1,53 @@
+--- a/c17016362.lua
++++ b/c17016362.lua
+@@ -3,10 +3,10 @@
+ 	--xyz summon
+ 	aux.AddXyzProcedure(c,aux.FilterBoolFunction(Card.IsRace,RACE_SPELLCASTER),4,2)
+ 	c:EnableReviveLimit()
+-	--avoid damage
++	--avoid damage: compared with the damage after every effect that changes its value (doubling, halving, ...)
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+-	e1:SetCode(EFFECT_CHANGE_DAMAGE)
++	e1:SetCode(EFFECT_REPLACE_DAMAGE)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e1:SetTargetRange(1,0)
+--- a/c76403456.lua
++++ b/c76403456.lua
+@@ -16,14 +16,33 @@
+ function c76403456.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local val=math.ceil(Duel.GetBattleDamage(tp)/500)
+ 	if chk==0 then return val>0 and Duel.IsPlayerCanDiscardDeck(tp,val)
+-		and not Duel.IsPlayerAffectedByEffect(tp,EFFECT_AVOID_BATTLE_DAMAGE) end
++		and not Duel.IsPlayerAffectedByEffect(tp,EFFECT_AVOID_BATTLE_DAMAGE)
++		and not c76403456.prevented(tp,Duel.GetBattleDamage(tp)) end
+ 	Duel.SetOperationInfo(0,CATEGORY_DECKDES,nil,0,tp,0)
+ end
++--the battle damage would become 0 when it is inflicted, by an effect that compares the final amount
++--(EFFECT_REPLACE_DAMAGE, such as "Performage Trapeze Magician": no damage less than or equal to its ATK):
++--this player would not take battle damage
++function c76403456.prevented(tp,dam)
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(tp,EFFECT_REPLACE_DAMAGE)}) do
++		local v=te:GetValue()
++		if type(v)=="function" then
++			dam=v(te,nil,dam,REASON_BATTLE,1-tp,Duel.GetAttacker()) or dam
++		elseif v then
++			dam=v
++		end
++		if dam==0 then return true end
++	end
++	return false
++end
+ function c76403456.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local val=math.ceil(Duel.GetBattleDamage(tp)/500)
++	--if that many cards cannot be sent from the Deck, the effect is not applied at all
++	if not Duel.IsPlayerCanDiscardDeck(tp,val) then return end
+ 	Duel.DiscardDeck(tp,val,REASON_EFFECT)
+ 	local og=Duel.GetOperatedGroup()
+-	if og:FilterCount(Card.IsLocation,nil,LOCATION_GRAVE)<val then return end
++	--cards banished instead of going to the GY (e.g. by Macro Cosmos) still count: the battle damage still becomes 0
++	if og:GetCount()<val then return end
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_AVOID_BATTLE_DAMAGE)

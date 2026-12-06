@@ -1,0 +1,134 @@
+{
+  "qa_id": 12645,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "first_player": 0,
+    "first_turn_attack": false,
+    "seed": 7,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          62706865,
+          1184620,
+          3134241
+        ],
+        "mzone": [
+          {
+            "code": 11801343,
+            "seq": 0,
+            "position": "faceup_attack"
+          },
+          {
+            "code": 135598,
+            "seq": 1,
+            "position": "faceup_attack"
+          },
+          {
+            "code": 756652,
+            "seq": 2,
+            "position": "faceup_attack"
+          }
+        ],
+        "hand": [
+          3606209,
+          70368879
+        ],
+        "extra": [
+          25200959
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          3606209,
+          3134241,
+          4042268,
+          2906250,
+          5053103
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "spsummon",
+          "card": 25200959
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 135598
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_sum",
+        "choose": {
+          "cards": [
+            {
+              "card": 756652
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_place",
+        "choose": {
+          "place": {
+            "player": 0,
+            "zone": "mzone",
+            "seq": 1
+          }
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_position",
+        "choose": {
+          "position": "faceup_attack"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "to_ep"
+        }
+      }
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {
+      "type": "event_count",
+      "event": "spsummoning",
+      "card": 25200959,
+      "count": 1
+    }
+  ],
+  "assertions": [
+    {
+      "type": "offered_at_step",
+      "step": 5,
+      "value": false,
+      "card": 11801343,
+      "cmd": "activate"
+    }
+  ]
+}

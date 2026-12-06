@@ -1,0 +1,56 @@
+{
+  "id": "6776",
+  "kind": "official-qa",
+  "cards": [
+    "暗黑融合(94820406)",
+    "强制转移(31036355)",
+    "邪心英雄 闪电巨魔(21947653)",
+    "月之书(14087893)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6776&request_locale=ja",
+  "ruling": "官方 6776：「暗黑融合」的『这个效果特殊召唤的怪兽在这个回合不会成为对方的卡的效果的对象』，是对『从发动「暗黑融合」的玩家来看的对方』的卡的效果不会成为对象。所以那只融合怪兽的控制权被「强制转移」转给对方之后，这个效果也不受影响：仍然是原来的对方（现在的控制者）不能以它为对象，发动「暗黑融合」的玩家可以以它为对象。",
+  "before": "修前：用「暗黑融合」特殊召唤「邪心英雄 闪电巨魔」后被「强制转移」交换给对方，引擎改成按现在的控制者算『对方』：发动「暗黑融合」的玩家不能再以它为对象（「月之书」选不到），反而现在控制它的对方可以以它为对象（「强制脱出装置」能把它弹回）。",
+  "change": "「暗黑融合」脚本 c94820406.lua 第 72 行：给怪兽加的『不会成为对象』用了通用的 aux.tgoval，它按怪兽现在的控制者判断谁是『对方』。改成本卡自己的判断 tgval（第 76–78 行）：按发动「暗黑融合」的玩家（这个效果的持有者）判断『对方』，控制权变更后也不变。",
+  "files": [
+    "c94820406.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

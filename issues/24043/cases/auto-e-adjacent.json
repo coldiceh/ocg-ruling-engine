@@ -1,0 +1,144 @@
+{
+ "qa_id": 24043,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 50321796,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 52687916,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 65749035,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "fzone": {
+     "code": 47355498,
+     "position": "faceup"
+    },
+    "szone": [
+     {
+      "code": 6075533,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     1784619
+    ],
+    "grave": []
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 6075533
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 47355498,
+   "player": 0,
+   "location": "szone",
+   "count": 1,
+   "seq": 5
+  },
+  {
+   "type": "chaining_count",
+   "card": 6075533,
+   "player": 0,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 1184620,
+   "player": 1,
+   "location": "removed",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 2118022,
+   "player": 1,
+   "location": "removed",
+   "count": 0
+  },
+  {
+   "type": "card_count",
+   "card": 1784619,
+   "player": 1,
+   "location": "removed",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chain_disabled",
+   "count": 0
+  }
+ ]
+}

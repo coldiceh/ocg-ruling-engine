@@ -1,0 +1,38 @@
+{
+  "id": "900010",
+  "kind": "code-scan",
+  "cards": [
+    "大气圈外射击(96875080)",
+    "骷髅外星人(25920413)",
+    "恶魔之斧(40619825)",
+    "落穴(4206964)",
+    "硬毛鼠(549481)"
+  ],
+  "official_url": null,
+  "ruling": "扫描发现 10（没有对应的官方问答）：「大气圈外射击」（通常陷阱：把自己场上1只名字带有「外星」的怪兽送去墓地发动，场上的1张魔法或者陷阱卡破坏）。作为代价送去墓地的怪兽身上装备着魔法卡、而那张装备卡是场上唯一能选的魔法·陷阱卡时，代价送墓后装备卡也离场，就没有可以选择的卡了。不管这种情况下该不该允许发动（见 notes），处理时都不应出现脚本错误：没有对象时什么也不做。",
+  "before": "修前：发动后没有选到对象，处理时引擎报脚本错误（c96875080.lua 第 36 行 attempt to index a nil value (local 'tc')）。局面 cost-takes-equip.json：第 1 回合通常召唤「骷髅外星人」并给它装备「恶魔之斧」，盖放「大气圈外射击」；对方回合把骷髅外星人作为代价发动。",
+  "change": "「大气圈外射击」脚本 c96875080.lua 第 36 行，处理时取对象的那一句没有考虑“没有对象”的情况，直接对空值调用 IsRelateToEffect。发动前检查对象在付代价之前，代价引起装备卡连带离场以后对象为空。改成先判断对象存在（if tc and tc:IsRelateToEffect(e) then）。",
+  "files": [
+    "c96875080.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "cost-takes-equip.json",
+      "after": "cost-takes-equip.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "other-card-left.json",
+      "after": "other-card-left.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

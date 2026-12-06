@@ -1,0 +1,35 @@
+{
+  "id": "18896",
+  "kind": "official-qa",
+  "cards": [
+    "黑龙忍者(56562619)",
+    "混沌之黑魔术师(40737112)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18896&request_locale=ja",
+  "ruling": "官方 18896：以自己场上表侧表示的「混沌之黑魔术师」为对象发动「黑龙忍者」①把它除外时，「混沌之黑魔术师」是因自身③（表侧表示的这张卡从场上离开的场合除外）的适用而被除外的。因此之后「黑龙忍者」离场、②（这张卡的效果除外的怪兽尽可能在原本持有者的场上特殊召唤）处理时，「混沌之黑魔术师」不会被特殊召唤。",
+  "before": "修前：「黑龙忍者」②把这只「混沌之黑魔术师」也当作“这张卡的效果除外的怪兽”特殊召唤回场上。",
+  "change": "「黑龙忍者」脚本 c56562619.lua 第 84–85 行（①的处理）：除外成功后把那只怪兽记进“这张卡除外的怪兽”名单时，没有排除“因自身的离场除外效果而被除外”（引擎记为改变去向）的怪兽。加上这个判断，这类怪兽不记进名单，②不会把它特殊召唤。写法和题 23973 的改法相同。",
+  "files": [
+    "c56562619.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

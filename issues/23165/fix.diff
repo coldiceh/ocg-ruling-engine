@@ -1,0 +1,22 @@
+--- a/c44190146.lua
++++ b/c44190146.lua
+@@ -46,6 +46,10 @@
+ 		c44190146[1]={}
+ 	end
+ end
++function c44190146.matfilter(c)
++	--while attached as Xyz Material a card is not affected by "treated as a Normal Monster", so its printed type counts
++	return bit.band(c:GetOriginalType(),TYPE_NORMAL)~=0
++end
+ function c44190146.checkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local cid=Duel.GetCurrentChain()
+ 	if cid>0 and (r&REASON_COST)>0 then
+@@ -53,7 +57,7 @@
+ 		local rc=te:GetHandler()
+ 		if rc:IsRelateToEffect(te) and c44190146[1][rc]~=nil then
+ 			local dg=c44190146[1][rc]-rc:GetOverlayGroup()
+-			if dg:IsExists(Card.IsType,1,nil,TYPE_NORMAL) then
++			if dg:IsExists(c44190146.matfilter,1,nil) then
+ 				c44190146[0][rc]=rc:GetFieldID()
+ 			end
+ 		end

@@ -1,0 +1,15 @@
+--- a/c42592719.lua
++++ b/c42592719.lua
+@@ -31,6 +31,12 @@
+ end
+ function c42592719.splimit(e,se,sp,st)
+ 	return se:GetHandler():IsCode(31247589) or bit.band(st,SUMMON_TYPE_PENDULUM)==SUMMON_TYPE_PENDULUM
++		or c42592719.chaincode(se,31247589)
++end
++--the effect being resolved was activated while its card was treated as that card (e.g. its name changed, then returned to the Deck as cost)
++function c42592719.chaincode(se,code)
++	local te,c1,c2=Duel.GetChainInfo(0,CHAININFO_TRIGGERING_EFFECT,CHAININFO_TRIGGERING_CODE,CHAININFO_TRIGGERING_CODE2)
++	return te~=nil and te==se and (c1==code or c2==code)
+ end
+ function c42592719.imcon(e)
+ 	return e:GetHandler():IsSummonType(SUMMON_TYPE_SPECIAL)

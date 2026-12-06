@@ -1,0 +1,36 @@
+{
+  "id": "21803",
+  "kind": "official-qa",
+  "cards": [
+    "来自异次元的埋葬(48976825)",
+    "命运英雄 圆盘人(56570271)",
+    "死者苏生(83764718)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21803&request_locale=ja",
+  "ruling": "官方 21803：因「来自异次元的埋葬」的效果（以除外的双方怪兽合计最多 3 只为对象发动，那些怪兽回到墓地）从除外状态回到墓地的「命运英雄 圆盘人」，不当作这个回合被送去墓地的怪兽。因此这个回合可以以它为对象发动「死者苏生」，从墓地特殊召唤。",
+  "before": "修前：可以以回到墓地的「命运英雄 圆盘人」为对象发动「死者苏生」，但处理时特殊召唤失败，它留在墓地。",
+  "change": "「命运英雄 圆盘人」脚本 c56570271.lua 第 25–28 行（修后行号）：『送去墓地的回合不能从墓地特殊召唤』的限制用『这张卡是因“回到墓地”而移动的』来放行。但引擎在特殊召唤时会先把卡的移动原因改写成『特殊召唤』再检查这个限制，于是处理时这一项不成立。加上不受这个改写影响的判断：上一个所在的位置是除外区（从除外回到墓地）的也放行。",
+  "files": [
+    "c56570271.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

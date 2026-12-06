@@ -1,0 +1,136 @@
+{
+ "qa_id": 23384,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     5318639,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "szone": [
+     {
+      "code": 27170599,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "fzone": {
+     "code": 7617062,
+     "position": "faceup"
+    },
+    "hand": []
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 58600555,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 27170599
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 58600555
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_option",
+    "choose": {
+     "option": 1213
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 27170599,
+   "fields": {
+    "player": 0
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 7617062,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "pay_lp",
+   "count": 1,
+   "fields": {
+    "player": 1
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 27170599,
+   "player": 0,
+   "location": "grave",
+   "count": 0
+  },
+  {
+   "type": "card_state",
+   "card": 58600555,
+   "player": 1,
+   "location": "mzone",
+   "field": "position",
+   "value": "faceup_attack"
+  }
+ ]
+}

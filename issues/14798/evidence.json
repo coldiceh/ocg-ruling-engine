@@ -1,0 +1,53 @@
+{
+  "id": "14798",
+  "kind": "official-qa",
+  "cards": [
+    "截敌蛋(75078585)",
+    "阿匹卜之化神(28649820)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14798&request_locale=ja",
+  "ruling": "官方 14798：作为怪兽卡存在于自己场上的「阿匹卜之化神」被战斗或卡的效果破坏送去墓地的场合，它在墓地不当作怪兽卡，是作为陷阱卡送去墓地。所以不算『自己场上的怪兽被战斗·效果破坏送去墓地』，不能发动「截敌蛋」。",
+  "before": "修前：当作怪兽的「阿匹卜之化神」被战斗或效果破坏送去墓地时，引擎允许发动「截敌蛋」，并从卡组特殊召唤「小走鹃」。",
+  "change": "「截敌蛋」脚本 c75078585.lua 第 14–17 行：发动条件只看送去墓地的卡『被破坏、原本在自己怪兽区域』，没有检查它在墓地是不是怪兽卡。陷阱怪兽送去墓地时是陷阱卡。加上『是怪兽卡』这一条。",
+  "files": [
+    "c75078585.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

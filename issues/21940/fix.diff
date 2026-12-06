@@ -1,0 +1,21 @@
+--- a/c43147039.lua
++++ b/c43147039.lua
+@@ -70,6 +70,10 @@
+ function c43147039.effcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return r==REASON_XYZ
+ end
++--not applied when the monster with it is destroyed by the same battle
++function c43147039.rdcon(e)
++	return not e:GetHandler():IsStatus(STATUS_BATTLE_RESULT)
++end
+ function c43147039.effop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	local rc=c:GetReasonCard()
+@@ -78,6 +82,7 @@
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetProperty(EFFECT_FLAG_CLIENT_HINT)
+ 	e1:SetCode(EFFECT_BATTLE_DESTROY_REDIRECT)
++	e1:SetCondition(c43147039.rdcon)
+ 	e1:SetValue(LOCATION_REMOVED)
+ 	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 	rc:RegisterEffect(e1,true)

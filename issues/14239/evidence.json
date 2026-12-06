@@ -1,0 +1,35 @@
+{
+  "id": "14239",
+  "kind": "official-qa",
+  "cards": [
+    "玄化荷鲁斯龙(36898537)",
+    "禁忌的圣杯(25789292)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14239&request_locale=ja",
+  "ruling": "官方 14239：「禁忌的圣杯」适用、效果已被无效的效果怪兽，不能选作「玄化荷鲁斯龙」『●效果怪兽：以这张卡以外的场上 1 张表侧表示的卡为对象才能发动。那个效果无效』的对象。",
+  "before": "修前：用效果怪兽做素材同调召唤「玄化荷鲁斯龙」后发动这个效果时，已被「禁忌的圣杯」无效的对方怪兽仍出现在可选的对象里。",
+  "change": "「玄化荷鲁斯龙」脚本 c36898537.lua 第 84 行：选对象的条件只要求表侧表示、不是通常怪兽，没有排除效果已经被无效的卡。加上『效果没有被无效』的条件。",
+  "files": [
+    "c36898537.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

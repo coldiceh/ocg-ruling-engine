@@ -1,0 +1,112 @@
+{
+  "id": "24141",
+  "kind": "official-qa",
+  "cards": [
+    "阿尔戈☆群星-紫电的堤丢尔(65889305)",
+    "阿尔戈☆群星-屠龙的厄忒欧(38379052)",
+    "阿尔戈☆群星-飞燕的卡帕涅(91284003)",
+    "雷破(4178474)",
+    "赐炎之咎姬(2772337)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24141&request_locale=ja",
+  "ruling": "官方 24141：(A) 自己怪兽区域里特殊召唤的「阿尔戈☆群星-紫电的堤丢尔」被对方「雷破」选为对象时，连锁发动它『自己·对方回合1次：把这张卡表侧表示放到自己的魔法与陷阱区域』的效果，放到魔法与陷阱区域之后仍会被「雷破」破坏。(B) 被对方「赐炎之咎姬」③（以自己场上1只炎属性怪兽和对方场上1只怪兽为对象，破坏那只怪兽并把这张卡特殊召唤）选为对象时同样连锁放到魔法与陷阱区域，则不会被破坏：咎姬③写的是『破坏那只怪兽』，对象在处理时也必须是怪兽，放到魔法与陷阱区域的它不再当作怪兽，脱离了对象。「阿尔戈☆群星-屠龙的厄忒欧」「阿尔戈☆群星-飞燕的卡帕涅」同样处理。",
+  "before": "修前：三张「阿尔戈☆群星」被「雷破」选为对象后连锁把自己放到魔法与陷阱区域，「雷破」处理时不破坏它们。「赐炎之咎姬」③的情形修前已经符合。",
+  "change": "内核把『从怪兽区域移到魔法与陷阱区域』当作换了一张卡，清掉了它和连锁上所有效果的对象关系，「雷破」处理时就认为对象已经不在。三张卡的脚本 c65889305.lua（第 92 行起）、c38379052.lua（第 87 行起）、c91284003.lua（第 84 行起）在把自己放到魔法与陷阱区域的处理里：移动前记下连锁上以它为对象的效果，移动后用每个效果自己的对象条件（Duel.CheckChainTarget）重新检查，还合格的恢复对象关系。「雷破」的对象条件是『场上的卡』，仍然合格；只能以怪兽为对象的效果不再合格。",
+  "files": [
+    "c38379052.lua",
+    "c65889305.lua",
+    "c91284003.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-e.json",
+      "after": "auto-e.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-e-control1.json",
+      "after": "auto-e-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "ring-monster-only.json",
+      "after": "ring-monster-only.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

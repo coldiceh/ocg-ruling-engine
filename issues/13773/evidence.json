@@ -1,0 +1,82 @@
+{
+  "id": "13773",
+  "kind": "official-qa",
+  "cards": [
+    "沉默魔术师 LV4(73665146)",
+    "沉默魔术师 LV8(72443568)",
+    "敌人操纵器(98045062)",
+    "暗黑界的取引(74117290)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13773&request_locale=ja",
+  "ruling": "官方 13773：「沉默魔术师 LV4」把「沉默魔术师 LV8」特殊召唤的效果，只有第 5 个魔力指示物放上去时控制这张卡的玩家才能发动。所以像提问里那样：自己回合发动「暗黑界的取引」让对方抽卡、放上第 5 个指示物，之后在对方回合的准备阶段，对方用「敌人操纵器」取得了这张卡的控制权，对方不能发动这个效果。另外，「敌人操纵器」的效果结束、到自己的下一个回合控制权已经回到自己手里的话，自己可以在准备阶段发动。",
+  "before": "修前：对方在自己回合的准备阶段用「敌人操纵器」取得这张「沉默魔术师 LV4」的控制权后，同一个准备阶段里引擎仍询问对方是否发动它的效果，对方可以把这张卡送去墓地，从自己卡组把「沉默魔术师 LV8」特殊召唤。另外，过了『放上第 5 个指示物之后的下一个自己回合』，以后每个自己回合的准备阶段只要还有 5 个指示物，引擎仍询问是否发动。",
+  "change": "「沉默魔术师 LV4」脚本 c73665146.lua 的发动条件（修前第 46 行）只检查『有 5 个魔力指示物、现在是控制者自己的回合』，不记第 5 个指示物放上去时是谁控制这张卡，也不限定在哪个回合。改法：加一个常驻处理（第 32–37 行、第 51–62 行），这张卡被放上魔力指示物、数量变成 5 个的那一刻，记下当时的控制者，以及那个玩家的下一个回合是第几回合（在自己回合放上的是再下一回合，在对方回合放上的是紧接着的回合）；发动条件（第 63–69 行）再要求现在的控制者就是记下的那个人，并且现在正是记下的那个回合。控制权转移不会清掉这个记录（和指示物一样），离场、变成里侧时随指示物一起清掉。",
+  "files": [
+    "c73665146.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "stolen-no-offer.json",
+      "after": "stolen-no-offer.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "upgrade-one-turn-late-not-offered.json",
+      "after": "upgrade-one-turn-late-not-offered.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "upgrade-first-eligible-standby.json",
+      "after": "upgrade-first-eligible-standby.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "upgrade-placed-in-opponent-turn.json",
+      "after": "upgrade-placed-in-opponent-turn.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

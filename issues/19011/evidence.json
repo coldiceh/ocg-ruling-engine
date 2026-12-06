@@ -1,0 +1,35 @@
+{
+  "id": "19011",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐伙伴 障碍气球貘(71985676)",
+    "一时休战(33782437)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19011&request_locale=ja",
+  "ruling": "官方 19011：「一时休战」（直到下次的对方回合结束时，双方受到的全部伤害变成 0）适用中，双方受到的全部伤害都是 0，所以在这期间不能从手卡发动「娱乐伙伴 障碍气球貘」①（自己怪兽和对方怪兽进行战斗的伤害计算时，把这张卡从手卡丢弃才能发动；那次战斗发生的双方的战斗伤害变成 0）。",
+  "before": "修前：「一时休战」适用中，伤害计算时仍可以把手卡的「娱乐伙伴 障碍气球貘」丢弃发动①。",
+  "change": "「娱乐伙伴 障碍气球貘」脚本 c71985676.lua：①（第 10–11 行）没有发动检查。加上检查（判断在第 37–46 行）：双方都已经受到“受到的伤害变成 0”（数值固定为 0）的效果时，发动也不会改变任何东西，不能发动。写法和题 20089「不知火流 轮回之阵」的发动检查相同。没有「一时休战」时照常可以发动（对照 barrier-balloon-tapir-one-day-1.json）；对方的「和睦的使者」只让对方不受战斗伤害，仍可以发动（姊妹问答 19010 的局面在回归里通过）。",
+  "files": [
+    "c71985676.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

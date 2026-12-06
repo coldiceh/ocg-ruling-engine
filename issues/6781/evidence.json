@@ -1,0 +1,64 @@
+{
+  "id": "6781",
+  "kind": "official-qa",
+  "cards": [
+    "漆黑之魔王 LV6(12817939)",
+    "漆黑之魔王 LV4(85313220)",
+    "漆黑之魔王 LV8(58206034)",
+    "化合兽 碳素蟹(81599449)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6781&request_locale=ja",
+  "ruling": "官方 6781：「漆黑之魔王 LV6」战斗破坏二重怪兽时，『这张卡战斗破坏的对方怪兽的效果无效化』照常适用（被破坏的二重怪兽当时是否当作效果怪兽，处理都一样）。下次自己回合的准备阶段，『把这张卡送去墓地，特殊召唤「漆黑之魔王 LV8」』的效果也照常可以发动。",
+  "before": "修前：用「漆黑之魔王 LV4」的效果特殊召唤的「漆黑之魔王 LV6」战斗破坏没有再度召唤的二重怪兽「化合兽 碳素蟹」，它的效果没有被无效；下次准备阶段也不能发动升级成「漆黑之魔王 LV8」的效果。",
+  "change": "脚本 c12817939.lua 第 29 行只对『当前是效果怪兽』的怪兽适用无效；没有再度召唤的二重怪兽在场上当作通常怪兽，被排除了。改成卡本身印着效果怪兽的也适用。",
+  "files": [
+    "c12817939.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

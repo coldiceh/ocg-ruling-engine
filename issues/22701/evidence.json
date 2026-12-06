@@ -1,0 +1,55 @@
+{
+  "id": "22701",
+  "kind": "official-qa",
+  "cards": [
+    "邪心(18438874)",
+    "精灵之镜(35563539)",
+    "融合(24094653)",
+    "暗黑融合(94820406)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22701&request_locale=ja",
+  "ruling": "官方 22701：「精灵之镜」是直接连锁于对 1 名玩家起效果的魔法卡的发动而发动的卡。选择『●1 只以上：自己从卡组抽 1 张』的效果发动「邪心」的场合，可以连锁发动「精灵之镜」。选择『●4 只以上：从卡组把 1 只「英雄」怪兽或 1 张「暗黑融合」加入手卡』或『●10 只以上：从卡组把 1 张「融合」魔法卡加入手卡』的效果发动的场合，不能连锁发动「精灵之镜」。",
+  "before": "修前：「邪心」选择抽卡的效果发动时，如果「邪心」的发动者自己墓地没有怪兽，对方不能连锁发动「精灵之镜」。",
+  "change": "「精灵之镜」发动时会以自己为发动者检查被连锁效果的准备处理（target 函数）能否成立。「邪心」脚本 c18438874.lua 把『对方墓地有怪兽』这个选择效果时的条件写在抽卡效果的准备处理里，被「精灵之镜」以对方的立场检查时，看的就变成了「邪心」发动者自己的墓地。改成把这个数量条件放到抽卡效果的发动条件里（第 12 行登记，第 45–50 行），准备处理只检查能否抽卡（第 51–52 行）。另外两个检索效果不对玩家起效果，「精灵之镜」本来就不能连锁，没有改。",
+  "files": [
+    "c18438874.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

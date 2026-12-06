@@ -1,0 +1,52 @@
+--- a/c8057630.lua
++++ b/c8057630.lua
+@@ -25,6 +25,16 @@
+ 	e3:SetOperation(c8057630.desop2)
+ 	e2:SetLabelObject(e3)
+ 	c:RegisterEffect(e3)
++	--damage: when this card stays on the field after "that monster" is destroyed during your End Phase, the damage is an effect activated on the field (official 9125)
++	local e4=Effect.CreateEffect(c)
++	e4:SetCategory(CATEGORY_DAMAGE)
++	e4:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
++	e4:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	e4:SetRange(LOCATION_SZONE)
++	e4:SetCode(EVENT_CUSTOM+8057630)
++	e4:SetTarget(c8057630.damtg)
++	e4:SetOperation(c8057630.damop)
++	c:RegisterEffect(e4)
+ end
+ function c8057630.filter(c,e,tp)
+ 	return c:IsSetCard(0x1d) and c:IsCanBeSpecialSummoned(e,0,tp,false,false,POS_FACEUP_ATTACK)
+@@ -61,11 +71,29 @@
+ 	return tc and eg:IsContains(tc) and tc:IsReason(REASON_DESTROY)
+ end
+ function c8057630.desop2(e,tp,eg,ep,ev,re,r,rp)
+-	local tc=e:GetHandler():GetFirstCardTarget()
++	local c=e:GetHandler()
++	local tc=c:GetFirstCardTarget()
+ 	if Duel.GetTurnPlayer()==tp and Duel.GetCurrentPhase()==PHASE_END then
+ 		local atk=tc:GetBaseAttack()
+ 		if atk<0 then atk=0 end
+-		Duel.Damage(tp,atk,REASON_EFFECT)
++		--this card is destroyed first; if it stays on the field, the damage effect is activated on the field (official 9125)
++		Duel.Destroy(c,REASON_EFFECT)
++		if c:IsLocation(LOCATION_SZONE) and c:IsFaceup() then
++			Duel.RaiseSingleEvent(c,EVENT_CUSTOM+8057630,e,REASON_EFFECT,tp,tp,atk)
++		else
++			Duel.Damage(tp,atk,REASON_EFFECT)
++		end
++		return
+ 	end
+-	Duel.Destroy(e:GetHandler(),REASON_EFFECT)
++	Duel.Destroy(c,REASON_EFFECT)
++end
++function c8057630.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
++	if chk==0 then return true end
++	Duel.SetTargetPlayer(tp)
++	Duel.SetTargetParam(ev)
++	Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,tp,ev)
++end
++function c8057630.damop(e,tp,eg,ep,ev,re,r,rp)
++	local p,d=Duel.GetChainInfo(0,CHAININFO_TARGET_PLAYER,CHAININFO_TARGET_PARAM)
++	Duel.Damage(p,d,REASON_EFFECT)
+ end

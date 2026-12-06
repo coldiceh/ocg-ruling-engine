@@ -1,0 +1,290 @@
+{
+ "qa_id": 61,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3134241,
+     3606209,
+     3134241,
+     3606209,
+     3134241,
+     3606209
+    ],
+    "hand": [
+     43422537,
+     9952083,
+     70368879,
+     5318639,
+     4031928,
+     23587624,
+     38517737
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 1184620,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 3134241,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 3606209,
+      "seq": 2,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 89631139,
+      "seq": 3,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     53212882
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 53212882
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_tribute",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620
+      },
+      {
+       "card": 3134241
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 4031928
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 53212882
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 70368879
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 83968380
+    },
+    "chain_links": 1
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 9952083
+    },
+    "chain_links": 2
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "summoning",
+   "count": 1,
+   "card": 53212882
+  },
+  {
+   "type": "chaining_count",
+   "card": 4031928,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 53212882,
+   "location": "mzone",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 70368879,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 83968380,
+   "fields": {
+    "link": 2
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 8,
+   "match": {
+    "kind": "idle",
+    "player": 0
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 11,
+   "match": {
+    "kind": "chain",
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 8,
+   "value": true,
+   "card": 43422537,
+   "cmd": "activate"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 8,
+   "value": true,
+   "card": 53212882,
+   "cmd": "activate",
+   "location": "mzone"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 11,
+   "value": true,
+   "card": 9952083,
+   "cmd": "chain",
+   "location": "hand"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "8333",
+  "kind": "official-qa",
+  "cards": [
+    "超越融合(76647978)",
+    "命运英雄 钻石人(13093792)",
+    "黑魔术师(46986414)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8333&request_locale=ja",
+  "ruling": "官方 8333：「命运英雄 钻石人」①的效果把「超越融合」送去墓地，下一个自己回合的主要阶段发动墓地那张「超越融合」发动时的效果而融合召唤的怪兽，也算是『这张卡的效果融合召唤的怪兽』；所以自己墓地有那次融合召唤用的一组融合素材的话，可以把墓地的「超越融合」除外，发动②『把那只怪兽融合召唤使用的一组融合素材从自己墓地特殊召唤』。",
+  "before": "修前：用「命运英雄 钻石人」的效果在墓地发动「超越融合」的效果、融合召唤之后，墓地的「超越融合」的②不能发动。",
+  "change": "「超越融合」脚本 c76647978.lua：①处理时把融合召唤的怪兽记到②的效果上（原第 102 行 e:GetLabelObject()，取的是『这张卡的发动』效果所挂的②），②只能以记下的那只怪兽为对象。经由「命运英雄 钻石人」在墓地适用①时，执行处理的是钻石人赋予的效果，上面没挂②，于是什么都没记下。改成：取不到时，如果执行处理的就是这张「超越融合」本身，就从它的发动效果找到②并记下（第 102–107 行）。",
+  "files": [
+    "c76647978.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

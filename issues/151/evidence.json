@@ -1,0 +1,52 @@
+{
+  "id": "151",
+  "kind": "official-qa",
+  "cards": [
+    "蛮勇鳞粉(52497105)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=151&request_locale=ja",
+  "ruling": "官方 151：对正在宣言直接攻击的自己怪兽，在那次攻击的战斗步骤和伤害步骤都不能以它为对象发动「蛮勇鳞粉」。同一个战斗阶段里，已经完成直接攻击之后的怪兽可以作为对象。",
+  "before": "修前：直接攻击宣言时（战斗步骤）发动「蛮勇鳞粉」，可以选正在直接攻击的那只怪兽；伤害步骤里已经不能选。",
+  "change": "脚本 c52497105.lua 第 16 行的对象条件只在伤害步骤排除『正在直接攻击的怪兽』，攻击宣言后的战斗步骤没有排除。改成战斗步骤、伤害步骤、伤害计算时都排除。",
+  "files": [
+    "c52497105.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

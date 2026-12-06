@@ -1,0 +1,35 @@
+{
+  "id": "7823",
+  "kind": "official-qa",
+  "cards": [
+    "爆炎穿击(61127349)",
+    "神鸟攻击(53567095)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7823&request_locale=ja",
+  "ruling": "官方 7823：「爆炎穿击」和装备着它的怪兽被「神鸟攻击」的效果同时破坏的场合，「爆炎穿击」的“这张卡从场上离开时，装备怪兽除外”不适用，装备怪兽被破坏送去墓地。",
+  "before": "修前：两张卡同时被破坏送去墓地后，引擎仍执行「爆炎穿击」的处理，把已经在墓地的装备怪兽除外。",
+  "change": "「爆炎穿击」脚本 c61127349.lua 第 53–55 行（离场时的处理）只看“有没有装备对象”，没看那只怪兽是否还在怪兽区域，同时被破坏时就把墓地里的它除外了。改成只在装备怪兽仍在怪兽区域时才除外。只有「爆炎穿击」被破坏、装备怪兽留在场上时照常除外（对照 control.json）。",
+  "files": [
+    "c61127349.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

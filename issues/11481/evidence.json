@@ -1,0 +1,36 @@
+{
+  "id": "11481",
+  "kind": "official-qa",
+  "cards": [
+    "狮子王之圣像骑士(9617996)",
+    "爆裂埋伏(50243722)",
+    "星辰之圣像骑士(54525057)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11481&request_locale=ja",
+  "ruling": "官方 11481：「狮子王之圣像骑士」③（这张卡所连接区有效果怪兽特殊召唤的场合才能发动，从卡组把 1 张「圣像骑士」魔法·陷阱卡加入手卡）要在它的连接端有效果怪兽表侧表示特殊召唤时才能发动。自己用「爆裂埋伏」把墓地的「星辰之圣像骑士」里侧守备表示特殊召唤到「狮子王之圣像骑士」的连接端：「星辰之圣像骑士」是效果怪兽，但它是里侧守备表示特殊召唤的，所以「狮子王之圣像骑士」③不能发动。",
+  "before": "修前：「爆裂埋伏」把「星辰之圣像骑士」里侧守备表示特殊召唤到连接端之后，引擎询问是否发动「狮子王之圣像骑士」③，可以发动。",
+  "change": "「狮子王之圣像骑士」脚本 c9617996.lua 第 46–48 行：判断特殊召唤的怪兽时只看『效果怪兽、在连接端』，没有要求表侧表示（里侧表示的怪兽不当作效果怪兽）。加上 IsFaceup。",
+  "files": [
+    "c9617996.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

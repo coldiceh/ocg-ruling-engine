@@ -1,0 +1,43 @@
+{
+  "id": "21974",
+  "kind": "official-qa",
+  "cards": [
+    "禁止档案蛇(39732186)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21974&request_locale=ja",
+  "ruling": "官方 21974：墓地的「禁止档案蛇」的②效果，是它在墓地存在时自己的电子界族怪兽战斗破坏对方怪兽送去墓地才能发动的，所以「禁止档案蛇」自己被战斗破坏送去墓地时不能发动。另外，它已经在墓地时，自己别的电子界族怪兽和攻击力相同的对方怪兽战斗、双方都被破坏的场合，可以发动。",
+  "before": "修前：「禁止档案蛇」已在墓地，自己另一只电子界族怪兽和对方同攻击力的怪兽相杀时，墓地的②效果不能发动。",
+  "change": "脚本 c39732186.lua 第 55–60 行要求这次战斗只有 1 只怪兽被破坏，而且自己的电子界族怪兽还留在场上。改成：对方怪兽被自己的电子界族怪兽（这张卡自己除外）战斗破坏送去墓地即可，那只电子界族怪兽在同一次战斗中被破坏也算。",
+  "files": [
+    "c39732186.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

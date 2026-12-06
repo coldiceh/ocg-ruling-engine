@@ -1,0 +1,53 @@
+{
+  "id": "9283",
+  "kind": "official-qa",
+  "cards": [
+    "No.11 巨眼(80117527)",
+    "娱乐法师 秋千魔术家(17016362)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9283&request_locale=ja",
+  "ruling": "官方 9283：对方回合的主要阶段，对方的「No.11 巨眼」发动了『1 回合 1 次，把这张卡 1 个超量素材取除，选择对方场上 1 只怪兽才能发动：得到选择的怪兽的控制权。这个效果发动的回合，这张卡不能攻击』。发动了这个效果的巨眼这个回合不能攻击，所以自己不能连锁发动「娱乐法师 秋千魔术家」②（自己·对方的主要阶段 1 各 1 次，取除 1 个超量素材，以这张卡以外的场上 1 只表侧攻击表示怪兽为对象：这个回合那只怪兽可以作 2 次攻击，战斗阶段结束时破坏）以那只巨眼为对象。",
+  "before": "修前：巨眼发动效果之后（连锁在它的发动上，或者等它处理完再发动），秋千魔术家②仍然可以以这只巨眼为对象。",
+  "change": "「娱乐法师 秋千魔术家」脚本 c17016362.lua 第 52–54 行（②选对象的条件）只看对象是不是表侧攻击表示、是不是已经可以多次攻击，没看它是否因效果不能攻击；巨眼在发动效果时就给自己加上了『这个回合不能攻击』。改成对象条件里再加上『没有受到不能攻击或不能攻击宣言的效果』，和题 23911 对 15 张多次攻击卡的改法相同；用的是受影响判断，不受那个效果影响的怪兽仍可以作为对象。",
+  "files": [
+    "c17016362.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "chain-to-big-eye.json",
+      "after": "chain-to-big-eye.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "control-chain-to-other-card.json",
+      "after": "control-chain-to-other-card.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

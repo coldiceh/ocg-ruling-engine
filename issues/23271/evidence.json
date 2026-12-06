@@ -1,0 +1,52 @@
+{
+  "id": "23271",
+  "kind": "official-qa",
+  "cards": [
+    "疾行机人复制之门(58543073)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23271&request_locale=ja",
+  "ruling": "官方 23271：1 星的怪兽和连接怪兽不能适用『等级下降 1 星』，所以不能作为「疾行机人复制之门」②效果的对象。以 2 星以上的怪兽为对象发动后，处理时对象的等级已经变成 1 的话，不能进行『等级下降 1 星』的处理，也不进行把这张卡当作通常怪兽特殊召唤的处理（这种情况下这个②效果在这场决斗中也不能再发动）。",
+  "before": "修前：②效果以 3 星的「疾行机人」怪兽为对象发动，连锁使它的等级变成 1；处理时仍然把「疾行机人复制之门」当作怪兽特殊召唤。",
+  "change": "脚本 c58543073.lua 第 70 行处理时没有查对象怪兽的等级是否还在 2 以上。加上这个检查，等级已经是 1 时不降级、不特殊召唤。",
+  "files": [
+    "c58543073.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

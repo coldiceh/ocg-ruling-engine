@@ -1,0 +1,54 @@
+{
+  "id": "8421",
+  "kind": "official-qa",
+  "cards": [
+    "巨脑怪(17313545)",
+    "DNA移植手术(56769674)",
+    "欧尼斯特(37742478)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8421&request_locale=ja",
+  "ruling": "官方 8421：「巨脑怪」的属性因「DNA移植手术」等其他卡的效果被当作光属性时，以只有「巨脑怪」自身的效果被无效的状态进行决斗。场上有「巨脑怪」以外的光属性怪兽存在，那些光属性怪兽的效果也不会被无效。",
+  "before": "修前：用「DNA移植手术」宣言光属性后，「巨脑怪」变成光属性但自身没有被无效，仍然把其他光属性怪兽的效果无效（「欧尼斯特」发动效果后被无效，留在场上）。",
+  "change": "「巨脑怪」脚本 c17313545.lua：『场上表侧表示的光属性怪兽的效果无效』的场地效果（第 4–10 行）在自己也是光属性时会作用到自己，引擎为了防止『无效自己→效果消失→恢复→又无效自己』的循环，最后停在自己没被无效、继续无效其他光属性怪兽的状态。改为：这张卡自己是光属性时，以一条不会被无效的单体效果让自己的效果无效（第 19–26、31–33 行）；原来的场地效果不再以自己为对象（第 29 行）。这样巨脑怪是光属性时自身被无效，它的场地效果随之不再适用，其他光属性怪兽的效果不被无效。",
+  "files": [
+    "c17313545.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

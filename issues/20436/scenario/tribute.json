@@ -1,0 +1,135 @@
+{
+  "qa_id": 20436,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 1,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "pzone": [
+          {
+            "code": 11609969
+          },
+          {
+            "code": 74605254
+          }
+        ],
+        "szone": [
+          {
+            "seq": 2,
+            "code": 9030160,
+            "position": "faceup"
+          }
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "mzone": [
+          {
+            "seq": 2,
+            "code": 51788412,
+            "position": "faceup_attack",
+            "summon": {
+              "type": "fusion",
+              "from": "extra"
+            }
+          }
+        ],
+        "hand": [
+          2971090
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 1,
+        "decision": "idle",
+        "choose": {
+          "cmd": "summon",
+          "card": 2971090
+        }
+      },
+      {
+        "player": 1,
+        "decision": "select_tribute",
+        "choose": {
+          "cards": [
+            {
+              "card": 51788412,
+              "seq": 2,
+              "controller": 1,
+              "from": "mzone"
+            }
+          ]
+        }
+      },
+      {
+        "player": 1,
+        "decision": "select_place",
+        "choose": {
+          "place": {
+            "player": 1,
+            "zone": "mzone",
+            "seq": 3
+          }
+        }
+      }
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {
+      "type": "card_count",
+      "card": 11609969,
+      "player": 0,
+      "location": "szone",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 74605254,
+      "player": 0,
+      "location": "szone",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 9030160,
+      "player": 0,
+      "location": "szone",
+      "position": "faceup",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 2971090,
+      "player": 1,
+      "location": "mzone",
+      "count": 1
+    }
+  ],
+  "assertions": [
+    {
+      "type": "offered_at_step",
+      "step": 1,
+      "card": 51788412,
+      "value": false
+    }
+  ]
+}

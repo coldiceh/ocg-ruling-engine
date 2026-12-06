@@ -1,0 +1,53 @@
+{
+  "id": "13457",
+  "kind": "official-qa",
+  "cards": [
+    "DDD的人事权(72648577)",
+    "转生断绝(66100045)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13457&request_locale=ja",
+  "ruling": "官方 13457：「转生断绝」适用时也可以发动「DDD的人事权」。处理时选了墓地的「DD」怪兽的话，「转生断绝」的『从墓地回到卡组的卡不回到卡组而除外』适用，那张墓地的「DD」怪兽被除外。这样没能把合计 3 张卡回到卡组，所以『那之后，可以从卡组把 2 只「DD」怪兽加入手卡』的处理不能适用。",
+  "before": "修前：选的 3 张里有墓地的「DD」怪兽、被「转生断绝」改成除外后，只要有 1 张真的回到了卡组，仍然可以从卡组把 2 只「DD」怪兽加入手卡。",
+  "change": "脚本 c72648577.lua 第 33–35 行只查『至少有 1 张回到了卡组』。改成 3 张都回到了卡组（或额外卡组）才可以加入手卡。",
+  "files": [
+    "c72648577.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

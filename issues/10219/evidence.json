@@ -1,0 +1,74 @@
+{
+  "id": "10219",
+  "kind": "official-qa",
+  "cards": [
+    "生命力吸收魔术(99517131)",
+    "芳香法师-茉莉(96789758)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10219&request_locale=ja",
+  "ruling": "官方 10219：「生命力吸收魔术」处理时，『把场上全部里侧守备表示怪兽变成表侧表示』和『自己按场上效果怪兽的数量每只回复 400 基本分』当作同时进行。因此被它翻成表侧表示的「芳香法师-茉莉」，在「生命力吸收魔术」处理完之后，『1回合1次，自己基本分回复的场合发动，从卡组抽 1 张』的效果会发动并处理（另开一条连锁）。",
+  "before": "修前：被「生命力吸收魔术」翻开的「芳香法师-茉莉」不会发动抽卡效果，也不会抽卡。",
+  "change": "内核：被正在处理的效果翻成表侧表示的怪兽，引擎要等这个效果处理完才让它的效果生效（operations.cpp change_position 把它放进 delayed_enable_set，processor.cpp solve_chain 在处理完后才启用）；同一处理中紧接着发生的回复，在收集诱发效果时（processor.cpp process_instant_event）因为茉莉的效果还没生效而被跳过。改法：新加一个效果代码 EFFECT_TRIGGER_BEFORE_ENABLED（940，effect.h、constant.lua），意思是『这张卡和之后的事件在同一处理中表侧出现在场上，效果还没生效；它的诱发效果照样能对这些事件发动，其他效果（持续效果等）仍不适用于这些事件』。process_instant_event 收集场上的诱发效果（必发、选发两处）时，表侧表示且带这个效果的卡也算。这个效果由『同时进行这两件事』的那张卡在那一刻给与：「生命力吸收魔术」的脚本（c99517131.lua）在翻开之后、回复之前，给这次翻成表侧表示的怪兽各加一个，回复完马上取消。内核里不按卡号判断。",
+  "files": [
+    "c99517131.lua",
+    "constant.lua",
+    "effect.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "False.json",
+      "after": "False.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "jasmine-opponent-flipped.json",
+      "after": "jasmine-opponent-flipped.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "jasmine-flipped-recover-becomes-damage.json",
+      "after": "jasmine-flipped-recover-becomes-damage.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "jasmine-taiyou-then-dian-keto.json",
+      "after": "jasmine-taiyou-then-dian-keto.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

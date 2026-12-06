@@ -1,0 +1,26 @@
+{
+  "case_before": "poly-grave-gaia-not-offered.json",
+  "case_after": "poly-grave-gaia-not-offered.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 31,
+    "reproduced_script_error": false,
+    "yrp_sha256": "f984a2cc9afe420a8249cb6422682f22f3b1c0eadf86b15beb55e9fa38ee6197",
+    "lua_sha256": "ee39c76a5eeb9a479013d2b47faa7946c1fbf79724b6ccbda16d6fd15ebc0369",
+    "log_sha256": "235d3a1529ab7bfd5eb6ab80f98f49f38033eb29265bcf015459d559fb23f377",
+    "state_sha256": "4200e7865e15acdb9dba1ddeb8bcff0e1b592cd8aa0a7dc929248862e990c4ad"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 31,
+    "reproduced_script_error": false,
+    "yrp_sha256": "db7d1264838e3a0af0def86eb627e649b5c826852295609400e51d1ce2618a1d",
+    "lua_sha256": "ee39c76a5eeb9a479013d2b47faa7946c1fbf79724b6ccbda16d6fd15ebc0369",
+    "log_sha256": "235d3a1529ab7bfd5eb6ab80f98f49f38033eb29265bcf015459d559fb23f377",
+    "state_sha256": "4200e7865e15acdb9dba1ddeb8bcff0e1b592cd8aa0a7dc929248862e990c4ad"
+  }
+}

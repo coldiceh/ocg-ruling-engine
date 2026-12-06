@@ -1,0 +1,63 @@
+{
+  "id": "20009",
+  "kind": "official-qa",
+  "cards": [
+    "灵魂交错(68005187)",
+    "电子化芭蕾练习裙(42600274)",
+    "多隆(756652)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20009&request_locale=ja",
+  "ruling": "官方 20009：以对方怪兽区域表侧表示的战士族（或天使族）怪兽为对象，自己发动「灵魂交错」，『①：以对方场上 1 只怪兽为对象才能发动。这个回合自己解放怪兽的场合，必须把作为对象的对方怪兽代替自己的 1 只怪兽解放』的效果正在适用。这个回合，自己用「电子化芭蕾练习裙」『①：这张卡可以把自己的手卡·场上 1 只战士族或天使族怪兽解放从手卡特殊召唤』的方法特殊召唤时，如果那只适用「灵魂交错」的对方怪兽是战士族或天使族，可以把它解放来特殊召唤。",
+  "before": "修前：对方的战士族（或天使族）怪兽适用「灵魂交错」的回合，自己场上和手卡没有其他可解放的战士族·天使族怪兽时，主要阶段的菜单里没有「电子化芭蕾练习裙」的特殊召唤，不能解放那只对方怪兽来特殊召唤。",
+  "change": "「电子化芭蕾练习裙」脚本 c42600274.lua 第 25 行：可解放的怪兽的条件里有『由自己控制』（IsControler），把「灵魂交错」指定的对方怪兽排除了。引擎已经把这种对方怪兽列为可代替自己的怪兽解放（它带有 EFFECT_EXTRA_RELEASE），只是被这个条件挡住。改为『由自己控制，或者是可以代替自己的怪兽解放的对方怪兽』（第 25–26 行）。另外两种让对方怪兽可被解放的效果（「黯黑世界-暗影敌托邦-」「六花来来」）只适用于发动效果时的代价，不受这处改动影响。",
+  "files": [
+    "c42600274.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "tribute-opponent-performed.json",
+      "after": "tribute-opponent-performed.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

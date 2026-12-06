@@ -1,0 +1,14 @@
+{
+ "layers": [
+  "stable-base",
+  "mycard-review-base",
+  "mycard-review-fix",
+  "mycard-fixed-12645-7965",
+  "16718-client-d5dfaeec25c2",
+  "18887-option-labels-replay",
+  "rulings-11267-12645-18723"
+ ],
+ "remove": [],
+ "source_digest": "455d440578751a2f7921132837c168fd9719a7deb909cc8e242f13d12b1d9c7f",
+ "files": 13751
+}

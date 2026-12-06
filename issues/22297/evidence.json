@@ -1,0 +1,35 @@
+{
+  "id": "22297",
+  "kind": "official-qa",
+  "cards": [
+    "混沌之战士 混沌战士(49202162)",
+    "堕落(32919136)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22297&request_locale=ja",
+  "ruling": "官方 22297：对方的「混沌之战士 混沌战士」战斗破坏怪兽时发动②，选了『这张卡在下次的自己回合的战斗阶段中可以作 2 次攻击』。能作 2 次攻击的是发动这个效果的玩家的下一个自己回合。所以在紧接着的自己回合，自己用「堕落」得到那只「混沌之战士 混沌战士」的控制权，也不能用它作 2 次攻击。",
+  "before": "修前：对方发动②选了 2 次攻击之后，下一个回合（自己的回合）自己用「堕落」得到它的控制权，引擎让它在自己的战斗阶段攻击 2 次。",
+  "change": "「混沌之战士 混沌战士」脚本 c49202162.lua 第 113–115 行：『可以作 2 次攻击』的适用条件只写了『现在不是发动效果的那个回合』，没有看现在是不是发动效果那名玩家的回合，所以控制权换给对方之后，在对方的回合也适用。加上『回合玩家是发动这个效果的玩家』这一条。效果持续到发动者下一个自己回合结束的写法原来就是按发动者的回合计算的，没有改。",
+  "files": [
+    "c49202162.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

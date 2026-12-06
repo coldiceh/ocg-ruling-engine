@@ -1,0 +1,26 @@
+{
+  "case_before": "ritual-plasma-cannot.json",
+  "case_after": "ritual-plasma-cannot.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 2,
+    "reproduced_script_error": false,
+    "yrp_sha256": "002e6a7b546dde2cdc11bb08ca4b44079a70ed162f5f3ed6293593b7772ca7ae",
+    "lua_sha256": "fe03ffc04e50141132df8c9e3ed8905ba35d88684153f01b83f65e3c67fed98a",
+    "log_sha256": "253643fdbce0e4e492e53cd1e11257f5593fb9a2814588446794aef4dcb32adc",
+    "state_sha256": "edc4aee3f13555548d8067912adda122ae1b8cf0b652986368aad825b49ea6fe"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 2,
+    "reproduced_script_error": false,
+    "yrp_sha256": "0586384e740998309b2cadfc1151a90fd7a1dc4b2f6844b0ef15d908137abf77",
+    "lua_sha256": "fe03ffc04e50141132df8c9e3ed8905ba35d88684153f01b83f65e3c67fed98a",
+    "log_sha256": "253643fdbce0e4e492e53cd1e11257f5593fb9a2814588446794aef4dcb32adc",
+    "state_sha256": "edc4aee3f13555548d8067912adda122ae1b8cf0b652986368aad825b49ea6fe"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "24284",
+  "kind": "official-qa",
+  "cards": [
+    "道化一座 舞流星小丑(93172951)",
+    "撕裂时间的魔瞳(19403423)",
+    "拉之翼神龙-球体形(10000080)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24284&request_locale=ja",
+  "ruling": "官方 24284：自己的「道化一座 舞流星小丑」①（在自己怪兽的上级召唤成功时，对方不能把魔法·陷阱·怪兽的效果发动）适用中，自己解放对方的怪兽把「拉之翼神龙-球体形」上级召唤到对方场上时，对方不能把卡的效果发动。这个效果在「舞流星小丑」的控制者把怪兽上级召唤到自己或对方场上时都适用。「撕裂时间的魔瞳」②（这个回合，在自己怪兽的召唤成功时对方不能把怪兽的效果发动）同样处理。",
+  "before": "修前：怪兽被召唤到对方场上时，召唤成功的那只怪兽由对方控制，两张卡的限制都不适用，对方可以发动效果。",
+  "change": "「道化一座 舞流星小丑」脚本 c93172951.lua 第 35 行、「撕裂时间的魔瞳」脚本 c19403423.lua 第 78 行判断的是『召唤出来的怪兽由自己控制』（IsControler）。改成『由自己进行的召唤』（IsSummonPlayer），召唤到哪一边的场上都算。",
+  "files": [
+    "c19403423.lua",
+    "c93172951.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

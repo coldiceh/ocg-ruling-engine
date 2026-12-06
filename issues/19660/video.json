@@ -1,0 +1,53 @@
+{
+ "id": "19660",
+ "before": {
+  "engine_profile": "upstream-original",
+  "source_yrp_sha256": "2c6a0708ec99389651b4714a976b34aa96d779261ac50625d86a2d669cabdd88",
+  "source_lua_sha256": "43a056fef1149a7115451eb22d128dc160485bb93b23ea87f0ea32a03e8884c2",
+  "files": {
+   "before.mp4": {
+    "sha256": "be88f9bbf928cc0ddd1b2e68c2bd2c11b0dead9a47f6c2bb902b97128d354053",
+    "bytes": 725935
+   },
+   "before.gif": {
+    "sha256": "f44ceb2fe3ed0b79d6ed7e0e54d3bd2ef39711d1b7169e35228a0c3f7c0086dc",
+    "bytes": 720936
+   }
+  },
+  "gif_start_seconds": 2.7,
+  "gif_length_seconds": 8.0,
+  "recorded_sha256": {
+   "client": "aea0971be2f901f9f3cbeba1f673d8709207757a90fdfbdd82d747073dba9a2b",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "0e93da289f10b648db8e7e2d4611645cb32271f22e26042c28c9399fd085e95f",
+   "source_tree": "f4c1330f3fd1acf590f7eeca20699aec140bf8971bd444abdbcf46101689ccea",
+   "native_core": "5afc57a4f04a03c7952114fbbcdcf449354e3ba4ad38493bff51a5d468c08124"
+  }
+ },
+ "after": {
+  "engine_profile": "upstream-replay-20261205",
+  "source_yrp_sha256": "0efe02743e6fa7eeb7b75964bbb2e525b003073d652e7572cb32793d9157d437",
+  "source_lua_sha256": "43a056fef1149a7115451eb22d128dc160485bb93b23ea87f0ea32a03e8884c2",
+  "files": {
+   "after.mp4": {
+    "sha256": "503e10755c7c27da169c347438e16be37c52ce3b573ec8228f86974b767aa16e",
+    "bytes": 746570
+   },
+   "after.gif": {
+    "sha256": "5f1ed05e2b907dc86ead0d9f4354780b96d2358e96856357bcf4e530d88ff97b",
+    "bytes": 730462
+   }
+  },
+  "gif_start_seconds": 2.3,
+  "gif_length_seconds": 8.0,
+  "recorded_sha256": {
+   "client": "1b6077b28cee2d92759ce8084ce6d983d3f789d9fe6e490e20699a3c757b1aee",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "30fbfe4c0f817cdca54e034be43e9086b6526561ba72ba2a5ff9a489fc888dab",
+   "source_tree": "a02a4a2aa35d25b8ba420bfc12077f59136097a60906ba0321b126f06630853e",
+   "native_core": "10bcadc45a5181a2b45f0c1ffd5145971593e13c775ce40b07cb7fe6110b6c0e"
+  }
+ }
+}

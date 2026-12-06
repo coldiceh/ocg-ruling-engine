@@ -1,0 +1,12 @@
+--- a/c2766877.lua
++++ b/c2766877.lua
+@@ -25,6 +25,9 @@
+ end
+ function c2766877.filter(c)
+ 	return c:IsFaceup() and c:IsAttribute(ATTRIBUTE_WIND) and not c:IsHasEffect(EFFECT_EXTRA_ATTACK)
++		--a monster that cannot attack this turn because of an effect (such as "Shooting Star Dragon" that revealed no Tuner)
++		--cannot be targeted
++		and not c:IsHasEffect(EFFECT_CANNOT_ATTACK) and not c:IsHasEffect(EFFECT_CANNOT_ATTACK_ANNOUNCE)
+ end
+ function c2766877.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c2766877.filter(chkc) end

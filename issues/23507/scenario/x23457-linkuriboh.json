@@ -1,0 +1,28 @@
+{
+  "qa_id": 23457,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 7,
+    "first_player": 0,
+    "players": [
+      {"lp": 8000, "deck": [91152256], "draw_count": 0, "extra": [41999284],
+       "mzone": [{"code": 40640057, "seq": 0, "position": "faceup_attack"}]},
+      {"lp": 8000, "deck": [89631139, 70781052], "draw_count": 0,
+       "mzone": [{"code": 23931679, "seq": 0, "position": "faceup_attack"}],
+       "fzone": {"code": 22702055, "position": "faceup"}}
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {"player": 0, "decision": "idle", "choose": {"cmd": "to_ep"}}
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {"type": "card_count", "card": 40640057, "player": 0, "location": "mzone", "count": 1}
+  ],
+  "assertions": [
+    {"type": "offered_at_step", "step": 0, "card": 41999284, "value": false}
+  ]
+}

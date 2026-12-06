@@ -1,0 +1,11 @@
+--- a/c13241004.lua
++++ b/c13241004.lua
+@@ -42,7 +42,7 @@
+ end
+ function c13241004.drcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	return c:IsLocation(LOCATION_GRAVE) and r==REASON_FUSION and c:GetReasonCard():IsSetCard(0xad) and not c:IsReason(REASON_RETURN)
++	return c:IsLocation(LOCATION_GRAVE) and r==REASON_FUSION and c:GetReasonCard():IsOriginalSetCard(0xad) and not c:IsReason(REASON_RETURN)
+ end
+ function c13241004.drtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsPlayerCanDraw(tp,2) end

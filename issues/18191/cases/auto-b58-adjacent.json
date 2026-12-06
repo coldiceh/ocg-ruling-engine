@@ -1,0 +1,140 @@
+{
+ "qa_id": 18191,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 60645181,
+      "seq": 0,
+      "position": "faceup_attack",
+      "overlay": [
+       1184620,
+       1784619
+      ]
+     }
+    ],
+    "hand": [
+     55713623
+    ],
+    "szone": [
+     {
+      "code": 82732705,
+      "seq": 4,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 60645181
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "overlay",
+       "seq": 0,
+       "controller": 0
+      },
+      {
+       "card": 1784619,
+       "from": "overlay",
+       "seq": 0,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 82732705
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "self-changed",
+    "before_step": 2
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_state",
+   "card": 60645181,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 4000,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 60645181,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": false,
+   "snapshot": "self-changed"
+  },
+  {
+   "type": "card_state",
+   "card": 60645181,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 60645181,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2000
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "qa_id": 24009,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "extra": [
+     50855622
+    ],
+    "hand": [
+     24094653,
+     3134241,
+     15367030,
+     16587243,
+     35052053
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 90590303,
+      "position": "faceup_defense",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      },
+      "overlay": [
+       1184620,
+       1784619
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 24094653,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 50855622,
+       "from": "extra"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 3134241,
+       "from": "hand"
+      },
+      {
+       "card": 15367030,
+       "from": "hand"
+      },
+      {
+       "card": 16587243,
+       "from": "hand"
+      },
+      {
+       "card": 35052053,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 24094653,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 50855622,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 90590303,
+   "player": 1,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_defense"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 50855622,
+   "player": 0,
+   "location": "mzone",
+   "field": "position",
+   "value": "faceup_attack"
+  }
+ ]
+}

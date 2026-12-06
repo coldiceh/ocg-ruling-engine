@@ -1,0 +1,10 @@
+--- a/c85969517.lua
++++ b/c85969517.lua
+@@ -139,7 +139,6 @@
+ 	local c=e:GetHandler()
+ 	local tc=Duel.GetFirstTarget()
+ 	if tc and tc:IsRelateToEffect(e) and Duel.SendtoHand(tc,nil,REASON_EFFECT)>0 and tc:IsLocation(LOCATION_HAND)
+-		and (Duel.CheckLocation(tp,LOCATION_PZONE,0) or Duel.CheckLocation(tp,LOCATION_PZONE,1))
+ 		and c:IsRelateToEffect(e) and not c:IsForbidden() then
+ 		Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+ 	end

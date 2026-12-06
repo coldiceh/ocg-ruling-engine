@@ -1,0 +1,45 @@
+{
+  "id": "19747",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐伙伴 调级钟行李员(3752422)",
+    "技能抽取(82732705)",
+    "娱乐伙伴 蹦床猞猁(43241495)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19747&request_locale=ja",
+  "ruling": "官方 19747：「娱乐伙伴 调级钟行李员」的怪兽效果（宣言 1～5 的等级，以自己场上 1 只其他「娱乐伙伴」怪兽为对象发动，直到回合结束时这张卡的等级下降宣言的数值、对象怪兽的等级上升宣言的数值）适用后，即使「技能抽取」开始适用，行李员自身的等级仍保持下降后的状态，对象怪兽的等级也保持上升后的状态。（问题中的情况：宣言 2、以「娱乐伙伴 蹦床猞猁」为对象，之后两只都保持 4 星；回合结束时效果不再适用，等级才恢复。）",
+  "before": "修前：上面的情况下对方发动「技能抽取」后，「娱乐伙伴 蹦床猞猁」仍是 4 星，但「娱乐伙伴 调级钟行李员」自身变回 6 星。",
+  "change": "「娱乐伙伴 调级钟行李员」脚本 c3752422.lua 第 62–66 行：效果处理时给自己加的“等级下降”是以它自己的名义加在自己身上的，它的效果被无效时这个下降也跟着失效。这是已经处理完的效果的结果，改成不会被无效，直到回合结束一直保持。",
+  "files": [
+    "c3752422.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

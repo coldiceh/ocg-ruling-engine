@@ -1,0 +1,69 @@
+--- a/card.cpp
++++ b/card.cpp
+@@ -2343,6 +2343,47 @@
+ 	}
+ 	return 0;
+ }
++// field::send_to switches off a moving card's own field effects before it picks the destination,
++// so a "sent to the GY" redirect that only this card's field effects are negating applies to this card
++// when it leaves the field (it will not reach the GY).
++int32_t card::is_grave_redirect_freed_by_leaving() {
++	if(!(current.location & LOCATION_ONFIELD))
++		return FALSE;
++	auto rg = pduel->game_field->effects.aura_effect.equal_range(EFFECT_TO_GRAVE_REDIRECT);
++	for(auto it = rg.first; it != rg.second; ++it) {
++		effect* peffect = it->second;
++		card* phandler = peffect->get_handler();
++		if(phandler == this || !phandler->is_status(STATUS_DISABLED))
++			continue;
++		if(peffect->is_flag(EFFECT_FLAG_PLAYER_TARGET) || peffect->is_flag(EFFECT_FLAG_CANNOT_DISABLE))
++			continue;
++		const uint32_t sv_id = peffect->id;
++		const uint16_t sv_status = peffect->status;
++		const int32_t avail = peffect->is_available(TRUE);
++		peffect->id = sv_id;
++		peffect->status = sv_status;
++		if(!avail || !peffect->is_target(this) || !is_affect_by_effect(peffect))
++			continue;
++		effect_set dis;
++		phandler->filter_effect(EFFECT_DISABLE, &dis, FALSE);
++		bool only_this = dis.size() > 0;
++		for(effect_set::size_type i = 0; i < dis.size(); ++i) {
++			if(dis[i]->get_handler() != this || !(dis[i]->type & EFFECT_TYPE_FIELD))
++				only_this = false;
++		}
++		if(!only_this)
++			continue;
++		uint32_t redirect = peffect->get_value(this, 0);
++		uint8_t rplayer = peffect->get_handler_player();
++		if((redirect & LOCATION_HAND) && !is_affected_by_effect(EFFECT_CANNOT_TO_HAND) && pduel->game_field->is_player_can_send_to_hand(rplayer, this))
++			return TRUE;
++		if((redirect & LOCATION_DECK) && !is_affected_by_effect(EFFECT_CANNOT_TO_DECK) && pduel->game_field->is_player_can_send_to_deck(rplayer, this))
++			return TRUE;
++		if((redirect & LOCATION_REMOVED) && !is_affected_by_effect(EFFECT_CANNOT_REMOVE) && pduel->game_field->is_player_can_remove(rplayer, this, REASON_EFFECT | REASON_REDIRECT, peffect))
++			return TRUE;
++	}
++	return FALSE;
++}
+ int32_t card::add_counter(uint8_t playerid, uint16_t countertype, uint16_t count, uint8_t singly) {
+ 	if(!is_can_add_counter(playerid, countertype, count, singly, 0))
+ 		return FALSE;
+@@ -3875,6 +3916,8 @@
+ 	redirect = destination_redirect(dest, REASON_COST) & 0xffff;
+ 	if(redirect)
+ 		dest = redirect;
++	if(dest == LOCATION_GRAVE && is_grave_redirect_freed_by_leaving())
++		dest = LOCATION_REMOVED;
+ 	sendto_param = op_param;
+ 	if(dest != LOCATION_GRAVE)
+ 		return FALSE;
+--- a/card.h
++++ b/card.h
+@@ -323,6 +323,7 @@
+ 	void release_relation(effect* peffect);
+ 	int32_t leave_field_redirect(uint32_t reason);
+ 	int32_t destination_redirect(uint8_t destination, uint32_t reason);
++	int32_t is_grave_redirect_freed_by_leaving();
+ 	int32_t add_counter(uint8_t playerid, uint16_t countertype, uint16_t count, uint8_t singly);
+ 	int32_t remove_counter(uint16_t countertype, uint16_t count);
+ 	int32_t is_can_add_counter(uint8_t playerid, uint16_t countertype, uint16_t count, uint8_t singly, uint32_t loc);

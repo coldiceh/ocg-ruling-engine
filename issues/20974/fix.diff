@@ -1,0 +1,25 @@
+--- a/c71386411.lua
++++ b/c71386411.lua
+@@ -41,10 +41,18 @@
+ 	end
+ end
+ function c71386411.checkop(e,tp,eg,ep,ev,re,r,rp)
+-	local tc=eg:GetFirst()
+-	if tc:IsRelateToBattle() and tc:IsStatus(STATUS_OPPO_BATTLE)
+-		and tc:IsFaceup() and tc:IsSetCard(0x9a) then
+-		c71386411[tc:GetControler()]=true
++	for tc in aux.Next(eg) do
++		if tc:IsStatus(STATUS_OPPO_BATTLE) then
++			if tc:IsRelateToBattle() then
++				if tc:IsFaceup() and tc:IsSetCard(0x9a) then
++					c71386411[tc:GetControler()]=true
++				end
++			elseif not tc:IsOnField() and tc:IsPreviousLocation(LOCATION_MZONE)
++				and tc:IsPreviousPosition(POS_FACEUP) and tc:IsPreviousSetCard(0x9a) then
++				--destroyed at the same time as the monster it destroyed
++				c71386411[tc:GetPreviousControler()]=true
++			end
++		end
+ 	end
+ end
+ function c71386411.clear(e,tp,eg,ep,ev,re,r,rp)

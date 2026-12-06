@@ -1,0 +1,98 @@
+{
+  "id": "24401",
+  "kind": "official-qa",
+  "cards": [
+    "2选1(71275181)",
+    "小丑与锁鸟(94145021)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24401&request_locale=ja",
+  "ruling": "官方 24401：「小丑与锁鸟」的效果适用、不能从卡组把卡加入手卡时，「2选1」也可以发动。对方选上面的『●』时：对方选的卡给双方确认，是怪兽就进行特殊召唤的处理，是不能特殊召唤的怪兽则回到卡组；不是怪兽则除外。选下面的『●』时：没除外的那张给双方确认，是怪兽则不加入手卡而送去墓地；不是怪兽则除外。剩下的卡都回到卡组。",
+  "before": "修前：「小丑与锁鸟」适用时发动「2选1」，从卡组选 1 只怪兽和 2 张陷阱卡的菜单里没有不能特殊召唤的怪兽（如「混沌战士 -开辟的使者-」），只能选可以特殊召唤的怪兽。",
+  "change": "脚本 c71275181.lua 第 17–20 行要求给对方看的那只怪兽『能加入手卡或能特殊召唤』。去掉这个要求：任何怪兽都可以选；处理时既不能加入手卡又不能特殊召唤的，留在卡组（原有的处理已经是这样）。",
+  "files": [
+    "c71275181.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "bls-picked-returns.json",
+      "after": "bls-picked-returns.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "bls_1.json",
+      "after": "bls_1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "bls_0.json",
+      "after": "bls_0.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-g-adjacent.json",
+      "after": "auto-g-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

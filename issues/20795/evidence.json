@@ -1,0 +1,45 @@
+{
+  "id": "20795",
+  "kind": "official-qa",
+  "cards": [
+    "DDD 命运王 零·拉普拉斯(21686473)",
+    "雾状躯体(47529357)",
+    "高速疾行机人 魔剑玉(97007933)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20795&request_locale=ja",
+  "ruling": "官方 20795：自己场上表侧守备表示的「DDD 命运王 零·拉普拉斯」装备着「雾状躯体」，被对方「高速疾行机人 魔剑玉」攻击。这时零·拉普拉斯适用的是雾状躯体『装备怪兽不会被战斗破坏』，自身的④『这张卡1回合只有1次不会被战斗破坏。那个时候，自己受到的战斗伤害变成0』不能适用。所以零·拉普拉斯因雾状躯体不会被战斗破坏，但自己照常受到魔剑玉①（攻击守备表示怪兽时给与超过守备力部分的战斗伤害）的战斗伤害，不会变成0。",
+  "before": "修前：装备雾状躯体的零·拉普拉斯（守备力0）被攻击力2200的魔剑玉攻击，零·拉普拉斯留在场上，但自己受到的战斗伤害变成了0（基本分仍是8000）。",
+  "change": "「DDD 命运王 零·拉普拉斯」脚本 c21686473.lua：④分成两部分写，『不会被战斗破坏』用 EFFECT_INDESTRUCTABLE_COUNT（第 40 行起，真正被战斗破坏时才消耗次数并记标记），『战斗伤害变成0』用 EFFECT_AVOID_BATTLE_DAMAGE（第 49 行起）。后者的判断函数 damlimit（第 115 行）只看本回合④的次数用过没有，没用过就免除伤害。而战斗伤害是在『会不会被战斗破坏』之前计算的，装了雾状躯体时④根本不会适用、次数也不会消耗，伤害却已经被免掉。改法：damlimit 另外检查这张卡有没有别的『不会被战斗破坏』效果（EFFECT_INDESTRUCTABLE_BATTLE，对这次的战斗对手求值）适用，有的话④不适用，不免除伤害。",
+  "files": [
+    "c21686473.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

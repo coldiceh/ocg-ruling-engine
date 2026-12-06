@@ -1,0 +1,37 @@
+{
+  "id": "19441",
+  "kind": "official-qa",
+  "cards": [
+    "磁力场(4740489)",
+    "核成墙人(66816282)",
+    "灯之魔精(97590747)",
+    "收缩(55713623)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19441&request_locale=ja",
+  "ruling": "官方 19441：「磁力场」适用中，自己的「核成墙人」和对方的「灯之魔精」战斗，伤害计算前对方发动「收缩」，自己连锁把「核成墙人」解放、让「收缩」的发动无效并破坏。这时「核成墙人」已经不在场上，伤害计算不进行，伤害步骤直接结束；「磁力场」的②（和自己的岩石族·地属性怪兽的战斗没让对方怪兽被破坏的伤害步骤结束时，让那只对方怪兽回到持有者手卡）不能发动。",
+  "before": "修前：伤害计算没有进行，伤害步骤结束时引擎仍询问是否发动「磁力场」②，发动后「灯之魔精」回到手卡。",
+  "change": "「磁力场」脚本 c4740489.lua 第 58–59 行（②的发动条件）只看了参与战斗的是哪两只怪兽、对方怪兽是否还在场上，没有看伤害计算是否真的进行过。加上一个条件：那只对方怪兽在这次伤害步骤里确实和对方的怪兽进行过伤害计算（STATUS_OPPO_BATTLE 状态，伤害计算时设置、伤害步骤结束后清除）。正常进行了伤害计算、对方怪兽没被破坏时照常可以发动（对照 0.json）。",
+  "files": [
+    "c4740489.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

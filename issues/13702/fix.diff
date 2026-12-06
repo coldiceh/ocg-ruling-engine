@@ -1,0 +1,11 @@
+--- a/c47120245.lua
++++ b/c47120245.lua
+@@ -57,7 +57,7 @@
+ end
+ function c47120245.thop(e,tp,eg,ep,ev,re,r,rp)
+ 	if not Duel.IsPlayerCanDiscardDeck(tp,1) then return end
+-	local g=Duel.GetMatchingGroup(Card.IsSetCard,tp,LOCATION_DECK,0,nil,0x207a)
++	local g=Duel.GetMatchingGroup(c47120245.thfilter,tp,LOCATION_DECK,0,nil)
+ 	if g:GetCount()>=3 then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+ 		local sg=g:Select(tp,3,3,nil)

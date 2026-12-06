@@ -1,0 +1,45 @@
+{
+  "id": "18264",
+  "kind": "official-qa",
+  "cards": [
+    "电子光虫-比特蜈蚣(68950538)",
+    "No.20 蚁岩土 辉蚁(47805931)",
+    "最终突击命令(52503575)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18264&request_locale=ja",
+  "ruling": "官方 18264：得到「电子光虫-比特蜈蚣」给的『●这张卡可以向对方场上的全部守备表示怪兽各作 1 次攻击』效果的「No.20 蚁岩土 辉蚁」，可以用这个效果向守备表示怪兽各攻击 1 次。它攻击第 2 只里侧守备表示怪兽时，在战斗步骤发动了「最终突击命令」，伤害步骤中那只怪兽反转、从里侧守备表示变成表侧攻击表示的场合，这次攻击照常进行伤害计算，但这个战斗阶段之后不能再攻击守备表示怪兽。",
+  "before": "修前：第 2 次攻击的对象在伤害步骤变成攻击表示之后，辉蚁在这个战斗阶段仍可以再攻击第 3 只守备表示怪兽。",
+  "change": "内核 processor.cpp：『可以向全部（某类）怪兽各攻击 1 次』（EFFECT_ATTACK_ALL）是否还有效，内核只在攻击宣言（以及攻击对象卷回）时按当时的攻击对象检查（field.cpp 的 attack_all_target_check）；攻击对象在伤害步骤里变成不符合条件的表示形式时没有再检查。改成在伤害计算（原文件第 2934 行的第 26 步开头）时，按攻击对象当时的状态再检查一次（新增 3 行）。",
+  "files": [
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

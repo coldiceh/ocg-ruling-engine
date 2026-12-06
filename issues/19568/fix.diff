@@ -1,0 +1,26 @@
+--- a/c80476891.lua
++++ b/c80476891.lua
+@@ -55,14 +55,6 @@
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c80476891.desfilter,tp,LOCATION_ONFIELD,0,1,nil,e,tp)
+ 		and eg:IsExists(c80476891.repfilter,1,nil,tp) end
+ 	if Duel.SelectEffectYesNo(tp,e:GetHandler(),96) then
+-		local g=eg:Filter(c80476891.repfilter,nil,tp)
+-		if g:GetCount()==1 then
+-			e:SetLabelObject(g:GetFirst())
+-		else
+-			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESREPLACE)
+-			local cg=g:Select(tp,1,1,nil)
+-			e:SetLabelObject(cg:GetFirst())
+-		end
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESREPLACE)
+ 		local tg=Duel.SelectMatchingCard(tp,c80476891.desfilter,tp,LOCATION_ONFIELD,0,1,1,nil,e,tp)
+ 		Duel.SetTargetCard(tg)
+@@ -72,7 +64,7 @@
+ 	else return false end
+ end
+ function c80476891.repval(e,c)
+-	return c==e:GetLabelObject()
++	return c80476891.repfilter(c,e:GetHandlerPlayer())
+ end
+ function c80476891.repop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_CARD,0,80476891)

@@ -1,0 +1,83 @@
+--- a/c34568403.lua
++++ b/c34568403.lua
+@@ -1,4 +1,6 @@
+ --アルカナフォースⅦ－THE CHARIOT
++--gains effects by its coin toss (it does not use aux.EnableArcanaCoin, which marks the others)
++c34568403.arcana_coin=true
+ function c34568403.initial_effect(c)
+ 	--coin
+ 	local e1=Effect.CreateEffect(c)
+--- a/c99189322.lua
++++ b/c99189322.lua
+@@ -13,7 +13,7 @@
+ 	return c:IsFaceup() and c:IsSetCard(0x5) and c:GetFlagEffect(FLAG_ID_REVERSAL_OF_FATE)~=0
+ end
+ function c99189322.rfilter(c)
+-	return c:IsSetCard(0x5) and c:IsAbleToRemove()
++	return c:IsSetCard(0x5) and c.arcana_coin and c:IsAbleToRemove()
+ end
+ function c99189322.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return false end
+--- a/utility.lua
++++ b/utility.lua
+@@ -264,6 +264,10 @@
+ ---@param event1 integer
+ ---@param ... integer
+ function Auxiliary.EnableArcanaCoin(c,event1,...)
++	--mark the card as one that gains effects by its coin toss (read by e.g. "Arcana Call")
++	if not c:IsStatus(STATUS_COPYING_EFFECT) then
++		getmetatable(c).arcana_coin=true
++	end
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetDescription(1623)
+ 	e1:SetCategory(CATEGORY_COIN)
+@@ -937,6 +941,16 @@
+ 	end
+ 	return false
+ end
++--c (face-down in a Monster Zone) may become face-up: no card that limits which monsters can exist face-up
++--(cards whose script sets faceup_exist_limit, checked through their "cannot Flip Summon" restriction) forbids it
++function Auxiliary.CanExistFaceup(c)
++	local tp=c:GetControler()
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(tp,EFFECT_CANNOT_FLIP_SUMMON)}) do
++		local tg=te:GetTarget()
++		if te:GetHandler().faceup_exist_limit and tg and tg(te,c,tp,SUMMON_TYPE_FLIP,POS_FACEUP,tp) then return false end
++	end
++	return true
++end
+ --Ursarctic common summon from hand effect
+ function Auxiliary.AddUrsarcticSpSummonEffect(c)
+ 	local e1=Effect.CreateEffect(c)
+@@ -1143,7 +1157,16 @@
+ end
+ --check for cards with different attributes
+ function Auxiliary.dabcheck(g)
+-	return g:GetClassCount(Card.GetAttribute)==#g
++	local att,zero=0,false
++	for c in Auxiliary.Next(g) do
++		local a=c:GetAttribute()
++		if a==0 then
++			if zero then return false end
++			zero=true
++		elseif a&att~=0 then return false
++		else att=att|a end
++	end
++	return true
+ end
+ --check for cards with different races
+ function Auxiliary.drccheck(g)
+@@ -1755,9 +1778,13 @@
+ end
+ function Auxiliary.MergedDelayEventCheck1_ToSingleCard(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=e:GetLabelObject()
+-	g:Merge(eg)
+ 	local code,event=e:GetLabel()
+ 	local c=e:GetOwner()
++	-- a face-up card whose effects are not ready yet (e.g. its own activation is still on the chain)
++	-- must not be triggered by this event later, the same as the core's STATUS_EFFECT_ENABLED check for triggers
++	if not (c:IsOnField() and c:IsFaceup() and not c:IsStatus(STATUS_EFFECT_ENABLED)) then
++		g:Merge(eg)
++	end
+ 	-- clear if the owner card is in the event group
+ 	if eg:IsContains(c) then
+ 		g:Clear()

@@ -1,0 +1,13 @@
+--- a/c71696014.lua
++++ b/c71696014.lua
+@@ -56,7 +56,10 @@
+ 	end
+ end
+ function c71696014.condition2(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	--this card must already be in the GY when that effect is activated: not sent there as the cost of that activation
+ 	return Duel.GetTurnPlayer()~=tp and rp==tp and re:IsActiveType(TYPE_SPELL+TYPE_TRAP)
++		and not (c:IsReason(REASON_COST) and c:GetReasonEffect()==re)
+ end
+ function c71696014.target2(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0

@@ -1,0 +1,607 @@
+{
+  "id": "7965",
+  "kind": "official-qa",
+  "cards": [
+    "虚无魔人(47084486)",
+    "技能抽取(82732705)",
+    "黑魔女 迪亚贝尔斯塔尔(72270339)",
+    "陷阱吞噬者(13821299)",
+    "真帝王领域(84171830)",
+    "命运英雄 血魔-D(83965310)",
+    "融合(24094653)",
+    "命运英雄 毁灭凤凰人(60461804)",
+    "极光仙·阿诣罗(22386234)",
+    "化石恐龙 肿头龙(42009836)",
+    "大天使 克里斯提亚(59509952)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7965&request_locale=ja",
+  "ruling": "如果支付代价或选定素材会使禁止这次特殊召唤的效果重新适用，就不能采用这种支付或选材方法。\n\n「虚无魔人」的效果被「技能抽取」无效时，不能为了特殊召唤「黑魔女 迪亚贝尔斯塔尔」把这张「技能抽取」送墓。对方的「技能抽取」无效「虚无魔人」时，也不能把它送墓来特殊召唤「陷阱吞噬者」。\n\n「真帝王领域」的控制者额外卡组为空，双方场上各有上级召唤的怪兽。对方若把自己最后一只上级召唤的怪兽用作同调素材，领域①的限制就会重新适用，因此不能用这组素材从额外卡组同调召唤。同理，若有两只上级召唤的怪兽，不能用尽这两只。留下至少一只、也满足其余召唤条件的组合仍可选。\n\n官方问答（B）的说明也列出了仪式召唤。「真帝王领域」①的卡文只限制从额外卡组特殊召唤。本引擎按卡文处理，从手卡仪式召唤时，可以解放自己最后一只上级召唤的怪兽。\n\n「虚无魔人」仅被对方的「命运英雄 血魔-D」无效时，如果「血魔-D」是唯一可用的素材组合中必需的一只，对方不能发动「融合」来融合召唤「命运英雄 毁灭凤凰人」。同样，如果仪式召唤必须解放这只「血魔-D」，「虚无魔人」也会重新生效并禁止这次特殊召唤。下方的游戏录像演示了这个仪式召唤的例子。",
+  "before": "修前：引擎判断能不能特殊召唤时只看此刻生效的『不能特殊召唤』效果，不考虑作为代价或素材的卡离场以后限制会重新适用。所以 (A) 可以把无效着「虚无魔人」的「技能抽取」送去墓地特殊召唤「黑魔女 迪亚贝尔斯塔尔」，也可以把对方的「技能抽取」送去墓地特殊召唤「陷阱吞噬者」；(B) 对方可以用唯一的上级召唤怪兽作素材同调召唤，融合、超量、连接召唤也一样；(C) 对方可以发动「融合」，用「血魔-D」作素材融合召唤「毁灭凤凰人」。",
+  "change": "引擎在检查代价和素材时，也判断这些卡离场后是否会重新适用禁止这次特殊召唤的效果。同调和超量召唤需要有一整组合法素材才会出现在主阶段菜单里。在「技能抽取」适用时，上级召唤的「虚无魔人」离场仍会影响「真帝王领域」的限制。检查整组素材时也要计入这只怪兽。只要能留下一只上级召唤的怪兽，仍可使用其余符合条件的素材。",
+  "files": [
+    "c13821299.lua",
+    "c22386234.lua",
+    "c42009836.lua",
+    "c47084486.lua",
+    "c59509952.lua",
+    "c72270339.lua",
+    "c84171830.lua",
+    "constant.lua",
+    "procedure.lua",
+    "card.cpp",
+    "effect.h",
+    "field.cpp",
+    "field.h",
+    "libduel.cpp",
+    "scriptlib.h"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b5.json",
+      "after": "auto-b5-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b6.json",
+      "after": "auto-b6-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b7.json",
+      "after": "auto-b7-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b8.json",
+      "after": "auto-b8-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rank6-47084486-domain1.json",
+      "after": "rank6-47084486-domain1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rank6-70781052-domain1.json",
+      "after": "rank6-70781052-domain1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "star-eater-domain1.json",
+      "after": "star-eater-domain1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rank6-only-normal.json",
+      "after": "rank6-only-normal.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ritual-plasma-cannot.json",
+      "after": "ritual-plasma-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "fusion-rep-domain-cannot.json",
+      "after": "fusion-rep-domain-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "synmix-domain-cannot.json",
+      "after": "synmix-domain-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "link-two-advance-cannot.json",
+      "after": "link-two-advance-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "same-text-pachycephalo-cannot.json",
+      "after": "same-text-pachycephalo-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "shaddoll-domain-cannot.json",
+      "after": "shaddoll-domain-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "xyz-pair-domain-cannot.json",
+      "after": "xyz-pair-domain-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "xyz-pair-domain-cannot-low-zones.json",
+      "after": "xyz-pair-domain-cannot-low-zones.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "synchro-pair-domain-cannot.json",
+      "after": "synchro-pair-domain-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "synchro-pair-domain-cannot-tuner-first.json",
+      "after": "synchro-pair-domain-cannot-tuner-first.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "fusion-pair-domain-cannot.json",
+      "after": "fusion-pair-domain-cannot.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "xyz-pick-both-reselect.json",
+      "after": "xyz-pick-both-reselect.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "xyz-pick-both-reselect-mirrored.json",
+      "after": "xyz-pick-both-reselect-mirrored.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "synchro-pick-both-reselect.json",
+      "after": "synchro-pick-both-reselect.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "review-xyz-domain.json",
+      "after": "review-xyz-domain.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "review-synchro-domain.json",
+      "after": "review-synchro-domain.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b5-control1.json",
+      "after": "auto-b5-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b6-control1.json",
+      "after": "auto-b6-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b7-control1.json",
+      "after": "auto-b7-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b8-control1.json",
+      "after": "auto-b8-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "fusion-domain-inactive.json",
+      "after": "fusion-domain-inactive.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "fusion-pair-no-domain.json",
+      "after": "fusion-pair-no-domain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "fusion-rep-domain-control.json",
+      "after": "fusion-rep-domain-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "rank6-47084486-domain0.json",
+      "after": "rank6-47084486-domain0.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "rank6-70781052-domain0.json",
+      "after": "rank6-70781052-domain0.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-synchro-no-domain.json",
+      "after": "review-synchro-no-domain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-xyz-no-domain.json",
+      "after": "review-xyz-no-domain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "ritual-plasma-other-material.json",
+      "after": "ritual-plasma-other-material.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "same-text-pachycephalo-control.json",
+      "after": "same-text-pachycephalo-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "shaddoll-domain-control.json",
+      "after": "shaddoll-domain-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "star-eater-domain0.json",
+      "after": "star-eater-domain0.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "sync-domain-inactive.json",
+      "after": "sync-domain-inactive.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "synchro-pair-no-domain.json",
+      "after": "synchro-pair-no-domain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "synmix-domain-control.json",
+      "after": "synmix-domain-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "xyz-domain-inactive.json",
+      "after": "xyz-domain-inactive.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "xyz-keep-one-domain.json",
+      "after": "xyz-keep-one-domain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "xyz-pair-no-domain.json",
+      "after": "xyz-pair-no-domain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "domain-hand-ritual-allowed.json",
+      "after": "domain-hand-ritual-allowed.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "link-two-advance-keep-one.json",
+      "after": "link-two-advance-keep-one.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "two-skill-drains-allowed.json",
+      "after": "two-skill-drains-allowed.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "unflagged-emptiness-jinzo-same.json",
+      "after": "unflagged-emptiness-jinzo-same.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "xyz-three-advance-use-two.json",
+      "after": "xyz-three-advance-use-two.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "tribute-summon-both-advance-domain.json",
+      "after": "tribute-summon-both-advance-domain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "mutation-release-one-of-two.json",
+      "after": "mutation-release-one-of-two.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "mutation-release-last-advance.json",
+      "after": "mutation-release-last-advance.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "review-cross1-link-two-advance-keep-one.json",
+      "after": "review-cross1-link-two-advance-keep-one.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "review-cross2-two-skill-drains-allowed.json",
+      "after": "review-cross2-two-skill-drains-allowed.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "review-cross3-unflagged-emptiness-jinzo-same.json",
+      "after": "review-cross3-unflagged-emptiness-jinzo-same.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

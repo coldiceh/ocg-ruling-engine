@@ -1,0 +1,36 @@
+{
+  "id": "15878",
+  "kind": "official-qa",
+  "cards": [
+    "漫画之手(33453260)",
+    "敌人操纵器(98045062)",
+    "卡通世界(15259703)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15878&request_locale=ja",
+  "ruling": "官方 15878：「漫画之手」是『自己场上有「卡通世界」存在的场合，可以给对方场上的怪兽装备』的卡。以对方怪兽为对象发动「漫画之手」，对它连锁发动「敌人操纵器」的效果、处理时对象怪兽的控制权已经转移到自己这边的场合，「漫画之手」不装备，送去墓地。",
+  "before": "修前：对象怪兽的控制权已经转移到自己这边后，引擎仍然把「漫画之手」装备给了它。",
+  "change": "「漫画之手」脚本 c33453260.lua 第 68–69 行（修后行号）：处理时只检查对象是否还有关联、是否表侧表示，没有检查它是否还由对方控制。加上这项检查；不能装备时，这张装备魔法卡按规则在处理后送去墓地。",
+  "files": [
+    "c33453260.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

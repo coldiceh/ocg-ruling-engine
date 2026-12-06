@@ -1,0 +1,43 @@
+{
+  "id": "23390",
+  "kind": "official-qa",
+  "cards": [
+    "伊吕波红叶(73104892)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23390&request_locale=ja",
+  "ruling": "官方 23390：「伊吕波红叶」①效果处理时自己的效果已被无效的话，①的处理不适用，不会得到『●』的效果。①效果适用后（已经得到『●』的效果）自己的效果被无效的话，仍然保有『●』的效果，只是不适用；之后效果不再被无效时，『●』的效果重新适用。",
+  "before": "修前：「伊吕波红叶」得到『●』的效果、把场上怪兽变成宣言的属性之后被「技能抽取」无效；再把「技能抽取」破坏，怪兽的属性也不再变回宣言的属性（得到的效果已经消失）。",
+  "change": "脚本 c73104892.lua 第 44 行给得到的『●』效果设了『被无效时消失』的重置条件。去掉这个条件：被无效期间效果本来就不适用，无效解除后恢复适用。",
+  "files": [
+    "c73104892.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

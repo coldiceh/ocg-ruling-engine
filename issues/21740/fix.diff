@@ -1,0 +1,77 @@
+--- a/script/c59604521.lua
++++ b/script/c59604521.lua
+@@ -21,6 +21,27 @@
+ 	e2:SetCondition(c59604521.damcon)
+ 	e2:SetOperation(c59604521.damop)
+ 	c:RegisterEffect(e2)
++	--cards banished as the procedure of a summon: the damage is applied when that summon succeeds,
++	--or, if the summon is negated, after the negating effect has resolved
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e3:SetRange(LOCATION_MZONE)
++	e3:SetLabelObject(e2)
++	e3:SetCondition(c59604521.sdamcon)
++	e3:SetOperation(c59604521.sdamop)
++	c:RegisterEffect(e3)
++	local e4=e3:Clone()
++	e4:SetCode(EVENT_SUMMON_SUCCESS)
++	c:RegisterEffect(e4)
++	local e5=e3:Clone()
++	e5:SetProperty(EFFECT_FLAG_DELAY)
++	e5:SetCode(EVENT_SPSUMMON_NEGATED)
++	e5:SetCondition(c59604521.ndamcon)
++	c:RegisterEffect(e5)
++	local e6=e5:Clone()
++	e6:SetCode(EVENT_SUMMON_NEGATED)
++	c:RegisterEffect(e6)
+ end
+ function c59604521.cfilter(c)
+ 	return c:IsSetCard(0xfb) and c:IsDiscardable()
+@@ -52,8 +73,45 @@
+ function c59604521.damcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c59604521.damfilter,1,nil,tp)
+ end
++function c59604521.isproc(re)
++	if not re then return false end
++	local code=re:GetCode()
++	return code==EFFECT_SPSUMMON_PROC or code==EFFECT_SUMMON_PROC or code==EFFECT_LIMIT_SUMMON_PROC
++end
+ function c59604521.damop(e,tp,eg,ep,ev,re,r,rp)
+-	Duel.Hint(HINT_CARD,0,59604521)
++	local c=e:GetHandler()
+ 	local ct=eg:FilterCount(c59604521.damfilter,nil,tp)
++	if c59604521.isproc(re) then
++		--banished as the procedure of a summon: wait until that summon is completed
++		if e:GetLabelObject()~=re then
++			c:ResetFlagEffect(59604521)
++			e:SetLabelObject(re)
++		end
++		for i=1,ct do
++			c:RegisterFlagEffect(59604521,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)
++		end
++		return
++	end
++	Duel.Hint(HINT_CARD,0,59604521)
++	Duel.Damage(1-tp,ct*200,REASON_EFFECT)
++end
++function c59604521.sdamcon(e,tp,eg,ep,ev,re,r,rp)
++	local proc=e:GetLabelObject():GetLabelObject()
++	return e:GetHandler():GetFlagEffect(59604521)>0 and proc and re==proc
++end
++function c59604521.nfilter(c,proc)
++	return c:GetReasonEffect()==proc
++end
++function c59604521.ndamcon(e,tp,eg,ep,ev,re,r,rp)
++	local proc=e:GetLabelObject():GetLabelObject()
++	return e:GetHandler():GetFlagEffect(59604521)>0 and proc and eg:IsExists(c59604521.nfilter,1,nil,proc)
++end
++function c59604521.sdamop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	local ct=c:GetFlagEffect(59604521)
++	c:ResetFlagEffect(59604521)
++	e:GetLabelObject():SetLabelObject(nil)
++	if ct==0 then return end
++	Duel.Hint(HINT_CARD,0,59604521)
+ 	Duel.Damage(1-tp,ct*200,REASON_EFFECT)
+ end

@@ -1,0 +1,35 @@
+{
+  "id": "8349",
+  "kind": "official-qa",
+  "cards": [
+    "技能抽取(82732705)",
+    "变形斗士·照相机(28124263)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8349&request_locale=ja",
+  "ruling": "官方 8349：「变形斗士·照相机」『●攻击表示：这张卡被战斗破坏时，可以从自己的手卡·墓地选择「变形斗士·照相机」以外的 1 只 4 星以下的「变形斗士」怪兽特殊召唤』的效果，在被战斗破坏送去墓地的场合，是在伤害步骤结束时于墓地发动的效果。即使「技能抽取」适用中，攻击表示的「变形斗士·照相机」被战斗破坏送去墓地的话，也可以发动这个效果。",
+  "before": "修前：自己的「技能抽取」适用中，攻击表示的「变形斗士·照相机」被对方的「青眼白龙」战斗破坏送去墓地，伤害步骤结束时引擎不询问是否发动它的效果；不适用「技能抽取」时会询问，可以特殊召唤手卡的「变形斗士·手机」。",
+  "change": "「变形斗士·照相机」脚本 c28124263.lua 第 31–35 行：离场前记录“是否以攻击表示离场”时，还要求这张卡的效果当时没有被无效，于是在「技能抽取」下离场时被记成不能发动。这个效果是在墓地发动的，场上的效果是否被无效不影响它。去掉“效果没有被无效”这一条，只看离场时是否为攻击表示。",
+  "files": [
+    "c28124263.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

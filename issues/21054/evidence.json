@@ -1,0 +1,37 @@
+{
+  "id": "21054",
+  "kind": "official-qa",
+  "cards": [
+    "附锁链的真红眼牙(57135971)",
+    "真红眼溯刻龙(53485634)",
+    "传说的渔人(3643300)",
+    "禁忌的圣枪(27243130)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21054&request_locale=ja",
+  "ruling": "官方 21054：装备着「附锁链的真红眼牙」的「真红眼溯刻龙」，发动这张装备卡的②（把装备的这张卡送去墓地，以场上 1 只效果怪兽为对象；把那只怪兽当作装备卡给原来的装备怪兽装备，只要用这个效果装备着，装备怪兽的攻击力·守备力变成和那只怪兽相同），以对方的「传说的渔人」为对象；对此连锁发动「禁忌的圣枪」，使「真红眼溯刻龙」不受陷阱卡的效果影响。处理时：装备照常进行；『攻击力·守备力变成相同』的处理不适用；而且之后即使「禁忌的圣枪」的效果不再适用，这个处理也不会适用。",
+  "before": "修前：处理当回合「真红眼溯刻龙」的攻击力正确地没有变（1700－800＝900），但到下一回合「禁忌的圣枪」的效果结束后，它的攻击力变成了「传说的渔人」的 1850。",
+  "change": "「附锁链的真红眼牙」脚本 c57135971.lua：②装备之后登记『攻击力·守备力变成相同』的效果，这个效果在装备怪兽不受影响期间只是暂时不起作用，影响结束后就开始适用。改法：装备的那一刻装备怪兽如果不受这个效果影响，就把这次装备标成『不提供攻击力·守备力』（第 146–147 行），沿用题 9544 修复里已有的标记和判定。",
+  "files": [
+    "c57135971.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "review-lance-equip-no-stats.json",
+      "after": "review-lance-equip-no-stats.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-control-no-lance.json",
+      "after": "review-control-no-lance.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

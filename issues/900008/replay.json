@@ -1,0 +1,28 @@
+{
+  "case_before": "collector-alone.json",
+  "case_after": "collector-alone-not-offered.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "engine_error",
+    "verdict": "NOT_REPLAYED",
+    "responses": 46,
+    "reproduced_script_error": true,
+    "decoded_script_error": "Lua error: [string \"./script/c62633180.lua\"]:23: attempt to index a nil value (local 'tc')",
+    "yrp_sha256": "750c58e2ac7c2dd8f67fc9afe232dc21139d6f74268ebc6fdc0176a7e30e7d6a",
+    "lua_sha256": "19cd2f3c7f81960aa376e968dbbd2e4613b96a1b8758983288ac1a095120dbd7",
+    "log_sha256": "84873b5868e40902443d30f344e279f8c09b5e18e476dc1007d6f04169d4fee1",
+    "state_sha256": "a0b57d3fa5542d733c19fb64d5a59f74ef874cafce651b711a05c779e907eca7"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 44,
+    "reproduced_script_error": false,
+    "decoded_script_error": null,
+    "yrp_sha256": "051b40942e27e8bbb853c9146c360ddcece8a5c529afd1a631ffb6e468518791",
+    "lua_sha256": "19cd2f3c7f81960aa376e968dbbd2e4613b96a1b8758983288ac1a095120dbd7",
+    "log_sha256": "c0490257e62bca700f0b4eb9bf6527a25636aaf9978ec66dc4c2d90a2c95b72f",
+    "state_sha256": "6bd1a2c87699ad0e322d109f898b3fbb6e8b649d956f80170eb09b7d50263b2f"
+  }
+}

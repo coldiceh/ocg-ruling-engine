@@ -1,0 +1,35 @@
+{
+  "id": "9540",
+  "kind": "official-qa",
+  "cards": [
+    "废品收集者(58242947)",
+    "援军(17814387)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9540&request_locale=ja",
+  "ruling": "官方 9540：场上存在的怪兽只有「废品收集者」的场合，发动「废品收集者」的效果会让场上没有怪兽，提升攻击力的效果就选不到对象，所以不能把墓地的「援军」除外来发动「废品收集者」的效果。（提问：场上的怪兽只有「废品收集者」时，能把墓地的「援军」除外来发动「废品收集者」的效果吗？）",
+  "before": "修前：场上只有「废品收集者」时，引擎仍让它把墓地的「援军」除外来发动效果。",
+  "change": "「废品收集者」脚本 c58242947.lua 第 18–31 行（代价的检查）和第 34–43 行（选要除外的陷阱）判断墓地的通常陷阱能不能适用时，自己还在场上，所以「援军」会把它算作可选的对象；但它是作为代价和陷阱一起除外的。改成判断时暂时把它当作不能被效果选为对象，这样只有它能当对象的陷阱就不能选了。对照：场上还有别的表侧怪兽时，照常可以除外「援军」发动、给那只怪兽加攻击力。",
+  "files": [
+    "c58242947.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

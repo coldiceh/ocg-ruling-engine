@@ -1,0 +1,44 @@
+{
+  "id": "23165",
+  "kind": "official-qa",
+  "cards": [
+    "德梅特爷爷(44190146)",
+    "珂珑公主(75574498)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23165&request_locale=ja",
+  "ruling": "官方 23165：「珂珑公主」为发动效果而取除的超量素材是二重怪兽的场合，「德梅特爷爷」的②效果（自己的超量怪兽把作为超量素材的通常怪兽取除来发动效果的场合才能发动）不能发动。二重怪兽在场上·墓地当作通常怪兽，但作为超量素材时不当作通常怪兽。",
+  "before": "修前：「珂珑公主」取除作为素材的二重怪兽发动效果后，「德梅特爷爷」的②效果可以发动。",
+  "change": "脚本 c44190146.lua 第 56 行在素材被取除之后（已经在墓地）才查它是不是通常怪兽；二重怪兽在墓地当作通常怪兽，所以被算进去了。改成按卡本身印着的种类判断（作为超量素材时不受『当作通常怪兽』影响）。",
+  "files": [
+    "c44190146.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b1-direct.json",
+      "after": "auto-b1-direct.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

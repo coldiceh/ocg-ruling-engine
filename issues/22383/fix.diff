@@ -1,0 +1,66 @@
+--- a/c60279710.lua
++++ b/c60279710.lua
+@@ -9,6 +9,14 @@
+ 	e0:SetCode(EFFECT_MATERIAL_CHECK)
+ 	e0:SetValue(c60279710.valcheck)
+ 	c:RegisterEffect(e0)
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e3:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e3:SetCondition(c60279710.regcon)
++	e3:SetOperation(c60279710.regop)
++	e3:SetLabelObject(e0)
++	c:RegisterEffect(e3)
+ 	--position
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetDescription(aux.Stringid(60279710,0))
+@@ -43,8 +51,14 @@
+ 		e:SetLabel(1)
+ 	end
+ end
++function c60279710.regcon(e,tp,eg,ep,ev,re,r,rp)
++	return e:GetHandler():IsSummonType(SUMMON_TYPE_LINK) and e:GetLabelObject():GetLabel()==1
++end
++function c60279710.regop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetHandler():RegisterFlagEffect(60279710,RESET_EVENT+RESETS_STANDARD,0,1)
++end
+ function c60279710.poscon(e,tp,eg,ep,ev,re,r,rp)
+-	return e:GetLabelObject():GetLabel()==1
++	return e:GetHandler():GetFlagEffect(60279710)>0
+ end
+ function c60279710.postg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsControler(1-tp) and chkc:IsLocation(LOCATION_MZONE) and chkc:IsCanChangePosition() end
+--- a/c97677329.lua
++++ b/c97677329.lua
+@@ -9,6 +9,14 @@
+ 	e0:SetCode(EFFECT_MATERIAL_CHECK)
+ 	e0:SetValue(c97677329.valcheck)
+ 	c:RegisterEffect(e0)
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e3:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e3:SetCondition(c97677329.regcon)
++	e3:SetOperation(c97677329.regop)
++	e3:SetLabelObject(e0)
++	c:RegisterEffect(e3)
+ 	--spsummon cyberse
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetDescription(aux.Stringid(97677329,0))
+@@ -42,8 +50,14 @@
+ 		e:SetLabel(1)
+ 	end
+ end
++function c97677329.regcon(e,tp,eg,ep,ev,re,r,rp)
++	return e:GetHandler():IsSummonType(SUMMON_TYPE_LINK) and e:GetLabelObject():GetLabel()==1
++end
++function c97677329.regop(e,tp,eg,ep,ev,re,r,rp)
++	e:GetHandler():RegisterFlagEffect(97677329,RESET_EVENT+RESETS_STANDARD,0,1)
++end
+ function c97677329.spcon1(e,tp,eg,ep,ev,re,r,rp)
+-	if e:GetLabelObject():GetLabel()~=1 then return false end
++	if e:GetHandler():GetFlagEffect(97677329)==0 then return false end
+ 	local lg=e:GetHandler():GetLinkedGroup()
+ 	local a=Duel.GetAttacker()
+ 	local b=a:GetBattleTarget()

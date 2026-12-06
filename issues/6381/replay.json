@@ -1,0 +1,26 @@
+{
+  "case_before": "choose-meltiel-first.json",
+  "case_after": "choose-meltiel-first.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "action_mismatch",
+    "verdict": "NOT_REPLAYED",
+    "responses": 6,
+    "reproduced_script_error": false,
+    "yrp_sha256": "c318676d99b66132257a1ba521b8f6b58e300dccab4330f9165c978033f042c7",
+    "lua_sha256": "b85659a4c05925c0c5c7256aad9e99b6834ba9dcf94f4cad34feef2b4bea2bd4",
+    "log_sha256": "a6037712424e00438dbb2a4151f200a2814cf939b862fe78004f038380ed60bb",
+    "state_sha256": "f961950a10b5d0861f6b7b3974d545bddf8c01f4d1e55eb595fcfc5b86f2b53f"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 11,
+    "reproduced_script_error": false,
+    "yrp_sha256": "b8972db642dc8f4ecdda1bc6fd25a24f0a3285ad3701b74c085c1661a0614d4b",
+    "lua_sha256": "b85659a4c05925c0c5c7256aad9e99b6834ba9dcf94f4cad34feef2b4bea2bd4",
+    "log_sha256": "9a27d1e60badf5b4ae25e71af902567e4a5e995dcbd5ee15dfc546bf26146f72",
+    "state_sha256": "42391bee91011fd0131b41b6bc110f1ba1d6615413a9e9bafbde04830494e5da"
+  }
+}

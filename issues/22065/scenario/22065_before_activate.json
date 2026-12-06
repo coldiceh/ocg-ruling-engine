@@ -1,0 +1,163 @@
+{
+ "qa_id": 22065,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     2311603,
+     2311603,
+     2311603
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 41729254,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 5325155,
+      "position": "faceup_defense"
+     },
+     {
+      "seq": 2,
+      "code": 26202165,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     1184620
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 53582587,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "summon",
+     "card": 1184620,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 53582587,
+     "from": "szone",
+     "seq": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 5325155,
+     "from": "grave"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_defense"
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 5325155,
+     "cmd": "chain"
+    }
+   }
+  ],
+  "snapshots": [
+   {
+    "name": "trigger_window",
+    "before_step": 3
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 53582587,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 41729254,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 5325155,
+   "player": 0,
+   "location": "grave",
+   "count": 1,
+   "snapshot": "trigger_window"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ],
+ "note_zh": "仅用于导出修前录像：在原场景基础上让 P0 在激流葬处理后的诱发时点真的发动束胫②（第3步）、选位置（第4、5步），并结算特召。束胫的墓地张数证据改为在该诱发时点（第3步决策时）的快照上检查，因为结算后它已离开墓地；其余证据与断言不变。"
+}

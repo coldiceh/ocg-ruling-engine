@@ -1,0 +1,11 @@
+--- a/c17201174.lua
++++ b/c17201174.lua
+@@ -22,6 +22,8 @@
+ function c17201174.spop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	if c:IsFacedown() or not c:IsRelateToEffect(e) then return end
++	--its Level cannot be lowered below 1: then the Special Summon is not applied either
++	if c:GetLevel()<=1 then return end
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_UPDATE_LEVEL)

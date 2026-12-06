@@ -1,0 +1,53 @@
+{
+  "id": "22718",
+  "kind": "official-qa",
+  "cards": [
+    "GO-DDD 神零王 零神·零儿(40227329)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22718&request_locale=ja",
+  "ruling": "官方 22718：「GO-DDD 神零王 零神·零儿」的①效果（把这张卡以外的自己场上 1 只怪兽解放才能发动，从以下效果选 1 个直到回合结束时适用）发动后，对方连锁发动「强制脱出装置」、效果处理时「GO-DDD 神零王 零神·零儿」自身已经回到手卡、不在场上的场合，不能选『●这张卡可以直接攻击』，但可以选『●对方不能把魔法与陷阱区域的卡的效果发动』或『●对方不能把手卡·墓地的卡的效果发动』来适用。",
+  "before": "修前：「GO-DDD 神零王 零神·零儿」被弹回手卡后，效果处理时的选项里仍然有『这张卡可以直接攻击』。",
+  "change": "「GO-DDD 神零王 零神·零儿」脚本 c40227329.lua 第 92 行：效果处理时判断能不能选『直接攻击』，没有检查这张卡是否还在场上（和这个效果有关联）。加上这项检查；另外两个选项不受影响。发动时的检查（第 84 行）不变。",
+  "files": [
+    "c40227329.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

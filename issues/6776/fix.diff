@@ -1,0 +1,15 @@
+--- a/c94820406.lua
++++ b/c94820406.lua
+@@ -69,7 +69,11 @@
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_CANNOT_BE_EFFECT_TARGET)
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+-		e1:SetValue(aux.tgoval)
++		e1:SetValue(c94820406.tgval)
+ 		tc:RegisterEffect(e1)
+ 	end
+ end
++--the opponent of the player who activated this card, even if control of the monster changes
++function c94820406.tgval(e,re,rp)
++	return rp==1-e:GetOwnerPlayer()
++end

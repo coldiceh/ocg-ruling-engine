@@ -1,0 +1,66 @@
+{
+  "id": "18550",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐伙伴 飞毯鼯鼠(20281581)",
+    "伤害瘦身(95448692)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18550&request_locale=ja",
+  "ruling": "官方 18550：自己的灵摆区域有「娱乐伙伴 飞毯鼯鼠」（②：这张卡在灵摆区域存在期间，自己受到的战斗伤害变成一半），并且这个回合自己发动了「伤害瘦身」（这个回合自己受到的全部伤害变成一半）。这时对方用攻击力 2500 的「娱乐伙伴 手艺魔术家」直接攻击：两个效果都适用，自己受到的战斗伤害也只变成一半，是 1250。",
+  "before": "修前：两个效果各减半一次，受到 625。",
+  "change": "飞毯鼯鼠②是『战斗伤害减半』（EFFECT_CHANGE_BATTLE_DAMAGE，值 HALF_DAMAGE），在内核伤害计算（processor.cpp calculate_battle_damage）里减半；伤害瘦身是『受到的伤害减半』（EFFECT_CHANGE_DAMAGE，脚本自己算 math.floor(dam/2)），在伤害处理（operations.cpp damage）时再减一次，内核不知道它是减半。改成：伤害计算把某个玩家的战斗伤害减半时记下（field.h 新加 battle_damage_halved；processor.cpp 两处计算各加 1 行，被固定数值覆盖、或和加倍抵消时不记）；伤害处理时 EFFECT_CHANGE_DAMAGE 的值可以返回 HALF_DAMAGE 表示『减半』，内核只在这次伤害还没被减半过时才减半（同一次伤害有几个 HALF_DAMAGE 也只减一次）。这份记录只给伤害计算算出的那次战斗伤害用，用过就清；脚本用 Duel.ChangeBattleDamage 改了战斗伤害时也清掉（libduel.cpp）。伤害瘦身的脚本 c95448692.lua 改成返回 HALF_DAMAGE。",
+  "files": [
+    "c95448692.lua",
+    "field.h",
+    "libduel.cpp",
+    "operations.cpp",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "battle-then-burn.json",
+      "after": "battle-then-burn.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "burn-halved-once.json",
+      "after": "burn-halved-once.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

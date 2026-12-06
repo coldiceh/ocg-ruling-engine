@@ -1,0 +1,46 @@
+{
+  "id": "8468",
+  "kind": "official-qa",
+  "cards": [
+    "亚马逊的叫声(57312333)",
+    "亚马逊女王(15951532)",
+    "敌人操纵器(98045062)",
+    "洗脑解除(94739788)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8468&request_locale=ja",
+  "ruling": "官方 8468：从墓地发动「亚马逊的叫声」的效果（这个回合对象怪兽以外的自己怪兽不能攻击，对象怪兽可以向对方全部怪兽各攻击 1 次），以自己场上的「亚马逊女王」为对象；对方连锁发动「敌人操纵器」，取得了「亚马逊女王」的控制权。这时「亚马逊的叫声」的效果照常适用：这个回合，自己只能用那只被拿走的「亚马逊女王」攻击，其他怪兽都不能攻击。另外，如果那只「亚马逊女王」因为「洗脑解除」的效果等回到了自己场上，这个回合它可以向对方全部怪兽各攻击 1 次。",
+  "before": "修前：「洗脑解除」让「亚马逊女王」回到自己场上之后，进入战斗阶段时女王也不能攻击，自己场上一只能攻击的怪兽都没有。",
+  "change": "「亚马逊的叫声」脚本 c57312333.lua：『对象以外的怪兽不能攻击』这个效果记的是对象怪兽当时的场上编号（第 70 行），判断时比较怪兽现在的场上编号（第 74–76 行）。引擎在控制权换手时会给怪兽换一个新的场上编号，所以女王被拿走、再回到自己场上后，就被当成『对象以外的怪兽』而不能攻击。改法：处理时在对象怪兽身上做一个当回合有效的记号，记下这个编号（第 57 行）；判断时，编号相同或者身上带着这个记号的怪兽都算对象怪兽（第 75 行）。这个记号在控制权换手时保留，离场、变成里侧时清掉，所以只影响控制权换手这一种情况。",
+  "files": [
+    "c57312333.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

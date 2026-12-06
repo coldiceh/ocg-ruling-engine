@@ -1,0 +1,13 @@
+--- a/c80163754.lua
++++ b/c80163754.lua
+@@ -33,7 +33,9 @@
+ 	Duel.Release(rg,REASON_COST)
+ end
+ function c80163754.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return e:GetLabel()==0 end
++	--its effect needs the ATK of the monster Tributed for its cost: only when activated with that cost
++	--(effects that apply a Normal Trap's effect without paying its cost cannot use this card)
++	if chk==0 then return e:GetLabel()==0 and e:IsCostChecked() end
+ 	local dg=Duel.GetMatchingGroup(c80163754.filter,tp,LOCATION_MZONE,LOCATION_MZONE,nil,e:GetLabel())
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,dg,dg:GetCount(),0,0)
+ end

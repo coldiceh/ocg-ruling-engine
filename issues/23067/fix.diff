@@ -1,0 +1,11 @@
+--- a/c69815951.lua
++++ b/c69815951.lua
+@@ -68,7 +68,7 @@
+ function c69815951.valcheck(e,c)
+ 	local mg=c:GetMaterial()
+ 	local fg=mg:Filter(c69815951.lvfilter,nil,c)
+-	if #fg>0 and fg:GetSum(Card.GetRitualLevel,c)<=2 then
++	if #mg>0 and fg:GetSum(Card.GetRitualLevel,c)<=2 then
+ 		e:GetLabelObject():SetLabel(1)
+ 	else
+ 		e:GetLabelObject():SetLabel(0)

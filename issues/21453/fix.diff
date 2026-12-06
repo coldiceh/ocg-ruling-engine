@@ -1,0 +1,22 @@
+--- a/script/procedure.lua
++++ b/script/procedure.lua
+@@ -973,7 +973,8 @@
+ 	local chkf=chkfnf&0xff
+ 	local not_fusion=chkfnf&(0x100|0x200)>0
+ 	if not not_fusion and sg:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,sg,EFFECT_TUNE_MAGICIAN_F) then return false end
+-	if not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
++	--"must be used as Fusion Material" only restricts Fusion Summons
++	if not not_fusion and not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
+ 	local g=Group.CreateGroup()
+ 	return sg:IsExists(Auxiliary.FCheckMix,1,nil,sg,g,fc,sub,...) and (chkf==PLAYER_NONE or Duel.GetLocationCountFromEx(tp,tp,sg,fc)>0)
+ 		and (not Auxiliary.FCheckAdditional or Auxiliary.FCheckAdditional(tp,sg,fc))
+@@ -1107,7 +1108,8 @@
+ function Auxiliary.FCheckMixRepGoalCheck(tp,sg,fc,chkfnf)
+ 	local not_fusion=chkfnf&(0x100|0x200)>0
+ 	if not not_fusion and sg:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,sg,EFFECT_TUNE_MAGICIAN_F) then return false end
+-	if not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
++	--"must be used as Fusion Material" only restricts Fusion Summons
++	if not not_fusion and not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
+ 	if Auxiliary.FGoalCheckAdditional and not Auxiliary.FGoalCheckAdditional(tp,sg,fc) then return false end
+ 	return true
+ end

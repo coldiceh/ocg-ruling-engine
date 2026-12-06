@@ -1,0 +1,14 @@
+--- a/c76647978.lua
++++ b/c76647978.lua
+@@ -100,6 +100,11 @@
+ 		tc:RegisterFlagEffect(76647978,RESET_EVENT+RESETS_STANDARD,0,1)
+ 		tc:CompleteProcedure()
+ 		local e1=e:GetLabelObject()
++		if not e1 and e:GetHandler():IsOriginalCodeRule(76647978) then
++			--the effect was applied from the GY through another card's effect (e.g. "Destiny HERO - Diamond Dude"): still this card's effect
++			local ae=e:GetHandler():GetActivateEffect()
++			e1=ae and ae:GetLabelObject()
++		end
+ 		if e1 then e1:SetLabelObject(tc) end
+ 	end
+ 	aux.FCheckAdditional=nil

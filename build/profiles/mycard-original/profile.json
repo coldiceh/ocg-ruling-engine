@@ -1,0 +1,9 @@
+{
+  "layers": [
+    "stable-base",
+    "mycard-review-base"
+  ],
+  "remove": [],
+  "source_digest": "50d8d61f8e8d2db48fb70246f17207a4f4b304d571ac8ce060ed438af87208ec",
+  "files": 13751
+}

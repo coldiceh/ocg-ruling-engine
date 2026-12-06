@@ -1,0 +1,178 @@
+{
+  "id": "24089",
+  "kind": "official-qa",
+  "cards": [
+    "未界域的尼斯水怪(70711847)",
+    "未界域的大脚怪(43316238)",
+    "未界域的卓柏卡布拉(16209941)",
+    "未界域的鹿角兔(43694650)",
+    "未界域的雷鸟(90807199)",
+    "未界域的狼人(26302107)",
+    "未界域的天蛾人(52350806)",
+    "未界域的槌子蛇(99745551)",
+    "未界域的奥古布古(83518674)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24089&request_locale=ja",
+  "ruling": "官方 24089：结束阶段手卡有 7 张，丢弃了「未界域的尼斯水怪」。发动尼斯水怪②（从手卡丢弃的场合才能发动：从卡组把尼斯水怪以外的 1 张「未界域」卡加入手卡）并处理后手卡又变成 7 张，于是再丢弃「未界域的大脚怪」让手卡变成 6 张。这时不能发动大脚怪②（从手卡丢弃的场合，以对方场上 1 张表侧表示的卡为对象才能发动：那张卡破坏）：结束阶段为了让手卡变成 6 张而丢弃卡以后，只能在紧接着的那个连锁上发动效果；那一连串的连锁处理完以后，即使有满足发动条件的效果也不能发动。「未界域的卓柏卡布拉」「未界域的鹿角兔」「未界域的雷鸟」「未界域的狼人」「未界域的天蛾人」「未界域的槌子蛇」「未界域的奥古布古」也一样。",
+  "before": "修前：第二次为手卡上限丢弃的「未界域」怪兽仍会询问是否发动②，可以发动。",
+  "change": "内核 processor.cpp 结束阶段的处理（process_phase_event）在手卡超过上限时让玩家丢弃（第 1238–1269 行），之后第 1270 行起记下『已经调整过手卡』，并让玩家发动因丢弃而满足条件的效果；那个连锁处理完后回到手卡检查，手卡又超过上限就再丢弃一次，这次丢弃引发的效果也照样可以发动。改成（第 1271–1276 行）：这个结束阶段已经调整过手卡时（不是第一次丢弃），把这次丢弃引发的、等待发动的效果清掉，不再询问发动。第一次丢弃之后的连锁不变。没有按卡号的特殊处理。（第二版补上）官方说法的另一半：第一次丢弃后那个连锁处理中才满足条件的效果，处理完后也不能发动。在 field.h 加一个结束阶段的标记 hand_adjust_chain：第一次因手卡上限丢弃后记为 1，紧接着的那次『收集待发动效果』（process_point_event 第 0 步）照常、并把标记改为 2；之后同一结束阶段里再收集到的诱发效果一律清掉，不再询问发动（新回合开始时清零）。第二次丢弃时直接记为 2。只在结束阶段、手卡调整之后起作用，别的时候行为不变。",
+  "files": [
+    "field.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-d.json",
+      "after": "auto-d-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-e.json",
+      "after": "auto-e-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-f.json",
+      "after": "auto-f-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-g.json",
+      "after": "auto-g-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-h.json",
+      "after": "auto-h-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "mothman-chain-discard-not-offered.json",
+      "after": "mothman-chain-discard-not-offered-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-d-control1.json",
+      "after": "auto-d-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-e-control1.json",
+      "after": "auto-e-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-f-control1.json",
+      "after": "auto-f-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-g-control1.json",
+      "after": "auto-g-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-h-control1.json",
+      "after": "auto-h-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

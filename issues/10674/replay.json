@@ -1,0 +1,26 @@
+{
+  "case_before": "choose-altus-first.json",
+  "case_after": "choose-altus-first.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "action_mismatch",
+    "verdict": "NOT_REPLAYED",
+    "responses": 18,
+    "reproduced_script_error": false,
+    "yrp_sha256": "65bbd43034cd3d0495d014826be1caa5a27380d4d6fed1ea34fe3dddb5101526",
+    "lua_sha256": "7bda2ce80fdc01d287722057d4af8239c148235b3a1b6bec027f12679abd5b23",
+    "log_sha256": "b1ab7ba3543c4606ec9716ca8a96be3caf6d76083591eaa753df8335be7ed2ce",
+    "state_sha256": "79c7178b0a9414938e469847468c58328b908160dbdb40eca65436643a3b71b2"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 23,
+    "reproduced_script_error": false,
+    "yrp_sha256": "8b08a605fc30a80cd6c2ead48daaa91ddbd3c452eda72c34fe5844d0e6f96141",
+    "lua_sha256": "7bda2ce80fdc01d287722057d4af8239c148235b3a1b6bec027f12679abd5b23",
+    "log_sha256": "e67ad65d5f14f1f8c425e6b9d6bb2ec03b9ee612c04a9cb64b187c092fc320c1",
+    "state_sha256": "c50f522cba0fee3d8d35bd5a8387c082faa64fe4a8b7d3f6b09bfbda97ef2b8d"
+  }
+}

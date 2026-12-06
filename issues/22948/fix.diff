@@ -1,0 +1,12 @@
+--- a/c52038441.lua
++++ b/c52038441.lua
+@@ -17,7 +17,8 @@
+ 	aux.RegisterMergedDelayedEvent(c,52038441,EVENT_SPSUMMON_SUCCESS)
+ end
+ function c52038441.cfilter(c,tp)
+-	return c:IsFaceup() and c:IsSummonPlayer(1-tp) and (aux.NegateMonsterFilter(c) or c:GetAttack()>0)
++	--the ATK printed on the card (for a Token: written on the card that summoned it) is neither 0 nor "?"
++	return c:IsFaceup() and c:IsSummonPlayer(1-tp) and (aux.NegateMonsterFilter(c) or c:GetTextAttack()>0)
+ end
+ function c52038441.discon(e,tp,eg,ep,ev,re,r,rp)
+ 	return eg:IsExists(c52038441.cfilter,1,nil,tp)

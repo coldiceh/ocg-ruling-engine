@@ -1,0 +1,175 @@
+{
+ "qa_id": 12153,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 38811586,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      }
+     }
+    ],
+    "grave": [
+     10000020
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "grave": [
+     1184620
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    },
+    "note": "对方回合，给自己一个响应窗口"
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 38811586,
+     "from": "mzone"
+    },
+    "note": "真炎龙 白界龙②"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 10000020,
+       "from": "grave",
+       "controller": 0
+      },
+      {
+       "card": 1184620,
+       "from": "grave",
+       "controller": 1
+      }
+     ]
+    },
+    "note": "对象：自己墓地的奥西里斯和对方墓地的怪兽"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 10000020,
+       "controller": 0
+      }
+     ]
+    },
+    "note": "奥西里斯在自己场上特殊召唤"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 1
+     }
+    },
+    "note": "奥西里斯的格子"
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    },
+    "note": "奥西里斯攻击表示"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 2
+     }
+    },
+    "note": "对方怪兽的格子"
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    },
+    "note": "对方怪兽攻击表示"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 38811586,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 10000020,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_attack"
+  },
+  {
+   "type": "event",
+   "event": "spsummoning",
+   "card": 1184620,
+   "present": true
+  },
+  {
+   "type": "event",
+   "event": "spsummoning",
+   "card": 10000020,
+   "present": true
+  }
+ ],
+ "assertions": [
+  {
+   "type": "chaining_count",
+   "card": 10000020,
+   "count": 0
+  }
+ ]
+}

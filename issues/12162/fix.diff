@@ -1,0 +1,123 @@
+--- a/c77565204.lua
++++ b/c77565204.lua
+@@ -72,8 +72,9 @@
+ function c77565204.filter1(c,e)
+ 	return c:IsType(TYPE_MONSTER) and c:IsAbleToGrave() and not c:IsImmuneToEffect(e)
+ end
++--the monsters sent by ① are not used as material yet (they only become material when ② summons), check with mode 2
+ function c77565204.filter2(c,m)
+-	return c:IsFusionSummonableCard() and c:CheckFusionMaterial(m)
++	return c:IsFusionSummonableCard() and c:CheckFusionMaterial(m,nil,PLAYER_NONE,2)
+ end
+ function c77565204.tgop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+@@ -85,7 +86,7 @@
+ 		local tc=tg:GetFirst()
+ 		Duel.ConfirmCards(1-tp,tc)
+ 		local code=tc:GetCode()
+-		local mat=Duel.SelectFusionMaterial(tp,tc,mg)
++		local mat=Duel.SelectFusionMaterial(tp,tc,mg,nil,PLAYER_NONE,2)
+ 		mat:KeepAlive()
+ 		Duel.SendtoGrave(mat,REASON_EFFECT)
+ 		for mc in aux.Next(mat) do
+--- a/card.cpp
++++ b/card.cpp
+@@ -512,7 +512,7 @@
+ int32_t card::is_fusion_set_card(uint32_t set_code) {
+ 	if(is_set_card(set_code))
+ 		return TRUE;
+-	if(pduel->game_field->core.not_material)
++	if(pduel->game_field->core.not_material & 1)
+ 		return FALSE;
+ 	effect_set eset;
+ 	filter_effect(EFFECT_ADD_FUSION_CODE, &eset);
+@@ -626,7 +626,7 @@
+ 		});
+ }
+ uint32_t card::get_fusion_type() {
+-	if(current.location == LOCATION_SZONE && (data.type & TYPE_MONSTER) && !pduel->game_field->core.not_material)
++	if(current.location == LOCATION_SZONE && (data.type & TYPE_MONSTER) && !(pduel->game_field->core.not_material & 1))
+ 		return data.type;
+ 	return get_type();
+ }
+@@ -1137,7 +1137,7 @@
+ uint32_t card::get_fusion_attribute(uint8_t playerid) {
+ 	effect_set effects;
+ 	filter_effect(EFFECT_CHANGE_FUSION_ATTRIBUTE, &effects);
+-	if(!effects.size() || pduel->game_field->core.not_material)
++	if(!effects.size() || (pduel->game_field->core.not_material & 1))
+ 		return get_attribute();
+ 	uint32_t attribute = 0;
+ 	for(effect_set::size_type i = 0; i < effects.size(); ++i) {
+@@ -3007,7 +3007,7 @@
+ }
+ int32_t card::fusion_check(group* fusion_m, card* cg, uint32_t chkf, uint8_t not_material) {
+ 	group* matgroup = nullptr;
+-	if(fusion_m && !not_material) {
++	if(fusion_m && !(not_material & 1)) {
+ 		matgroup = pduel->new_group(fusion_m->container);
+ 		uint32_t summon_type = SUMMON_TYPE_FUSION;
+ 		if((chkf & 0x200) > 0)
+@@ -3057,7 +3057,7 @@
+ }
+ void card::fusion_select(uint8_t playerid, group* fusion_m, card* cg, uint32_t chkf, uint8_t not_material) {
+ 	group* matgroup = nullptr;
+-	if(fusion_m && !not_material) {
++	if(fusion_m && !(not_material & 1)) {
+ 		matgroup = pduel->new_group(fusion_m->container);
+ 		uint32_t summon_type = SUMMON_TYPE_FUSION;
+ 		if((chkf & 0x200) > 0)
+@@ -4082,9 +4082,11 @@
+ 	return TRUE;
+ }
+ int32_t card::is_can_be_fusion_material(card* fcard, uint32_t summon_type) {
+-	if(is_status(STATUS_FORBIDDEN))
++	// not_material & 2: the cards are only being chosen now and are not used as material yet (Future Fusion),
++	// so a card that cannot be used as material (EFFECT_FORBIDDEN) can still be chosen
++	if(is_status(STATUS_FORBIDDEN) && !(pduel->game_field->core.not_material & 2))
+ 		return FALSE;
+-	if(pduel->game_field->core.not_material)
++	if(pduel->game_field->core.not_material & 1)
+ 		return TRUE;
+ 	effect_set eset;
+ 	filter_effect(EFFECT_CANNOT_BE_FUSION_MATERIAL, &eset);
+--- a/libcard.cpp
++++ b/libcard.cpp
+@@ -62,7 +62,7 @@
+ 		lua_pushinteger(L, otcode);
+ 		++count;
+ 	}
+-	if(pcard->pduel->game_field->core.not_material)
++	if(pcard->pduel->game_field->core.not_material & 1)
+ 		return count;
+ 	effect_set eset;
+ 	pcard->filter_effect(EFFECT_ADD_FUSION_CODE, &eset);
+@@ -93,7 +93,7 @@
+ 	card* pcard = *(card**) lua_touserdata(L, 1);
+ 	effect_set eset;
+ 	pcard->filter_effect(EFFECT_ADD_FUSION_CODE, &eset);
+-	if(!eset.size() || pcard->pduel->game_field->core.not_material)
++	if(!eset.size() || (pcard->pduel->game_field->core.not_material & 1))
+ 		return card_is_code(L);
+ 	uint32_t code1 = pcard->get_code();
+ 	uint32_t code2 = pcard->get_another_code();
+@@ -3185,7 +3185,7 @@
+ 		chkf = (uint32_t)lua_tointeger(L, 4);
+ 	uint8_t not_material = FALSE;
+ 	if(lua_gettop(L) > 4)
+-		not_material = lua_toboolean(L, 5);
++		not_material = lua_isnumber(L, 5) ? (uint8_t)lua_tointeger(L, 5) : lua_toboolean(L, 5);
+ 	lua_pushboolean(L, pcard->fusion_check(pgroup, cg, chkf, not_material));
+ 	return 1;
+ }
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -3204,7 +3204,7 @@
+ 	if(lua_gettop(L) > 4)
+ 		chkf = (uint32_t)lua_tointeger(L, 5);
+ 	if(lua_gettop(L) > 5)
+-		not_material = lua_toboolean(L, 6);
++		not_material = lua_isnumber(L, 6) ? (uint8_t)lua_tointeger(L, 6) : lua_toboolean(L, 6);
+ 	card* pcard = *(card**) lua_touserdata(L, 2);
+ 	group* pgroup = *(group**) lua_touserdata(L, 3);
+ 	pcard->fusion_select(playerid, pgroup, cg, chkf, not_material);

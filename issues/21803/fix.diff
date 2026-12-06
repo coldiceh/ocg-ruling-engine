@@ -1,0 +1,13 @@
+--- a/c56570271.lua
++++ b/c56570271.lua
+@@ -22,7 +22,10 @@
+ end
+ function c56570271.splimit(e,se,sp,st)
+ 	local c=e:GetHandler()
++	--a card returned to the GY from banishment was not "sent" there; when it is being special summoned its reason
++	--already reads "special summon", so its previous location is checked too
+ 	return not c:IsLocation(LOCATION_GRAVE) or Duel.GetTurnCount()~=c:GetTurnID() or c:IsReason(REASON_RETURN)
++		or c:IsPreviousLocation(LOCATION_REMOVED)
+ end
+ function c56570271.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():IsSummonLocation(LOCATION_GRAVE)

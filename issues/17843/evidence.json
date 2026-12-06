@@ -1,0 +1,35 @@
+{
+  "id": "17843",
+  "kind": "official-qa",
+  "cards": [
+    "穿刺的落穴(75902998)",
+    "魔法筒(62279055)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17843&request_locale=ja",
+  "ruling": "官方 17843：对方在这个回合召唤·特殊召唤的怪兽攻击宣言时发动「穿刺的落穴」，自己连锁发动「魔法筒」让那只怪兽的攻击无效的场合，攻击被无效的怪兽不再当作攻击怪兽，「穿刺的落穴」的处理不适用（“那只攻击怪兽破坏”和“给与对方那只怪兽原本攻击力一半的伤害”都不适用）。",
+  "before": "修前：「魔法筒」让攻击无效后，「穿刺的落穴」照样破坏那只怪兽，并给与对方原本攻击力一半的伤害。",
+  "change": "「穿刺的落穴」脚本 c75902998.lua 第 25–26 行（处理）：原来只看那只怪兽是否还和战斗有关系、是否还在对方场上，没有看攻击是否已被无效。在处理开头加上：攻击怪兽的攻击已被无效（引擎记的 STATUS_ATTACK_CANCELED 状态）时什么都不处理。没有「魔法筒」时照常破坏并给与伤害（对照 no-cylinder.json）。",
+  "files": [
+    "c75902998.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

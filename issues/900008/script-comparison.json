@@ -1,0 +1,895 @@
+{
+  "original": {
+    "collector-alone.json": {
+      "verdict": "NOT_REPLAYED",
+      "failure": {
+        "reason": "Lua error: [string \"./script/c62633180.lua\"]:23: attempt to index a nil value (local 'tc')",
+        "step": null,
+        "step_spec": null,
+        "detail": null,
+        "pending_decision": null,
+        "probes": null
+      },
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 2
+          },
+          "ok": true,
+          "got": 2
+        }
+      ]
+    },
+    "collector-alone-not-offered.json": {
+      "verdict": "MISMATCH",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "decision_at_step",
+            "step": 15,
+            "match": {
+              "kind": "idle",
+              "player": 0
+            }
+          },
+          "ok": true,
+          "got": {
+            "kind": "idle",
+            "player": 0
+          }
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "mzone",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 62633180,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "offered_at_step",
+            "step": 15,
+            "card": 58242947,
+            "value": false,
+            "cmd": "activate"
+          },
+          "ok": false,
+          "got": [
+            [
+              "activate",
+              58242947,
+              "mzone",
+              0
+            ],
+            [
+              "to_bp",
+              null,
+              null,
+              null
+            ],
+            [
+              "to_ep",
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 0
+          },
+          "ok": true,
+          "got": 0
+        }
+      ]
+    },
+    "collector-with-other-monster.json": {
+      "verdict": "PASS",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 549481,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 4
+          },
+          "ok": true,
+          "got": 4
+        }
+      ]
+    }
+  },
+  "only_900008": {
+    "collector-alone.json": {
+      "verdict": "PASS",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 2
+          },
+          "ok": true,
+          "got": 2
+        }
+      ]
+    },
+    "collector-alone-not-offered.json": {
+      "verdict": "MISMATCH",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "decision_at_step",
+            "step": 15,
+            "match": {
+              "kind": "idle",
+              "player": 0
+            }
+          },
+          "ok": true,
+          "got": {
+            "kind": "idle",
+            "player": 0
+          }
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "mzone",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 62633180,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "offered_at_step",
+            "step": 15,
+            "card": 58242947,
+            "value": false,
+            "cmd": "activate"
+          },
+          "ok": false,
+          "got": [
+            [
+              "activate",
+              58242947,
+              "mzone",
+              0
+            ],
+            [
+              "to_bp",
+              null,
+              null,
+              null
+            ],
+            [
+              "to_ep",
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 0
+          },
+          "ok": true,
+          "got": 0
+        }
+      ]
+    },
+    "collector-with-other-monster.json": {
+      "verdict": "PASS",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 549481,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 4
+          },
+          "ok": true,
+          "got": 4
+        }
+      ]
+    }
+  },
+  "only_9540": {
+    "collector-alone.json": {
+      "verdict": "NOT_REPLAYED",
+      "failure": {
+        "reason": "not_found",
+        "step": 15,
+        "step_spec": {
+          "player": 0,
+          "decision": "idle",
+          "choose": {
+            "cmd": "activate",
+            "card": 58242947
+          }
+        },
+        "detail": null,
+        "pending_decision": {
+          "kind": "idle",
+          "player": 0,
+          "hint": null,
+          "phase": "main1",
+          "in_activation": false,
+          "in_resolution": false,
+          "options": [
+            {
+              "id": 0,
+              "cmd": "to_bp"
+            },
+            {
+              "id": 1,
+              "cmd": "to_ep"
+            }
+          ]
+        },
+        "probes": null
+      },
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": false,
+          "got": 0
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": false,
+          "got": 0
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 2
+          },
+          "ok": true,
+          "got": 2
+        }
+      ]
+    },
+    "collector-alone-not-offered.json": {
+      "verdict": "PASS",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "decision_at_step",
+            "step": 15,
+            "match": {
+              "kind": "idle",
+              "player": 0
+            }
+          },
+          "ok": true,
+          "got": {
+            "kind": "idle",
+            "player": 0
+          }
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "mzone",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 62633180,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "offered_at_step",
+            "step": 15,
+            "card": 58242947,
+            "value": false,
+            "cmd": "activate"
+          },
+          "ok": true,
+          "got": [
+            [
+              "to_bp",
+              null,
+              null,
+              null
+            ],
+            [
+              "to_ep",
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 0
+          },
+          "ok": true,
+          "got": 0
+        }
+      ]
+    },
+    "collector-with-other-monster.json": {
+      "verdict": "PASS",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 549481,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 4
+          },
+          "ok": true,
+          "got": 4
+        }
+      ]
+    }
+  },
+  "combined": {
+    "collector-alone.json": {
+      "verdict": "NOT_REPLAYED",
+      "failure": {
+        "reason": "not_found",
+        "step": 15,
+        "step_spec": {
+          "player": 0,
+          "decision": "idle",
+          "choose": {
+            "cmd": "activate",
+            "card": 58242947
+          }
+        },
+        "detail": null,
+        "pending_decision": {
+          "kind": "idle",
+          "player": 0,
+          "hint": null,
+          "phase": "main1",
+          "in_activation": false,
+          "in_resolution": false,
+          "options": [
+            {
+              "id": 0,
+              "cmd": "to_bp"
+            },
+            {
+              "id": 1,
+              "cmd": "to_ep"
+            }
+          ]
+        },
+        "probes": null
+      },
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": false,
+          "got": 0
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": false,
+          "got": 0
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 2
+          },
+          "ok": true,
+          "got": 2
+        }
+      ]
+    },
+    "collector-alone-not-offered.json": {
+      "verdict": "PASS",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "decision_at_step",
+            "step": 15,
+            "match": {
+              "kind": "idle",
+              "player": 0
+            }
+          },
+          "ok": true,
+          "got": {
+            "kind": "idle",
+            "player": 0
+          }
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "mzone",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 62633180,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "offered_at_step",
+            "step": 15,
+            "card": 58242947,
+            "value": false,
+            "cmd": "activate"
+          },
+          "ok": true,
+          "got": [
+            [
+              "to_bp",
+              null,
+              null,
+              null
+            ],
+            [
+              "to_ep",
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 0
+          },
+          "ok": true,
+          "got": 0
+        }
+      ]
+    },
+    "collector-with-other-monster.json": {
+      "verdict": "PASS",
+      "failure": null,
+      "evidence": [
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 62633180,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "chaining_count",
+            "card": 58242947,
+            "player": 0,
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        }
+      ],
+      "assertions": [
+        {
+          "a": {
+            "type": "card_count",
+            "card": 58242947,
+            "player": 0,
+            "location": "removed",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 549481,
+            "player": 0,
+            "location": "grave",
+            "count": 1
+          },
+          "ok": true,
+          "got": 1
+        },
+        {
+          "a": {
+            "type": "card_count",
+            "card": 4206964,
+            "player": 1,
+            "location": "grave",
+            "count": 4
+          },
+          "ok": true,
+          "got": 4
+        }
+      ]
+    }
+  }
+}

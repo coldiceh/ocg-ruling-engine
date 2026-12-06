@@ -1,0 +1,18 @@
+--- a/c62107612.lua
++++ b/c62107612.lua
+@@ -15,7 +15,14 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c62107612.condition(e,tp,eg,ep,ev,re,r,rp)
+-	return bit.band(r,REASON_EFFECT)~=0 and re and re:GetHandler():IsCode(93717133)
++	if bit.band(r,REASON_EFFECT)==0 or not re then return false end
++	local rc=re:GetHandler()
++	if not rc:IsCode(93717133) then return false end
++	--it must also have been "Galaxy-Eyes Photon Dragon" on the field, where that effect was activated
++	--(not, e.g., while "Mask of Heroes" treated it as an "Elemental HERO" monster until it was banished)
++	if rc:IsOnField() then return true end
++	local code1,code2=rc:GetPreviousCodeOnField()
++	return code1==93717133 or code2==93717133
+ end
+ function c62107612.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():IsAbleToGraveAsCost() end

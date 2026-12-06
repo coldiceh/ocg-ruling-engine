@@ -1,0 +1,277 @@
+{
+ "qa_id": 23911,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 1,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 88093706,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 209710,
+      "seq": 1,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 645087,
+      "seq": 2,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 1665819,
+      "seq": 3,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 2347477,
+      "seq": 4,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 14507213,
+      "seq": 2,
+      "position": "facedown"
+     },
+     {
+      "code": 27243130,
+      "seq": 3,
+      "position": "facedown"
+     }
+    ],
+    "hand": [],
+    "extra": [
+     10669138,
+     68934651
+    ],
+    "grave": []
+   },
+   {
+    "lp": 5000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     91152256,
+     34370473,
+     91152256,
+     32864,
+     34370473
+    ],
+    "mzone": [
+     {
+      "code": 91152256,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 32864,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 57069605,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     72302403
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "card": 72302403,
+     "controller": 1,
+     "from": "hand",
+     "seq": 0,
+     "desc": 0,
+     "cmd": "activate"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "card": 68934651,
+     "controller": 0,
+     "from": "extra",
+     "seq": 1,
+     "cmd": "spsummon"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 88093706,
+       "seq": 0,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 209710,
+       "seq": 1,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 645087,
+       "seq": 2,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 1665819,
+       "seq": 3,
+       "from": "mzone",
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "finish": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 5
+     }
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 10,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "cmd": "chain",
+     "card": 88093706,
+     "controller": 0,
+     "from": "grave",
+     "seq": 0,
+     "desc": 1409499297
+    },
+    "note": "post-fix variant: the recorded activation is no longer offered"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 72302403,
+   "fields": {
+    "link": 1
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "spsummoning",
+   "count": 1,
+   "card": 68934651
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 88093706,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    }
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ],
+ "allow_unreached_probes": true
+}

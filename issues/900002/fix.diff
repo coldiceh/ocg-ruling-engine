@@ -1,0 +1,34 @@
+--- a/card.cpp
++++ b/card.cpp
+@@ -439,20 +439,26 @@
+ // return: the current second card name
+ // for double-name cards, it returns the name in description
+ uint32_t card::get_another_code() {
++	if(temp.code2 != UINT32_MAX) // prevent recursion, return the former value
++		return temp.code2;
+ 	uint32_t code1 = get_code();
+-	if (is_affected_by_effect(EFFECT_CHANGE_CODE)) {
++	uint32_t code2 = std::get<1>(get_original_code_rule());
++	temp.code2 = code2;
++	effect* changed = is_affected_by_effect(EFFECT_CHANGE_CODE);
++	effect_set eset;
++	if (!changed)
++		filter_effect(EFFECT_ADD_CODE, &eset);
++	uint32_t otcode = eset.size() ? eset.back()->get_value(this) : 0;
++	temp.code2 = UINT32_MAX;
++	if (changed) {
+ 		auto it = second_code.find(code1);
+ 		if (it != second_code.end())
+ 			return it->second;
+ 		else
+ 			return 0;
+ 	}
+-	uint32_t code2 = std::get<1>(get_original_code_rule());
+-	effect_set eset;
+-	filter_effect(EFFECT_ADD_CODE, &eset);
+ 	if(!eset.size())
+ 		return code2;
+-	uint32_t otcode = eset.back()->get_value(this);
+ 	if(code1 != otcode)
+ 		return otcode;
+ 	return 0;

@@ -1,0 +1,74 @@
+{
+  "id": "15013",
+  "kind": "official-qa",
+  "cards": [
+    "机壳档案 色欲(91907707)",
+    "幻奏的华歌圣 花之蒂娃(84988419)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15013&request_locale=ja",
+  "ruling": "官方 15013：「幻奏的华歌圣 花之蒂娃」和被特殊召唤、原本攻击力当作 1800 的「机壳档案 色欲」战斗，把它战斗破坏的场合，「机壳档案 色欲」的②『特殊召唤或者不用解放作召唤的这张卡的等级变成4，原本攻击力变成1800』在被战斗破坏时已经是不适用的状态；所以花之蒂娃②『和特殊召唤的怪兽进行战斗的伤害计算后才能发动，给与对方那只对方怪兽和这张卡的原本攻击力差值的伤害，并把那只对方怪兽破坏』按自身的原本攻击力 1000 和「机壳档案 色欲」的原本攻击力 2400 的差，给与对方 1400 伤害。",
+  "before": "修前：引擎在伤害计算后仍按「机壳档案 色欲」②改过的原本攻击力 1800 算，只给与 800 伤害。",
+  "change": "内核：被战斗破坏的怪兽（伤害计算后到送去墓地之前，STATUS_BATTLE_DESTROYED）不再适用自己的持续效果，effect.cpp 的 effect::is_available 只对『场上型』效果（EFFECT_TYPE_FIELD）做了这个检查；「机壳档案 色欲」的②是挂在自己身上的单体效果（c91907707.lua 召唤时登记的 EFFECT_CHANGE_LEVEL、EFFECT_SET_BASE_ATTACK），没有被检查到。上游内核 PR #853（提交 6be09c9）把检查扩大到所有单体效果，范围太宽，会改错改名、控制权等别的单体效果。改法：新加一个效果属性 EFFECT_FLAG2_BATTLE_DESTROYED_OFF（effect.h、constant.lua），意思是『怪兽自身的这个单体持续效果，在这只怪兽被战斗破坏的状态下不再适用』，is_available 的单体效果检查段里多判断这一处；「机壳档案 色欲」②的等级、原本攻击力两个效果（特殊召唤时登记的和不用解放召唤时登记的各两个）带上这个属性。这处改动还会影响哪些卡：只影响带这个属性的效果，目前只有「机壳档案 色欲」的②；它没被战斗破坏时（例如战斗后双方都没被破坏，官方 15012）照旧按 1800 算。依据是官方 15013。",
+  "files": [
+    "c91907707.lua",
+    "constant.lua",
+    "effect.cpp",
+    "effect.h"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-mist-body.json",
+      "after": "adj-mist-body.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-lust-attacks.json",
+      "after": "adj-lust-attacks.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-other-qliphort.json",
+      "after": "adj-other-qliphort.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

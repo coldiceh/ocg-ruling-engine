@@ -1,0 +1,10 @@
+--- a/c45141013.lua
++++ b/c45141013.lua
+@@ -25,5 +25,7 @@
+ 	Duel.RegisterEffect(e2,tp)
+ end
+ function c45141013.sumlimit(e,c,sump,sumtype,sumpos,targetp)
++	--a monster in the Graveyard counts with its current type there (a Gemini monster is a Normal Monster in the Graveyard)
++	if c:IsLocation(LOCATION_GRAVE) then return c:IsType(TYPE_EFFECT) end
+ 	return c:GetOriginalType()&TYPE_EFFECT>0 and sumtype~=SUMMON_TYPE_DUAL
+ end

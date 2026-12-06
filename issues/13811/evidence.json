@@ -1,0 +1,47 @@
+{
+  "id": "13811",
+  "kind": "official-qa",
+  "cards": [
+    "魔石术师 克鲁德(20630765)",
+    "潜行狙击手(84290642)",
+    "禁忌的圣杯(25789292)",
+    "蒲公英狮(15341821)",
+    "天罚(49010598)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13811&request_locale=ja",
+  "ruling": "官方 13811：「魔石术师 克鲁德」在自己场上表侧表示存在时，「潜行狙击手」的效果发动、那个效果被「禁忌的圣杯」无效的场合，效果的发动已经进行了，所以「魔石术师 克鲁德」放置魔石指示物。另外，「蒲公英狮」的效果的发动本身被「天罚」无效的场合，「魔石术师 克鲁德」不放置魔石指示物。",
+  "before": "修前：「潜行狙击手」的效果被连锁发动的「禁忌的圣杯」无效时，「魔石术师 克鲁德」没有放置魔石指示物（守备力仍是 1900）。发动被「天罚」无效的情况本来就不放置。",
+  "change": "「魔石术师 克鲁德」脚本 c20630765.lua 第 13–19 行、第 44–49 行：『1 回合 1 次，每次怪兽的效果发动（在那个效果处理完时）放置指示物』的效果带有每回合 1 次的次数限制，但『发动的是不是这张卡以外的怪兽的效果』写在执行函数里，于是任何一个连锁处理完都会执行它、用掉这回合的 1 次。这里连锁 2 的「禁忌的圣杯」（魔法）先处理完就用掉了次数，轮到「潜行狙击手」的效果处理完时已经不能再放。把这个判断移到条件函数里，只有怪兽的效果处理完时才执行、才计次数。",
+  "files": [
+    "c20630765.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

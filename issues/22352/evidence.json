@@ -1,0 +1,45 @@
+{
+  "id": "22352",
+  "kind": "official-qa",
+  "cards": [
+    "异色眼龙(53025096)",
+    "DDD 疾风王 亚历山大(987311)",
+    "No.XX 无限之达克霍普(21858819)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22352&request_locale=ja",
+  "ruling": "官方 22352：自己的「异色眼龙」和对方的「DDD 疾风王 亚历山大」（攻击力相同）战斗，双方都被破坏送去墓地。这时自己可以发动「No.XX 无限之达克霍普」的①（自己或对方的怪兽被战斗破坏送去墓地时，取除这张卡 1 个超量素材，以那之中 1 只怪兽为对象发动：那只怪兽在自己场上守备表示特殊召唤）：即使双方互相破坏，也有怪兽被战斗破坏送去了墓地。本题被战斗破坏的怪兽有 2 只，从这 2 只里选 1 只（自己墓地的异色眼龙或对方墓地的疾风王 亚历山大）作为对象发动。",
+  "before": "修前：两只同时被战斗破坏时，引擎不让玩家选，自动以其中一只（异色眼龙）为对象，没法选对方的疾风王 亚历山大。",
+  "change": "脚本 c21858819.lua（No.XX 无限之达克霍普）：①的对象处理 target（原文件第 39–47 行）在检查能否发动时就记下事件里第一只符合条件的怪兽，发动时直接以它为对象。改成：发动时符合条件的怪兽有 2 只以上，就让玩家从中选 1 只作为对象；只有 1 只时和原来一样不多问（新增 6 行）。",
+  "files": [
+    "c21858819.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

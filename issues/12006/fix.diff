@@ -1,0 +1,12 @@
+--- a/c22624373.lua
++++ b/c22624373.lua
+@@ -45,6 +45,9 @@
+ 		if tc:IsRelateToEffect(e) then
+ 			Duel.Destroy(tc,REASON_EFFECT)
+ 		end
++	end
++	--the position lock applies even if this card could not be changed to Defense Position or nothing was destroyed
++	if c:IsRelateToEffect(e) then
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_CANNOT_CHANGE_POSITION)

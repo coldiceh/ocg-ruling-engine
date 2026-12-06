@@ -1,0 +1,36 @@
+{
+  "id": "8639",
+  "kind": "official-qa",
+  "cards": [
+    "心眼之祭殿(92481084)",
+    "虹之生命(34002992)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8639&request_locale=ja",
+  "ruling": "官方 8639：对方的场地区域有表侧表示的「心眼之祭殿」（『自己或对方受到战斗伤害的场合，那个数值变成 1000』）适用中。对方用「青眼白龙」宣言直接攻击时，自己发动了「虹之生命」（『这个回合的结束阶段为止，自己受到战斗以及卡的效果的伤害改为回复那个数值的基本分』）。这时因为「虹之生命」的效果，自己不受到伤害而是回复相同数值的基本分，『受到的伤害变成 1000』的「心眼之祭殿」的效果结果上不适用。所以自己按「青眼白龙」直接攻击本来的伤害 3000 回复基本分。",
+  "before": "修前：引擎先按「心眼之祭殿」把战斗伤害改成 1000，再改为回复，结果自己只回复了 1000。",
+  "change": "引擎计算战斗伤害时，先适用『改变战斗伤害数值』的效果，之后才判断这次伤害是否改为回复。「心眼之祭殿」脚本 c92481084.lua 第 13–35 行：把『战斗伤害变成 1000』拆成对自己、对对方两个效果（这样能知道是哪名玩家），对哪名玩家来说这次的战斗伤害会因「虹之生命」等改为回复，就不改他的数值；其他情况照旧变成 1000。",
+  "files": [
+    "c92481084.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "no-rainbow.json",
+      "after": "no-rainbow.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

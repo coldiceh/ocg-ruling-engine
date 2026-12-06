@@ -1,0 +1,27 @@
+--- a/c81193865.lua
++++ b/c81193865.lua
+@@ -115,7 +115,23 @@
+ end
+ function c81193865.catg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetFieldGroupCount(tp,0,LOCATION_MZONE)>0
+-		and e:GetHandler():GetEquipTarget():IsChainAttackable(0,true) end
++		and e:GetHandler():GetEquipTarget():IsChainAttackable(0,true)
++		and not c81193865.canattackagain(e:GetHandler():GetEquipTarget()) end
++end
++--the monster still has an attack of its own left in this Battle Phase (e.g. "can attack twice"): this cannot be activated yet
++function c81193865.canattackagain(c)
++	local ct=c:GetAttackAnnouncedCount()
++	for _,te in ipairs({c:IsHasEffect(EFFECT_EXTRA_ATTACK)}) do
++		local v=te:GetValue()
++		if type(v)=="function" then v=v(te,c) end
++		if ct<=v then return true end
++	end
++	for _,te in ipairs({c:IsHasEffect(EFFECT_EXTRA_ATTACK_MONSTER)}) do
++		local v=te:GetValue()
++		if type(v)=="function" then v=v(te,c) end
++		if ct<=v and not c:IsDirectAttacked() then return true end
++	end
++	return false
+ end
+ function c81193865.caop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

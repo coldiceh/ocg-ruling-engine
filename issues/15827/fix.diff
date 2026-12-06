@@ -1,0 +1,11 @@
+--- a/script/c36708764.lua
++++ b/script/c36708764.lua
+@@ -35,7 +35,7 @@
+ 			Duel.Hint(HINT_SELECTMSG,tp,aux.Stringid(36708764,0))
+ 			local tc=g:Select(tp,1,1,nil):GetFirst()
+ 			local at=Duel.GetAttacker()
+-			if at:IsAttackable() and not at:IsImmuneToEffect(e) and not tc:IsImmuneToEffect(e) then
++			if at:IsAttackable() and not at:IsImmuneToEffect(e) then
+ 				Duel.CalculateDamage(at,tc)
+ 			end
+ 		end

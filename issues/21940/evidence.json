@@ -1,0 +1,37 @@
+{
+  "id": "21940",
+  "kind": "official-qa",
+  "cards": [
+    "光子驱逐者(43147039)",
+    "光子斩击者(65367484)",
+    "辉光龙 光子爆龙(16643334)",
+    "刷拉拉破坏者(57036718)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21940&request_locale=ja",
+  "ruling": "官方 21940：用「光子斩击者」和「光子驱逐者」作素材超量召唤的自己的「辉光龙 光子爆龙」与对方同攻击力的「刷拉拉破坏者」战斗、互相破坏的场合，因「光子驱逐者」作素材而得到的『这张卡战斗破坏的怪兽不去墓地而除外』不适用，对方的「刷拉拉破坏者」照常送去墓地。",
+  "before": "修前：两只怪兽互相战斗破坏时，引擎仍然把对方的「刷拉拉破坏者」除外。",
+  "change": "「光子驱逐者」脚本 c43147039.lua 第 73–88 行：给超量怪兽的『战斗破坏的怪兽改为除外』（EFFECT_BATTLE_DESTROY_REDIRECT）没有任何条件，内核在战斗破坏时只要破坏者身上有这个效果就适用，不管破坏者自己是否也被同一次战斗破坏。给这个效果加上条件：拥有它的怪兽这次战斗不会被破坏（伤害计算的结果没有标记为『要被破坏』，STATUS_BATTLE_RESULT）。",
+  "files": [
+    "c43147039.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

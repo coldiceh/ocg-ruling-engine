@@ -1,0 +1,26 @@
+{
+  "case_before": "mothman-chain-discard-not-offered.json",
+  "case_after": "mothman-chain-discard-not-offered.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 9,
+    "reproduced_script_error": false,
+    "yrp_sha256": "9f90538e2ec347584fe4dfa13a4b760c6be80d3eb7d31f06a94d381f91cf83db",
+    "lua_sha256": "adca623a78827256d41bd2a30651ba717004656eb76861f276c93e2857447f50",
+    "log_sha256": "a97d0296cba2f674681ade1d6a140863826c452297379c16b345ce80a9f9e0cc",
+    "state_sha256": "ce856c61cd0c05929bae16e8db600903e347e11aa55c4f9bb877e6481033368c"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": "action_mismatch",
+    "verdict": "PASS",
+    "responses": 8,
+    "reproduced_script_error": false,
+    "yrp_sha256": "3847deb2b66dae327b32011a0b678bc44f9caedc6b75a1d8836e7c8902a1175d",
+    "lua_sha256": "adca623a78827256d41bd2a30651ba717004656eb76861f276c93e2857447f50",
+    "log_sha256": "a97d0296cba2f674681ade1d6a140863826c452297379c16b345ce80a9f9e0cc",
+    "state_sha256": "ce856c61cd0c05929bae16e8db600903e347e11aa55c4f9bb877e6481033368c"
+  }
+}

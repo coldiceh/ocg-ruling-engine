@@ -1,0 +1,64 @@
+{
+  "id": "16389",
+  "kind": "official-qa",
+  "cards": [
+    "超重武者 飞脚-Q(41141943)",
+    "活死人的呼声(97077563)",
+    "魔物狩人(1184620)",
+    "飞螳螂(3134241)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16389&request_locale=ja",
+  "ruling": "官方 16389：「超重武者 飞脚-Q」②（自己墓地没有魔法·陷阱卡的场合，把这张卡解放才能发动，从手卡把最多 2 只怪兽在对方场上守备表示特殊召唤，那之后自己从卡组抽这个效果特殊召唤的怪兽数量的卡）处理时，如果对方怪兽区域没有空位，效果不适用：怪兽不特殊召唤、留在手卡，也不抽卡。如果对方怪兽区域只有 1 个空位，就只从手卡把 1 只怪兽在对方怪兽区域特殊召唤，自己抽 1 张。",
+  "before": "修前：飞脚-Q 发动②后，对方连锁「活死人的呼声」把对方怪兽区域填满。②处理时引擎仍让自己从手卡选怪兽，选中的「魔物狩人」放不上场，被规则送去墓地（没有特殊召唤，也没有抽卡）。对方只剩 1 个空位时，引擎允许选 2 只：1 只特殊召唤到对方场上，另 1 只「飞螳螂」被规则送去墓地，抽 1 张，比官方多失去 1 张手卡。",
+  "change": "「超重武者 飞脚-Q」脚本 c41141943.lua 第 64–77 行：②处理时最多能选几只，是按『自己的』怪兽区域空位算的（自己场上空着，所以总能选到 2 只），但怪兽是特殊召唤到对方场上。第 67 行改成按对方怪兽区域的空位算：没有空位就直接结束（不选、不抽），只有 1 个空位就最多选 1 只。",
+  "files": [
+    "c41141943.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

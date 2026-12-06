@@ -1,0 +1,44 @@
+{
+  "id": "21390",
+  "kind": "official-qa",
+  "cards": [
+    "地中族战士(16719140)",
+    "地中族邪界兽·亚得导水妖(65976795)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21390&request_locale=ja",
+  "ruling": "官方 21390：自己场上的「地中族」怪兽被对方怪兽攻击而反转的场合，墓地的「地中族战士」②（自己场上的「地中族」怪兽反转的场合才能发动，伤害步骤也能发动，墓地的这张卡特殊召唤）在伤害计算后发动。这种情况下，反转的「地中族邪界兽·亚得导水妖」③（这张卡反转的场合，以场上盖放的卡为对象发动，那些卡破坏）也能发动，两个效果都发动的场合，按任意顺序组成连锁发动。",
+  "before": "修前：里侧守备表示的「地中族邪界兽·亚得导水妖」被攻击而反转时，引擎在伤害计算前就询问是否发动墓地「地中族战士」的效果，「地中族邪界兽·亚得导水妖」③则在伤害计算后才询问，两个效果不能组成同一个连锁。",
+  "change": "内核 processor.cpp 的 process_instant_event（第 1887–1890 行、第 1913–1914 行）：伤害步骤中怪兽反转时，内核已经把挂在『反转』事件上的单体诱发效果（这张卡反转的场合）放到伤害计算后再处理（process_single_event 里的 flip_delayed），但别的卡的场地诱发效果（例如墓地「地中族战士」的『自己的「地中族」怪兽反转的场合』）没有这样处理，立刻就进入可以发动的状态。给场地诱发效果加上同样的处理：伤害步骤中的反转事件，诱发后放到伤害计算后与单体诱发一起处理。",
+  "files": [
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "reverse-order.json",
+      "after": "reverse-order.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

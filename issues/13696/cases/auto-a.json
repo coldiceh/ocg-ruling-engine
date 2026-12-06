@@ -1,0 +1,281 @@
+{
+ "qa_id": 13696,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "first_turn_attack": false,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 93085839,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 95772051,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     27243130
+    ],
+    "extra": [
+     10613952
+    ],
+    "grave": [
+     83438826,
+     23562407,
+     7452945
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 94192409,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 10613952
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 93085839,
+       "from": "mzone",
+       "controller": 0,
+       "seq": 0
+      },
+      {
+       "card": 95772051,
+       "from": "mzone",
+       "controller": 0,
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true,
+     "card": 10613952
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 83438826
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 23562407
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_unselect",
+    "choose": {
+     "cards": [
+      {
+       "card": 7452945
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 27243130
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 89631139
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "spsummoning",
+   "count": 1,
+   "card": 10613952
+  },
+  {
+   "type": "chaining_count",
+   "card": 10613952,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 27243130,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "count": 1,
+   "fields": {
+    "cards": [
+     {
+      "player": 0,
+      "location": "grave",
+      "seq": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "count": 1,
+   "fields": {
+    "cards": [
+     {
+      "player": 0,
+      "location": "grave",
+      "seq": 1
+     }
+    ]
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "become_target",
+   "count": 1,
+   "fields": {
+    "cards": [
+     {
+      "player": 0,
+      "location": "grave",
+      "seq": 2
+     }
+    ]
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "equip",
+   "count": 2
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 2,
+   "fields": {
+    "from": {
+     "location": "grave"
+    },
+    "to": {
+     "location": "szone"
+    }
+   }
+  }
+ ]
+}

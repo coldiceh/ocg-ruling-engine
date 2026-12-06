@@ -1,0 +1,20 @@
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -4056,6 +4056,17 @@
+ 				pcard->current.reason |= REASON_REDIRECT;
+ 				pcard->sendto_param.location = redirect;
+ 				pcard->sendto_param.sequence = redirect_seq;
++				// the new destination is subject to the redirect for that place too (e.g. "goes to the hand instead of the GY"
++				// and "monsters that return from the field to the hand are banished instead"): one more step, no loop
++				if(redirect != dest) {
++					uint32_t redirect2 = pcard->destination_redirect(redirect, pcard->current.reason);
++					uint32_t redirect2_seq = redirect2 >> 16;
++					redirect2 &= 0xffff;
++					if(redirect2 && redirect2 != redirect && (pcard->current.location != redirect2)) {
++						pcard->sendto_param.location = redirect2;
++						pcard->sendto_param.sequence = redirect2_seq;
++					}
++				}
+ 			}
+ 			if(check_cb)
+ 				pcard->sendto_param.playerid |= 0x1u << 4;

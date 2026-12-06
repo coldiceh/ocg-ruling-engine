@@ -1,0 +1,13 @@
+--- a/c71275181.lua
++++ b/c71275181.lua
+@@ -15,8 +15,8 @@
+ 	return c:IsType(TYPE_MONSTER+TYPE_TRAP) and c:IsAbleToRemove()
+ end
+ function s.chkfilter2(c,e,tp)
+-	local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+-	return (c:IsAbleToHand() or (ft>0 and c:IsCanBeSpecialSummoned(e,0,tp,false,false))) and c:IsType(TYPE_MONSTER)
++	--any monster may be shown; one that can neither be added to the hand nor Special Summoned simply goes back to the Deck
++	return c:IsType(TYPE_MONSTER)
+ end
+ function s.fslect(g,e,tp)
+ 	return g:IsExists(Card.IsType,2,nil,TYPE_TRAP) and g:IsExists(s.chkfilter2,1,nil,e,tp)

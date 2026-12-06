@@ -1,0 +1,27 @@
+--- a/c24010609.lua
++++ b/c24010609.lua
+@@ -38,6 +38,10 @@
+ 	e5:SetCode(EVENT_CHAIN_NEGATED)
+ 	e5:SetOperation(c24010609.regop2)
+ 	c:RegisterEffect(e5)
++	--a Field Spell Card activated by a card effect (e.g. "Virtual World") is an activated Spell Card too
++	local e6=e4:Clone()
++	e6:SetCode(4179255)
++	c:RegisterEffect(e6)
+ end
+ function c24010609.tgtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	local c=e:GetHandler()
+--- a/c46448938.lua
++++ b/c46448938.lua
+@@ -39,6 +39,11 @@
+ 	Duel.RegisterEffect(e3,tp)
+ 	e1:SetLabelObject(e3)
+ 	e2:SetLabelObject(e3)
++	--a Field Spell Card activated by a card effect (e.g. "Virtual World") is an activated Spell Card too
++	local e4=e1:Clone()
++	e4:SetCode(4179255)
++	e4:SetLabelObject(e3)
++	Duel.RegisterEffect(e4,tp)
+ end
+ function c46448938.regcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return re:IsHasType(EFFECT_TYPE_ACTIVATE) and re:IsActiveType(TYPE_SPELL)

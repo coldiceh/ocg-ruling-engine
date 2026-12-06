@@ -1,0 +1,141 @@
+{
+  "qa_id": 23985,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 0,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "szone": [
+          {
+            "seq": 1,
+            "code": 23924608,
+            "position": "facedown"
+          }
+        ],
+        "grave": [
+          6351147,
+          23924608,
+          83968380
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "szone": [
+          {
+            "seq": 0,
+            "code": 41587307,
+            "position": "facedown"
+          }
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "activate",
+          "card": 6351147,
+          "from": "grave"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 23924608,
+              "from": "grave",
+              "controller": 0
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 41587307,
+              "from": "szone",
+              "controller": 1
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "to_bp"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "battle",
+        "choose": {
+          "cmd": "to_ep"
+        }
+      }
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {
+      "type": "chaining_count",
+      "card": 6351147,
+      "player": 0,
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 41587307,
+      "player": 1,
+      "location": "grave",
+      "count": 1
+    },
+    {
+      "type": "decision_at_step",
+      "step": 3,
+      "match": {
+        "player": 0,
+        "phase": "main1"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "type": "offered_at_step",
+      "step": 3,
+      "cmd": "to_bp",
+      "value": true
+    },
+    {
+      "type": "event_count",
+      "event": "phase",
+      "count": 1,
+      "fields": {
+        "phase": "battle_start"
+      }
+    }
+  ]
+}

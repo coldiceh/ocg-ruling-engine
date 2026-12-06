@@ -1,0 +1,11 @@
+--- a/c96733134.lua
++++ b/c96733134.lua
+@@ -25,6 +25,8 @@
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetType(EFFECT_TYPE_FIELD)
+ 	e3:SetCode(EFFECT_CHANGE_BATTLE_DAMAGE)
++	--doubling the damage is not an effect the monster receives: it also applies to monsters unaffected by other effects
++	e3:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+ 	e3:SetRange(LOCATION_MZONE)
+ 	e3:SetTargetRange(LOCATION_MZONE,0)
+ 	e3:SetTarget(c96733134.damtg)

@@ -1,0 +1,35 @@
+{
+  "id": "19236",
+  "kind": "official-qa",
+  "cards": [
+    "守护神官 马哈德(71703785)",
+    "杀人番茄(83011277)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19236&request_locale=ja",
+  "ruling": "官方 19236：像提问那样「守护神官 马哈德」攻击里侧守备表示怪兽的场合，伤害步骤开始时它自身的怪兽效果不适用；但伤害计算前那只里侧守备表示的怪兽反转、是暗属性怪兽的场合，“②：这张卡和暗属性怪兽进行战斗的伤害步骤期间，这张卡的攻击力变成 2 倍”的效果适用，以 2 倍的攻击力进行伤害计算。（提问：用自己的「守护神官 马哈德」攻击对方里侧守备表示的怪兽，那只怪兽是暗属性的「杀人番茄」的场合，②适用吗？）",
+  "before": "修前：「守护神官 马哈德」攻击里侧守备表示的暗属性怪兽时，伤害步骤开始时（对方怪兽还是里侧）攻击力就已经变成了 2 倍。",
+  "change": "「守护神官 马哈德」脚本 c71703785.lua 第 50–54 行（②的适用条件）直接看战斗对手的属性，不管它是不是里侧表示。加上“对手是表侧表示”的条件：里侧时不适用，反转成表侧、是暗属性后适用，伤害计算仍按 2 倍攻击力进行。",
+  "files": [
+    "c71703785.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

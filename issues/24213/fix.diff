@@ -1,0 +1,11 @@
+--- a/c92798873.lua
++++ b/c92798873.lua
+@@ -8,7 +8,7 @@
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetCode(EFFECT_CANNOT_TRIGGER)
+-	e1:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
++	e1:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE+EFFECT_FLAG_SET_AVAILABLE)
+ 	e1:SetTargetRange(0,LOCATION_MZONE)
+ 	e1:SetTarget(c92798873.actfilter)
+ 	c:RegisterEffect(e1)

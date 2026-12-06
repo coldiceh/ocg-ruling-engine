@@ -1,0 +1,54 @@
+{
+  "id": "10586",
+  "kind": "official-qa",
+  "cards": [
+    "混沌超量 冀望皇 异晶人(67926903)",
+    "No.61 火山恐龙(29669359)",
+    "精神操作(37520316)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10586&request_locale=ja",
+  "ruling": "官方 10586：自己回合发动「混沌超量 冀望皇 异晶人」的②（以自己墓地 1 只「No.」怪兽为对象，直到对方结束阶段，这张卡得到和那只怪兽相同的卡名·效果），得到了「No.61 火山恐龙」的卡名和效果。下个回合对方发动「精神操作」得到它的控制权时：它处于得到「No.61 火山恐龙」卡名和效果的状态，对方不能发动它的②；①（攻击力上升超量素材数量×1000）照常适用，复制来的「No.61 火山恐龙」的效果可以发动。",
+  "before": "修前：得到控制权的对方仍可以发动「混沌超量 冀望皇 异晶人」的②，再去复制自己墓地的「No.」怪兽。",
+  "change": "「混沌超量 冀望皇 异晶人」脚本 c67926903.lua 第 20–21、36–39 行：②没有发动条件。加上条件：这张卡现在的卡名仍是自己的卡名时才能发动；因②得到别的怪兽的卡名·效果期间不能发动。①和复制来的效果不受影响（分支 b2、b3 仍一致）。还没复制时被夺走、对方照常可以发动②（对照 steal-before-copy.json）。",
+  "files": [
+    "c67926903.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

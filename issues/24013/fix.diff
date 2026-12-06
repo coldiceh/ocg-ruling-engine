@@ -1,0 +1,10 @@
+--- a/c97836203.lua
++++ b/c97836203.lua
+@@ -54,6 +54,7 @@
+ function c97836203.disop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+ 	if c:IsFacedown() or not c:IsRelateToEffect(e) then return end
++	if e:GetCode()==EVENT_FLIP_SUMMON and not eg:GetFirst():IsStatus(STATUS_FLIP_SUMMONING) then return end
+ 	Duel.NegateSummon(eg)
+ 	Duel.Destroy(eg,REASON_EFFECT)
+ end

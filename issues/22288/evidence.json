@@ -1,0 +1,84 @@
+{
+  "id": "22288",
+  "kind": "official-qa",
+  "cards": [
+    "DDD 深渊王 比尔伽美斯(9024198)",
+    "DDD 反骨王 列奥尼达(92536468)",
+    "DDD 坏薙王 深渊末日神(74069667)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22288&request_locale=ja",
+  "ruling": "官方 22288：用「DDD 深渊王 比尔伽美斯」的怪兽效果（从卡组把 2 只卡名不同的「DD」灵摆怪兽放到自己的灵摆区，自己受到 1000 伤害）把「DDD 反骨王 列奥尼达」放到灵摆区的场合，也可以就这次 1000 伤害发动列奥尼达的灵摆效果（自己受到效果伤害时才能发动：这张卡破坏，这个回合给与基本分伤害的效果变成回复基本分的效果）。同一张卡的姊妹问答 22890：同样放上去的「GO-DDD 神零王 零神·零儿」①（持续效果，让伤害变成 0）要在比尔伽美斯的效果处理完之后才适用，这次 1000 伤害照样受到。",
+  "before": "修前：被比尔伽美斯放到灵摆区的列奥尼达，对这次 1000 伤害不能发动灵摆效果（引擎根本不问）。",
+  "change": "比尔伽美斯的脚本（c9024198.lua）为了让放上去的卡的持续效果不适用于这次伤害（官方 22890），放置时先不让卡的效果生效，受到伤害之后才生效；于是内核收集诱发效果时（processor.cpp process_instant_event）列奥尼达的效果还没生效，被跳过。改法：用题 10219 加的内核能力——效果代码 EFFECT_TRIGGER_BEFORE_ENABLED（940）：表侧表示、带这个效果的卡，效果还没生效时诱发效果也能收到事件，持续效果仍不适用。比尔伽美斯的脚本在两张卡放好之后、受到伤害之前给它们各加一个这个效果，受到伤害之后马上取消，其余不变（两张卡仍在伤害之后才生效）。内核改动和题 10219 完全相同（effect.h、constant.lua、processor.cpp 同样几行），内核里不按卡号判断。",
+  "files": [
+    "c9024198.lua",
+    "constant.lua",
+    "effect.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "leonidas-activated.json",
+      "after": "leonidas-activated.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "zero-scale.json",
+      "after": "zero-scale.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "leonidas-in-hand.json",
+      "after": "leonidas-in-hand.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "leonidas-monster-zeroes-damage.json",
+      "after": "leonidas-monster-zeroes-damage.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "opponent-leonidas-not-offered.json",
+      "after": "opponent-leonidas-not-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "P02",
+ "title": "唯一任意诱发、当前无连锁：杀人番茄被战斗破坏（以 EFFECTYN 询问）",
+ "origin": "constructed for replay-rule and probe coverage (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 11091375,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     83011277,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 83011277,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 11091375
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 83011277
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 3,
+    "player": 1,
+    "decision_kind": "chain",
+    "target": {
+     "card": 83011277
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present"
+  },
+  {
+   "type": "probe_window",
+   "index": 0,
+   "kind": "effect_yn",
+   "contains_target": true
+  }
+ ],
+ "expected_log_sha256": "b6b370d285b0bc7ec98bcd782c3a4248a6cd9f49ee74a1ba3c1b3f1916d945d8"
+}

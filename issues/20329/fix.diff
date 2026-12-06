@@ -1,0 +1,12 @@
+--- a/c76403456.lua
++++ b/c76403456.lua
+@@ -23,7 +23,8 @@
+ 	local val=math.ceil(Duel.GetBattleDamage(tp)/500)
+ 	Duel.DiscardDeck(tp,val,REASON_EFFECT)
+ 	local og=Duel.GetOperatedGroup()
+-	if og:FilterCount(Card.IsLocation,nil,LOCATION_GRAVE)<val then return end
++	--cards banished instead of going to the GY (e.g. by Macro Cosmos) still count: the battle damage still becomes 0
++	if og:GetCount()<val then return end
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_AVOID_BATTLE_DAMAGE)

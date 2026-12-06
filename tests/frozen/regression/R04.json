@@ -1,0 +1,164 @@
+{
+ "id": "R04",
+ "title": "无限泡影适用中，流氓佣兵部队解放自身发动",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     81439173
+    ],
+    "deck": [
+     40640057,
+     6368038
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 74131780,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 26202165,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 10045474,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 81439173,
+     "from": "hand",
+     "desc": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 10045474,
+     "from": "szone",
+     "desc": 0,
+     "seq": 0
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 74131780,
+       "from": "mzone",
+       "seq": 2
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 6368038,
+       "from": "deck"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 74131780,
+     "from": "mzone",
+     "seq": 2,
+     "desc": 1186108480
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26202165,
+       "from": "mzone",
+       "seq": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "card_count",
+   "card": 26202165,
+   "player": 0,
+   "location": "mzone",
+   "position": "faceup_attack",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 74131780,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "chain_disabled",
+   "present": true
+  }
+ ],
+ "expected_log_sha256": "1e4bd4f0dc0fa555e870a530da8dbba5be3d9c281f45d7b020c680683ef95b91"
+}

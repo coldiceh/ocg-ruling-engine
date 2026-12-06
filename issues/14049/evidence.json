@@ -1,0 +1,134 @@
+{
+  "id": "14049",
+  "kind": "official-qa",
+  "cards": [
+    "妖仙兽 镰贰太刀(92246806)",
+    "流星之弓-烨焰(95638658)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14049&request_locale=ja",
+  "ruling": "官方 14049：对方场上有怪兽时，装备了「流星之弓-烨焰」的「妖仙兽 镰贰太刀」（攻击力因流星之弓下降 1000，变成 800）直接攻击，给对方的战斗伤害取决于用哪个效果直接攻击：用「流星之弓-烨焰」的效果直接攻击是 800；用镰贰太刀自身的效果直接攻击，伤害减半成 400。",
+  "before": "修前：引擎不问用哪个效果直接攻击，脚本按『直接攻击许可有 2 个以上时不减半』的约定，固定造成 800，官方允许的 400 那一种打法走不到。",
+  "change": "镰贰太刀①的『伤害减半』条件写成『这张卡的直接攻击许可少于 2 个』，有流星之弓时永远不减半，玩家没有机会选用自身的效果。改成：宣言攻击时（这张卡自身的持续效果），如果是在对方场上有怪兽时直接攻击、而且自身和其他卡同时给了直接攻击许可，就让玩家选用哪张卡的效果（从给许可的卡里选 1 张）；选这张卡自身时记一个标记，伤害减半的条件改成『许可少于 2 个，或者玩家选了自身的效果』。标记在宣言下一次攻击时、伤害步骤结束时或离场时清除。只有一种许可、或对方场上没有怪兽时，照旧不问。",
+  "files": [
+    "c92246806.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "direct-bow.json",
+      "after": "direct-bow.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "virus-mail-try-innate-half.json",
+      "after": "virus-mail-try-innate-half.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "virus-mail-choose-mail.json",
+      "after": "virus-mail-choose-mail.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "golem-try-innate-half.json",
+      "after": "golem-try-innate-half.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "golem-choose-golem.json",
+      "after": "golem-choose-golem.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "one-equipped-another-in-hand.json",
+      "after": "one-equipped-another-in-hand.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "direct-no-opponent-monster.json",
+      "after": "direct-no-opponent-monster.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "restored-innate-without-mail.json",
+      "after": "restored-innate-without-mail.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "virus-mail-under-skill-drain.json",
+      "after": "virus-mail-under-skill-drain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "virus-mail-restored-no-opponent-monster.json",
+      "after": "virus-mail-restored-no-opponent-monster.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "golem-no-opponent-monster.json",
+      "after": "golem-no-opponent-monster.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

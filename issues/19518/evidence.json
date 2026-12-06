@@ -1,0 +1,93 @@
+{
+  "id": "19518",
+  "kind": "official-qa",
+  "cards": [
+    "龙星的九支(57831349)",
+    "文具电子人006(55106249)",
+    "霸王烈龙 异色眼烈火龙(86238081)",
+    "邪遗式心意海仙女(88926295)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19518&request_locale=ja",
+  "ruling": "官方 19518：自己场上有表侧表示的「龙星」卡时，(A) 灵摆怪兽「文具电子人006」被破坏、表侧加入额外卡组后发动③（这张卡在灵摆区域被破坏的场合，以自己墓地 1 张「文具电子人」卡为对象才能发动：那张卡加入手卡）时，(B) 融合·灵摆怪兽「霸王烈龙 异色眼烈火龙」被破坏、表侧加入额外卡组后发动②（怪兽区域的这张卡被破坏的场合才能发动：这张卡在自己的灵摆区域放置）时，都可以连锁发动「龙星的九支」①（自己场上有「龙星」卡存在，怪兽的效果·魔法·陷阱卡发动时才能发动：那个发动无效，那张卡回到持有者卡组；那之后，选这张卡以外的自己场上 1 张「龙星」卡破坏）。(A) 发动被无效、回到卡组，之后的破坏照常进行；(B) 发动被无效，但『回到持有者卡组』不适用，留在额外卡组表侧，之后的破坏也不进行。连锁发动「邪遗式心意海仙女」③（1 回合 1 次，对方把怪兽的效果发动时才能发动：把自己场上 1 只「遗式」仪式怪兽回到持有者手卡，那个发动无效并回到持有者卡组）的场合也一样。",
+  "before": "修前：(B) 的情况下「龙星的九支」和「邪遗式心意海仙女」③都不能发动。",
+  "change": "两张卡的发动检查都要求被无效的卡（与那个效果有关联时）能回到卡组：「龙星的九支」c57831349.lua 用通用函数 aux.ndcon，「邪遗式心意海仙女」c88926295.lua 第 67 行起是同样的写法。融合等额外卡组的怪兽在额外卡组表侧时，引擎认为它不能『回到卡组』，所以不能发动。改成：被无效的卡是在额外卡组的融合·同调·超量·连接怪兽时也可以发动（c57831349.lua 第 21–25 行、c88926295.lua 第 69–73 行）；处理时回到卡组照样不成立，所以留在额外卡组表侧，「龙星的九支」之后的破坏也不进行。",
+  "files": [
+    "c57831349.lua",
+    "c88926295.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b4.json",
+      "after": "auto-b4.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "counter-0-1-1-negated.json",
+      "after": "counter-0-1-1-negated.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "counter-1-1-1-negated.json",
+      "after": "counter-1-1-1-negated.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

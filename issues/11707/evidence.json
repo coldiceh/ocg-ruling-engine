@@ -1,0 +1,336 @@
+{
+  "id": "11707",
+  "kind": "official-qa",
+  "cards": [
+    "No.61 火山恐龙(29669359)",
+    "阿匹卜之化神(28649820)",
+    "急袭猛禽-异邦猎鹰(15092394)",
+    "唤醒你沉睡的元素英雄(32828466)",
+    "霸王眷龙 幻透翼(70771599)",
+    "和平之像(14554127)",
+    "羽翼栗子球 LV6(48486809)",
+    "爆击兽 炎弹兽(70117791)",
+    "魔玩具·轮锯狮(10383554)",
+    "超魔导龙骑士-真红眼龙骑士(37818794)",
+    "混沌超量 机关傀儡-机械降临的粉丝狂热(3685372)",
+    "洗濯机块 洗衣龙(77102944)",
+    "德林加凶枪龙(23732205)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11707&request_locale=ja",
+  "ruling": "官方 11707：「No.61 火山恐龙」①『破坏那只对方怪兽，给与对方那个原本攻击力数值的伤害』可以以下列怪兽为对象发动：(A) 卡上攻击力为0或？的怪兽——对方不受伤害；(B) 勇者衍生物——「阿拉弥赛亚之仪」上写着它的原本攻击力是2000，给2000伤害；冥府之使者凯恩衍生物、原始生命态衍生物写着？，不受伤害；(C) 变成怪兽特殊召唤的「阿匹卜之化神」——原本攻击力1600，给1600伤害；(D) 用「和平之像」的效果特殊召唤的永续陷阱卡——不受伤害。以下效果给伤害时也同样处理：「羽翼栗子球 LV6」①、「唤醒你沉睡的元素英雄」②、「爆击兽 炎弹兽」②、「星杯的守护龙 阿尔玛杜克」②、「魔玩具·轮锯狮」①、「超魔导龙骑士-真红眼龙骑士」②、「霸王眷龙 幻透翼」②、「急袭猛禽-异邦猎鹰」①、「混沌超量 机关傀儡-机械降临的粉丝狂热」③、「洗濯机块 洗衣龙」③、「德林加凶枪龙」①、「诱向黑暗的太阳神」②。",
+  "before": "修前：用「急袭猛禽-异邦猎鹰」①、「唤醒你沉睡的元素英雄」②、「霸王眷龙 幻透翼」②破坏变成怪兽特殊召唤的「阿匹卜之化神」时，对方不受伤害（应为1600）。另外（官方 (D)）：用「和平之像」的效果特殊召唤的永续陷阱卡如果自己的卡面上记载着攻击力（例如「阿匹卜之化神」），被「No.61 火山恐龙」「羽翼栗子球 LV6」「爆击兽 炎弹兽」「魔玩具·轮锯狮」「超魔导龙骑士-真红眼龙骑士」「混沌超量 机关傀儡-机械降临的粉丝狂热」「洗濯机块 洗衣龙」「德林加凶枪龙」的效果破坏时，修前仍给对方伤害（按卡面的 1600，「机械降临的粉丝狂热」给一半 800，「德林加凶枪龙」按 1000），应为不受伤害。",
+  "change": "三张卡的脚本都是先破坏、再取被破坏的卡的原本攻击力（GetBaseAttack）算伤害：c15092394.lua 第 48 行、c32828466.lua 第 90 行、c70771599.lua 第 73 行。卡离开怪兽区域后，原本攻击力就是卡上记载的数值；但陷阱怪兽送去墓地后已不再是怪兽，原本攻击力被当成0。改成取卡上记载的攻击力（GetTextAttack，异邦猎鹰那处补上『？视为0』）。对一般的怪兽卡，这与原来取到的数值相同；只有陷阱怪兽这种情况变了。名单里其余已经一致的卡（火山恐龙、轮锯狮、机械降临、洗衣龙、羽翼栗子球 LV6、炎弹兽、真红眼龙骑士）本来就取卡上记载的攻击力。官方 (D) 的部分：「和平之像」②（c14554127.lua）特殊召唤成功后给那张卡挂上一个标记——它这时的攻守来自「和平之像」的效果，卡上没有记载攻击力；标记在它离场去墓地或被除外后仍保留，回到手卡、卡组或再次放到场上时消失。名单里的 11 张卡算伤害时，被破坏的卡带着这个标记就按 0 算（各脚本取攻击力的那一行之后加一行判断）。",
+  "files": [
+    "c10383554.lua",
+    "c14554127.lua",
+    "c15092394.lua",
+    "c23732205.lua",
+    "c29669359.lua",
+    "c32828466.lua",
+    "c3685372.lua",
+    "c37818794.lua",
+    "c48486809.lua",
+    "c70117791.lua",
+    "c70771599.lua",
+    "c77102944.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-s15092394.json",
+      "after": "auto-s15092394.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s32828466.json",
+      "after": "auto-s32828466.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s70771599.json",
+      "after": "auto-s70771599.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-29669359.json",
+      "after": "statue-apophis-29669359.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-48486809.json",
+      "after": "statue-apophis-48486809.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-70117791.json",
+      "after": "statue-apophis-70117791.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-10383554.json",
+      "after": "statue-apophis-10383554.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-37818794.json",
+      "after": "statue-apophis-37818794.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-3685372.json",
+      "after": "statue-apophis-3685372.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-77102944.json",
+      "after": "statue-apophis-77102944.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "statue-apophis-23732205.json",
+      "after": "statue-apophis-23732205.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s15092394-control1.json",
+      "after": "auto-s15092394-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s32828466-control1.json",
+      "after": "auto-s32828466-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s70771599-control1.json",
+      "after": "auto-s70771599-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a2-adjacent.json",
+      "after": "auto-a2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s10383554-adjacent.json",
+      "after": "auto-s10383554-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s23732205-adjacent.json",
+      "after": "auto-s23732205-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s3685372-adjacent.json",
+      "after": "auto-s3685372-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s37818794-adjacent.json",
+      "after": "auto-s37818794-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s48486809-adjacent.json",
+      "after": "auto-s48486809-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s70117791-adjacent.json",
+      "after": "auto-s70117791-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s77102944-adjacent.json",
+      "after": "auto-s77102944-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s95793022-adjacent.json",
+      "after": "auto-s95793022-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "statue-apophis-32828466.json",
+      "after": "statue-apophis-32828466.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "statue-apophis-70771599.json",
+      "after": "statue-apophis-70771599.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "statue-apophis-15092394.json",
+      "after": "statue-apophis-15092394.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "statue-then-own-effect-29669359.json",
+      "after": "statue-then-own-effect-29669359.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

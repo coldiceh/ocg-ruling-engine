@@ -1,0 +1,148 @@
+{
+  "id": "21541",
+  "kind": "official-qa",
+  "cards": [
+    "铳炮击(49511705)",
+    "回膛手枪龙(25551951)",
+    "斯芬克斯·安德鲁吉尼斯(87997872)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21541&request_locale=ja",
+  "ruling": "官方 21541：自己场上有表侧的「铳炮击」。自己发动「回膛手枪龙」的效果（以对方场上 1 张卡为对象，投 3 次硬币，2 次以上正面就破坏那张卡），结果出了 2 次以上正面。「铳炮击」的处理在投硬币的效果处理完成时立即适用；这时被「回膛手枪龙」破坏的对象卡，和被「铳炮击」的『2 次以上：选对方场上 1 张卡破坏』选中破坏的卡，视为同时被破坏。（姊妹问答 21536 说明了顺序：对象卡被破坏 → 500 伤害 → 选 1 张破坏 → 3 次正面时丢弃手卡，这些都视为同时进行。）",
+  "before": "修前：「回膛手枪龙」破坏对象卡是一次破坏，「铳炮击」之后破坏的 1 张是另一次破坏，引擎把它们当成先后发生的两件事。所以对方手里的「斯芬克斯·安德鲁吉尼斯」（要「斯芬克斯·安德鲁」和「斯芬克斯·迪蕾雅」同时被破坏才能特殊召唤）不能特殊召唤。",
+  "change": "内核里每一次破坏各自产生一组『被破坏／离场／送去墓地』的事件，没有办法把先后两次破坏算成同时。在内核加了一个脚本可以调用的开关 Duel.HoldEvent：打开后，卡片被破坏、离场、移动这几类事件照常立刻发出，但只发给『当场处理的持续效果』（不带延后标记的，例如「活死人的呼声」『那只怪兽离场时这张卡破坏』）；同时另存一份，关闭开关时把同一类、原因和原因玩家相同的事件合成一个，再发给诱发效果和『延后处理的持续效果』（带延后标记的）。「铳炮击」的脚本 c49511705.lua 在投出 2 次以上正面时打开这个开关，在自己的处理全部做完后关闭。处理的先后顺序（对象卡被破坏 → 500 伤害 → 再破坏 1 张 → 丢弃手卡）不变。（processor.cpp：raise_event、新加的 hold_event、release_held_event、process_instant_event；field.h：事件上加一个标记 hold_mode；libduel.cpp：Duel.HoldEvent；scriptlib.h。）",
+  "files": [
+    "c49511705.lua",
+    "field.h",
+    "libduel.cpp",
+    "processor.cpp",
+    "scriptlib.h"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "three-heads.json",
+      "after": "three-heads.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "one-head.json",
+      "after": "one-head.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "opponent-activates.json",
+      "after": "opponent-activates.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "blast-destroyed.json",
+      "after": "blast-destroyed.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "call-field-after-destruction.json",
+      "after": "call-field-after-destruction.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "call-seed2.json",
+      "after": "call-seed2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "call-seed5.json",
+      "after": "call-seed5.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "call-seed8.json",
+      "after": "call-seed8.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "call-no-gunfire-control.json",
+      "after": "call-no-gunfire-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "limit-reverse-field-after-destruction.json",
+      "after": "limit-reverse-field-after-destruction.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "machine-developer-one-machine.json",
+      "after": "machine-developer-one-machine.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

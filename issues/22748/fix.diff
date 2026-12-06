@@ -1,0 +1,11 @@
+--- a/c15381421.lua
++++ b/c15381421.lua
+@@ -24,7 +24,7 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c15381421.cfilter(c)
+-	return c:IsRace(RACE_DRAGON) and c:GetOriginalLevel()>0 and c:IsAbleToGraveAsCost()
++	return c:IsRace(RACE_DRAGON) and bit.band(c:GetOriginalType(),TYPE_MONSTER)~=0 and c:GetOriginalLevel()>0 and c:IsAbleToGraveAsCost()
+ 		and (c:IsLocation(LOCATION_HAND) or c:IsFaceup())
+ end
+ function c15381421.filter(c,e,tp,rg)

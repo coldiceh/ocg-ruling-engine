@@ -1,0 +1,80 @@
+{
+  "id": "13484",
+  "kind": "official-qa",
+  "cards": [
+    "XX-剑士 富勒姆奈特(78422252)",
+    "食人虫(54652250)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13484&request_locale=ja",
+  "ruling": "官方 13484：「XX-剑士 富勒姆奈特」②（这张卡战斗破坏对方守备表示怪兽的场合，以自己墓地 1 只 4 星以下的「X-剑士」怪兽为对象才能发动，那只怪兽特殊召唤）是在伤害步骤结束时发动的效果。它攻击对方里侧守备表示的「食人虫」并战斗破坏，伤害计算后发动的「食人虫」的效果把「XX-剑士 富勒姆奈特」自己破坏了的场合，不能发动这个效果。",
+  "before": "修前：「XX-剑士 富勒姆奈特」被反转的「食人虫」效果破坏、已经在墓地，伤害步骤结束时引擎仍然询问是否发动②，可以发动并特殊召唤墓地的「X-剑士」怪兽（连刚被破坏的它自己也能选）。另外，对方表侧守备表示的怪兽主动攻击它、被它战斗破坏的场合，引擎不询问发动②。",
+  "change": "「XX-剑士 富勒姆奈特」脚本 c78422252.lua 第 39–43 行：②的条件原来写成『攻击怪兽等于攻击怪兽（恒成立）并且攻击对象是守备表示』，实际看的是攻击对象的表示形式，它自己被攻击时看的是它自己的表示形式；也没有检查这张卡自己还在场上、还和这次战斗有关（『这张卡战斗破坏……的场合』的效果通常都检查这一条）。改成：这张卡还和战斗有关（IsRelateToBattle），并且被它战斗破坏的那只怪兽（GetBattleTarget）战斗时是守备表示；不再要求它自己是攻击方。",
+  "files": [
+    "c78422252.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "defense-monster-attacks-revive.json",
+      "after": "defense-monster-attacks-revive.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "control-probe.json",
+      "after": "control-probe.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "defense-monster-is-attacked.json",
+      "after": "defense-monster-is-attacked.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "attack-monster-attacks-no-revive.json",
+      "after": "attack-monster-attacks-no-revive.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "attacks-attack-monster-no-revive.json",
+      "after": "attacks-attack-monster-no-revive.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

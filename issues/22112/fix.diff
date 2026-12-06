@@ -1,0 +1,18 @@
+--- a/c70491682.lua
++++ b/c70491682.lua
+@@ -62,6 +62,7 @@
+ 	local e1=Effect.CreateEffect(rc)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_BATTLE_DESTROY_REDIRECT)
++	e1:SetCondition(c70491682.rdcon)
+ 	e1:SetValue(LOCATION_REMOVED)
+ 	e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 	rc:RegisterEffect(e1,true)
+@@ -75,3 +76,7 @@
+ 	end
+ 	rc:RegisterFlagEffect(0,RESET_EVENT+RESETS_STANDARD,EFFECT_FLAG_CLIENT_HINT,1,0,aux.Stringid(70491682,1))
+ end
++--not applied when the monster itself is destroyed by the same battle (it and a monster with the same ATK destroy each other)
++function c70491682.rdcon(e)
++	return not e:GetHandler():IsStatus(STATUS_BATTLE_RESULT)
++end

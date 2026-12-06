@@ -1,0 +1,20 @@
+--- a/c96872283.lua
++++ b/c96872283.lua
+@@ -8,12 +8,16 @@
+ 	e1:SetProperty(EFFECT_FLAG_CARD_TARGET)
+ 	e1:SetType(EFFECT_TYPE_IGNITION)
+ 	e1:SetRange(LOCATION_MZONE)
+-	e1:SetCondition(aux.IsDualState)
++	-- Rule (Q&A 12318): while its effects are negated, a Gemini monster in its Gemini state can still activate this effect; it is negated on resolution
++	e1:SetCondition(c96872283.condition)
+ 	e1:SetCost(c96872283.cost)
+ 	e1:SetTarget(c96872283.target)
+ 	e1:SetOperation(c96872283.operation)
+ 	c:RegisterEffect(e1)
+ end
++function c96872283.condition(e)
++	return e:GetHandler():IsDualState()
++end
+ function c96872283.costfilter(c)
+ 	return c:IsFaceup() and c:IsType(TYPE_EQUIP) and c:IsAbleToGraveAsCost()
+ end

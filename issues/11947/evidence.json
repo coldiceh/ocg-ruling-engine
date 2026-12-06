@@ -1,0 +1,36 @@
+{
+  "id": "11947",
+  "kind": "official-qa",
+  "cards": [
+    "磁力(17841166)",
+    "磁石战士α(99785935)",
+    "禁忌的圣枪(27243130)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11947&request_locale=ja",
+  "ruling": "官方 11947：「磁力」的①效果（这个回合，原本种族是机械族或岩石族的场上的怪兽不受自身以外的对方怪兽的效果影响）适用的回合，以自己场上表侧表示的「磁石战士α」为对象发动「禁忌的圣枪」（那只怪兽直到回合结束时攻击力下降 800，不受这张卡以外的魔法·陷阱卡的效果影响）的场合，「磁石战士α」不再受「磁力」的效果，对方的怪兽效果适用时会受到那个效果。",
+  "before": "修前：「禁忌的圣枪」适用于「磁石战士α」后，它仍然受「磁力」保护，对方怪兽的效果（使攻击力下降）对它不适用。",
+  "change": "「磁力」脚本 c17841166.lua 第 21 行：『不受对方怪兽效果影响』是作用于原本种族为机械族·岩石族的怪兽的场上效果，引擎没有排除不受这张魔法卡效果影响的怪兽。在它的对象条件里加上『这只怪兽没有不受这个效果影响』。",
+  "files": [
+    "c17841166.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

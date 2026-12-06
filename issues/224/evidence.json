@@ -1,0 +1,36 @@
+{
+  "id": "224",
+  "kind": "official-qa",
+  "cards": [
+    "大热波(45141013)",
+    "炎妖蝶 维尔普斯(16984449)",
+    "地狱帝王龙(95888876)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=224&request_locale=ja",
+  "ruling": "官方 224：「大热波」的『直到下次的自己抽卡阶段，双方不能把效果怪兽召唤·特殊召唤』效果适用中，也可以发动「炎妖蝶 维尔普斯」的效果（把这张卡解放，以「炎妖蝶 维尔普斯」以外的自己墓地 1 只二重怪兽为对象，那只怪兽特殊召唤，当作再 1 次召唤的状态），从墓地把二重怪兽特殊召唤。这个效果特殊召唤的怪兽照常当作效果怪兽使用。",
+  "before": "修前：自己场上有再度召唤的「炎妖蝶 维尔普斯」，墓地有二重怪兽「地狱帝王龙」。发动「大热波」之后，维尔普斯的效果不出现在可发动的选项里，不能从墓地特殊召唤地狱帝王龙。",
+  "change": "「大热波」脚本 c45141013.lua 第 27–31 行：禁止召唤·特殊召唤的判断用的是卡的『原本种类』，二重怪兽的原本种类是效果怪兽，所以在墓地也被当成效果怪兽而不能特殊召唤。但二重怪兽在墓地当作通常怪兽使用。第 28–29 行加上：在墓地的怪兽按它在墓地时的种类判断（二重怪兽在墓地是通常怪兽，可以特殊召唤；本来就是效果怪兽的仍然不能）。从手卡召唤等其他情况的判断不变。",
+  "files": [
+    "c45141013.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

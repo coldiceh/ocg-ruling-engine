@@ -1,0 +1,43 @@
+--- a/c8148322.lua
++++ b/c8148322.lua
+@@ -31,8 +31,9 @@
+ function c8148322.filter3(c,e)
+ 	return c:IsOnField() and not c:IsImmuneToEffect(e)
+ end
++--2 or more DARK monsters on your field must be included, also when "Chain Material" is applied
+ function c8148322.ffilter(c,tp)
+-	return c:IsOnField() and c:IsControler(tp)
++	return c:IsOnField() and c:IsControler(tp) and c:IsFusionAttribute(ATTRIBUTE_DARK)
+ end
+ function c8148322.fcheck(tp,sg,fc)
+ 	return sg:FilterCount(c8148322.ffilter,nil,tp)>=2
+@@ -52,7 +53,9 @@
+ 				local fgroup=ce:GetTarget()
+ 				local mg3=fgroup(ce,e,tp)
+ 				local mf=ce:GetValue()
++				aux.FGoalCheckAdditional=c8148322.fcheck
+ 				res=Duel.IsExistingMatchingCard(c8148322.filter2,tp,LOCATION_EXTRA,0,1,nil,e,tp,mg3,mf,chkf)
++				aux.FGoalCheckAdditional=nil
+ 			end
+ 		end
+ 		return res
+@@ -74,7 +77,9 @@
+ 		local fgroup=ce:GetTarget()
+ 		mg3=fgroup(ce,e,tp)
+ 		local mf=ce:GetValue()
++		aux.FGoalCheckAdditional=c8148322.fcheck
+ 		sg2=Duel.GetMatchingGroup(c8148322.filter2,tp,LOCATION_EXTRA,0,nil,e,tp,mg3,mf,chkf)
++		aux.FGoalCheckAdditional=nil
+ 	end
+ 	if sg1:GetCount()>0 or (sg2~=nil and sg2:GetCount()>0) then
+ 		local sg=sg1:Clone()
+@@ -91,7 +96,9 @@
+ 			Duel.BreakEffect()
+ 			Duel.SpecialSummon(tc,SUMMON_TYPE_FUSION,tp,tp,false,false,POS_FACEUP)
+ 		else
++			aux.FGoalCheckAdditional=c8148322.fcheck
+ 			local mat2=Duel.SelectFusionMaterial(tp,tc,mg3,nil,chkf)
++			aux.FGoalCheckAdditional=nil
+ 			local fop=ce:GetOperation()
+ 			fop(ce,e,tp,tc,mat2)
+ 		end

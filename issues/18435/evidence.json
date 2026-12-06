@@ -1,0 +1,200 @@
+{
+  "id": "18435",
+  "kind": "official-qa",
+  "cards": [
+    "巨神龙的遗迹(69868555)",
+    "DDD 极智王 混沌默示神(83303851)",
+    "暗次元之解放(31550470)",
+    "DD 拉弥亚(19580308)",
+    "王宫的敕命(61740673)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18435&request_locale=ja",
+  "ruling": "官方 18435：提问的状况里，连锁 1 发动的「DDD 极智王 混沌默示神」的灵摆效果、连锁 2 发动的「暗次元之解放」的效果，各自从墓地以外特殊召唤了怪兽。这个场合，一连串的连锁处理后，「巨神龙的遗迹」的效果只发动 1 次，那个效果处理让「DDD 极智王 混沌默示神」和「DD 拉弥亚」各自的怪兽效果直到回合结束时无效。（提问：自己场上有 7·8 星的龙族怪兽，「巨神龙的遗迹」表侧表示存在。对方发动「DDD 极智王 混沌默示神」的灵摆效果①（把自己墓地 2 只「DD」怪兽除外，灵摆区域的这张卡特殊召唤），再连锁发动「暗次元之解放」把除外的「DD 拉弥亚」特殊召唤。「巨神龙的遗迹」的①（自己场上有 7·8 星的龙族怪兽存在，从墓地以外有怪兽特殊召唤的场合发动，那只怪兽的效果直到回合结束时无效化）怎样发动、处理？） 另依据官方 21842：效果被「王宫的敕命」无效的状态下，魔法卡的诱发效果照样发动、产生连锁块，只是那个效果处理不适用。",
+  "before": "修前：「巨神龙的遗迹」只发动 1 次，但只让「DD 拉弥亚」的效果无效，「DDD 极智王 混沌默示神」的效果没有被无效。",
+  "change": "「巨神龙的遗迹」脚本 c69868555.lua 的①原来对每一次特殊召唤各自诱发，再用“同一连锁只发动 1 次”的记号挡掉后面的，结果那 1 次只处理其中一次特殊召唤的怪兽。改成：每一次特殊召唤发生时就按原来的条件判断（这次特殊召唤的怪兽里有从墓地以外特殊召唤的，并且此时自己场上已经有这次特殊召唤的怪兽以外的 7·8 星龙族表侧表示存在，第 68 行 discon），符合的怪兽由这张卡自己收集起来（第 20–39 行、第 141–154 行；只在这张卡表侧表示在场上时收集；收集用的永续处理带“不会被无效”的属性，第 26–27 行，这张卡的效果被无效时也照样收集）；连锁处理完后只诱发 1 次（不在连锁中时当场诱发；第 12–16 行改成自定义事件，第 155–168 行；发出这个事件的处理登记在决斗上，本来就不随这张卡被无效），处理时对收集到的所有从墓地以外特殊召唤的怪兽适用。这张卡的效果被无效时，①照样发动、产生连锁块，只是处理不适用（和原版一样）。只特殊召唤 1 只的对照局面照常发动、照常无效。",
+  "files": [
+    "c69868555.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "negated-decree-two-in-chain.json",
+      "after": "negated-decree-two-in-chain.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "negated-decree-single.json",
+      "after": "negated-decree-single.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "negated-outside-chain.json",
+      "after": "negated-outside-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "dragon-revived-earlier-in-same-chain.json",
+      "after": "dragon-revived-earlier-in-same-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "dragon-revived-after-opponent-summon-same-chain.json",
+      "after": "dragon-revived-after-opponent-summon-same-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "dragon-leaves-after-summon-same-chain.json",
+      "after": "dragon-leaves-after-summon-same-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "summon-outside-chain.json",
+      "after": "summon-outside-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "summon-outside-chain-no-dragon.json",
+      "after": "summon-outside-chain-no-dragon.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "negated-mid-chain.json",
+      "after": "negated-mid-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "review-red-eyes-revived-first.json",
+      "after": "review-red-eyes-revived-first.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "review-warrior-revived-first-control.json",
+      "after": "review-warrior-revived-first-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "negated-mid-chain-then-new-summon.json",
+      "after": "negated-mid-chain-then-new-summon.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "negated-no-dragon.json",
+      "after": "negated-no-dragon.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "single-in-chain.json",
+      "after": "single-in-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "mixed-grave-in-chain.json",
+      "after": "mixed-grave-in-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "ruins-activation-on-chain.json",
+      "after": "ruins-activation-on-chain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "twice-in-turn.json",
+      "after": "twice-in-turn.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

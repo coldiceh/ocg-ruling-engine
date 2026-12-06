@@ -1,0 +1,29 @@
+--- a/c27551.lua
++++ b/c27551.lua
+@@ -72,7 +72,26 @@
+ end
+ function c27551.desop3(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	if Duel.GetCurrentChain()>0 then
++		--the position changed while an effect is resolving: destroy after that effect has finished resolving
++		local e1=Effect.CreateEffect(c)
++		e1:SetType(EFFECT_TYPE_CONTINUOUS+EFFECT_TYPE_FIELD)
++		e1:SetRange(LOCATION_SZONE)
++		e1:SetCode(EVENT_CHAIN_SOLVED)
++		e1:SetOperation(c27551.desop4)
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_CHAIN)
++		c:RegisterEffect(e1)
++		return
++	end
+ 	local tc=c:GetFirstCardTarget()
+ 	local g=Group.FromCards(tc,c)
+ 	Duel.Destroy(g,REASON_EFFECT)
+ end
++function c27551.desop4(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	local tc=c:GetFirstCardTarget()
++	e:Reset()
++	if tc then
++		Duel.Destroy(Group.FromCards(tc,c),REASON_EFFECT)
++	end
++end

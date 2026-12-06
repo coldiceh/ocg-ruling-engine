@@ -1,0 +1,24 @@
+--- a/c28053763.lua
++++ b/c28053763.lua
+@@ -37,10 +37,6 @@
+ 	e1:SetTarget(aux.TargetBoolFunction(Card.IsLocation,LOCATION_EXTRA))
+ 	e1:SetReset(RESET_PHASE+PHASE_END)
+ 	Duel.RegisterEffect(e1,tp)
+-	if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0
+-		or not Duel.IsPlayerCanSpecialSummonMonster(tp,28053764,0,TYPES_TOKEN_MONSTER,300,300,1,RACE_MACHINE,ATTRIBUTE_EARTH,POS_FACEUP_ATTACK) then return end
+-	local token=Duel.CreateToken(tp,28053764)
+-	Duel.SpecialSummon(token,0,tp,tp,false,false,POS_FACEUP_ATTACK)
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetDescription(aux.Stringid(28053763,1))
+ 	e2:SetCategory(CATEGORY_SPECIAL_SUMMON)
+@@ -50,6 +46,10 @@
+ 	e2:SetOperation(c28053763.tkop2)
+ 	e2:SetReset(RESET_PHASE+PHASE_END)
+ 	Duel.RegisterEffect(e2,tp)
++	if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0
++		or not Duel.IsPlayerCanSpecialSummonMonster(tp,28053764,0,TYPES_TOKEN_MONSTER,300,300,1,RACE_MACHINE,ATTRIBUTE_EARTH,POS_FACEUP_ATTACK) then return end
++	local token=Duel.CreateToken(tp,28053764)
++	Duel.SpecialSummon(token,0,tp,tp,false,false,POS_FACEUP_ATTACK)
+ end
+ function c28053763.tkop2(e,tp,eg,ep,ev,re,r,rp)
+ 	if Duel.GetLocationCount(1-tp,LOCATION_MZONE)<=0 then return end

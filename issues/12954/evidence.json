@@ -1,0 +1,54 @@
+{
+  "id": "12954",
+  "kind": "official-qa",
+  "cards": [
+    "No.73 激泷神 渊涛(36076683)",
+    "禁忌的圣杯(25789292)",
+    "神龙骑士 闪耀(1639384)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12954&request_locale=ja",
+  "ruling": "官方 12954：「No.73 激泷神 渊涛」的效果『这张卡的攻击力直到对方的结束阶段为止变成 2 倍，这个回合这张卡给与对方的战斗伤害变成一半』处理时，如果它自身的效果已被无效（对这个发动连锁发动「禁忌的圣杯」或「神龙骑士 闪耀」的效果），攻击力 2 倍和战斗伤害减半都不适用。效果适用之后它自身的效果才被「禁忌的圣杯」或「神龙骑士 闪耀」无效的场合，攻击力回到原本，但『这个回合给与对方的战斗伤害变成一半』仍然适用。",
+  "before": "修前：效果适用之后被无效时，攻击力回到原本（这点对），但战斗伤害减半也一起没了，直接攻击给了全额伤害。处理时已被无效的两种情况本来就对。",
+  "change": "「No.73 激泷神 渊涛」脚本 c36076683.lua 第 35–40 行：处理时给自己加的『战斗伤害减半』效果，重置条件里带了『被无效时重置』（RESET_DISABLE），所以适用之后被无效就被移除了。去掉这一项并设为不会被无效；攻击力 2 倍那一条（第 29–34 行）仍在被无效时重置，和官方一致。",
+  "files": [
+    "c36076683.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b4.json",
+      "after": "auto-b4.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

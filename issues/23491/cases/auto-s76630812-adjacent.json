@@ -1,0 +1,104 @@
+{
+ "qa_id": 23491,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     76630812
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 37542782,
+      "seq": 2,
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      },
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 76630812,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 76630812
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_match",
+   "event": "toss_dice",
+   "fields": {
+    "results": [
+     5,
+     6
+    ]
+   },
+   "present": true
+  },
+  {
+   "type": "card_state",
+   "card": 37542782,
+   "player": 1,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2800
+  }
+ ]
+}

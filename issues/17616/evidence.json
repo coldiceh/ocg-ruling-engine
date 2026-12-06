@@ -1,0 +1,37 @@
+{
+  "id": "17616",
+  "kind": "official-qa",
+  "cards": [
+    "幻影骑士团 脆铠甲(36704180)",
+    "幻影骑士团 沾尘袍(90432163)",
+    "混沌幻影(30312361)",
+    "破坏轮(83555666)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17616&request_locale=ja",
+  "ruling": "官方 17616：自己怪兽区域表侧表示的「混沌幻影」得到了「幻影骑士团 沾尘袍」的卡名和效果，它被对方「破坏轮」的效果破坏送去墓地的场合：它在场上是当作「幻影骑士团 沾尘袍」的，所以算作自己场上表侧表示的「幻影骑士团」怪兽被效果破坏，手卡的「幻影骑士团 脆铠甲」①（自己场上表侧表示的「幻影骑士团」怪兽被战斗·效果破坏的场合才能发动，把这张卡从手卡特殊召唤）可以发动。",
+  "before": "修前：那只「混沌幻影」被「破坏轮」破坏后，手卡的「幻影骑士团 脆铠甲」不能发动（不在可以发动的选项里）。",
+  "change": "「幻影骑士团 脆铠甲」脚本 c36704180.lua 判断『被破坏的是不是「幻影骑士团」怪兽』时，看的是它进了墓地之后的卡名；「混沌幻影」在墓地是原本的「混沌幻影」，于是条件不成立。改法：按它在场上时的卡名判断（第 29–31 行）；位置、表示形式、控制者本来就是按在场上时判断的。",
+  "files": [
+    "c36704180.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+ "qa_id": 21237,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "hand": [
+     71133680
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 2483611,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 2118022,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 84650463,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "hand": [
+     1761063
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 4178474,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 71133680,
+     "from": "hand"
+    },
+    "note": "丢弃水精鳞-深渊海仙女发动①"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2118022,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "对象：兵主部(水)"
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 4178474,
+     "from": "szone"
+    },
+    "note": "对方连锁雷破"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1761063,
+       "from": "hand"
+      }
+     ]
+    },
+    "note": "雷破代价：丢弃1张手卡"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2483611,
+       "controller": 0
+      }
+     ]
+    },
+    "note": "雷破破坏水之舞女，剩下的候选只有冰沙怪"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 84650463,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "修后：处理时只剩原本攻守都是0的冰沙怪，选它破坏（修前引擎不会问这一步）"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_order",
+   "cards": [
+    71133680,
+    4178474
+   ]
+  },
+  {
+   "type": "card_count",
+   "card": 2483611,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 2118022,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_count",
+   "card": 84650463,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ]
+}

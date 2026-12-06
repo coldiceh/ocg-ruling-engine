@@ -1,0 +1,11 @@
+--- a/c47027714.lua
++++ b/c47027714.lua
+@@ -44,7 +44,7 @@
+ 	return tp~=ep and Duel.GetCurrentChain()==0
+ end
+ function c47027714.rmtg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return Duel.IsPlayerCanRemove(tp) end
+ 	local g=eg:Filter(aux.TRUE,nil,e:GetHandler())
+ 	local g2=Duel.GetMatchingGroup(Card.IsSummonType,tp,0,LOCATION_MZONE,nil,SUMMON_TYPE_SPECIAL)
+ 	g:Merge(g2)

@@ -1,0 +1,35 @@
+{
+  "id": "20839",
+  "kind": "official-qa",
+  "cards": [
+    "淘气仙星·曼珠诗华(35199656)",
+    "仪式的准备(96729612)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20839&request_locale=ja",
+  "ruling": "官方 20839：自己场上有表侧表示的「淘气仙星·曼珠诗华」。对方发动「仪式的准备」（①：从卡组把 1 只 7 星以下的仪式怪兽加入手卡。那之后，可以选自己墓地 1 张仪式魔法卡加入手卡），从卡组和墓地一共把 2 张卡加入手卡时，『从卡组加入』的处理加入 1 张、『从墓地加入』的处理加入 1 张，是 2 次加入手卡，所以「仪式的准备」的效果处理完毕时，曼珠诗华②（这张卡在怪兽区域存在期间，每次对方手卡有卡加入，给与对方加入的卡数量×200 伤害）的 200 伤害适用 2 次。",
+  "before": "修前：把连锁处理中对方 2 次加入手卡的张数加在一起，只给 1 次 400 伤害。",
+  "change": "「淘气仙星·曼珠诗华」脚本 c35199656.lua：连锁处理中每次对方加入手卡都记下这次的张数，处理完毕时（原文件第 87–94 行）把所有张数加起来只给 1 次伤害。改成按记下的每一次分别给『那次张数×200』的伤害（改后第 89–94 行）。",
+  "files": [
+    "c35199656.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+--- a/c13536606.lua
++++ b/c13536606.lua
+@@ -50,16 +50,20 @@
+ function c13536606.tkop(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+ 	local ct=tc:GetLink()
++	local rel=tc:IsRelateToEffect(e)	--whether the target is still there when the effect resolves
+ 	if tc:IsRelateToEffect(e) and not tc:IsImmuneToEffect(e) and Duel.Release(tc,REASON_EFFECT)>0 then
+ 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+-		if ft<ct or (ft>1 and Duel.IsPlayerAffectedByEffect(tp,59822133)) then return end
+-		if not Duel.IsPlayerCanSpecialSummonMonster(tp,13536607,0,TYPES_TOKEN_MONSTER,0,0,1,RACE_CYBERSE,ATTRIBUTE_LIGHT) then return end
+-		for i=1,ct do
+-			local token=Duel.CreateToken(tp,13536607)
+-			Duel.SpecialSummonStep(token,0,tp,tp,false,false,POS_FACEUP)
++		if ft>=ct and not (ft>1 and Duel.IsPlayerAffectedByEffect(tp,59822133))
++			and Duel.IsPlayerCanSpecialSummonMonster(tp,13536607,0,TYPES_TOKEN_MONSTER,0,0,1,RACE_CYBERSE,ATTRIBUTE_LIGHT) then
++			for i=1,ct do
++				local token=Duel.CreateToken(tp,13536607)
++				Duel.SpecialSummonStep(token,0,tp,tp,false,false,POS_FACEUP)
++			end
++			Duel.SpecialSummonComplete()
+ 		end
+-		Duel.SpecialSummonComplete()
+ 	end
++	--the restriction applies whenever the target is still there (even if it cannot be released), not when it is gone
++	if not rel then return end
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)

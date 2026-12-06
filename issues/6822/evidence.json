@@ -1,0 +1,93 @@
+{
+  "id": "6822",
+  "kind": "official-qa",
+  "cards": [
+    "暗黑方界神 深红之挪婆(30270176)",
+    "十二兽 龙枪(48905153)",
+    "十二兽 狗环(41375811)",
+    "励辉士 入魔蝇王(46772449)",
+    "银河眼重铠光子龙(39030163)",
+    "收缩(55713623)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6822&request_locale=ja",
+  "ruling": "官方 6822：「暗黑方界神 深红之挪婆」①是『场上的这张卡不受原本攻击力是3000以下的其他怪兽发动的效果影响』。判断时，发动效果的怪兽如果在处理时仍在怪兽区域表侧表示存在，就看它处理时的原本攻击力；如果已经不在怪兽区域表侧表示存在（变成里侧守备表示、或离开怪兽区域），就看卡上记载的攻击力。像「十二兽 龙枪」这样攻击力记载为『？』的怪兽，在怪兽区域表侧表示存在时原本攻击力当作 0，一旦不再表侧表示存在，原本攻击力就是『？』。所以 (E)：只以「十二兽 狗环」为超量素材的「十二兽 龙枪」以深红之挪婆为对象发动②，处理时龙枪已变成里侧守备表示或已离开怪兽区域，深红之挪婆不能免疫、会被破坏。(A)(B)(D) 不被破坏，(C)(E) 被破坏。",
+  "before": "修前：「十二兽 龙枪」发动②后，在处理前被「月之书」变成里侧守备表示、或被「强制脱出装置」送回额外卡组，深红之挪婆仍然不受影响、没有被破坏。",
+  "change": "「暗黑方界神 深红之挪婆」脚本 c30270176.lua 第 77 行起的免疫判断用的是发动效果那只怪兽的 GetBaseAttack()，并写了『>=0』想排除『？』。但 Lua 接口 GetBaseAttack() 会把负数一律当 0 返回，『？』的怪兽无论在哪里都按 0 算，于是总在『3000以下』之内。改成：那只怪兽在怪兽区域表侧表示存在时用 GetBaseAttack()（处理时的原本攻击力），否则用 GetTextAttack()（卡上记载的攻击力，『？』为负数，不算 3000 以下）。只改了这一个判断函数。",
+  "files": [
+    "c30270176.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-e1.json",
+      "after": "auto-e1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-e2.json",
+      "after": "auto-e2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a1-adjacent.json",
+      "after": "auto-a1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a2-adjacent.json",
+      "after": "auto-a2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c1-adjacent.json",
+      "after": "auto-c1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c2-adjacent.json",
+      "after": "auto-c2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

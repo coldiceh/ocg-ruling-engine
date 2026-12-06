@@ -1,0 +1,45 @@
+{
+  "id": "21229",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "旋风机 风神电子人(79176962)",
+    "空气循环机(7736719)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21229&request_locale=ja",
+  "ruling": "官方 21229：对方的「大宇宙」（送去墓地的卡不去墓地而是除外）适用中，把自己场上的「空气循环机」解放、把「旋风机 风神电子人」表侧表示上级召唤的场合，被解放的怪兽不去墓地而是回到持有者手卡，所以不会被「大宇宙」的效果除外。",
+  "before": "修前：上面的情况下，被解放的「空气循环机」被「大宇宙」除外，没有回到手卡。",
+  "change": "「旋风机 风神电子人」脚本 c79176962.lua 第 56–60 行：让被解放的怪兽回到手卡，用的是“送去墓地时改送到别处”的效果，和「大宇宙」的同类效果同时存在时引擎先采用了「大宇宙」的除外。改成“离开场上时回到手卡”：被解放的怪兽从场上直接回到手卡，根本不会被送去墓地，「大宇宙」也就不会适用。",
+  "files": [
+    "c79176962.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "set-tribute-to-grave.json",
+      "after": "set-tribute-to-grave.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

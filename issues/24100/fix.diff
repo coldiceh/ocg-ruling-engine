@@ -1,0 +1,55 @@
+--- a/c20265095.lua
++++ b/c20265095.lua
+@@ -60,7 +60,7 @@
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_CANNOT_ATTACK)
+-		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 		tc:RegisterEffect(e1)
+ 	end
+ end
+--- a/c31036355.lua
++++ b/c31036355.lua
+@@ -35,7 +35,7 @@
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_CANNOT_CHANGE_POSITION)
+-		e1:SetReset(RESET_PHASE+PHASE_END)
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 		c1:RegisterEffect(e1)
+ 		local e2=e1:Clone()
+ 		c2:RegisterEffect(e2)
+--- a/c31975743.lua
++++ b/c31975743.lua
+@@ -49,7 +49,7 @@
+ 			local e1=Effect.CreateEffect(e:GetHandler())
+ 			e1:SetType(EFFECT_TYPE_SINGLE)
+ 			e1:SetCode(EFFECT_CANNOT_CHANGE_POSITION)
+-			e1:SetReset(RESET_PHASE+PHASE_END)
++			e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 			tc:RegisterEffect(e1)
+ 		end
+ 	end
+--- a/c39210885.lua
++++ b/c39210885.lua
+@@ -56,7 +56,7 @@
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_CANNOT_ATTACK_ANNOUNCE)
+-		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 		tc:RegisterEffect(e1)
+ 	end
+ end
+--- a/c71564150.lua
++++ b/c71564150.lua
+@@ -34,7 +34,7 @@
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetCode(EFFECT_UNRELEASABLE_SUM)
+-		e1:SetReset(RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_PHASE+PHASE_END)
++		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+ 		e1:SetValue(1)
+ 		tc:RegisterEffect(e1,true)
+ 		local e2=e1:Clone()

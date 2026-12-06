@@ -1,0 +1,43 @@
+{
+  "id": "10760",
+  "kind": "official-qa",
+  "cards": [
+    "天猪福(83991690)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10760&request_locale=ja",
+  "ruling": "官方 10760：「天猪福」效果处理时，对象怪兽已经变成里侧表示的场合，『当作调整使用』的效果不适用。另外，处理后已经当作调整的怪兽变成里侧表示的话，之后再变回表侧也不再当作调整。",
+  "before": "修前：「天猪福」的效果发动后，连锁「月之书」把对象变成里侧；处理时照样给它加上调整身份，之后翻回表侧时它是调整，能拿去同调召唤。",
+  "change": "脚本 c83991690.lua 第 25 行处理时只查对象还和效果有关联，没有查它仍是表侧表示。加上表侧表示的要求。",
+  "files": [
+    "c83991690.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

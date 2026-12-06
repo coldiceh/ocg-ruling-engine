@@ -1,0 +1,73 @@
+{
+  "id": "24116",
+  "kind": "official-qa",
+  "cards": [
+    "天狱之王(9822220)",
+    "阿尔戈☆群星-紫电的堤丢尔(65889305)",
+    "阿尔戈☆群星-飞燕的卡帕涅(91284003)",
+    "阿尔戈☆群星-屠龙的厄忒欧(38379052)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24116&request_locale=ja",
+  "ruling": "官方 24116：用「天狱之王」②的效果从卡组盖放的「阿尔戈☆群星-紫电的堤丢尔」发动，把自身特殊召唤后，再发动●的效果把自身表侧表示放到魔法与陷阱区域。这时它仍会因『那张卡在下个回合的结束阶段除外』而被除外。「阿尔戈☆群星-飞燕的卡帕涅」「阿尔戈☆群星-屠龙的厄忒欧」也一样。",
+  "before": "修前：群星特殊召唤成怪兽、再回到魔法与陷阱区域以后，下个回合的结束阶段不被除外，留在场上。",
+  "change": "「天狱之王」脚本 c9822220.lua 给盖放的卡登记标记（第 88 行），重置条件 RESETS_REDIRECT 里含有 RESET_MSCHANGE（在怪兽区域和魔法与陷阱区域之间移动时重置）。群星的●效果把自身从怪兽区域移到魔法与陷阱区域时标记被清掉，结束阶段的除外处理（第 103–111 行）找不到标记就不除外。改成：登记标记时去掉 RESET_MSCHANGE，卡一直在场上的话，在这两种区域之间移动后仍是『那张卡』；同时在结束阶段的条件（第 105 行）里加上『仍是魔法或陷阱卡』，那张卡已经不当作魔法·陷阱卡时（例如特殊召唤后不当作陷阱卡的怪兽），效果不再适用，和以前一样不除外。",
+  "files": [
+    "c9822220.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

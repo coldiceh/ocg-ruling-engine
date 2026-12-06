@@ -1,0 +1,42 @@
+--- a/c51275027.lua
++++ b/c51275027.lua
+@@ -13,5 +13,14 @@
+ 	return e:GetHandler():IsLocation(LOCATION_GRAVE) and e:GetHandler():IsReason(REASON_BATTLE)
+ end
+ function c51275027.operation(e,tp,eg,ep,ev,re,r,rp)
+-	Duel.SkipPhase(Duel.GetTurnPlayer(),PHASE_BATTLE,RESET_PHASE+PHASE_BATTLE_STEP,1)
++	local p=Duel.GetTurnPlayer()
++	Duel.SkipPhase(p,PHASE_BATTLE,RESET_PHASE+PHASE_BATTLE_STEP,1)
++	--it ends "this turn's Battle Phase": a second Battle Phase this turn is not conducted either
++	local e1=Effect.CreateEffect(e:GetHandler())
++	e1:SetType(EFFECT_TYPE_FIELD)
++	e1:SetCode(EFFECT_CANNOT_BP)
++	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	e1:SetTargetRange(1,0)
++	e1:SetReset(RESET_PHASE+PHASE_END)
++	Duel.RegisterEffect(e1,p)
+ end
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -2417,7 +2417,9 @@
+ 		if(skip_effect) {
+ 			core.units.begin()->step = 41;
+ 			core.units.begin()->arg1 = 2;
+-			if(is_player_affected_by_effect(infos.turn_player, EFFECT_BP_TWICE))
++			// no second Battle Phase for a player who can no longer conduct one this turn
++			if(is_player_affected_by_effect(infos.turn_player, EFFECT_BP_TWICE)
++					&& !is_player_affected_by_effect(infos.turn_player, EFFECT_CANNOT_BP))
+ 				core.units.begin()->arg2 = 1;
+ 			else core.units.begin()->arg2 = 0;
+ 			if(!skip_effect->value) {
+@@ -3270,7 +3272,9 @@
+ 	}
+ 	case 41: {
+ 		// normal end of battle step
+-		if(is_player_affected_by_effect(infos.turn_player, EFFECT_BP_TWICE))
++		// no second Battle Phase for a player who can no longer conduct one this turn
++		if(is_player_affected_by_effect(infos.turn_player, EFFECT_BP_TWICE)
++				&& !is_player_affected_by_effect(infos.turn_player, EFFECT_CANNOT_BP))
+ 			core.units.begin()->arg2 = 1;
+ 		else
+ 			core.units.begin()->arg2 = 0;

@@ -1,0 +1,45 @@
+{
+  "id": "12957",
+  "kind": "official-qa",
+  "cards": [
+    "召唤兽 卡利古拉(13529466)",
+    "高速疾行机人 比剑骑手(42110604)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12957&request_locale=ja",
+  "ruling": "官方 12957：「召唤兽 卡利古拉」的『双方在战斗阶段各自只能用 1 只怪兽攻击』适用时，能攻击的怪兽只有 1 只。提问的情况下，进行过攻击的是「高速疾行机人 比剑骑手」，即使它在这个战斗阶段被「月之书」变成里侧守备表示，它仍然是可以攻击的那只怪兽。它可以用自身『1 次战斗阶段中可以作 2 次攻击』的效果攻击 2 次，所以这个战斗阶段中如果它又回到表侧攻击表示，可以再攻击 1 次。",
+  "before": "修前：「高速疾行机人 比剑骑手」攻击 1 次后被「月之书」变成里侧，再被翻回表侧攻击表示，引擎不让它进行第 2 次攻击。",
+  "change": "「召唤兽 卡利古拉」脚本 c13529466.lua 记下第一个宣言攻击的怪兽的『场上编号』（第 77 行），之后场上编号不同的怪兽都不能攻击（第 71–73 行）。引擎在怪兽从里侧变成表侧时会给它换一个新的场上编号，于是翻回表侧的「高速疾行机人 比剑骑手」被当成了别的怪兽。改成记它的『真实编号』（只在卡上场、离场时才换，变里侧、翻表侧、控制权换手时不变）。",
+  "files": [
+    "c13529466.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

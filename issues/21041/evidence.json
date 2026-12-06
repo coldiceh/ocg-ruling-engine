@@ -1,0 +1,37 @@
+{
+  "id": "21041",
+  "kind": "official-qa",
+  "cards": [
+    "光之天穿 巴哈路蒂亚(53318263)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21041&request_locale=ja",
+  "ruling": "官方 21041：对方从卡组把怪兽加入手卡时，自己手卡的 2 张「光之天穿 巴哈路蒂亚」的①（对方从卡组把怪兽加入手卡的场合才能发动：这张卡上级召唤）不能在同一连锁上都发动，只能发动其中 1 张。",
+  "before": "修前：第一张作为连锁 1 发动后，自己的连锁窗口里还给第二张，两张可以在同一连锁上发动。",
+  "change": "规则『从手卡发动、让这张卡自身召唤的诱发效果，同一连锁上只能发动 1 个』内核原来就有（field.cpp check_spself_from_hand_trigger），但它只认『检查过能否特殊召唤这张卡自身』的效果（EFFECT_STATUS_SPSELF），巴哈路蒂亚①是上级召唤自身，认不出来。之前试过在『能否通常召唤这张卡自身』的检查里也打这个标记，会误拦「绝神鸟 斯摩夫」①（『召唤 1 只斯摩夫怪兽』，候选里含它自己，官方 23413 说它可以和「影蜥蜴」同一连锁）。这次改成由脚本明确声明：新加效果属性 EFFECT_FLAG2_SUMMON_SELF（effect.h，constant.lua 同名常量），意思是『从手卡发动、通常召唤（上级召唤）这张卡自身的诱发效果』，check_spself_from_hand_trigger 把带这个属性的效果和特殊召唤自身的效果同样算（field.cpp 第 3660 行起）；巴哈路蒂亚的脚本 c53318263.lua 第 21–22 行给①带上这个属性。",
+  "files": [
+    "c53318263.lua",
+    "constant.lua",
+    "effect.h",
+    "field.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+ "qa_id": 6224,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     4042268,
+     89631139,
+     32864
+    ],
+    "extra": [
+     44508094
+    ],
+    "hand": [
+     4042268
+    ],
+    "mzone": [
+     {
+      "code": 68304193,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "extra": [
+     44508094
+    ],
+    "hand": [
+     75953262
+    ],
+    "szone": [
+     {
+      "code": 30459350,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 83968380,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 68304193
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 89631139,
+       "from": "mzone",
+       "seq": 0,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 68304193,
+     "answer": true
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 30459350
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 68304193,
+   "fields": {
+    "desc": 1092867090
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 30459350,
+   "fields": {
+    "link": 2
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "event_count",
+   "event": "confirm",
+   "count": 1,
+   "card": 44508094,
+   "after": {
+    "event": "chaining",
+    "card": 68304193,
+    "fields": {
+     "desc": 1092867090
+    }
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 0,
+   "card": 44508094,
+   "fields": {
+    "from": {
+     "location": "extra"
+    },
+    "to": {
+     "location": "removed"
+    }
+   },
+   "after": {
+    "event": "chaining",
+    "card": 68304193,
+    "fields": {
+     "desc": 1092867090
+    }
+   }
+  }
+ ]
+}

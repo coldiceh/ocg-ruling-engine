@@ -1,0 +1,72 @@
+{
+ "id": "R11",
+ "title": "两只栗子球在场时的超量召唤选项（对照）",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "extra": [
+     46895036
+    ],
+    "mzone": [
+     {
+      "seq": 1,
+      "code": 40640057,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 3,
+      "code": 40640057,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [
+   {
+    "after": 0,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "spsummon",
+     "card": 46895036
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "present"
+  }
+ ],
+ "expected_log_sha256": "40cdf3e8119cf8023372a58e9ca0eccab17cb9bc13ba44f607fdfdd0fca9cfff"
+}

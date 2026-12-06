@@ -1,0 +1,128 @@
+{
+ "qa_id": 19471,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     64500000,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     66399653
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 97077563,
+      "position": "facedown"
+     }
+    ],
+    "grave": [
+     65622692
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 66399653,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 97077563,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 65622692,
+       "controller": 0,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": false
+    },
+    "note": "同盟格纳库①：是否从卡组检索 → 否（Z-金属履带留在卡组）"
+   }
+  ],
+  "probes": [
+   {
+    "after": 5,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 66399653
+    }
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_order",
+   "cards": [
+    66399653,
+    97077563
+   ]
+  },
+  {
+   "type": "card_count",
+   "card": 65622692,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

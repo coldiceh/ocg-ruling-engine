@@ -1,0 +1,149 @@
+{
+  "qa_id": 23985,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 0,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          41587307,
+          47529357,
+          1184620,
+          1184620
+        ],
+        "szone": [
+          {
+            "seq": 0,
+            "code": 38960450,
+            "position": "facedown"
+          },
+          {
+            "seq": 1,
+            "code": 6351147,
+            "position": "facedown"
+          }
+        ],
+        "grave": [
+          6351147
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "grave": [
+          38960450
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "activate",
+          "card": 38960450,
+          "from": "szone"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 41587307,
+              "from": "deck"
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "activate",
+          "card": 6351147,
+          "from": "szone"
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 38960450,
+              "seq": 0,
+              "controller": 1,
+              "from": "grave"
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 47529357,
+              "seq": 0,
+              "controller": 0,
+              "from": "deck"
+            }
+          ]
+        }
+      }
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {
+      "type": "chaining_count",
+      "card": 38960450,
+      "player": 0,
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 41587307,
+      "player": 0,
+      "location": "hand",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 38960450,
+      "player": 0,
+      "location": "grave",
+      "count": 1
+    },
+    {
+      "type": "chaining_count",
+      "card": 6351147,
+      "player": 0,
+      "count": 1
+    }
+  ],
+  "assertions": [
+    {
+      "type": "offered_at_step",
+      "step": 3,
+      "card": 38960450,
+      "value": true,
+      "controller": 1,
+      "location": "grave"
+    }
+  ]
+}

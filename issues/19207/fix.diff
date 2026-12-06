@@ -1,0 +1,19 @@
+--- a/c71442223.lua
++++ b/c71442223.lua
+@@ -62,11 +62,12 @@
+ 			c71442223.counter(tc,c)
+ 			tc=tg:GetNext()
+ 		end
+-		Duel.BreakEffect()
+-		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+-		local g2=Duel.SelectMatchingCard(tp,c71442223.spfilter1,tp,LOCATION_HAND,0,1,1,nil,e,tp)
++		local g2=Duel.GetMatchingGroup(c71442223.spfilter1,tp,LOCATION_HAND,0,nil,e,tp)
+ 		if g2:GetCount()>0 then
+-			Duel.SpecialSummon(g2,0,tp,tp,true,false,POS_FACEUP)
++			Duel.BreakEffect()
++			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
++			local sg2=g2:Select(tp,1,1,nil)
++			Duel.SpecialSummon(sg2,0,tp,tp,true,false,POS_FACEUP)
+ 		end
+ 	end
+ end

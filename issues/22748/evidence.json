@@ -1,0 +1,35 @@
+{
+  "id": "22748",
+  "kind": "official-qa",
+  "cards": [
+    "辉光龙 赛弗特龙(15381421)",
+    "镜像沼泽人(50277973)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22748&request_locale=ja",
+  "ruling": "官方 22748：「辉光龙 赛弗特龙」的①（把手卡及自己场上表侧表示怪兽中任意数量的龙族怪兽送去墓地发动：把和送去墓地的怪兽的原本等级合计相同等级的 1 只龙族怪兽从卡组加入手卡）是按发动时作为代价送去墓地的『怪兽卡』的原本等级合计，从卡组把同等级的龙族怪兽加入手卡的效果。所以，用自己的①当作龙族·光属性通常怪兽特殊召唤到怪兽区域的陷阱卡「镜像沼泽人」，不能包含在这个效果的代价里。",
+  "before": "修前：选代价时，作为龙族怪兽在场上的镜像沼泽人也在可选列表里，可以把它送去墓地当代价检索 4 星龙族。",
+  "change": "脚本 c15381421.lua（辉光龙 赛弗特龙）：代价的过滤 cfilter（原文件第 26–29 行）只查了『龙族、原本等级大于 0、能作为代价送墓、在手卡或表侧表示』，陷阱怪兽在场上符合这些条件。改成再要求它原本是怪兽卡（GetOriginalType 带怪兽类别，改第 27 行的 1 处）。",
+  "files": [
+    "c15381421.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+--- a/c89448140.lua
++++ b/c89448140.lua
+@@ -33,6 +33,12 @@
+ 	return Duel.IsExistingMatchingCard(c89448140.cfilter,e:GetHandlerPlayer(),LOCATION_MZONE,0,1,nil)
+ end
+ function c89448140.val(e,re,dam,r,rp,rc)
++	--"all damage you take is halved": several copies of this card still halve it only once
++	local fid=e:GetHandler():GetFieldID()
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(e:GetHandlerPlayer(),EFFECT_CHANGE_DAMAGE)}) do
++		local tc=te:GetHandler()
++		if te~=e and tc and tc:GetOriginalCode()==89448140 and tc:GetFieldID()<fid then return dam end
++	end
+ 	return math.floor(dam/2)
+ end
+ function c89448140.spcon(e,tp,eg,ep,ev,re,r,rp)

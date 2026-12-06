@@ -1,0 +1,36 @@
+--- a/c5530780.lua
++++ b/c5530780.lua
+@@ -38,6 +38,16 @@
+ 	e4:SetCode(EFFECT_INDESTRUCTABLE_EFFECT)
+ 	e4:SetValue(c5530780.indval)
+ 	c:RegisterEffect(e4)
++	--remember, for every activation, whether the activating card was Special Summoned from the GY at that time
++	if not c5530780.global_check then
++		c5530780.global_check=true
++		c5530780.chain_from_grave={}
++		local ge1=Effect.CreateEffect(c)
++		ge1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++		ge1:SetCode(EVENT_CHAINING)
++		ge1:SetOperation(c5530780.chkop)
++		Duel.RegisterEffect(ge1,0)
++	end
+ 	--attack up
+ 	local e5=Effect.CreateEffect(c)
+ 	e5:SetDescription(aux.Stringid(5530780,1))
+@@ -90,8 +100,15 @@
+ 		tc:RegisterEffect(e2)
+ 	end
+ end
++function c5530780.chkop(e,tp,eg,ep,ev,re,r,rp)
++	c5530780.chain_from_grave[Duel.GetChainInfo(ev,CHAININFO_CHAIN_ID)]=re:GetHandler():IsSummonLocation(LOCATION_GRAVE)
++end
+ function c5530780.indval(e,te,rp)
+-	return te:IsActivated() and te:GetHandler():IsSummonLocation(LOCATION_GRAVE)
++	if not te:IsActivated() then return false end
++	--the state at the time of activation counts, even if the card has since been flipped face-down or has left the field
++	local ce,cid=Duel.GetChainInfo(0,CHAININFO_TRIGGERING_EFFECT,CHAININFO_CHAIN_ID)
++	if ce==te and c5530780.chain_from_grave[cid]~=nil then return c5530780.chain_from_grave[cid] end
++	return te:GetHandler():IsSummonLocation(LOCATION_GRAVE)
+ end
+ function c5530780.atkcost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return e:GetHandler():CheckRemoveOverlayCard(tp,1,REASON_COST) end

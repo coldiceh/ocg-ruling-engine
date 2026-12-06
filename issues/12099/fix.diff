@@ -1,0 +1,15 @@
+--- a/c86825483.lua
++++ b/c86825483.lua
+@@ -13,7 +13,10 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c86825483.efilter(e,ct)
+-	local te=Duel.GetChainInfo(ct,CHAININFO_TRIGGERING_EFFECT)
++	local te,loc=Duel.GetChainInfo(ct,CHAININFO_TRIGGERING_EFFECT,CHAININFO_TRIGGERING_LOCATION)
+ 	local tc=te:GetHandler()
+-	return te:IsActiveType(TYPE_MONSTER) and tc:IsAttribute(ATTRIBUTE_LIGHT)
++	-- a monster no longer where it activated the effect: judged by its attribute when it activated
++	local attr=tc:GetAttribute()
++	if not tc:IsLocation(loc) then attr=Duel.GetChainInfo(ct,CHAININFO_TRIGGERING_ATTRIBUTE) end
++	return te:IsActiveType(TYPE_MONSTER) and attr&ATTRIBUTE_LIGHT~=0
+ end

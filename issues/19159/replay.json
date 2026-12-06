@@ -1,0 +1,26 @@
+{
+  "case_before": "auto-a.json",
+  "case_after": "auto-a.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 13,
+    "reproduced_script_error": false,
+    "yrp_sha256": "7d42b0c8178a006741ba459930fa48927f8e7f762dfa9aeb698a5f927d706631",
+    "lua_sha256": "8106bd4c9968df237ffbba0ed285982be780d9782da62517f3a023c75a002390",
+    "log_sha256": "46192753c644150277ad1116af30dc2c6363643e0c4f89b76427b7b7c962c99d",
+    "state_sha256": "9da03ca2af0706f930550c00a1c4a255f77f6659ca1855e50fcad77e39808f82"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 13,
+    "reproduced_script_error": false,
+    "yrp_sha256": "e9d46feb1575e34ff1a9ce6a420e407840a8878c07dbb16aa5775ae1908380b7",
+    "lua_sha256": "8106bd4c9968df237ffbba0ed285982be780d9782da62517f3a023c75a002390",
+    "log_sha256": "f5c6bd7d1ae330ef7c6166bb2d19745be370fc449b4408bb9f0eb16cafa09da1",
+    "state_sha256": "f7e63441280bc954239fc9502ee836e305a0f471c1c224df3d40b335708c7495"
+  }
+}

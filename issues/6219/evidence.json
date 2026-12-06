@@ -1,0 +1,44 @@
+{
+  "id": "6219",
+  "kind": "official-qa",
+  "cards": [
+    "无效(80863132)",
+    "沉默魔爆破(44968459)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6219&request_locale=ja",
+  "ruling": "官方 6219：自己手卡 4 张、对方手卡 2 张时发动「沉默魔爆破」，对方可以连锁发动「无效」。这样「沉默魔爆破」处理时，先由双方确认『双方各自抽到手卡 6 张为止』本来要抽的卡（自己 2 张、对方 4 张），然后这些卡都不抽，全部丢弃去墓地。",
+  "before": "修前：「沉默魔爆破」发动时，对方盖着的「无效」不能连锁发动。",
+  "change": "脚本 c80863132.lua 第 11–19 行只认『指定某个玩家抽固定张数』的抽卡效果（带玩家对象标记的），并且处理时直接改成『那个玩家从卡组上面送那么多张去墓地』。「沉默魔爆破」是双方各抽不同张数、张数到处理时才定，不符合这个条件。改成：没有玩家对象标记的抽卡效果也能连锁；这类效果处理时照原样执行，只把其中每一次抽卡换成『双方确认那几张卡并送去墓地』。",
+  "files": [
+    "c80863132.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "null-and-void-resolves.json",
+      "after": "null-and-void-resolves.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

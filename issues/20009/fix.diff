@@ -1,0 +1,12 @@
+--- a/c42600274.lua
++++ b/c42600274.lua
+@@ -22,7 +22,8 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c42600274.hspfilter(c,tp)
+-	return c:IsRace(RACE_WARRIOR+RACE_FAIRY) and c:IsControler(tp) and Duel.GetMZoneCount(tp,c)>0
++	return c:IsRace(RACE_WARRIOR+RACE_FAIRY) and (c:IsControler(tp) or c:IsHasEffect(EFFECT_EXTRA_RELEASE))
++		and Duel.GetMZoneCount(tp,c)>0
+ end
+ function c42600274.hspcon(e,c)
+ 	if c==nil then return true end

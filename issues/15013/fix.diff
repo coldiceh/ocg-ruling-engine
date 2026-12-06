@@ -1,0 +1,73 @@
+--- a/c91907707.lua
++++ b/c91907707.lua
+@@ -75,7 +75,7 @@
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CHANGE_LEVEL)
+-	e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE,EFFECT_FLAG2_BATTLE_DESTROYED_OFF)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetCondition(c91907707.lvcon)
+ 	e1:SetValue(4)
+@@ -84,7 +84,7 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_SINGLE)
+ 	e2:SetCode(EFFECT_SET_BASE_ATTACK)
+-	e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE,EFFECT_FLAG2_BATTLE_DESTROYED_OFF)
+ 	e2:SetRange(LOCATION_MZONE)
+ 	e2:SetCondition(c91907707.lvcon)
+ 	e2:SetValue(1800)
+@@ -96,7 +96,7 @@
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+ 	e1:SetCode(EFFECT_CHANGE_LEVEL)
+-	e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE,EFFECT_FLAG2_BATTLE_DESTROYED_OFF)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetValue(4)
+ 	e1:SetReset(RESET_EVENT+0x7f0000)
+@@ -104,7 +104,7 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_SINGLE)
+ 	e2:SetCode(EFFECT_SET_BASE_ATTACK)
+-	e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
++	e2:SetProperty(EFFECT_FLAG_SINGLE_RANGE,EFFECT_FLAG2_BATTLE_DESTROYED_OFF)
+ 	e2:SetRange(LOCATION_MZONE)
+ 	e2:SetValue(1800)
+ 	e2:SetReset(RESET_EVENT+0x7f0000)
+--- a/constant.lua
++++ b/constant.lua
+@@ -440,6 +440,7 @@
+ EFFECT_SET_ATTACK				=101	--设置自身攻击力、攻击力变成X特殊召唤、持续改变攻击力
+ EFFECT_SET_ATTACK_FINAL			=102	--暂时改变攻击力（所有置入连锁的效果）
+ EFFECT_SET_BASE_ATTACK			=103	--设置自身原本攻击力、持续改变原本攻击力
++EFFECT_FLAG2_BATTLE_DESTROYED_OFF	=0x00800000	--（EFFECT_FLAG2）怪兽自身的单体持续效果：这只怪兽被战斗破坏的状态（伤害计算后到送去墓地之前）下不再适用（如「机壳档案 色欲」的“等级变成4、原本攻击力变成1800”）
+ EFFECT_UPDATE_DEFENSE			=104	--增减守备力
+ EFFECT_SET_DEFENSE				=105	--设置自身守备力、守备力变成X特殊召唤、持续改变守备力
+ EFFECT_SET_DEFENSE_FINAL		=106	--暂时改变守备力（所有置入连锁的效果）
+--- a/effect.cpp
++++ b/effect.cpp
+@@ -75,6 +75,9 @@
+ 			return FALSE;
+ 		if(powner == phandler && !(is_flag(EFFECT_FLAG_CANNOT_DISABLE) || neglect_disabled) && phandler->get_status(STATUS_DISABLED))
+ 			return FALSE;
++		// rule: a monster destroyed by battle no longer applies its own continuous effects (single effects declared with the flag)
++		if((flag[1] & EFFECT_FLAG2_BATTLE_DESTROYED_OFF) && phandler->is_status(STATUS_BATTLE_DESTROYED))
++			return FALSE;
+ 	}
+ 	if (type & EFFECT_TYPE_EQUIP) {
+ 		if(handler->current.controler == PLAYER_NONE)
+--- a/effect.h
++++ b/effect.h
+@@ -369,6 +369,10 @@
+ #define EFFECT_SET_ATTACK				101	//
+ #define EFFECT_SET_ATTACK_FINAL			102	//
+ #define EFFECT_SET_BASE_ATTACK			103	//
++// rule: a monster destroyed by battle no longer applies its own continuous effects. Upstream applies this only to EFFECT_TYPE_FIELD
++// effects (effect::is_available); a single effect of the monster itself with this flag (second flag word) is also not applied
++// while the monster is destroyed by battle (STATUS_BATTLE_DESTROYED), e.g. "this card's Level becomes 4 and its original ATK 1800"
++constexpr uint64_t EFFECT_FLAG2_BATTLE_DESTROYED_OFF = 0x00800000;
+ #define EFFECT_UPDATE_DEFENSE			104	//
+ #define EFFECT_SET_DEFENSE				105	//
+ #define EFFECT_SET_DEFENSE_FINAL		106	//

@@ -1,0 +1,116 @@
+{
+ "qa_id": 20436,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "pzone": [
+     {
+      "code": 11609969
+     },
+     {
+      "code": 74605254
+     }
+    ],
+    "szone": [
+     {
+      "seq": 2,
+      "code": 9030160,
+      "position": "faceup"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 51788412,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      }
+     }
+    ],
+    "hand": [
+     24094653,
+     70095154
+    ],
+    "extra": [
+     64599569
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [
+   {
+    "after": 0,
+    "player": 1,
+    "decision_kind": "idle",
+    "target": {
+     "card": 24094653,
+     "from": "hand",
+     "cmd": "activate"
+    },
+    "note": "对方能否以手卡电子龙＋场上巨人为素材发动融合"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 11609969,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 74605254,
+   "player": 0,
+   "location": "szone",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 9030160,
+   "player": 0,
+   "location": "szone",
+   "position": "faceup",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 51788412,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

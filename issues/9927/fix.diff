@@ -1,0 +1,213 @@
+--- a/c87288189.lua
++++ b/c87288189.lua
+@@ -62,6 +62,8 @@
+ end
+ function c87288189.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS):Filter(Card.IsRelateToEffect,nil,e)
++	--the text has no "then": the target and the cards with the same name are banished at the same time
++	Duel.HoldEvent(true)
+ 	if g:GetCount()>0 and Duel.Remove(g,POS_FACEUP,REASON_EFFECT)~=0 then
+ 		Duel.Damage(1-tp,1000,REASON_EFFECT)
+ 		local og=Duel.GetOperatedGroup()
+@@ -75,10 +77,10 @@
+ 			tc=og:GetNext()
+ 		end
+ 		if rg:GetCount()>0 then
+-			Duel.BreakEffect()
+ 			Duel.Remove(rg,POS_FACEUP,REASON_EFFECT)
+ 		end
+ 	end
++	Duel.HoldEvent(false)
+ end
+ function c87288189.valcheck(e,c)
+ 	local g=c:GetMaterial()
+--- a/field.h
++++ b/field.h
+@@ -42,9 +42,15 @@
+ 	uint32_t reason{ 0 };
+ 	uint8_t event_player{ PLAYER_NONE };
+ 	uint8_t reason_player{ PLAYER_NONE };
++	uint8_t hold_mode{ 0 };	// an event raised while events are held (Duel.HoldEvent): HOLD_EVENT_NOW or HOLD_EVENT_MERGED
+ 
+ 	bool operator< (const tevent& v) const;
+ };
++// an event raised while events are held is raised twice: at once for the continuous effects that act at once
++// (no EFFECT_FLAG_DELAY), and merged with the other held events of its kind for the trigger effects and the
++// delayed continuous effects when the held events are released
++#define HOLD_EVENT_NOW		1
++#define HOLD_EVENT_MERGED	2
+ struct optarget {
+ 	group* op_cards{ nullptr };
+ 	uint8_t op_count{ 0 };
+@@ -204,6 +210,7 @@
+ 	event_list point_event;
+ 	event_list instant_event;
+ 	event_list queue_event;
++	event_list held_event;
+ 	event_list delayed_activate_event;
+ 	event_list full_event;
+ 	event_list used_event;
+@@ -272,6 +279,7 @@
+ 	chain_limit_list chain_limit_p;
+ 	uint8_t chain_solving{ FALSE };
+ 	uint8_t conti_solving{ FALSE };
++	uint8_t event_holding{ FALSE };
+ 	uint8_t win_player{ 5 };
+ 	uint8_t win_reason{ 0 };
+ 	uint8_t re_adjust{ FALSE };
+@@ -534,6 +542,8 @@
+ 	int32_t process_point_event(int16_t step, int32_t skip_trigger, int32_t skip_freechain, int32_t skip_new);
+ 	int32_t process_quick_effect(int16_t step, int32_t skip_freechain, uint8_t priority);
+ 	int32_t process_instant_event();
++	void hold_event(tevent& new_event);
++	void release_held_event();
+ 	int32_t process_single_event();
+ 	int32_t process_single_event(effect* peffect, const tevent& e, chain_list& tp, chain_list& ntp);
+ 	int32_t process_idle_command(uint16_t step);
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -1788,6 +1788,23 @@
+ 	pduel->game_field->process_instant_event();
+ 	return lua_yield(L, 0);
+ }
++// Duel.HoldEvent(true): from now on the events of cards leaving the field / being destroyed / moving are held back
++// Duel.HoldEvent(false): raise the held events; the same kind of event held more than once is raised as one event
++// (held events are also released when the current chain link finishes resolving)
++int32_t scriptlib::duel_hold_event(lua_State *L) {
++	check_action_permission(L);
++	check_param_count(L, 1);
++	duel* pduel = interpreter::get_duel_info(L);
++	if(lua_toboolean(L, 1)) {
++		pduel->game_field->core.event_holding = TRUE;
++		return 0;
++	}
++	if(!pduel->game_field->core.event_holding)
++		return 0;
++	pduel->game_field->release_held_event();
++	pduel->game_field->process_instant_event();
++	return lua_yield(L, 0);
++}
+ int32_t scriptlib::duel_change_effect(lua_State *L) {
+ 	check_param_count(L, 2);
+ 	check_param(L, PARAM_TYPE_FUNCTION, 2);
+@@ -4929,6 +4946,7 @@
+ 	{ "ChangeTargetPlayer", scriptlib::duel_change_target_player },
+ 	{ "ChangeTargetParam", scriptlib::duel_change_target_param },
+ 	{ "BreakEffect", scriptlib::duel_break_effect },
++	{ "HoldEvent", scriptlib::duel_hold_event },
+ 	{ "ChangeChainOperation", scriptlib::duel_change_effect },
+ 	{ "NegateActivation", scriptlib::duel_negate_activate },
+ 	{ "NegateEffect", scriptlib::duel_negate_effect },
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -891,6 +891,10 @@
+ 	}
+ 	return FALSE;
+ }
++static bool is_held_event(uint32_t event_code) {
++	return event_code == EVENT_DESTROYED || event_code == EVENT_LEAVE_FIELD || event_code == EVENT_TO_GRAVE || event_code == EVENT_REMOVE
++		|| event_code == EVENT_TO_HAND || event_code == EVENT_TO_DECK || event_code == EVENT_MOVE;
++}
+ void field::raise_event(card* event_card, uint32_t event_code, effect* reason_effect, uint32_t reason, uint8_t reason_player, uint8_t event_player, uint32_t event_value) {
+ 	tevent new_event;
+ 	new_event.trigger_card = 0;
+@@ -906,6 +910,8 @@
+ 	new_event.reason_player = reason_player;
+ 	new_event.event_player = event_player;
+ 	new_event.event_value = event_value;
++	if(core.event_holding && event_card && is_held_event(event_code))
++		hold_event(new_event);
+ 	core.queue_event.push_back(new_event);
+ }
+ void field::raise_event(const card_set& event_cards, uint32_t event_code, effect* reason_effect, uint32_t reason, uint8_t reason_player, uint8_t event_player, uint32_t event_value) {
+@@ -920,8 +926,38 @@
+ 	new_event.reason_player = reason_player;
+ 	new_event.event_player = event_player;
+ 	new_event.event_value = event_value;
++	if(core.event_holding && is_held_event(event_code))
++		hold_event(new_event);
+ 	core.queue_event.push_back(new_event);
+ }
++// an event raised while events are held (Duel.HoldEvent(true)): the event itself goes on at once, but only to the
++// continuous effects that act at once (e.g. "when that monster leaves the field, destroy this card"); a copy is held
++// for the trigger effects and the delayed continuous effects, who get it merged with the other held events of its kind
++void field::hold_event(tevent& new_event) {
++	tevent held = new_event;
++	held.event_cards = pduel->new_group(new_event.event_cards->container);
++	held.event_cards->is_readonly = GTYPE_READ_ONLY;
++	held.hold_mode = HOLD_EVENT_MERGED;
++	core.held_event.push_back(held);
++	new_event.hold_mode = HOLD_EVENT_NOW;
++}
++// events held by Duel.HoldEvent(true): the same kind of event raised more than once while holding becomes one event
++// (the cards are treated as having moved at the same time); the trigger effects and the delayed continuous effects
++// get only this merged event
++void field::release_held_event() {
++	core.event_holding = FALSE;
++	for(auto it = core.held_event.begin(); it != core.held_event.end(); ++it) {
++		for(auto jt = std::next(it); jt != core.held_event.end();) {
++			if(jt->event_code == it->event_code && jt->reason == it->reason && jt->reason_player == it->reason_player) {
++				it->event_cards->container.insert(jt->event_cards->container.begin(), jt->event_cards->container.end());
++				pduel->delete_group(jt->event_cards);
++				jt = core.held_event.erase(jt);
++			} else
++				++jt;
++		}
++	}
++	core.queue_event.splice(core.queue_event.end(), core.held_event);
++}
+ void field::raise_single_event(card* trigger_card, card_set* event_cards, uint32_t event_code, effect * reason_effect, uint32_t reason, uint8_t reason_player, uint8_t event_player, uint32_t event_value) {
+ 	tevent new_event;
+ 	new_event.trigger_card = trigger_card;
+@@ -1834,6 +1870,12 @@
+ 		for(auto eit = pr.first; eit != pr.second;) {
+ 			effect* peffect = eit->second;
+ 			++eit;
++			// a held event (Duel.HoldEvent): the continuous effects that act at once get it when it happens,
++			// the delayed ones get the merged event
++			if(ev.hold_mode == HOLD_EVENT_NOW && peffect->is_flag(EFFECT_FLAG_DELAY))
++				continue;
++			if(ev.hold_mode == HOLD_EVENT_MERGED && !peffect->is_flag(EFFECT_FLAG_DELAY))
++				continue;
+ 			uint8_t owner_player = peffect->get_handler_player();
+ 			if(peffect->is_flag(EFFECT_FLAG_EVENT_PLAYER) && (ev.event_player == 0 || ev.event_player == 1))
+ 				owner_player = ev.event_player;
+@@ -1862,7 +1904,7 @@
+ 				}
+ 			}
+ 		}
+-		if (is_continuous_event(ev.event_code))
++		if (is_continuous_event(ev.event_code) || ev.hold_mode == HOLD_EVENT_NOW)
+ 			continue;
+ 		//triggers
+ 		pr = effects.trigger_f_effect.equal_range(ev.event_code);
+@@ -1952,6 +1994,8 @@
+ 		core.sub_solving_continuous.splice(core.sub_solving_continuous.end(), ntp, ntp.begin());
+ 		add_process(PROCESSOR_SOLVE_CONTINUOUS, 0, 0, 0, 0, 0);
+ 	}
++	// the held events went on at once only to the continuous effects: the merged event takes their place afterwards
++	core.queue_event.remove_if([](const tevent& ev) { return ev.hold_mode == HOLD_EVENT_NOW; });
+ 	core.instant_event.splice(core.instant_event.end(), core.queue_event);
+ 	return TRUE;
+ }
+@@ -4511,6 +4555,10 @@
+ 		return FALSE;
+ 	}
+ 	case 10: {
++		if(core.event_holding) {
++			release_held_event();
++			process_instant_event();
++		}
+ 		effect* peffect = cait->triggering_effect;
+ 		card* pcard = peffect->get_handler();
+ 		if((peffect->type & EFFECT_TYPE_ACTIVATE) && (cait->flag & CHAIN_ACTIVATING))
+--- a/scriptlib.h
++++ b/scriptlib.h
+@@ -496,6 +496,7 @@
+ 	static int32_t duel_change_target_player(lua_State *L);
+ 	static int32_t duel_change_target_param(lua_State *L);
+ 	static int32_t duel_break_effect(lua_State *L);
++	static int32_t duel_hold_event(lua_State *L);
+ 	static int32_t duel_change_effect(lua_State *L);
+ 	static int32_t duel_negate_activate(lua_State *L);
+ 	static int32_t duel_negate_effect(lua_State *L);

@@ -1,0 +1,9 @@
+--- a/c34822850.lua
++++ b/c34822850.lua
+@@ -70,5 +70,5 @@
+ end
+ function c34822850.tglimit(e,c)
+ 	return c:IsSetCard(0xbb)
+-		and Duel.IsExistingMatchingCard(c34822850.filter,c:GetControler(),LOCATION_MZONE,0,1,nil,c:GetLevel())
++		and (not c:IsHasLevel() or Duel.IsExistingMatchingCard(c34822850.filter,c:GetControler(),LOCATION_MZONE,0,1,nil,c:GetLevel()))
+ end

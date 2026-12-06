@@ -1,0 +1,35 @@
+{
+  "id": "11502",
+  "kind": "official-qa",
+  "cards": [
+    "生还的宝札(57953380)",
+    "幻影骑士团 暗影焰剑苍骑(77462146)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11502&request_locale=ja",
+  "ruling": "官方 11502：墓地的「幻影骑士团 暗影焰剑苍骑」是陷阱卡。「生还的宝札」的效果是“自己墓地的怪兽特殊召唤成功时”才能发动的效果，所以墓地的「幻影骑士团 暗影焰剑苍骑」的效果适用、它当作通常怪兽特殊召唤的场合，「生还的宝札」的效果不能发动。",
+  "before": "修前：「幻影骑士团 暗影焰剑苍骑」从墓地当作怪兽特殊召唤后，引擎询问是否发动「生还的宝札」，可以抽 1 张。",
+  "change": "「生还的宝札」脚本 c57953380.lua 第 21–24 行（发动条件）只看特殊召唤的卡是不是从自己墓地来的，没有看它在墓地时是不是怪兽卡。加上“原本是怪兽卡”的条件，在墓地是陷阱卡、当作怪兽特殊召唤的卡不算。墓地的怪兽被「死者苏生」特殊召唤时照常可以发动（对照 0.json）。",
+  "files": [
+    "c57953380.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

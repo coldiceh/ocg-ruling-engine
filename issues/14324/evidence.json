@@ -1,0 +1,43 @@
+{
+  "id": "14324",
+  "kind": "official-qa",
+  "cards": [
+    "妖仙兽 辻斩风(25244515)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14324&request_locale=ja",
+  "ruling": "官方 14324：自己里侧守备表示的「妖仙兽」怪兽被攻击时，在它还是里侧的伤害步骤开始时不能发动手卡「妖仙兽 辻斩风」的①效果；它翻开之后可以发动。",
+  "before": "修前：里侧的「妖仙兽」怪兽被攻击，伤害步骤开始时（还没翻开）就能丢弃手卡的「妖仙兽 辻斩风」发动。",
+  "change": "脚本 c25244515.lua 第 38 行的发动条件只查进行战斗的自己怪兽是「妖仙兽」，没有要求它表侧。加上表侧表示的要求。",
+  "files": [
+    "c25244515.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

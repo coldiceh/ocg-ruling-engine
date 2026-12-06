@@ -1,0 +1,55 @@
+{
+  "id": "23978",
+  "kind": "official-qa",
+  "cards": [
+    "教导的骑士 弗勒德莉丝(69680031)",
+    "火山帝皇(46412900)",
+    "No.35 极饿捕鸟蛛(90162951)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23978&request_locale=ja",
+  "ruling": "官方 23978：不会产生伤害。「火山帝皇」「No.35 极饿捕鸟蛛」的『每次特殊召唤就给与对方伤害』的效果在连锁块的处理中不适用；连锁块处理中进行了特殊召唤的场合，在那个连锁块的处理完成后立即适用，产生伤害。「教导的骑士 弗勒德莉丝」①是在同一个连锁块的处理里既把自身特殊召唤、又把怪兽的效果无效；连锁块处理完成的时候「火山帝皇」「No.35 极饿捕鸟蛛」的效果已经被无效，所以它们给与伤害的效果不适用。",
+  "before": "修前：自己场上有「火山帝皇」（或有超量素材的「No.35 极饿捕鸟蛛」）。对方发动「教导的骑士 弗勒德莉丝」①，把它从手卡特殊召唤，并在同一次处理中把火山帝皇（或 No.35）的效果无效；处理完之后对方仍受到 500（No.35 是 600）伤害。",
+  "change": "「火山帝皇」脚本 c46412900.lua 第 101–110 行、「No.35 极饿捕鸟蛛」脚本 c90162951.lua 第 45–54 行：『对方每次特殊召唤就给与伤害』是持续效果，连锁处理中发生的特殊召唤会等那个连锁块处理完再执行，但执行时没有再看这张卡的效果这时是否已被无效。在给与伤害之前加一句：这张卡的效果已被无效的话就不给与伤害（c46412900.lua 第 106–107 行、c90162951.lua 第 50–51 行）。不在连锁处理中的特殊召唤不受影响。",
+  "files": [
+    "c46412900.lua",
+    "c90162951.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

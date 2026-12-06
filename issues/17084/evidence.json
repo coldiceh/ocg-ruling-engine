@@ -1,0 +1,37 @@
+{
+  "id": "17084",
+  "kind": "official-qa",
+  "cards": [
+    "盾牌猛击(88610708)",
+    "冲锋陷阵的队长(2460565)",
+    "光子粉碎者(1362589)",
+    "禁忌的圣枪(27243130)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17084&request_locale=ja",
+  "ruling": "官方 17084：自己的「冲锋陷阵的队长」（攻击力 1200）装备着「盾牌猛击」，攻击力是 2200。对方「光子粉碎者」（攻击力 2000）攻击它时发动的「禁忌的圣枪」适用于「冲锋陷阵的队长」后，它不再受「盾牌猛击」『①：装备怪兽的攻击力上升 1000』的效果，攻击力再下降 800，伤害计算时攻击力是 400。这时和「光子粉碎者」的攻击力相差 1600，但「盾牌猛击」『②：装备怪兽的战斗发生的对自己的战斗伤害变成 0』的效果仍然适用，结果自己受到的战斗伤害是 0。",
+  "before": "修前：「禁忌的圣枪」适用于装备怪兽后，引擎让自己受到了 1600 战斗伤害（基本分 8000 → 6400）。",
+  "change": "「盾牌猛击」脚本 c88610708.lua 第 28–29 行：②效果在引擎里是作用在装备怪兽身上的装备效果，装备怪兽不受魔法·陷阱卡效果影响时就不适用。②是关于自己受到的战斗伤害的效果，不是装备怪兽受到的效果；给这个效果加上『无视效果免疫』的标记。①的攻击力上升不变（官方也说它不再适用）。",
+  "files": [
+    "c88610708.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

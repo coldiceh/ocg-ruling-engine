@@ -1,0 +1,202 @@
+{
+ "qa_id": 18723,
+ "note": "修后录像用的场景副本：局面和回合同 18723-real.json；第3回合 P0 发动阿耆尼马兹德V①后，第9步 P1 真的连锁发动我身作盾（支付1500）。原版在第9步找不到我身作盾（not_found），即换过操作的修后场景在原版上同样查出这个错。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "seed": 7,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [
+     96746083
+    ],
+    "mzone": [
+     {
+      "code": 14558127,
+      "seq": 0,
+      "position": "faceup_attack"
+     },
+     {
+      "code": 54149433,
+      "seq": 1,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     3606209,
+     3134241,
+     4042268,
+     2906250,
+     5053103
+    ],
+    "hand": [
+     69279219,
+     98956134,
+     25789292,
+     3134241
+    ],
+    "mzone": [],
+    "szone": []
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 69279219
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 98956134
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 25789292
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 3
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 96746083
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "cmd": "chain",
+     "card": 69279219
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 96746083,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 69279219,
+   "player": 1,
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 9,
+   "card": 69279219,
+   "cmd": "chain",
+   "value": true
+  },
+  {
+   "type": "offered_at_step",
+   "step": 9,
+   "card": 98956134,
+   "cmd": "chain",
+   "value": true
+  },
+  {
+   "type": "card_count",
+   "card": 96746083,
+   "location": "grave",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 14558127,
+   "location": "mzone",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 54149433,
+   "location": "mzone",
+   "player": 0,
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+--- a/c21105106.lua
++++ b/c21105106.lua
+@@ -87,6 +87,8 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_REMOVE,g,g:GetCount(),0,0)
+ end
+ function c21105106.rmop(e,tp,eg,ep,ev,re,r,rp)
++	--it also banishes the cards in the GYs: under "Necrovalley" the whole effect is negated if there are any
++	if aux.NecroValleyNegateCheck(Duel.GetFieldGroup(tp,LOCATION_GRAVE,LOCATION_GRAVE)) then return end
+ 	local g=Duel.GetMatchingGroup(Card.IsAbleToRemove,tp,LOCATION_ONFIELD+LOCATION_GRAVE,LOCATION_ONFIELD+LOCATION_GRAVE,aux.ExceptThisCard(e))
+ 	Duel.Remove(g,POS_FACEUP,REASON_EFFECT)
+ end

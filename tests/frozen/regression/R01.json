@@ -1,0 +1,163 @@
+{
+ "id": "R01",
+ "title": "灰流丽连锁愚蠢的埋葬，再被轮回之珀耳修斯连锁",
+ "origin": "2026-10-10 pilot (hand-written scenario)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 3,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     81439173,
+     41420027,
+     89631139
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 42444868,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "hand": [
+     14558127
+    ],
+    "deck": [
+     40640057,
+     40640057,
+     40640057
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 81439173,
+     "from": "hand",
+     "desc": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 1
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 14558127,
+     "from": "hand",
+     "desc": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 42444868,
+     "from": "szone",
+     "desc": 0,
+     "seq": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 41420027,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 89631139,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 40640057,
+       "from": "deck"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "lp",
+   "player": 0,
+   "value": 7000
+  },
+  {
+   "type": "card_count",
+   "card": 14558127,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "spsummoning",
+   "present": false
+  },
+  {
+   "type": "event",
+   "event": "chain_negated",
+   "present": true
+  },
+  {
+   "type": "card_count",
+   "card": 40640057,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "06075c40ea9863fbefd92d1089d69de64dc482a7becd191189f7bfdc54efd9cc"
+}

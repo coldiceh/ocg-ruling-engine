@@ -1,0 +1,12 @@
+--- a/c86607583.lua
++++ b/c86607583.lua
+@@ -94,6 +94,9 @@
+ 		elseif not c:IsStatus(STATUS_LEAVE_CONFIRMED) then
+ 			c:CancelToGrave(false)
+ 		end
++	elseif c:IsRelateToEffect(e) and not c:IsStatus(STATUS_LEAVE_CONFIRMED) then
++		--no counter can be placed, so nothing after it applies either and this card is sent to the GY
++		c:CancelToGrave(false)
+ 	end
+ end
+ function c86607583.desop(e,tp,eg,ep,ev,re,r,rp)

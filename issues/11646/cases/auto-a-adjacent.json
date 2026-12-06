@@ -1,0 +1,187 @@
+{
+ "qa_id": 11646,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 8,
+  "first_player": 1,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2311603,
+     32864,
+     10071456,
+     7902349
+    ],
+    "mzone": [
+     {
+      "code": 15744417,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 83968380,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 4178474,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ],
+    "hand": [
+     2118022
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 99267150,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "code": 82732705,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 15744417
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 83968380
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 82732705
+    }
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "immediately",
+    "before_step": 2
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "toss_dice",
+   "count": 1,
+   "fields": {
+    "player": 0,
+    "results": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "type": "chaining_count",
+   "card": 82732705,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "count": 1,
+   "card": 1184620,
+   "fields": {
+    "player": 0
+   }
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "count": 1,
+   "card": 1784619,
+   "fields": {
+    "player": 0
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 15744417,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 3700,
+   "snapshot": "immediately"
+  },
+  {
+   "type": "card_state",
+   "card": 15744417,
+   "player": 0,
+   "location": "mzone",
+   "field": "defense",
+   "value": 3650,
+   "snapshot": "immediately"
+  },
+  {
+   "type": "card_state",
+   "card": 15744417,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 2500
+  },
+  {
+   "type": "card_state",
+   "card": 15744417,
+   "player": 0,
+   "location": "mzone",
+   "field": "defense",
+   "value": 2450
+  }
+ ]
+}

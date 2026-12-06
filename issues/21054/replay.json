@@ -1,0 +1,26 @@
+{
+  "case_before": "review-lance-equip-no-stats.json",
+  "case_after": "review-lance-equip-no-stats.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 23,
+    "reproduced_script_error": false,
+    "yrp_sha256": "88ad865d1ccb63423d8772483974387c64ebc6889b8709da7ab4f2b4b752d551",
+    "lua_sha256": "ab70115e004babdcef911a089f95db14c20694f7dc768ac92e98eb5c49c09f95",
+    "log_sha256": "142688aefd6f5a22d16b9379d1d004f2603191ffcf85f5e7c969d3b7786dc909",
+    "state_sha256": "e4e7bc4a23c4600e322a5508114ba87d41280f0d31f0e31547291d07a1cd7020"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 23,
+    "reproduced_script_error": false,
+    "yrp_sha256": "269425e1d9df18a836508e26101dca326b23f6c6208bfd38fb1f0e107be94d1d",
+    "lua_sha256": "ab70115e004babdcef911a089f95db14c20694f7dc768ac92e98eb5c49c09f95",
+    "log_sha256": "142688aefd6f5a22d16b9379d1d004f2603191ffcf85f5e7c969d3b7786dc909",
+    "state_sha256": "95ad743eb54179fd77d432c1a846ccf33115da22042c75f6fb4435ca904a1659"
+  }
+}

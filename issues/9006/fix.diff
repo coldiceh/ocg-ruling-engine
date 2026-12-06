@@ -1,0 +1,24 @@
+--- a/c41181774.lua
++++ b/c41181774.lua
+@@ -50,9 +50,14 @@
+ 	local g=Duel.GetChainInfo(0,CHAININFO_TARGET_CARDS)
+ 	if not g then return end
+ 	local sg=g:Filter(Card.IsRelateToEffect,nil,e)
++	--returning the Field Spell destroys this card only after this effect has resolved
++	Duel.DisableSelfDestroyCheck()
+ 	Duel.SendtoDeck(sg,nil,SEQ_DECKSHUFFLE,REASON_EFFECT)
+ 	local ct=sg:FilterCount(Card.IsLocation,nil,LOCATION_DECK+LOCATION_EXTRA)
+-	if ct==0 then return end
++	if ct==0 then
++		Duel.DisableSelfDestroyCheck(false)
++		return
++	end
+ 	Duel.BreakEffect()
+ 	local dg=Duel.GetFieldGroup(tp,0,LOCATION_HAND):RandomSelect(tp,ct)
+ 	local dt=Duel.SendtoGrave(dg,REASON_EFFECT+REASON_DISCARD)
+@@ -67,4 +72,5 @@
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_DISABLE)
+ 		c:RegisterEffect(e1)
+ 	end
++	Duel.DisableSelfDestroyCheck(false)
+ end

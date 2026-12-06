@@ -1,0 +1,24 @@
+--- a/c69868555.lua
++++ b/c69868555.lua
+@@ -74,16 +74,14 @@
+ 		tc=g:GetNext()
+ 	end
+ end
+-function c69868555.tkcostfilter(c)
+-	return c:IsFaceup() and c:IsAbleToGraveAsCost()
++function c69868555.tkcostfilter(c,tp)
++	--the card sent must leave a Main Monster Zone free for the Token (not a monster in the Extra Monster Zone, nor a Spell/Trap, when all 5 are full)
++	return c:IsFaceup() and c:IsAbleToGraveAsCost() and Duel.GetMZoneCount(tp,c)>0
+ end
+ function c69868555.tkcost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+-	local loc=LOCATION_ONFIELD
+-	if ft==0 then loc=LOCATION_MZONE end
+-	if chk==0 then return ft>-1 and Duel.IsExistingMatchingCard(c69868555.tkcostfilter,tp,loc,0,1,e:GetHandler()) end
++	if chk==0 then return Duel.IsExistingMatchingCard(c69868555.tkcostfilter,tp,LOCATION_ONFIELD,0,1,e:GetHandler(),tp) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+-	local g=Duel.SelectMatchingCard(tp,c69868555.tkcostfilter,tp,loc,0,1,1,e:GetHandler())
++	local g=Duel.SelectMatchingCard(tp,c69868555.tkcostfilter,tp,LOCATION_ONFIELD,0,1,1,e:GetHandler(),tp)
+ 	Duel.SendtoGrave(g,REASON_COST)
+ end
+ function c69868555.tktg(e,tp,eg,ep,ev,re,r,rp,chk)

@@ -1,0 +1,129 @@
+{
+  "id": "18916",
+  "kind": "official-qa",
+  "cards": [
+    "大宇宙(30241314)",
+    "三形金字塔的舞者(69529337)",
+    "三形金字塔的猎人(95923441)",
+    "三形金字塔之主(32912040)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18916&request_locale=ja",
+  "ruling": "官方 18916：「大宇宙」适用中，也可以发动「三形金字塔的舞者」「三形金字塔的猎人」「三形金字塔之主」的②效果（对方回合，以自己场上 1 张「三形金字塔」场地魔法卡为对象，把它送去墓地，从卡组发动 1 张卡名不同的「三形金字塔」场地魔法卡）。这时作为对象的场地魔法卡因为「大宇宙」不去墓地而是除外，『从卡组发动卡名不同的场地魔法卡』的处理不适用。对这个效果连锁发动「大宇宙」、处理时「大宇宙」已经适用的场合也一样。",
+  "before": "修前：「大宇宙」适用中处理这三只怪兽的②效果时，作为对象的场地魔法卡被除外了，引擎仍然从卡组发动了另一张「三形金字塔」场地魔法卡（先有「大宇宙」和连锁「大宇宙」两种情况都是这样）。",
+  "change": "三张卡的脚本 c69529337.lua 第 79 行、c95923441.lua 第 46 行、c32912040.lua 第 70 行：只用 Duel.SendtoGrave(...)~=0 判断“送去墓地成功”，被「大宇宙」改成除外时返回值也不是 0，于是继续从卡组发动场地魔法卡。改成同时要求那张卡确实在墓地（tc:IsLocation(LOCATION_GRAVE)）。",
+  "files": [
+    "c32912040.lua",
+    "c69529337.lua",
+    "c95923441.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "95923441-before-after.json",
+      "after": "95923441-before-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "95923441-chained-after.json",
+      "after": "95923441-chained-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "32912040-before-after.json",
+      "after": "32912040-before-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "32912040-chained-after.json",
+      "after": "32912040-chained-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control3.json",
+      "after": "auto-a-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control3.json",
+      "after": "auto-b-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

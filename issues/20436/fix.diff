@@ -1,0 +1,11 @@
+--- a/script/c9030160.lua
++++ b/script/c9030160.lua
+@@ -20,7 +20,7 @@
+ 	e3:SetType(EFFECT_TYPE_FIELD)
+ 	e3:SetRange(LOCATION_SZONE)
+ 	e3:SetCode(EFFECT_UNRELEASABLE_SUM)
+-	e3:SetProperty(EFFECT_FLAG_SET_AVAILABLE)
++	e3:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE+EFFECT_FLAG_SET_AVAILABLE)
+ 	e3:SetTargetRange(LOCATION_MZONE,LOCATION_MZONE)
+ 	e3:SetCondition(c9030160.condition)
+ 	e3:SetValue(c9030160.sumlimit)

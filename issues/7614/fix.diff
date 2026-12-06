@@ -1,0 +1,14 @@
+--- a/c7165085.lua
++++ b/c7165085.lua
+@@ -70,9 +70,8 @@
+ 					tg=g:GetNext()
+ 				end
+ 			else
+-				if Duel.Destroy(tc,REASON_EFFECT)==0 then
+-					Duel.SendtoGrave(tc,REASON_RULE)
+-				end
++				--the card was only revealed: if it is not destroyed, it stays Set
++				Duel.Destroy(tc,REASON_EFFECT)
+ 			end
+ 		end
+ 	end

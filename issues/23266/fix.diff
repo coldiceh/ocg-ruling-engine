@@ -1,0 +1,13 @@
+--- a/c5370235.lua
++++ b/c5370235.lua
+@@ -96,7 +96,9 @@
+ 	Duel.RegisterEffect(e2,tp)
+ end
+ function c5370235.limittg(e,c)
+-	return not (c:IsRace(RACE_DRAGON+RACE_MACHINE) and c:IsSetCard(0x93))
++	--only Dragon or Machine "Cyber" monsters: a card in the Spell & Trap Zone (such as an equipped "Cyber Dragon")
++	--is not a monster, so it cannot be used either
++	return c:IsLocation(LOCATION_SZONE) or not (c:IsRace(RACE_DRAGON+RACE_MACHINE) and c:IsSetCard(0x93))
+ end
+ function c5370235.fuslimit(e,c,sumtype)
+ 	if not c then return false end

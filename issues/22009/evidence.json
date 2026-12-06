@@ -1,0 +1,35 @@
+{
+  "id": "22009",
+  "kind": "official-qa",
+  "cards": [
+    "空牙团的大义 福尔戈(66023650)",
+    "格式弹涂鱼(50366775)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22009&request_locale=ja",
+  "ruling": "官方 22009：「格式弹涂鱼」展示魔法师族的连接怪兽后，和电子界族怪兽、兽族怪兽一起作为连接素材连接召唤「空牙团的大义 福尔戈」，算作用了魔法师族·电子界族·兽族 3 个种族作素材。所以「福尔戈」的效果要特殊召唤的是这 3 个种族以外的「空牙团」怪兽。",
+  "before": "修前：同样的连接召唤后，「福尔戈」的效果从卡组选怪兽的列表里有魔法师族的「空牙团」怪兽，并且能把它特殊召唤出来。",
+  "change": "脚本 c66023650.lua 第 51–54 行记录素材种族时只看素材自己的种族，没算『作为连接素材时也当作的种族』。改成：素材自己的种族已经由别的素材提供时，记它另外当作的那个种族。",
+  "files": [
+    "c66023650.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

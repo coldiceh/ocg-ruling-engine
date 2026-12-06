@@ -1,0 +1,175 @@
+{
+ "qa_id": 14876,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 77013169,
+      "seq": 0,
+      "position": "facedown_defense"
+     }
+    ],
+    "hand": [
+     35800511
+    ],
+    "szone": [
+     {
+      "code": 70046172,
+      "seq": 0,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 89631139
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 77013169
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "pass": true
+    },
+    "at": "damage_step_start"
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 35800511
+    },
+    "at": "before_damage_calc"
+   }
+  ],
+  "probes": [],
+  "snapshots": [
+   {
+    "name": "early",
+    "before_step": 4
+   },
+   {
+    "name": "flipped",
+    "before_step": 5
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "battle",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "count": 1,
+   "card": 35800511,
+   "fields": {
+    "from": {
+     "location": "hand"
+    },
+    "to": {
+     "location": "grave"
+    }
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 77013169,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "facedown_defense",
+   "snapshot": "early"
+  },
+  {
+   "type": "card_count",
+   "card": 77013169,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "faceup_defense",
+   "snapshot": "flipped"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 35800511,
+   "value": false
+  },
+  {
+   "type": "offered_at_step",
+   "step": 4,
+   "card": 70046172,
+   "value": true
+  }
+ ]
+}

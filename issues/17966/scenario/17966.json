@@ -1,0 +1,49 @@
+{
+ "qa_id": 17966,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [2311603, 2311603, 2311603],
+    "mzone": [
+     {"seq": 1, "code": 581014, "position": "faceup_attack", "summon": {"type": "xyz", "from": "extra"}, "overlay": [1761063, 2468169]},
+     {"seq": 2, "code": 63767246, "position": "faceup_attack", "summon": {"type": "xyz", "from": "extra"}}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [2311603, 2311603, 2311603],
+    "mzone": [
+     {"seq": 2, "code": 76372778, "position": "faceup_attack", "summon": {"type": "xyz", "from": "extra"}, "overlay": [1184620, 1784619]}
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 1, "decision": "idle", "choose": {"cmd": "to_bp"}},
+   {"player": 1, "decision": "battle", "choose": {"cmd": "attack", "card": 76372778, "from": "mzone"}, "note": "邪遗式人鱼风灵攻击"},
+   {"player": 1, "decision": "select_card", "choose": {"cards": [{"card": 581014, "controller": 0, "from": "mzone"}]}, "note": "攻击对象：大薰风骑士 翠玉"},
+   {"player": 1, "decision": "effect_yn", "choose": {"card": 76372778, "answer": true}, "note": "伤害计算后发动人鱼风灵的效果"},
+   {"player": 1, "decision": "select_card", "choose": {"cards": [{"card": 1184620, "from": "overlay"}]}, "note": "代价：取除超量素材"}
+  ],
+  "probes": [
+   {"after": 5, "player": 0, "decision_kind": "chain", "target": {"card": 63767246}, "note": "翠玉回到额外卡组后，No.38③能否发动"}
+  ]
+ },
+ "evidence": [
+  {"type": "event", "event": "battle", "present": true},
+  {"type": "chaining_count", "card": 76372778, "player": 1, "count": 1},
+  {"type": "card_count", "card": 581014, "player": 0, "location": "extra", "count": 1},
+  {"type": "card_count", "card": 63767246, "player": 0, "location": "mzone", "count": 1}
+ ],
+ "assertions": [
+  {"type": "probe_offered", "index": 0, "value": false}
+ ]
+}

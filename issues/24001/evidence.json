@@ -1,0 +1,164 @@
+{
+  "id": "24001",
+  "kind": "official-qa",
+  "cards": [
+    "S：P小夜骑士(29301450)",
+    "皇帝斗技场(35059553)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24001&request_locale=ja",
+  "ruling": "官方 24001：「S：P小夜骑士」②把双方各 1 只怪兽除外到结束阶段；结束阶段回到场上时，自己场上有「皇帝斗技场」。官方：同一个效果暂时除外的多只怪兽回到场上时，先对每一只确认能不能回到场上；能回的有多只时全部同时回到场上，不能回的放置到墓地（不当作送去墓地）。回合玩家是谁、小夜骑士由谁控制都不影响结果。(A) 自己和对方场上都没有怪兽、(B) 自己场上没有怪兽而对方有、(C) 自己有怪兽且对方的怪兽比自己少：回场时斗技场没有限制对方出怪兽，两只都回到各自的场上。(D) 双方怪兽数相同、(E) 对方的怪兽比自己多：自己能出怪兽，对方因斗技场不能出，所以只有自己的怪兽回到场上，对方的怪兽放置到墓地。",
+  "before": "修前：脚本逐只把怪兽放回场上，每只都按当时的场面重新判定，先回的那只改变了后一只的结果。斗技场控制者的回合里先回自己的怪兽：(B) 自己的怪兽回场后，对方的那只被斗技场挡住、放置到墓地（应当两只都回）；(D) 自己的怪兽先回场、自己的怪兽数变多，对方的那只也回到了场上（应当放置到墓地）。另一方的回合里先回对方的怪兽，这两种场面碰巧和官方一致。",
+  "change": "「S：P小夜骑士」脚本 c29301450.lua 第 120 行起的结束阶段处理逐只调用 Duel.ReturnToField；内核 libduel.cpp 的 duel_return_to_field 一次只收一张卡，能不能放回的判定（operations.cpp 的 move_to_field 第 0 步：用掉数量限制后的可用格子数，含 EFFECT_MAX_MZONE，皇帝斗技场就是用它限制对方的）也是每只单独做。改法：Duel.ReturnToField 也可以收一组卡（libduel.cpp）。第一步，在任何一张回场之前，对每一张按现在的场面判定能不能回（新函数 field::get_return_to_field_flag，判定内容和单张时相同：用掉数量限制后的可用格子数、是否被禁止、『场上只能存在 1 张』的冲突）；第二步逐张放回：判定能回的带上标记 MOVETOFIELD_RETURN_CHECKED，move_to_field 不再套数量限制（仍要有空格子）；判定不能回的带上标记 MOVETOFIELD_RETURN_REFUSED，照原来的规则放置到墓地（field.h 加了这两个标记）。回合玩家的卡先放；返回值是回到场上的张数。只收一张卡时行为和原来完全一样。小夜骑士的脚本改成把双方的怪兽放在一组里一次回场；某一方要回的怪兽比空格子多时，仍由那一方先选回哪只，多出来的在之后单独回（照规则放置到墓地）。",
+  "files": [
+    "c29301450.lua",
+    "field.h",
+    "libduel.cpp",
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b4.json",
+      "after": "auto-b4-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "b2-101-after.json",
+      "after": "b2-101-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "b4-101-after.json",
+      "after": "b4-101-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b4-control1.json",
+      "after": "auto-b4-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-colosseum-2-011.json",
+      "after": "sp-colosseum-2-011.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-colosseum-2-111.json",
+      "after": "sp-colosseum-2-111.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-colosseum-4-011.json",
+      "after": "sp-colosseum-4-011.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-colosseum-4-111.json",
+      "after": "sp-colosseum-4-111.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-colosseum-1-101.json",
+      "after": "sp-colosseum-1-101.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-colosseum-3-101.json",
+      "after": "sp-colosseum-3-101.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "sp-colosseum-5-101.json",
+      "after": "sp-colosseum-5-101.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

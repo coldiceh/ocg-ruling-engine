@@ -1,0 +1,16 @@
+--- a/c56832966.lua
++++ b/c56832966.lua
+@@ -37,7 +37,12 @@
+ 	return c:IsFaceup() and c:IsSetCard(0x107f) and c:IsType(TYPE_XYZ) and c:IsRank(4)
+ end
+ function c56832966.actcon(e)
+-	return Duel.GetAttacker()==e:GetHandler() or Duel.GetAttackTarget()==e:GetHandler()
++	local c=e:GetHandler()
++	local a=Duel.GetAttacker()
++	if not a or (a~=c and Duel.GetAttackTarget()~=c) then return false end
++	--an attack negated before the damage step (e.g. at the attack declaration) means this card no longer battles
++	local ph=Duel.GetCurrentPhase()
++	return ph==PHASE_DAMAGE or ph==PHASE_DAMAGE_CAL or not a:IsStatus(STATUS_ATTACK_CANCELED)
+ end
+ function c56832966.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():GetBattleTarget()~=nil and e:GetHandler():GetOverlayGroup():IsExists(Card.IsSetCard,1,nil,0x107f)

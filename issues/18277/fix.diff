@@ -1,0 +1,22 @@
+--- a/c69072185.lua
++++ b/c69072185.lua
+@@ -28,7 +28,9 @@
+ 	e3:SetCode(EFFECT_TO_GRAVE_REDIRECT)
+ 	e3:SetRange(LOCATION_PZONE)
+ 	e3:SetCondition(c69072185.rmcon)
+-	e3:SetTarget(c69072185.rmtarget)
++	--judged by the card as it will be in the GY: a card leaving the field goes there as its original card, so its
++	--original name decides (e.g. "Phantom of Chaos" that has an "Amorphage" monster's name on the field is banished)
++	e3:SetTarget(function(e,c) return not c:IsOriginalSetCard(0xe0) and (c:IsOnField() or c69072185.rmtarget(e,c)) end)
+ 	e3:SetTargetRange(LOCATION_DECK,LOCATION_DECK)
+ 	e3:SetValue(LOCATION_REMOVED)
+ 	c:RegisterEffect(e3)
+@@ -54,5 +56,7 @@
+ 	return Duel.IsExistingMatchingCard(c69072185.cfilter,e:GetHandlerPlayer(),LOCATION_MZONE,0,1,nil)
+ end
+ function c69072185.rmtarget(e,c)
+-	return not c:IsSetCard(0xe0)
++	--a monster whose name is changed on the field goes to the GY or the Extra Deck as its original card:
++	--an "Amorphage" card by its original name is not banished either
++	return not c:IsSetCard(0xe0) and not c:IsOriginalSetCard(0xe0)
+ end

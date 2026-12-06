@@ -1,0 +1,51 @@
+{
+ "qa_id": 11290,
+ "note": "官方(A)里『セットされている魔法・罠カードを発動した時』那一种：自己发动盖放着的通常魔法「强欲之壶」（卡的发动；通常魔法盖放的回合也能发动）为连锁1，对方「魔救之奇迹-巨龙晶石」②连锁为连锁2；连锁3自己的「物质猎鹰」不应被提供。手卡的「旋风」只用来保证连锁3有窗口。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1784619, 2118022, 2311603, 32864],
+    "mzone": [
+     {"code": 1287123, "seq": 2, "position": "faceup_attack"}
+    ],
+    "hand": [5318639, 2118022],
+    "szone": [
+     {"code": 55144522, "seq": 1, "position": "facedown"}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1784619, 2118022, 2311603, 32864],
+    "mzone": [
+     {"code": 9464441, "seq": 2, "position": "faceup_attack"}
+    ],
+    "grave": [2118022]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 55144522}},
+   {"player": 1, "decision": "chain", "choose": {"card": 9464441}},
+   {"player": 0, "decision": "chain", "choose": {"pass": true}, "chain_links": 2}
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 55144522, "player": 0, "count": 1},
+  {"type": "chaining_count", "card": 9464441, "player": 1, "count": 1},
+  {"type": "decision_at_step", "step": 2, "match": {"kind": "chain", "player": 0, "chain_links": 2}},
+  {"type": "offered_at_step", "step": 2, "card": 5318639, "value": true},
+  {"type": "event_count", "event": "move", "card": 55144522, "fields": {"from": {"location": "szone"}, "to": {"location": "grave"}, "reason": ["destroy", "effect"]}, "count": 1}
+ ],
+ "assertions": [
+  {"type": "offered_at_step", "step": 2, "card": 1287123, "value": false}
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "15948",
+  "kind": "official-qa",
+  "cards": [
+    "克里底亚之牙(11082056)",
+    "虚无空间(5851097)",
+    "神圣防护罩 -反射镜力-(44095762)",
+    "反射镜力龙(84687358)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15948&request_locale=ja",
+  "ruling": "官方 15948：「虚无空间」适用中，不能发动「克里底亚之牙」。另外，「克里底亚之牙」发动后、被连锁发动「虚无空间」的场合，牙的处理只进行『把记述在只能用「克里底亚之牙」的效果特殊召唤的融合怪兽卡上的 1 张陷阱卡从自己的手卡·场上送去墓地』这一部分：选的那张陷阱卡照常送去墓地；『那之后，把那 1 只融合怪兽从额外卡组特殊召唤』不适用。",
+  "before": "修前：「克里底亚之牙」发动后被连锁发动「虚无空间」时，牙处理时一张陷阱卡都选不了，手卡的「神圣防护罩 -反射镜力-」留在手卡，什么都没发生。",
+  "change": "「克里底亚之牙」脚本 c11082056.lua 处理时（原第 33 行）选要送去墓地的陷阱卡，用的是和发动时相同的过滤条件 tgfilter，它要求额外卡组里对应的融合怪兽此刻能特殊召唤；「虚无空间」适用中这个条件不成立，于是没有可选的卡。改为处理时用新的过滤条件 tgfilter2（第 27–32 行，第 39 行使用）：只要求是记述在额外卡组里『只能用「克里底亚之牙」的效果特殊召唤』的融合怪兽上的陷阱卡，不再检查能否特殊召唤；送去墓地之后能不能特殊召唤，仍由原来的 spfilter 判断。发动时的检查（target）没有改，所以「虚无空间」适用中仍然不能发动，和官方前半句一致。",
+  "files": [
+    "c11082056.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

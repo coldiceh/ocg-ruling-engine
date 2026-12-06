@@ -1,0 +1,25 @@
+--- a/c64207696.lua
++++ b/c64207696.lua
+@@ -27,11 +27,18 @@
+ 	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
+ 	c:RegisterEffect(e3)
+ end
++function c64207696.cfilter(c,tp)
++	if not c:IsStatus(STATUS_OPPO_BATTLE) then return false end
++	if c:IsRelateToBattle() then
++		return c:IsFaceup() and c:IsSetCard(0x9f) and c:IsControler(tp)
++	end
++	--the "Performapal" monster was destroyed by the same battle: it still destroyed the opponent's monster by battle
++	return c:IsReason(REASON_BATTLE) and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousPosition(POS_FACEUP)
++		and c:IsPreviousControler(tp) and c:IsPreviousSetCard(0x9f)
++end
+ function c64207696.damcon(e,tp,eg,ep,ev,re,r,rp)
+-	local c=e:GetHandler()
+-	local rc=eg:GetFirst()
+-	return rc:IsRelateToBattle() and rc:IsStatus(STATUS_OPPO_BATTLE)
+-		and rc:IsFaceup() and rc:IsSetCard(0x9f) and rc:IsControler(tp)
++	--both monsters are in the event group when they destroy each other
++	return eg:IsExists(c64207696.cfilter,1,nil,tp)
+ end
+ function c64207696.damtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end

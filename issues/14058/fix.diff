@@ -1,0 +1,45 @@
+--- a/c24940422.lua
++++ b/c24940422.lua
+@@ -50,7 +50,8 @@
+ 	return not re:GetHandler():IsCode(24940422) and re:IsActiveType(TYPE_SPELL+TYPE_TRAP)
+ end
+ function c24940422.tdfilter(c)
+-	return c:IsType(TYPE_MONSTER) and c:IsAbleToDeck()
++	--a card already revealed cannot be shown
++	return c:IsType(TYPE_MONSTER) and c:IsAbleToDeck() and not c:IsPublic()
+ end
+ function c24940422.tdtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsPlayerCanDraw(tp,1)
+--- a/c67237709.lua
++++ b/c67237709.lua
+@@ -59,7 +59,8 @@
+ 	end
+ end
+ function c67237709.drfilter(c)
+-	return c:IsSetCard(0xd2) and c:IsType(TYPE_MONSTER) and c:IsAbleToDeck()
++	--a card already revealed cannot be shown
++	return c:IsSetCard(0xd2) and c:IsType(TYPE_MONSTER) and c:IsAbleToDeck() and not c:IsPublic()
+ end
+ function c67237709.drtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsPlayerCanDraw(tp)
+--- a/c84397023.lua
++++ b/c84397023.lua
+@@ -9,12 +9,16 @@
+ 	e1:SetOperation(c84397023.op)
+ 	c:RegisterEffect(e1)
+ end
++--a card already revealed cannot be shown
++function c84397023.filter(c)
++	return c:IsType(TYPE_MONSTER) and not c:IsPublic()
++end
+ function c84397023.tg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsType,tp,LOCATION_HAND,0,1,nil,TYPE_MONSTER) end
++	if chk==0 then return Duel.IsExistingMatchingCard(c84397023.filter,tp,LOCATION_HAND,0,1,nil) end
+ end
+ function c84397023.op(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_CONFIRM)
+-	local g=Duel.SelectMatchingCard(tp,Card.IsType,tp,LOCATION_HAND,0,1,1,nil,TYPE_MONSTER)
++	local g=Duel.SelectMatchingCard(tp,c84397023.filter,tp,LOCATION_HAND,0,1,1,nil)
+ 	if g:GetCount()>0 then
+ 		Duel.ConfirmCards(1-tp,g)
+ 		local ct=Duel.TossDice(tp,1)

@@ -1,0 +1,41 @@
+--- a/c57135971.lua
++++ b/c57135971.lua
+@@ -113,10 +113,16 @@
+ 	local c=Duel.GetFirstTarget()
+ 	if c:IsRelateToEffect(e) and tc:IsLocation(LOCATION_MZONE) and tc:IsFaceup() then
+ 		Duel.Equip(tp,c,tc)
++		--a monster equipped earlier by this effect no longer gives its ATK/DEF, and it does not come back afterwards
++		for ec in aux.Next(tc:GetEquipGroup()) do
++			if ec~=c and ec:GetFlagEffect(57135971)>0 then ec:SetFlagEffectLabel(57135971,1) end
++		end
++		c:RegisterFlagEffect(57135971,RESET_EVENT+RESETS_STANDARD,0,1,0)
+ 		--Atk
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_EQUIP)
+ 		e1:SetCode(EFFECT_SET_ATTACK)
++		e1:SetCondition(c57135971.atkcon)
+ 		e1:SetValue(c:GetAttack())
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 		c:RegisterEffect(e1)
+@@ -124,6 +130,7 @@
+ 		local e2=Effect.CreateEffect(c)
+ 		e2:SetType(EFFECT_TYPE_EQUIP)
+ 		e2:SetCode(EFFECT_SET_DEFENSE)
++		e2:SetCondition(c57135971.atkcon)
+ 		e2:SetValue(c:GetDefense())
+ 		e2:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 		c:RegisterEffect(e2)
+@@ -136,8 +143,13 @@
+ 		e3:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 		e3:SetLabelObject(tc)
+ 		c:RegisterEffect(e3)
++		--equipped while the equipped monster is unaffected by this effect: the ATK/DEF part is never applied, even later
++		if tc:IsImmuneToEffect(e) then c:SetFlagEffectLabel(57135971,1) end
+ 	end
+ end
++function c57135971.atkcon(e)
++	return e:GetHandler():GetFlagEffectLabel(57135971)==0
++end
+ function c57135971.eqlimit2(e,c)
+ 	return c==e:GetLabelObject()
+ end

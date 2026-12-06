@@ -1,0 +1,41 @@
+{
+  "id": "900004",
+  "kind": "code-scan",
+  "cards": [
+    "元素英雄 暴风侠(83121692)",
+    "融合(24094653)",
+    "元素英雄 羽翼侠(21844576)",
+    "元素英雄 电光侠(20721928)",
+    "元素英雄 水泡侠(79979666)",
+    "落穴(4206964)",
+    "魔物狩人(1184620)",
+    "硬毛鼠(549481)"
+  ],
+  "official_url": null,
+  "ruling": "扫描发现 4（没有对应的官方问答）：「元素英雄 暴风侠」①：把自己场上1张其他卡送去墓地，以自己场上1只怪兽为对象才能发动，这张卡表侧表示存在期间，那只怪兽不会被战斗破坏（这个效果已经以某只怪兽为对象处理过的，那只怪兽不能再成为对象）。作为代价送去墓地的卡，可能正是唯一能作为对象的怪兽：比如暴风侠已经以自己为对象用过①，场上另外只有 1 只怪兽，再发动①时把这只怪兽作为代价送去墓地，就没有可以作为对象的怪兽了。不管这种情况下该不该允许发动（见 notes），这个效果处理时都不应出现脚本错误：没有对象时什么也不做。",
+  "before": "修前：发动后没有选到对象，效果处理时引擎报脚本错误（c83121692.lua 第 45 行 attempt to index a nil value (local 'tc')）。局面 cost-only-target.json：从手卡发动「融合」融合召唤暴风侠，盖放 1 张陷阱卡并把它作为代价、以暴风侠自己为对象发动①；再通常召唤 1 只怪兽，把它作为代价发动①，处理时报错。",
+  "change": "「元素英雄 暴风侠」脚本 c83121692.lua 第 45 行，取对象的那一句没有考虑“没有对象”的情况，直接对空值调用 IsRelateToEffect。发动前检查对象是在付代价之前，代价选中的卡正好是唯一能选的对象时，发动照常进行、对象为空。改成先判断对象存在（if not tc or not tc:IsRelateToEffect(e) then return end）。",
+  "files": [
+    "c83121692.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "cost-only-target.json",
+      "after": "cost-only-target.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "cost-other-card.json",
+      "after": "cost-other-card.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

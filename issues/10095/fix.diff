@@ -1,0 +1,19 @@
+--- a/c79968632.lua
++++ b/c79968632.lua
+@@ -12,10 +12,14 @@
+ 	e1:SetOperation(c79968632.activate)
+ 	c:RegisterEffect(e1)
+ end
++--the cost must leave a Main Monster Zone for the Special Summon
++function c79968632.cfilter(c,tp)
++	return c:IsAbleToGraveAsCost() and Duel.GetMZoneCount(tp,c)>0
++end
+ function c79968632.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsAbleToGraveAsCost,tp,LOCATION_MZONE,0,1,nil) end
++	if chk==0 then return Duel.IsExistingMatchingCard(c79968632.cfilter,tp,LOCATION_MZONE,0,1,nil,tp) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TOGRAVE)
+-	local g=Duel.SelectMatchingCard(tp,Card.IsAbleToGraveAsCost,tp,LOCATION_MZONE,0,1,1,nil)
++	local g=Duel.SelectMatchingCard(tp,c79968632.cfilter,tp,LOCATION_MZONE,0,1,1,nil,tp)
+ 	Duel.SendtoGrave(g,REASON_COST)
+ end
+ function c79968632.filter(c,e,tp)

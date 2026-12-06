@@ -1,0 +1,46 @@
+{
+  "id": "22112",
+  "kind": "official-qa",
+  "cards": [
+    "复仇死者·混骸鬼(3909436)",
+    "复仇死者之核(49394035)",
+    "归魂复仇死者·屠魔侠(4388680)",
+    "复仇死者·阿尼玛(70491682)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22112&request_locale=ja",
+  "ruling": "官方 22112：对方怪兽区域有表侧攻击表示的「复仇死者·混骸鬼」（攻击力 2700）。自己仪式召唤的「归魂复仇死者·屠魔侠」（攻击力 2400）攻击它，伤害计算时发动①（从自己墓地把 1 只不死族怪兽除外，这张卡的攻击力上升 300）变成相同攻击力、双方互相被战斗破坏的场合，用「复仇死者·阿尼玛」仪式召唤而得到的『这张卡战斗破坏的怪兽不去墓地而除外』效果不适用。注意：官方提问里写的是用「复仇死者之核」仪式召唤，但问的『战斗破坏的怪兽除外』是「复仇死者·阿尼玛」给的效果，回答也是按阿尼玛回答的（「复仇死者之核」给的是『不会成为对方的效果的对象』）。",
+  "before": "修前：用阿尼玛仪式召唤的屠魔侠和攻击力相同的混骸鬼互相战斗破坏时，混骸鬼仍被除外。",
+  "change": "「复仇死者·阿尼玛」脚本 c70491682.lua 给仪式怪兽的『战斗破坏的怪兽除外』效果（原文件第 62–67 行）没有条件，拥有它的怪兽自己也在这次战斗中被破坏时照样适用。改成加上条件：拥有这个效果的怪兽不是这次战斗预定要被破坏的怪兽（第 65 行登记，新增函数 c70491682.rdcon）。",
+  "files": [
+    "c70491682.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

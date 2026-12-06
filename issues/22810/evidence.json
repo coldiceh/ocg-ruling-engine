@@ -1,0 +1,180 @@
+{
+  "id": "22810",
+  "kind": "official-qa",
+  "cards": [
+    "原始生命态 尼比鲁(27204311)",
+    "召唤僧(423585)",
+    "牲祭封印之假面(29549364)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22810&request_locale=ja",
+  "ruling": "官方 22810：自己或对方的怪兽区域有表侧表示的「召唤僧」（②：只要这张卡在怪兽区域存在，这张卡不能解放），对方这个回合召唤·特殊召唤了 5 只以上的怪兽。只要怪兽区域有『不能解放』的怪兽以外的表侧表示怪兽，就可以发动手卡的「原始生命态 尼比鲁」；处理时把双方场上表侧表示的怪兽全部解放，但「召唤僧」不能被解放。处理时因为可以解放的怪兽已经不在场上等原因 1 只也没能解放的话，「原始生命态 尼比鲁」不特殊召唤、留在手卡，「原始生命态衍生物」也不特殊召唤；只要解放了 1 只，就照常特殊召唤。『不能解放』的怪兽的例子：「点击和回声」「魔王 迪亚波罗斯」「暗黑之魔王 迪亚波罗斯」「五阵魔术师」「枪管屏障龙」、适用了「精神操作」或「禁忌的圣冠」效果的怪兽、「命之代行者 海王星」特殊召唤的怪兽等。",
+  "before": "修前：场上表侧表示的怪兽只有「召唤僧」时，仍然可以发动「原始生命态 尼比鲁」（处理时什么都解放不了，尼比鲁留在手卡，这个回合的使用次数白白用掉）。另外，自己的 5 个主要怪兽区域都是不能解放的怪兽时也可以发动（处理时对方的怪兽被解放，尼比鲁却没有区域可以特殊召唤）。",
+  "change": "「原始生命态 尼比鲁」脚本 c27204311.lua 发动前的检查（sptg）把『场上所有表侧表示的怪兽』都当作会被解放的怪兽：只要有表侧表示的怪兽就算可以发动，计算特殊召唤用的空格子时也把不能解放的怪兽当作会离场。改成只算『表侧表示、可以被效果解放』的怪兽（和处理时实际解放的范围一致，脚本里原有的 relfilter）。",
+  "files": [
+    "c27204311.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "own-zones-full-of-untributable.json",
+      "after": "own-zones-full-of-untributable.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "own-four-untributable-offered.json",
+      "after": "own-four-untributable-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b6-adjacent.json",
+      "after": "auto-b6-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b7-adjacent.json",
+      "after": "auto-b7-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b8-adjacent.json",
+      "after": "auto-b8-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b9-adjacent.json",
+      "after": "auto-b9-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b10-adjacent.json",
+      "after": "auto-b10-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b11-adjacent.json",
+      "after": "auto-b11-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b12-adjacent.json",
+      "after": "auto-b12-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b13-adjacent.json",
+      "after": "auto-b13-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b14-adjacent.json",
+      "after": "auto-b14-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "mask-of-restrict-not-offered.json",
+      "after": "mask-of-restrict-not-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

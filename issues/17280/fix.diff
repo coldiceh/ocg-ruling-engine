@@ -1,0 +1,11 @@
+--- a/c57288064.lua
++++ b/c57288064.lua
+@@ -31,7 +31,7 @@
+ end
+ function c57288064.filter(c,tp)
+ 	local atk=c:GetAttack()
+-	return c:IsFaceup() and c:IsRace(RACE_ZOMBIE) and atk>=0 and c:IsAbleToDeck()
++	return c:IsFaceup() and c:IsRace(RACE_ZOMBIE) and c:GetTextAttack()>=0 and c:IsAbleToDeck()
+ 		and Duel.IsExistingMatchingCard(c57288064.posfilter,tp,0,LOCATION_MZONE,1,nil,atk)
+ end
+ function c57288064.posfilter(c,atk)

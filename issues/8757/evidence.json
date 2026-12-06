@@ -1,0 +1,56 @@
+{
+  "id": "8757",
+  "kind": "official-qa",
+  "cards": [
+    "二重落穴(67045174)",
+    "超合魔兽 拉普提诺斯(64463828)",
+    "化合兽 氢素鹰(55100740)",
+    "团结之力(56747793)",
+    "禁忌的圣典(54773234)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8757&request_locale=ja",
+  "ruling": "官方 8757：自己的二重怪兽靠对方场上「超合魔兽 拉普提诺斯」的效果当作再1次召唤的状态（得到『●』以下的效果），和拉普提诺斯战斗、双方互相破坏。伤害计算决定拉普提诺斯被破坏的时点，拉普提诺斯的效果不再适用，所以那只二重怪兽是当作通常怪兽送去墓地的。官方回答：只要进行伤害计算时那只二重怪兽已经得到效果，之后它被战斗破坏、当作通常怪兽送去墓地的场合，也能发动「二重落穴」。",
+  "before": "修前：二重怪兽只靠拉普提诺斯处于再1次召唤的状态、和拉普提诺斯同归于尽时，引擎不给发动「二重落穴」（二重怪兽自己再1次召唤过的场合可以发动）。",
+  "change": "「二重落穴」脚本 c67045174.lua 第 14–42 行：原来到『伤害计算后』（EVENT_BATTLED）才检查进行战斗的怪兽是不是再1次召唤的状态。那时双方都已被判定战斗破坏，引擎不再适用被战斗破坏的怪兽的场上效果，拉普提诺斯的效果已经不算，二重怪兽被当成通常怪兽，于是没有记下。改成记录伤害计算时的状态：伤害计算时点开始时（EVENT_PRE_DAMAGE_CALCULATE）记一次；伤害计算时的连锁处理完后（EVENT_CHAIN_END，只在还没进行伤害计算时）重记一次，所以记下的是实际进行伤害计算那一刻的状态。『被战斗破坏时』的判断（第 43–48 行）不变，仍看这个记录。",
+  "files": [
+    "c67045174.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "normal-summoned-activate.json",
+      "after": "normal-summoned-activate.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "scripture-negated-before-calc.json",
+      "after": "scripture-negated-before-calc.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

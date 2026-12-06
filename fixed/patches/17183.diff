@@ -1,0 +1,11 @@
+--- a/c98229575.lua
++++ b/c98229575.lua
+@@ -58,7 +58,7 @@
+ 		e1:SetValue(-800)
+ 		e1:SetReset(RESET_EVENT+RESETS_STANDARD)
+ 		c:RegisterEffect(e1)
+-		if at:IsFaceup() and at:IsRelateToBattle() then
++		if at:IsFaceup() and at:IsRelateToBattle() and not at:IsStatus(STATUS_ATTACK_CANCELED) then
+ 			local e2=e1:Clone()
+ 			e2:SetValue(800)
+ 			at:RegisterEffect(e2)

@@ -1,0 +1,11 @@
+--- a/c40551410.lua
++++ b/c40551410.lua
+@@ -47,7 +47,7 @@
+ 	local token=Duel.CreateToken(tp,40551411)
+ 	if Duel.SpecialSummonStep(token,0,tp,tp,false,false,POS_FACEUP) then
+ 		local tc=Duel.GetFirstTarget()
+-		if tc:IsRelateToEffect(e) then
++		if tc:IsRelateToEffect(e) and tc:IsFaceup() then
+ 			local lv=tc:GetLevel()
+ 			local e1=Effect.CreateEffect(e:GetHandler())
+ 			e1:SetType(EFFECT_TYPE_SINGLE)

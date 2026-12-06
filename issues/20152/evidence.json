@@ -1,0 +1,53 @@
+{
+  "id": "20152",
+  "kind": "official-qa",
+  "cards": [
+    "弹出式翻页(15248873)",
+    "终端世界二代(48605591)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20152&request_locale=ja",
+  "ruling": "官方 20152：从手卡发动「弹出式翻页」时，要先把它放到自己的魔法与陷阱区域再宣言发动，所以「弹出式翻页」自己就是自己场上的第 3 张魔法·陷阱卡；自己场上已经有 2 张魔法·陷阱卡的话，「弹出式翻页」处理时从卡组发动的场地魔法会是第 4 张。对方的「终端世界二代」适用中（双方场上能出的魔法·陷阱卡各自最多 3 张），所以这种情况下「弹出式翻页」本身就不能发动。",
+  "before": "修前：对方的「终端世界二代」适用中、自己魔法与陷阱区域已有 2 张卡时，引擎仍然让手卡的「弹出式翻页」发动（处理时选不出能发动的场地魔法）。",
+  "change": "「弹出式翻页」脚本 c15248873.lua 第 19–27 行：发动时检查『卡组有能发动的场地魔法』，那时「弹出式翻页」还在手卡，场上魔法·陷阱卡的张数没有算它；「终端世界二代」『魔法·陷阱卡已有 3 张时不能发动场地魔法』的限制按场上实际张数判断，于是检查通过。加上一条：从手卡发动、又受到限制魔法·陷阱卡数量的效果（EFFECT_MAX_SZONE）影响时，按这个限制还要剩至少 2 个位置（自己 1 个、场地魔法 1 个）才能发动。已经盖在场上发动，或者没有这类限制时，判断和原来相同。",
+  "files": [
+    "c15248873.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "no-limit-four-cards.json",
+      "after": "no-limit-four-cards.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "set-on-field.json",
+      "after": "set-on-field.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

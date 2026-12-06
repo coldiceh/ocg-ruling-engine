@@ -1,0 +1,158 @@
+{
+ "qa_id": 24160,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 16000,
+    "draw_count": 0,
+    "deck": [
+     89631139,
+     1784619,
+     2118022
+    ],
+    "mzone": [],
+    "szone": [
+     {
+      "code": 92501449,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 92501449,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 2118022,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 92501449,
+     "seq": 0
+    }
+   },
+   {
+    "player": 0,
+    "decision": "announce_card",
+    "choose": {
+     "value": 89631139
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": false
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 92501449,
+     "seq": 1
+    }
+   },
+   {
+    "player": 0,
+    "decision": "announce_card",
+    "choose": {
+     "value": 1784619
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": false
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "card_count",
+   "card": 92501449,
+   "player": 0,
+   "location": "grave",
+   "count": 2
+  },
+  {
+   "type": "chaining_count",
+   "card": 92501449,
+   "player": 0,
+   "count": 2
+  }
+ ],
+ "assertions": [
+  {
+   "type": "decision_at_step",
+   "step": 1,
+   "match": {
+    "kind": "announce_card",
+    "values": [
+     1,
+     1073742082,
+     16,
+     1073742082,
+     5405694,
+     1073742080,
+     1073741829,
+     1073741828
+    ]
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 4,
+   "match": {
+    "kind": "announce_card",
+    "values": [
+     1,
+     1073742082,
+     16,
+     1073742082,
+     5405694,
+     1073742080,
+     1073741829,
+     1073741828,
+     89631139,
+     1073742080,
+     1073741831,
+     1073741828
+    ]
+   }
+  }
+ ]
+}

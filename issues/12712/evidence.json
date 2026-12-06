@@ -1,0 +1,139 @@
+{
+  "id": "12712",
+  "kind": "official-qa",
+  "cards": [
+    "魔导书的神判(46448938)",
+    "闪刀机关-多任务战刀机(24010609)",
+    "虚拟世界(89208725)",
+    "闪刀空域-零区(50005218)",
+    "魔法干扰阵(77414722)",
+    "灰流丽(14558127)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12712&request_locale=ja",
+  "ruling": "官方 12712：「魔导书的神判」数『这张卡发动后自己或对方发动的魔法卡的数量』时：(A) 魔法卡的发动被「魔法干扰阵」等无效的，不算；(B) 发动没被无效、只有效果被「灰流丽」等无效的，算；(C) 用「虚拟世界」的效果发动场地魔法卡的，算；(D) 只是发动场上已经表侧表示的魔法卡或墓地魔法卡的效果的，不算。「闪刀机关-多任务战刀机」②数『这个回合这张卡表侧表示存在期间自己发动的「闪刀」魔法卡的数量』时也一样。",
+  "before": "修前：(A)(B)(D) 都对；(C) 用「虚拟世界」的效果发动「闪刀空域-零区」后，「魔导书的神判」和「闪刀机关-多任务战刀机」都没把它算进去，结束阶段都按 0 张处理（神判不能检索，多任务战刀机不能盖放）。",
+  "change": "「魔导书的神判」(c46448938.lua) 和「闪刀机关-多任务战刀机」(c24010609.lua) 只在『卡的发动』进入连锁时计数；用效果直接在场上发动的场地魔法卡不进入连锁，脚本为这种情况另发一个专门的事件（「妖精龙 古代妖」就是靠它在这时抽卡的）。改法：两张卡都再听这个事件计数（神判第 42–45 行，多任务战刀机第 41–44 行）。",
+  "files": [
+    "c24010609.lua",
+    "c46448938.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-g.json",
+      "after": "auto-g-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "meta-plus-one-finish.json",
+      "after": "meta-plus-one-finish.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control2.json",
+      "after": "auto-c-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-g-control1.json",
+      "after": "auto-g-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-g-control2.json",
+      "after": "auto-g-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-h-adjacent.json",
+      "after": "auto-h-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

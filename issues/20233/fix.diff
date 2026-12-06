@@ -1,0 +1,16 @@
+--- a/c13529466.lua
++++ b/c13529466.lua
+@@ -28,11 +28,11 @@
+ 	e6:SetCondition(c13529466.econ2)
+ 	e6:SetTargetRange(0,1)
+ 	c:RegisterEffect(e6)
+-	--attack limit
++	--attack limit: the other monsters cannot attack (an attack already declared ends if this applies again in the Battle Step)
+ 	local e7=Effect.CreateEffect(c)
+ 	e7:SetType(EFFECT_TYPE_FIELD)
+ 	e7:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+-	e7:SetCode(EFFECT_CANNOT_ATTACK_ANNOUNCE)
++	e7:SetCode(EFFECT_CANNOT_ATTACK)
+ 	e7:SetRange(LOCATION_MZONE)
+ 	e7:SetTargetRange(LOCATION_MZONE,LOCATION_MZONE)
+ 	e7:SetCondition(c13529466.atkcon)

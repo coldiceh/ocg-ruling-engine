@@ -1,0 +1,35 @@
+{
+  "id": "14681",
+  "kind": "official-qa",
+  "cards": [
+    "No.14 强欲之死神犬(21313376)",
+    "巨人斗士(23693634)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14681&request_locale=ja",
+  "ruling": "官方 14681：「No.14 强欲之死神犬」战斗破坏对方的「巨人斗士」并送去墓地时，发动了②（这张卡战斗破坏对方怪兽送去墓地时，取除这张卡 1 个超量素材发动：场上攻击力在破坏的那只怪兽的原本攻击力以下的怪兽全部破坏）。连锁发动「巨人斗士」的效果（这张卡被战斗破坏送去墓地时，选自己或对方墓地 1 只战士族怪兽在自己场上特殊召唤），把巨人斗士自己特殊召唤了。这种情况下，No.14 的效果处理时，战斗破坏送去墓地的巨人斗士已经不在墓地，所以 No.14 的效果不适用（不会破坏怪兽）。",
+  "before": "修前：巨人斗士已经从墓地回到场上，No.14 仍按它的原本攻击力破坏了场上攻击力不高于它的怪兽。",
+  "change": "脚本 c21313376.lua（No.14 强欲之死神犬）：②的处理 desop（原文件第 43–47 行）直接取战斗对象的原本攻击力，不管它还在不在墓地。改成：发动时把被战斗破坏的那只怪兽和这个效果关联起来（destg 新增 4 行），处理时它离开过墓地（关联断开）或不在墓地就不处理（desop 改 1 行、新增 2 行）。",
+  "files": [
+    "c21313376.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

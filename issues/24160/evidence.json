@@ -1,0 +1,100 @@
+{
+  "id": "24160",
+  "kind": "official-qa",
+  "cards": [
+    "原石的鸣狞(92501449)",
+    "原石的号咆(41488249)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24160&request_locale=ja",
+  "ruling": "官方 24160：自己宣言「青眼白龙」发动了「原石的鸣狞」①（支付 2000 基本分，宣言 1 个通常怪兽的卡名：直到对方回合结束时，自己宣言的通常怪兽和自己的「原石」怪兽不会被战斗破坏；自己场上没有怪兽的场合，可以再从卡组把宣言的通常怪兽守备表示特殊召唤）。这个效果适用期间，自己不能宣言同一个通常怪兽的卡名发动第 2 张「原石的鸣狞」①（自己怪兽区域没有怪兽时也一样）。「原石的号咆」同样：它『这个回合，自己宣言的通常怪兽和自己的「原石」怪兽的战斗发生的对自己的战斗伤害变成 0』的效果已经适用的期间，不能宣言同一个卡名发动它的①。",
+  "before": "修前：效果适用期间，仍可以再宣言同一个卡名（例：青眼白龙）发动第 2 张「原石的鸣狞」或「原石的号咆」。",
+  "change": "两张卡的脚本 c92501449.lua、c41488249.lua 宣言卡名时（第 33、30 行起）只限定『通常怪兽』，不看已经在适用的效果宣言过哪个卡名。改法：效果处理时（c92501449.lua 第 61 行、c41488249.lua 第 56 行）给自己登记一个记着宣言卡名的标记，和这张卡的效果同时失效（鸣狞到对方回合结束，号咆到这个回合结束）；宣言时把带标记的卡名从可宣言的范围里排除。",
+  "files": [
+    "c41488249.lua",
+    "c92501449.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s41488249.json",
+      "after": "auto-s41488249-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "roar-opponent-turn.json",
+      "after": "roar-opponent-turn.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s41488249-control1.json",
+      "after": "auto-s41488249-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "howl-next-turn.json",
+      "after": "howl-next-turn.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "roar-after-opponent-turn.json",
+      "after": "roar-after-opponent-turn.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

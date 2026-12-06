@@ -1,0 +1,47 @@
+{
+  "id": "4260",
+  "kind": "official-qa",
+  "cards": [
+    "风魔女-水晶钟(25793414)",
+    "风魔女-冬铃(14577226)",
+    "风魔女-雪铃(70117860)",
+    "槌击(26412047)",
+    "扰乱三人组(29843091)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=4260&request_locale=ja",
+  "ruling": "官方 4260：「风魔女-水晶钟」被对方的「槌击」破坏送去墓地，发动②，以自己墓地的「风魔女-冬铃」和「风魔女-雪铃」为对象（那些怪兽特殊召唤）；对方连锁发动「扰乱三人组」，处理时自己的怪兽区域只剩 1 个空位。这时由发动②的玩家从 2 个对象里选 1 只特殊召唤。",
+  "before": "修前：空位比对象少时②整个不处理，2 只都留在墓地，引擎也不让玩家选。",
+  "change": "「风魔女-水晶钟」脚本 c25793414.lua 第 107–113 行（②的处理）：原来写的是“空位比还在的对象少就什么都不做”。改成：空位为 0 时不处理；空位比对象少时，让发动的玩家从对象里选出和空位数一样多的怪兽特殊召唤。适用「青眼精灵龙」（不能同时特殊召唤 2 只以上）时的处理不变。",
+  "files": [
+    "c25793414.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-70117860-after.json",
+      "after": "choose-70117860-after.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

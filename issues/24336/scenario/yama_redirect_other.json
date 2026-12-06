@@ -1,0 +1,220 @@
+{
+ "qa_id": 24336,
+ "note": "官方主问的另一种成立方式（剑击指挥保护别的「魔人」超量怪兽）：P1场上 剑击指挥(带1个素材) 和 弦魔人 跃跃节奏(带1个素材)。第2回合P0发动雷破以自己的阎摩为对象，阎摩②代替破坏选P1的弦魔人 跃跃节奏。官方：被阎摩②作为代替破坏的卡不能再适用名单里的代替破坏效果（剑击指挥在名单里），跃跃节奏被破坏。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     2118022,
+     2311603,
+     32864,
+     1784619
+    ],
+    "mzone": [
+     {
+      "code": 94014327,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ],
+    "hand": [
+     4178474,
+     1784619
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2311603,
+     32864,
+     2118022
+    ],
+    "mzone": [
+     {
+      "code": 25341652,
+      "seq": 0,
+      "position": "faceup_attack",
+      "overlay": [
+       2118022
+      ]
+     },
+     {
+      "code": 26563200,
+      "seq": 1,
+      "position": "faceup_attack",
+      "overlay": [
+       2311603
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "sset",
+     "card": 4178474
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_ep"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 4178474,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 1784619,
+       "from": "hand"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 94014327,
+       "controller": 0
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "effect_yn",
+    "choose": {
+     "card": 94014327,
+     "answer": true
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26563200,
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 8,
+    "player": 1,
+    "decision_kind": "effect_yn",
+    "target": {
+     "card": 25341652
+    },
+    "until": "chain_end",
+    "note": "P0用阎摩②选中跃跃节奏之后、这条连锁结束之前，P1是否收到剑击指挥的代替破坏询问"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "card": 4178474,
+   "turn": 2,
+   "count": 1
+  },
+  {
+   "type": "decision_at_step",
+   "step": 6,
+   "match": {
+    "kind": "effect_yn",
+    "player": 0,
+    "card": {
+     "card": 94014327
+    },
+    "desc": 96,
+    "turn": 2
+   }
+  },
+  {
+   "type": "card_count",
+   "card": 94014327,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  },
+  {
+   "type": "card_count",
+   "card": 26563200,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "move",
+   "card": 26563200,
+   "fields": {
+    "from": {
+     "location": "mzone"
+    },
+    "to": {
+     "location": "grave"
+    },
+    "reason": [
+     "destroy",
+     "effect",
+     "replace"
+    ]
+   },
+   "count": 1
+  }
+ ]
+}

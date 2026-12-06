@@ -1,0 +1,55 @@
+{
+  "id": "8139",
+  "kind": "official-qa",
+  "cards": [
+    "娱乐法师 秋千魔术家(17016362)",
+    "力量之壁(76403456)",
+    "娱乐伙伴 异色眼钢爪狼(65029288)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8139&request_locale=ja",
+  "ruling": "官方 8139：自己场上有表侧攻击表示的「娱乐法师 秋千魔术家」，对方的「娱乐伙伴 异色眼钢爪狼」攻击它的伤害计算时，秋千魔术家①『这张卡在怪兽区域存在期间，自己不受这张卡的攻击力以下的战斗·效果伤害』适用，自己不受 2500 以下的伤害，这次战斗自己受到的战斗伤害结果是 0。所以自己不能发动「力量之壁」（①：对方怪兽的攻击让自己受到战斗伤害的伤害计算时才能发动。为了让那次战斗发生的对自己的战斗伤害变成 0，每 500 伤害从自己卡组上面把 1 张卡送去墓地）。",
+  "before": "修前：秋千魔术家①适用、这次战斗伤害只有 800（会被①变成 0）时，伤害计算时仍可以发动「力量之壁」，从卡组送 2 张卡去墓地。",
+  "change": "「力量之壁」脚本 c76403456.lua 判断能否发动（原文件第 16–21 行）时，只看预计的战斗伤害和『不受战斗伤害』类效果；秋千魔术家①是在伤害真正结算时才把不超过它攻击力的伤害变成 0（伤害替换层），预计的战斗伤害里看不出来。改成：再拿预计的战斗伤害，把对这名玩家适用的伤害替换层效果试算一遍，结果是 0 就不能发动（新增函数 c76403456.prevented）。秋千魔术家①放在伤害替换层是题 16346 的修复，这次叠在它之上。",
+  "files": [
+    "c17016362.lua",
+    "c76403456.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "damage-prevented.json",
+      "after": "damage-prevented.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adjacent-damage-over-atk.json",
+      "after": "adjacent-damage-over-atk.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

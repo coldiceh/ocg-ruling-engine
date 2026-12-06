@@ -1,0 +1,39 @@
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -458,7 +458,25 @@
+ 		if(amount <= 0)
+ 			return TRUE;
+ 		if(!(reason & REASON_RDAMAGE)) {
+-			filter_player_effect(playerid, EFFECT_REVERSE_DAMAGE, &eset);
++			// "the other player takes it instead" (EFFECT_REFLECT_DAMAGE, e.g. Number 14) is decided first: this player then takes
++			// no damage, so their "recover instead of taking damage" (e.g. Rainbow Life) does not apply to it.
++			// Each reflect condition is checked only once (some count how often they were applied).
++			filter_player_effect(playerid, EFFECT_REFLECT_DAMAGE, &eset);
++			for(effect_set::size_type i = 0; i < eset.size(); ++i) {
++				pduel->lua->add_param(reason_effect, PARAM_TYPE_EFFECT);
++				pduel->lua->add_param(amount, PARAM_TYPE_INT);
++				pduel->lua->add_param(reason, PARAM_TYPE_INT);
++				pduel->lua->add_param(reason_player, PARAM_TYPE_INT);
++				pduel->lua->add_param(reason_card, PARAM_TYPE_CARD);
++				if (eset[i]->check_value_condition(5)) {
++					playerid = 1 - playerid;
++					core.units.begin()->value1 = 1;
++					break;
++				}
++			}
++			eset.clear();
++			if(!core.units.begin()->value1)
++				filter_player_effect(playerid, EFFECT_REVERSE_DAMAGE, &eset);
+ 			for(effect_set::size_type i = 0; i < eset.size(); ++i) {
+ 				pduel->lua->add_param(reason_effect, PARAM_TYPE_EFFECT);
+ 				pduel->lua->add_param(reason, PARAM_TYPE_INT);
+@@ -472,7 +490,8 @@
+ 			}
+ 		}
+ 		eset.clear();
+-		filter_player_effect(playerid, EFFECT_REFLECT_DAMAGE, &eset);
++		if(reason & REASON_RDAMAGE)	// otherwise it was already checked above, before "recover instead"
++			filter_player_effect(playerid, EFFECT_REFLECT_DAMAGE, &eset);
+ 		for(effect_set::size_type i = 0; i < eset.size(); ++i) {
+ 			pduel->lua->add_param(reason_effect, PARAM_TYPE_EFFECT);
+ 			pduel->lua->add_param(amount, PARAM_TYPE_INT);

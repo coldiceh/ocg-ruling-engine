@@ -1,0 +1,44 @@
+{
+  "id": "13601",
+  "kind": "official-qa",
+  "cards": [
+    "淘气仙星·曼珠诗华(35199656)",
+    "淘气仙星·霍莉安琪儿(32448765)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13601&request_locale=ja",
+  "ruling": "官方 13601：以额外怪兽区域的自己的「淘气仙星·霍莉安琪儿」为对象，发动手卡的「淘气仙星·曼珠诗华」①（把手卡的这张卡给对方观看，以「淘气仙星·曼珠诗华」以外的自己场上 1 只「淘气仙星」怪兽为对象才能发动：这张卡特殊召唤，作为对象的怪兽回到持有者手卡），把曼珠诗华特殊召唤到霍莉安琪儿所连接的主要怪兽区域。『这张卡特殊召唤，作为对象的怪兽回到手卡』是一连串的效果处理，曼珠诗华特殊召唤成功的时点，霍莉安琪儿已经回到持有者的额外卡组。所以霍莉安琪儿①（这张卡在怪兽区域存在期间，每次「淘气仙星」怪兽在这张卡所连接区召唤·特殊召唤，给与对方 200 伤害）不适用。",
+  "before": "修前：曼珠诗华①处理完、霍莉安琪儿已经回到额外卡组之后，仍给与对方 200 伤害。",
+  "change": "「淘气仙星·霍莉安琪儿」脚本 c32448765.lua：①是带延迟的持续处理，特殊召唤的事件在曼珠诗华的效果处理途中发生时（那时霍莉安琪儿还在场上）就被记下，等这次效果处理完才执行；执行时（原文件第 51–54 行）没有再确认霍莉安琪儿还在怪兽区域。改成执行时霍莉安琪儿已不在怪兽区域就不给伤害（改后第 52–54 行）。",
+  "files": [
+    "c32448765.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

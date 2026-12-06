@@ -1,0 +1,130 @@
+--- a/c20174189.lua
++++ b/c20174189.lua
+@@ -15,6 +15,12 @@
+ 	e2:SetOperation(c20174189.regop)
+ 	c:RegisterEffect(e2)
+ 	e2:SetLabelObject(e1)
++	--a card Tribute Set is treated as Tribute Summoned with those Tributes once it is flipped face-up for the first time
++	local e3=e2:Clone()
++	e3:SetCode(EVENT_FLIP)
++	e3:SetCondition(c20174189.regcon2)
++	e3:SetLabelObject(e1)
++	c:RegisterEffect(e3)
+ end
+ function c20174189.valcheck(e,c)
+ 	local g=c:GetMaterial()
+@@ -26,7 +32,13 @@
+ 	return e:GetHandler():IsSummonType(SUMMON_TYPE_ADVANCE)
+ 		and e:GetLabelObject():GetLabel()~=0
+ end
++function c20174189.regcon2(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	return c:IsSummonType(SUMMON_TYPE_ADVANCE) and e:GetLabelObject():GetLabel()~=0 and c:GetFlagEffect(20174189)==0
++end
+ function c20174189.regop(e,tp,eg,ep,ev,re,r,rp)
++	--it has been face-up on the field: kept while it is face-down, cleared when it leaves the field
++	e:GetHandler():RegisterFlagEffect(20174189,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET,0,1)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+--- a/c21377582.lua
++++ b/c21377582.lua
+@@ -24,6 +24,12 @@
+ 	e3:SetOperation(c21377582.regop)
+ 	e3:SetLabelObject(e2)
+ 	c:RegisterEffect(e3)
++	--a card Tribute Set is treated as Tribute Summoned with those Tributes once it is flipped face-up for the first time
++	--(not when a card that was already face-up is turned face-down and flipped again)
++	local e5=e3:Clone()
++	e5:SetCode(EVENT_FLIP)
++	e5:SetCondition(c21377582.regcon2)
++	c:RegisterEffect(e5)
+ 	--destroy
+ 	local e4=Effect.CreateEffect(c)
+ 	e4:SetDescription(aux.Stringid(21377582,2))
+@@ -53,8 +59,13 @@
+ function c21377582.regcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():IsSummonType(SUMMON_TYPE_ADVANCE)
+ end
++function c21377582.regcon2(e,tp,eg,ep,ev,re,r,rp)
++	return e:GetHandler():IsSummonType(SUMMON_TYPE_ADVANCE) and e:GetHandler():GetFlagEffect(21377582)==0
++end
+ function c21377582.regop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it has been face-up on the field: kept while it is face-down, cleared when it leaves the field
++	c:RegisterFlagEffect(21377582,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET,0,1)
+ 	local typ=e:GetLabelObject():GetLabel()
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+--- a/c44874522.lua
++++ b/c44874522.lua
+@@ -15,6 +15,12 @@
+ 	e2:SetOperation(c44874522.regop)
+ 	c:RegisterEffect(e2)
+ 	e2:SetLabelObject(e1)
++	--a card Tribute Set is treated as Tribute Summoned with those Tributes once it is flipped face-up for the first time
++	local e5=e2:Clone()
++	e5:SetCode(EVENT_FLIP)
++	e5:SetCondition(c44874522.regcon2)
++	e5:SetLabelObject(e1)
++	c:RegisterEffect(e5)
+ 	--actlimit
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetType(EFFECT_TYPE_FIELD)
+@@ -50,9 +56,15 @@
+ function c44874522.regcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():IsSummonType(SUMMON_TYPE_ADVANCE)
+ end
++function c44874522.regcon2(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	return c:IsSummonType(SUMMON_TYPE_ADVANCE) and c:GetFlagEffect(44874522)==0
++end
+ function c44874522.regop(e,tp,eg,ep,ev,re,r,rp)
+ 	local flag=e:GetLabelObject():GetLabel()
+ 	local c=e:GetHandler()
++	--it has been face-up on the field: kept while it is face-down, cleared when it leaves the field
++	c:RegisterFlagEffect(44874522,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET,0,1)
+ 	if bit.band(flag,0x1)~=0 then
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+--- a/c81269231.lua
++++ b/c81269231.lua
+@@ -15,6 +15,12 @@
+ 	e2:SetOperation(c81269231.regop)
+ 	e2:SetLabelObject(e1)
+ 	c:RegisterEffect(e2)
++	--a card Tribute Set is treated as Tribute Summoned with those Tributes once it is flipped face-up for the first time
++	local e4=e2:Clone()
++	e4:SetCode(EVENT_FLIP)
++	e4:SetCondition(c81269231.regcon2)
++	e4:SetLabelObject(e1)
++	c:RegisterEffect(e4)
+ 	--actlimit
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetType(EFFECT_TYPE_FIELD)
+@@ -40,9 +46,15 @@
+ function c81269231.regcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return e:GetHandler():IsSummonType(SUMMON_TYPE_ADVANCE)
+ end
++function c81269231.regcon2(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	return c:IsSummonType(SUMMON_TYPE_ADVANCE) and c:GetFlagEffect(81269231)==0
++end
+ function c81269231.regop(e,tp,eg,ep,ev,re,r,rp)
+ 	local flag=e:GetLabelObject():GetLabel()
+ 	local c=e:GetHandler()
++	--it has been face-up on the field: kept while it is face-down, cleared when it leaves the field
++	c:RegisterFlagEffect(81269231,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET,0,1)
+ 	if bit.band(flag,0x1)~=0 then
+ 		local e1=Effect.CreateEffect(c)
+ 		e1:SetDescription(aux.Stringid(81269231,0))
+@@ -52,7 +64,8 @@
+ 		e1:SetCondition(c81269231.rmcon)
+ 		e1:SetTarget(c81269231.rmtg)
+ 		e1:SetOperation(c81269231.rmop)
+-		e1:SetReset(RESET_EVENT+RESET_TURN_SET+RESET_TOHAND+RESET_TODECK+RESET_TOFIELD)
++		--also lost when it is banished temporarily and returns
++		e1:SetReset(RESET_EVENT+RESET_TURN_SET+RESET_TOHAND+RESET_TODECK+RESET_TOFIELD+RESET_TEMP_REMOVE)
+ 		c:RegisterEffect(e1)
+ 	end
+ 	if bit.band(flag,0x2)~=0 then

@@ -1,0 +1,36 @@
+{
+  "id": "14722",
+  "kind": "official-qa",
+  "cards": [
+    "黑羽驯鸟师-漆黑之鹰匠·乔(81983656)",
+    "给死者的供物(19230407)",
+    "月之书(14087893)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14722&request_locale=ja",
+  "ruling": "官方 14722：「给死者的供物」要以表侧表示的怪兽为正确的对象。像提问那样，「黑羽驯鸟师-漆黑之鹰匠·乔」被对方发动的「给死者的供物」作为对象时，发动它『这张卡成为对方的效果的对象时……以这张卡以外的自己场上 1 只「黑羽」怪兽为对象才能发动，那个对象转移为作为正确对象的那只怪兽』的效果，对此连锁发动「月之书」，作为转移目标的怪兽变成里侧守备表示的场合，它已经不是正确的对象。这时「黑羽驯鸟师-漆黑之鹰匠·乔」的效果不适用，不转移对象，「给死者的供物」照原来的对象处理，「黑羽驯鸟师-漆黑之鹰匠·乔」被破坏。",
+  "before": "修前：转移目标被「月之书」变成里侧后，引擎仍把「给死者的供物」的对象转移到这只里侧怪兽上，结果「给死者的供物」什么也没破坏，「黑羽驯鸟师-漆黑之鹰匠·乔」留在场上。",
+  "change": "「黑羽驯鸟师-漆黑之鹰匠·乔」脚本 c81983656.lua 第 91–93 行：处理时只要转移目标和这个效果还有联系就转移对象，没有再检查它对那个效果来说是不是正确的对象（发动时的检查用的是 Duel.CheckChainTarget）。处理时也加上这个检查：不是正确对象就不转移。",
+  "files": [
+    "c81983656.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

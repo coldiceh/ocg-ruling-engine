@@ -1,0 +1,45 @@
+--- a/c313513.lua
++++ b/c313513.lua
+@@ -56,7 +56,8 @@
+ 			end
+ 		end
+ 	end
+-	local e1=Effect.CreateEffect(e:GetHandler())
++	local c=e:GetHandler()
++	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_CANNOT_SUMMON)
+ 	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+@@ -66,4 +67,32 @@
+ 	local e2=e1:Clone()
+ 	e2:SetCode(EFFECT_CANNOT_MSET)
+ 	Duel.RegisterEffect(e2,tp)
++	--"for 2 of your turns after this effect's activation" is a turn count: "Pyro Clock of Destiny" can advance it
++	local e3=Effect.CreateEffect(c)
++	e3:SetLabel(Duel.GetTurnCount())
++	e3:SetLabelObject(e1)
++	e1:SetLabelObject(e2)
++	e3:SetOperation(c313513.clockop)
++	c:RegisterFlagEffect(1082946,RESET_SELF_TURN+RESET_PHASE+PHASE_END,0,2)
++	c313513[c]=e3
++end
++function c313513.clockop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetOwner()
++	local e1=e:GetLabelObject()
++	local e2=e1:GetLabelObject()
++	--your turns already finished since the activation (the activation turn is your 1st turn)
++	local done=(Duel.GetTurnCount()-e:GetLabel()+1)//2
++	local left=2-done-1
++	if left<=0 then
++		--the count is over: the restriction ends now
++		e1:Reset()
++		e2:Reset()
++		c:ResetFlagEffect(1082946)
++	else
++		--this turn now counts as your 2nd turn: the restriction ends at the end of this turn
++		e1:SetReset(RESET_SELF_TURN+RESET_PHASE+PHASE_END,left)
++		e2:SetReset(RESET_SELF_TURN+RESET_PHASE+PHASE_END,left)
++		c:ResetFlagEffect(1082946)
++		c:RegisterFlagEffect(1082946,RESET_SELF_TURN+RESET_PHASE+PHASE_END,0,left)
++	end
+ end

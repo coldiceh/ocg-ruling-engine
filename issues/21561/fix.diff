@@ -1,0 +1,57 @@
+--- a/c49511705.lua
++++ b/c49511705.lua
+@@ -78,7 +78,14 @@
+ end
+ function c49511705.coincon1(e,tp,eg,ep,ev,re,r,rp)
+ 	local ex,eg,et,cp,ct=Duel.GetOperationInfo(ev,CATEGORY_COIN)
+-	if ex and ct>1 then
++	if not ex then
++		return false
++	end
++	local tot=ct
++	if cp==PLAYER_ALL then
++		tot=ct*2
++	end
++	if tot>1 then
+ 		e:SetLabelObject(re)
+ 		return true
+ 	else return false end
+@@ -87,7 +94,6 @@
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 	e1:SetCode(EVENT_TOSS_COIN_NEGATE)
+-	e1:SetCountLimit(1)
+ 	e1:SetCondition(c49511705.coincon2)
+ 	e1:SetOperation(c49511705.coinop2)
+ 	e1:SetLabelObject(e:GetLabelObject())
+--- a/c84677654.lua
++++ b/c84677654.lua
+@@ -16,7 +16,7 @@
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_LVRANK)
+ 	local lv=Duel.AnnounceLevel(tp)
+ 	Duel.SetTargetParam(lv)
+-	Duel.SetOperationInfo(0,CATEGORY_COIN,nil,0,PLAYER_ALL,2)
++	Duel.SetOperationInfo(0,CATEGORY_COIN,nil,0,PLAYER_ALL,1)
+ end
+ function c84677654.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local lv=Duel.GetChainInfo(0,CHAININFO_TARGET_PARAM)
+--- a/c96012004.lua
++++ b/c96012004.lua
+@@ -22,7 +22,7 @@
+ end
+ function c96012004.coincon(e,tp,eg,ep,ev,re,r,rp)
+ 	local ex,eg,et,cp,ct=Duel.GetOperationInfo(ev,CATEGORY_COIN)
+-	if ex and ct==1 and re:IsActiveType(TYPE_MONSTER) then
++	if ex and cp~=PLAYER_ALL and ct==1 and re:IsActiveType(TYPE_MONSTER) then
+ 		e:SetLabelObject(re)
+ 		return true
+ 	else return false end
+@@ -34,7 +34,7 @@
+ 	if cc==1 then return end
+ 	local te=Duel.GetChainInfo(cc-1,CHAININFO_TRIGGERING_EFFECT)
+ 	local ex,eg,et,cp,ct=Duel.GetOperationInfo(cc-1,CATEGORY_COIN)
+-	if ex and ct==1 and te:IsActiveType(TYPE_MONSTER) and Duel.SelectYesNo(tp,94) then
++	if ex and cp~=PLAYER_ALL and ct==1 and te:IsActiveType(TYPE_MONSTER) and Duel.SelectYesNo(tp,94) then
+ 		e:SetLabel(1)
+ 		e:SetLabelObject(te)
+ 	end

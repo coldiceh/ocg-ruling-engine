@@ -1,0 +1,153 @@
+{
+  "id": "6335",
+  "kind": "official-qa",
+  "cards": [
+    "联合攻击(8964854)",
+    "Y-龙头(65622692)",
+    "X-首领加农(62651957)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6335&request_locale=ja",
+  "ruling": "官方 6335：对方怪兽区域有装备着「Y-龙头」的「X-首领加农」（表侧攻击表示），对方用它进行了攻击的战斗阶段。对方的「X-首领加农」也属于『装备着同盟怪兽进行了战斗的怪兽』，所以自己可以以它为对象发动「联合攻击」（有同盟怪兽装备的怪兽进行过战斗的战斗阶段时才能发动：选择 1 只有同盟怪兽装备并进行过战斗的怪兽，把装备的同盟解除。选择的怪兽在这个回合可以再 1 次攻击）。这时『把装备的同盟解除』的处理把「Y-龙头」在对方的怪兽区域特殊召唤，作为对象的「X-首领加农」可以再进行 1 次攻击；「Y-龙头」特殊召唤时的表示形式由发动「联合攻击」的玩家选择表侧攻击表示或表侧守备表示。",
+  "before": "修前：对方的 X-首领加农装备着对方的 Y-龙头战斗之后，自己不能以它为对象发动联合攻击（只有对方自己能发动）。另外，攻击被无效、没有进行伤害计算的怪兽也被当作『进行了战斗』：自己的怪兽攻击被「废铁稻草人」无效后，仍能以它为对象发动联合攻击。",
+  "change": "「联合攻击」脚本 c8964854.lua 找『装备在那只怪兽上的同盟怪兽』时只查发动者自己的魔法与陷阱区域，对方怪兽装备的同盟在对方的魔法与陷阱区域，于是对方的怪兽永远不能成为对象。改成双方的魔法与陷阱区域都查（第 22 行选对象的条件、第 47 行处理）。另外，脚本判断『进行了战斗』用的是『这回合宣言过攻击』（GetAttackAnnouncedCount），攻击被无效、没有进行伤害计算时也算进去；第 32–35 行新加选对象用的条件：这回合还必须进行过伤害计算（GetBattledGroupCount，直接攻击也算），第 37、38、40 行选对象改用它。",
+  "files": [
+    "c8964854.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "p0-activates-resolves.json",
+      "after": "p0-activates-resolves.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "own-negated-not-offered.json",
+      "after": "own-negated-not-offered.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "completed-battle.json",
+      "after": "completed-battle.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "union-equipped-before-battle.json",
+      "after": "union-equipped-before-battle.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "own-equipped-after-battle.json",
+      "after": "own-equipped-after-battle.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "own-battled-offered.json",
+      "after": "own-battled-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "negated-opponent-not-offered.json",
+      "after": "negated-opponent-not-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "own-direct-offered.json",
+      "after": "own-direct-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "q12828-after-battle.json",
+      "after": "q12828-after-battle.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "union-equipped-after-battle.json",
+      "after": "union-equipped-after-battle.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "attacked-equipped-not-offered.json",
+      "after": "attacked-equipped-not-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "battled-equipped-union-destroyed.json",
+      "after": "battled-equipped-union-destroyed.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "battled-equipped-union-reequipped.json",
+      "after": "battled-equipped-union-reequipped.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

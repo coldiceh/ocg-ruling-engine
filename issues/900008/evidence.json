@@ -1,0 +1,39 @@
+{
+  "id": "900008",
+  "kind": "code-scan",
+  "cards": [
+    "本阵强袭(62633180)",
+    "废品收集者(58242947)",
+    "魔物狩人(1184620)",
+    "硬毛鼠(549481)",
+    "荒野盗龙(1784619)",
+    "落穴(4206964)"
+  ],
+  "official_url": null,
+  "ruling": "扫描发现 8（没有对应的官方问答）：「废品收集者」（把场上表侧表示的这张卡和自己墓地1张通常陷阱卡除外发动，这张卡的效果变成和那张通常陷阱卡的效果相同）复制「本阵强袭」（选择自己场上存在的1只怪兽发动，选择的卡破坏，之后对方卡组最上面2张卡送去墓地）。废品收集者是自己场上唯一的怪兽时，它作为代价被除外以后，自己场上就没有可以选择的怪兽了。原版在没有对象时仍会处理这个效果；此时脚本不应报错。",
+  "before": "修前：复制后没有选到对象，处理时引擎报脚本错误（c62633180.lua 第 23 行 attempt to index a nil value (local 'tc')）。局面 collector-alone.json：第 1 回合通常召唤怪兽 A、盖放「本阵强袭」；第 3 回合发动「本阵强袭」破坏 A、通常召唤怪兽 B；第 5 回合解放 B 上级召唤「废品收集者」，发动它的效果复制墓地的「本阵强袭」。",
+  "change": "「本阵强袭」脚本 c62633180.lua 第 23 行，处理时取对象的那一句没有考虑“没有对象”的情况，直接对空值调用 IsRelateToEffect。「本阵强袭」自己发动时一定有对象；被「废品收集者」复制时，发动前的检查把废品收集者自己算作可以选择的怪兽，付代价把它除外以后对象为空。改成先判断对象存在（if tc and tc:IsRelateToEffect(e) ...）。",
+  "files": [
+    "c62633180.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "collector-alone-not-offered.json",
+      "after": "collector-alone-not-offered.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "collector-with-other-monster.json",
+      "after": "collector-with-other-monster.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/c9491461.lua
++++ b/c9491461.lua
+@@ -70,7 +70,7 @@
+ end
+ function s.thcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	return c:IsReason(REASON_COST) and re:IsActivated() and re:IsActiveType(TYPE_XYZ)
++	return c:IsReason(REASON_COST) and re and re:IsActivated() and re:IsActiveType(TYPE_XYZ)
+ 		and c:IsPreviousLocation(LOCATION_OVERLAY)
+ end
+ function s.thfilter(c)

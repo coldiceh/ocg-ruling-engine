@@ -1,0 +1,41 @@
+{
+ "qa_id": 18723,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "first_player": 0,
+  "seed": 7,
+  "players": [
+   {"lp": 8000, "draw_count": 0,
+    "deck": [1184620, 3606209, 3134241, 4042268, 2906250, 5053103],
+    "hand": [],
+    "mzone": [
+     {"code": 37265642, "seq": 0, "position": "faceup_attack"},
+     {"code": 18940556, "seq": 1, "position": "faceup_attack"}
+    ]
+   },
+   {"lp": 8000, "draw_count": 0,
+    "deck": [1184620, 3606209, 3134241, 4042268, 2906250, 5053103],
+    "hand": [3134241],
+    "mzone": [
+     {"code": 3134241, "seq": 0, "position": "faceup_attack"},
+     {"code": 44508094, "seq": 1, "position": "faceup_attack"}
+    ],
+    "szone": [
+     {"code": 69279219, "seq": 0, "position": "facedown"},
+     {"code": 25789292, "seq": 3, "position": "facedown"}
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "activate", "card": 18940556}},
+   {"player": 0, "decision": "select_card", "choose": {"cards": [{"card": 37265642, "from": "mzone"}]}}
+  ],
+  "probes": [
+   {"after": 1, "player": 1, "decision_kind": "chain", "target": {"cmd": "chain", "card": 69279219}},
+   {"after": 1, "player": 1, "decision_kind": "chain", "target": {"cmd": "chain", "card": 44508094}}
+  ]
+ }
+}

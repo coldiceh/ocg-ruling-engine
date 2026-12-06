@@ -1,0 +1,45 @@
+{
+  "id": "10960",
+  "kind": "official-qa",
+  "cards": [
+    "疾行机人 OMK口香糖(70939418)",
+    "月之书(14087893)",
+    "停战协定(36468556)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10960&request_locale=ja",
+  "ruling": "官方 10960：手卡的「疾行机人 OMK口香糖」用自身『自己·对方的战斗阶段自己受到战斗·效果伤害的场合才能发动，这张卡从手卡特殊召唤』的效果特殊召唤成功的战斗阶段，发动它『这张卡的效果让这张卡特殊召唤成功的战斗阶段才能发动，只用包含这张卡的自己场上的风属性怪兽为同调素材作同调召唤』的效果时，对方连锁发动「月之书」把它变成里侧守备表示的场合，里侧的它不能作为同调素材，同调召唤的处理不适用（其他风属性怪兽也不会作为同调素材送去墓地）。另外，在这个战斗阶段中「停战协定」发动，里侧守备表示的「疾行机人 OMK口香糖」回到表侧表示的场合，也不能再次发动这个同调召唤的效果。",
+  "before": "修前：「疾行机人 OMK口香糖」被「月之书」变成里侧、又被「停战协定」翻回表侧后，同一个战斗阶段里引擎仍让它再次发动同调召唤的效果，并完成了同调召唤。",
+  "change": "「疾行机人 OMK口香糖」脚本 c70939418.lua 第 53 行：用自身效果特殊召唤成功时，在它身上做一个记号，②的发动条件看这个记号；记号的清除条件不包括『变成里侧表示』，所以盖下再翻开后记号还在。按官方的处理，翻回表侧的它不再算『这张卡的效果让这张卡特殊召唤成功』的那张，所以在清除条件里加上『变成里侧表示』。",
+  "files": [
+    "c70939418.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2-after.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

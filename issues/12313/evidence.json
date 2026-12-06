@@ -1,0 +1,74 @@
+{
+  "id": "12313",
+  "kind": "official-qa",
+  "cards": [
+    "奥西里斯之天空龙(10000020)",
+    "最终突击命令(52503575)",
+    "等级限制A地区(54976796)",
+    "新式魔厨的食谱本(61944066)",
+    "死者苏生(83764718)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12313&request_locale=ja",
+  "ruling": "官方 12313：「最终突击命令」适用中，对方把怪兽守备表示特殊召唤，那只怪兽随即变成攻击表示。它是以守备表示特殊召唤的，所以自己的「奥西里斯之天空龙」④『对方场上有怪兽攻击表示召唤·特殊召唤的场合发动』不会发动。守备表示召唤·特殊召唤的对方怪兽因「等级限制A地区」「诱惑之镜壁」①「新式魔厨的食谱本」①的效果随即变成攻击表示的场合同样不发动。",
+  "before": "修前：「最终突击命令」「等级限制A地区」或「新式魔厨的食谱本」适用中，对方用「死者苏生」把怪兽守备表示特殊召唤、随即变成攻击表示后，奥西里斯④照样发动，把那只怪兽的攻击力下降 2000（变成 0 而被破坏）。",
+  "change": "「奥西里斯之天空龙」脚本 c10000020.lua：④（e8/e9）只在对象检查 atktg 里看对方怪兽是不是表侧攻击表示，而对象检查是在组连锁时才做的，这时上面几张卡的『变成攻击表示』（EFFECT_SET_POSITION，在召唤成功事件之后的调整中适用）已经生效。诱发效果的条件则是在召唤成功事件发生的当时检查的（组连锁时不再重查）。改法：在条件 atkcon（第 103 行）里加一句『这次召唤·特殊召唤的怪兽里有对方的表侧攻击表示怪兽』，按召唤当时的表示形式判断。对象和处理不变。",
+  "files": [
+    "c10000020.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s54976796.json",
+      "after": "auto-s54976796.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s61944066.json",
+      "after": "auto-s61944066.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s54976796-control1.json",
+      "after": "auto-s54976796-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s61944066-control1.json",
+      "after": "auto-s61944066-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

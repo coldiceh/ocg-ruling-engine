@@ -1,0 +1,12 @@
+--- a/c92408984.lua
++++ b/c92408984.lua
+@@ -24,7 +24,8 @@
+ 	if not re:IsHasProperty(EFFECT_FLAG_CARD_TARGET) then return end
+ 	if not re:IsHasType(EFFECT_TYPE_ACTIVATE) or not re:IsActiveType(TYPE_TRAP) then return false end
+ 	local tg=Duel.GetChainInfo(ev,CHAININFO_TARGET_CARDS)
+-	if not tg or not tg:IsExists(c92408984.cfilter,1,nil) then return false end
++	--the Trap must target exactly 1 card, that face-up Dragon monster (an effect targeting 2 monsters is not covered)
++	if not tg or tg:GetCount()~=1 or not tg:IsExists(c92408984.cfilter,1,nil) then return false end
+ 	return Duel.IsChainNegatable(ev)
+ end
+ function c92408984.cost(e,tp,eg,ep,ev,re,r,rp,chk)

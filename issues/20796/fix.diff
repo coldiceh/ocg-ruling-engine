@@ -1,0 +1,22 @@
+--- a/c21686473.lua
++++ b/c21686473.lua
+@@ -113,7 +113,17 @@
+ 	else return false end
+ end
+ function c21686473.damlimit(e,c)
+-	if e:GetHandler():GetFlagEffect(21686473)==0 then
++	local h=e:GetHandler()
++	if h:GetFlagEffect(21686473)~=0 then return 0 end
++	--only the battle damage of a battle in which this card would be destroyed (and ④ keeps it on the field)
++	local bc=h:GetBattleTarget()
++	if not bc then return 0 end
++	if h==Duel.GetAttacker() then
++		if bc:IsAttackPos() and bc:GetAttack()>=h:GetAttack() then return 1 end
++	elseif h:IsAttackPos() then
++		if bc:GetAttack()>=h:GetAttack() then return 1 end
++	elseif bc:GetAttack()>h:GetDefense() then
+ 		return 1
+-	else return 0 end
++	end
++	return 0
+ end

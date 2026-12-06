@@ -1,0 +1,24 @@
+--- a/c20007374.lua
++++ b/c20007374.lua
+@@ -92,7 +92,8 @@
+ 			c:RegisterEffect(e1)
+ 		end
+ 		local fid=c:GetFieldID()
+-		tc:RegisterFlagEffect(20007374,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1,fid)
++		--kept past this turn: if it could not be banished, it is banished at a later End Phase
++		tc:RegisterFlagEffect(20007374,RESET_EVENT+RESETS_STANDARD,0,1,fid)
+ 		local e2=Effect.CreateEffect(c)
+ 		e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 		e2:SetCode(EVENT_PHASE+PHASE_END)
+--- a/c66380357.lua
++++ b/c66380357.lua
+@@ -41,7 +41,8 @@
+ 		local tc=g:GetFirst()
+ 		while tc do
+ 			Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP,zone)
+-			tc:RegisterFlagEffect(66380357,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1,fid)
++			--kept past this turn: if it could not be banished, it is banished at a later End Phase
++			tc:RegisterFlagEffect(66380357,RESET_EVENT+RESETS_STANDARD,0,1,fid)
+ 			tc=g:GetNext()
+ 		end
+ 		Duel.SpecialSummonComplete()

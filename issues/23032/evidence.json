@@ -1,0 +1,53 @@
+{
+  "id": "23032",
+  "kind": "official-qa",
+  "cards": [
+    "奇迹之穿孔(44297127)",
+    "化石融合(59419719)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23032&request_locale=ja",
+  "ruling": "官方 23032：自己墓地没有「化石融合」、卡组只有 1 张 4 星以下岩石族怪兽时，可以发动「奇迹之穿孔」。墓地有「化石融合」时，卡组里需要有送去墓地的那只怪兽和抽的那张卡，合计 2 张，所以卡组只有 1 张时不能发动。",
+  "before": "修前：墓地有「化石融合」、卡组只有 1 张卡时，「奇迹之穿孔」仍然可以发动。",
+  "change": "脚本 c44297127.lua 第 20 行在墓地有「化石融合」时只查『能抽 1 张』（卡组有 1 张就算能抽），没有算上要先送去墓地的那 1 张。加上卡组至少 2 张的要求。",
+  "files": [
+    "c44297127.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control2.json",
+      "after": "auto-b2-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

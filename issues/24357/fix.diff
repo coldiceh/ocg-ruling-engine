@@ -1,0 +1,11 @@
+--- a/c5109321.lua
++++ b/c5109321.lua
+@@ -22,7 +22,7 @@
+ 	Duel.AddCustomActivityCounter(id,ACTIVITY_SPSUMMON,s.counterfilter)
+ end
+ function s.counterfilter(c)
+-	return not c:IsSummonLocation(LOCATION_EXTRA) or c:IsRace(RACE_MACHINE) and c:GetTextAttack()>=0 and c:GetTextAttack()<=1500
++	return not c:IsSummonLocation(LOCATION_EXTRA) or c:IsRace(RACE_MACHINE) and c:GetTextAttack()>=0 and c:GetBaseAttack()<=1500
+ end
+ function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetCustomActivityCount(id,tp,ACTIVITY_SPSUMMON)==0 end

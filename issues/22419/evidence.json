@@ -1,0 +1,35 @@
+{
+  "id": "22419",
+  "kind": "official-qa",
+  "cards": [
+    "技能抽取(82732705)",
+    "恐龙摔跤手·席拉腔骨龙(75366958)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22419&request_locale=ja",
+  "ruling": "官方 22419：「技能抽取」适用中（场上表侧表示的怪兽效果全部无效），用「恐龙摔跤手·席拉腔骨龙」自身①的方法（自己场上没有怪兽时从手卡特殊召唤）把它特殊召唤的场合，『用这个方法特殊召唤的这张卡作为连接素材的场合，只能用于「恐龙摔跤手」怪兽的连接召唤』这一限制仍然适用，不能作为「恐龙摔跤手」以外的怪兽的连接素材。",
+  "before": "修前：「技能抽取」适用中，用自身的方法特殊召唤「恐龙摔跤手·席拉腔骨龙」，再用「死者苏生」复活一只「恐龙摔跤手」，这时引擎允许用这两只连接召唤「LAN喙嘴龙」（不是「恐龙摔跤手」怪兽）。",
+  "change": "「恐龙摔跤手·席拉腔骨龙」脚本 c75366958.lua 第 25 行：特殊召唤时给自己加的“只能作为恐龙摔跤手的连接素材”限制，重置条件里带着“效果被无效时重置”（RESET_DISABLE）。它一出场就被「技能抽取」无效，这个限制随之被清掉。去掉这一项，只在离场、变成里侧等时候重置；限制本身原来就设为不会被无效。",
+  "files": [
+    "c75366958.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

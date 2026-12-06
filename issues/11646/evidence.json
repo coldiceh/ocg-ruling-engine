@@ -1,0 +1,71 @@
+{
+  "id": "11646",
+  "kind": "official-qa",
+  "cards": [
+    "神鬼食人魔(15744417)",
+    "技能抽取(82732705)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11646&request_locale=ja",
+  "ruling": "官方 11646：「神鬼食人魔」①（掷 3 次骰子，攻击力·守备力直到对方回合结束时上升出目合计×100，那之后按相同的出目适用●的效果）的●处理全部适用之后，对方发动「技能抽取」、「神鬼食人魔」的效果被无效的场合，『攻击力·守备力上升出目合计×100』上升的数值不再适用；但『●1·2：这张卡直到对方回合结束时不会被战斗·效果破坏』、『●5·6：这个回合，这张卡可以直接攻击』这些已经适用的效果仍然适用（『●3·4：自己从卡组抽 2 张』也已经处理完毕）。",
+  "before": "修前：掷出三个相同的点数、●全部适用之后再发动「技能抽取」，「神鬼食人魔」的攻击力上升消失（这点和官方一致），但『不会被战斗·效果破坏』也跟着失效：和攻击力更高的怪兽战斗会被战斗破坏，被「雷破」也会被破坏。",
+  "change": "「神鬼食人魔」脚本 c15744417.lua 第 48–57 行：●1·2 给自己加的“不会被战斗破坏”“不会被效果破坏”是以它自己的名义加在自己身上的，它的效果被无效时这两项也跟着失效。改成不会被无效，直到对方回合结束一直有效；攻击力·守备力上升的部分保持原样（效果被无效时不再适用）。",
+  "files": [
+    "c15744417.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-d.json",
+      "after": "auto-d.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-d-control1.json",
+      "after": "auto-d-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "21514",
+  "kind": "official-qa",
+  "cards": [
+    "廷达魔三角之底边守卫者(94365540)",
+    "蜜罐机器人(34472920)",
+    "RAM云雄羊(9190563)",
+    "灵魂补充(54447022)",
+    "拓扑逻辑轰炸龙(5821478)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21514&request_locale=ja",
+  "ruling": "官方 9922（官方数据库标注的更新日期 2025-10-25）：『有怪兽特殊召唤到连接怪兽的所连接区』指的是特殊召唤到**已经在怪兽区域存在的**连接怪兽的所连接区。用「灵魂补充」把「蜜罐机器人」和「RAM云雄羊」同时特殊召唤时，即使「RAM云雄羊」落在「蜜罐机器人」的所连接区，也不算，「拓扑逻辑轰炸龙」①不发动。以下效果同样处理——不是特殊召唤到已经在场的连接怪兽的所连接区，即使包含连接怪兽的多只怪兽同时特殊召唤后互相连接，也不能发动：「存档海马」、「廷达魔三角之底边守卫者」②、「拓扑零日衔尾蛇」②、「拓扑冲击波龙」。",
+  "before": "修前：自己场上有「廷达魔三角之底边守卫者」，对方用「灵魂补充」把「蜜罐机器人」和「RAM云雄羊」同时特殊召唤、互相连接上时，仍会询问是否发动底边守卫者②（把这张卡解放，从手卡·卡组把 1 只「廷达魔三角」怪兽特殊召唤），可以发动。",
+  "change": "「廷达魔三角之底边守卫者」脚本 c94365540.lua 的发动条件（spcon，第 50–54 行）把对方场上当时所有表侧表示的连接怪兽的所连接区都算进去，和这次一起特殊召唤出来的连接怪兽也算在内。改成跳过这次一起出场的怪兽，只算事先已经在场的连接怪兽（和同一条官方问答里「拓扑逻辑轰炸龙」等 4 张卡的改法相同）。",
+  "files": [
+    "c94365540.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "basegardna-simultaneous-not-offered.json",
+      "after": "basegardna-simultaneous-not-offered-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "basegardna-existing-link-offered.json",
+      "after": "basegardna-existing-link-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

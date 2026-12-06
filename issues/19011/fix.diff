@@ -1,0 +1,27 @@
+--- a/c71985676.lua
++++ b/c71985676.lua
+@@ -8,6 +8,7 @@
+ 	e1:SetRange(LOCATION_HAND)
+ 	e1:SetCondition(c71985676.dmcon)
+ 	e1:SetCost(c71985676.dmcost)
++	e1:SetTarget(c71985676.dmtg)
+ 	e1:SetOperation(c71985676.dmop)
+ 	c:RegisterEffect(e1)
+ 	--Special Summon
+@@ -33,6 +34,16 @@
+ 	if chk==0 then return e:GetHandler():IsDiscardable() end
+ 	Duel.SendtoGrave(e:GetHandler(),REASON_COST+REASON_DISCARD)
+ end
++function c71985676.dmtg(e,tp,eg,ep,ev,re,r,rp,chk)
++	if chk==0 then return not (c71985676.nodamage(tp) and c71985676.nodamage(1-tp)) end
++end
++--all damage this player would take is already 0 (e.g. "One Day of Peace"): this effect would change nothing
++function c71985676.nodamage(p)
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(p,EFFECT_CHANGE_DAMAGE)}) do
++		if te:GetValue()==0 then return true end
++	end
++	return false
++end
+ function c71985676.dmop(e,tp,eg,ep,ev,re,r,rp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)

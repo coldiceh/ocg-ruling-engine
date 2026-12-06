@@ -1,0 +1,143 @@
+{
+  "id": "19230",
+  "kind": "official-qa",
+  "cards": [
+    "守护神官 马哈德(71703785)",
+    "黑羽-疾风之盖尔(2009101)",
+    "科技属 突冲犀牛(36687247)",
+    "光道圣骑士 简(96235275)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19230&request_locale=ja",
+  "ruling": "官方 19230：对方「黑羽-疾风之盖尔」②的效果让自己的「守护神官 马哈德」攻击力·守备力变成一半（攻 1250／守 1050）。它和暗属性的「盖尔」战斗时，『和暗属性怪兽战斗的伤害步骤内攻击力变成 2 倍』适用，伤害步骤内是攻 2500（守备力仍是 1050）；伤害步骤结束后回到攻 1250／守 1050。官方还写明：「科技属 突冲犀牛」「光道圣骑士 简」也是这样——攻击力被别的发动的效果改变之后，再由自身的永续效果在那个数值上继续改变攻击力。",
+  "before": "修前：主问「马哈德」就是对的。「突冲犀牛」（攻 1600，被「盖尔」减半成 800）攻击「盖尔」（攻 1300）时，伤害步骤内『攻击力上升 400』没有加上去，以 800 战斗，自己受 500 伤害（官方：1200，受 100）。「光道圣骑士 简」（攻 1800→900）同样没加上 300，受 400 伤害（官方：1200，受 100）。",
+  "change": "这两张卡的『伤害步骤内攻击力上升』是卡自身初始登记的持续效果，内核排效果先后（effect.cpp 的 effect_sort_id）把这类效果一律排在最前，不看它什么时候开始适用；「盖尔」的『变成一半』是效果处理时定下的数值（单次的 EFFECT_SET_ATTACK_FINAL），排在后面时会清掉之前的所有上升，于是 +400／+300 被盖掉。官方的规则是：伤害步骤才开始适用的自身永续效果，排在之前已经适用的效果之后。\n改法：用题 9473 加的内核效果属性 EFFECT_FLAG2_CONDITION_TIMESTAMP（第二个属性字 0x04000000，内核改动和题 9473 逐字相同：effect.cpp 的 is_available、is_initial_single，card.cpp 的 enable_field_effect，processor.cpp 的 adjust_step 第 0 步和 field.h 的 check_condition_timestamp_effects，effect.h，constant.lua；内核每处理完一个动作做调整时重新判定一次这类效果的条件，所以『条件不成立过』不取决于中途有没有人读过攻击力，详见题 9473 的说明）：卡自身带条件的永续效果在场上条件不成立过（伤害步骤以外都不成立），之后条件成立时算作新适用，按那时的时点和其他效果排先后。「科技属 突冲犀牛」(c36687247.lua 第 6–7 行)、「光道圣骑士 简」(c96235275.lua 第 4–5 行) 的『伤害步骤内攻击力上升』带上这个属性。「守护神官 马哈德」本来就是对的（它的『变成 2 倍』按当时的攻击力计算，内核放在最后算），没有改。\n这处改动还会影响哪些卡：只影响声明了这个属性的效果——这次是「突冲犀牛」「光道圣骑士 简」的这一个效果（加上题 9473 的「阿普卡提基尔」）。对这两张卡来说，只有在伤害步骤开始之前就有『攻击力变成某数值』的单次效果适用时结果才会变（上升加在那个数值上；不管那个效果处理时读没读过攻击力）；其他的攻击力升降（装备卡、场上的持续效果、改变原本攻击力的效果）本来就是相加，结果不变。",
+  "files": [
+    "c36687247.lua",
+    "c96235275.lua",
+    "constant.lua",
+    "card.cpp",
+    "effect.cpp",
+    "effect.h",
+    "field.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-s36687247.json",
+      "after": "auto-s36687247.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s96235275.json",
+      "after": "auto-s96235275.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "poison-zero-nosnap.json",
+      "after": "poison-zero-nosnap.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "poison-zero-read-main2.json",
+      "after": "poison-zero-read-main2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-gale-rhino-after-battle.json",
+      "after": "adj-gale-rhino-after-battle.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s36687247-control1.json",
+      "after": "auto-s36687247-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s96235275-control1.json",
+      "after": "auto-s96235275-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rhino-with-equip.json",
+      "after": "rhino-with-equip.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "rhino-with-shrink.json",
+      "after": "rhino-with-shrink.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "other-card-unflagged.json",
+      "after": "other-card-unflagged.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-gale-rhino-attacked.json",
+      "after": "adj-gale-rhino-attacked.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-gale-jain-attacked.json",
+      "after": "adj-gale-jain-attacked.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

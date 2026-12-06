@@ -1,0 +1,12 @@
+--- a/c90173539.lua
++++ b/c90173539.lua
+@@ -9,7 +9,8 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetProperty(EFFECT_FLAG_IGNORE_IMMUNE)
+-	e2:SetCode(EFFECT_CANNOT_ATTACK_ANNOUNCE)
++	--"can only attack with 1 monster": the other monsters cannot attack, which also stops an attack in progress
++	e2:SetCode(EFFECT_CANNOT_ATTACK)
+ 	e2:SetRange(LOCATION_FZONE)
+ 	e2:SetTargetRange(LOCATION_MZONE,LOCATION_MZONE)
+ 	e2:SetCondition(c90173539.atklimcon)

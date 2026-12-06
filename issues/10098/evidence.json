@@ -1,0 +1,53 @@
+{
+  "id": "10098",
+  "kind": "official-qa",
+  "cards": [
+    "未来融合(77565204)",
+    "所罗门的律法书(23471572)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10098&request_locale=ja",
+  "ruling": "官方 10098：「未来融合」发动后，第 1 次自己的准备阶段被「所罗门的律法书」跳过的场合，从卡组把融合素材送去墓地的处理、融合召唤的处理都不进行（「未来融合」本身继续留在场上）。另外，第 1 次自己的准备阶段已经把融合素材送去墓地之后，下一次（第 2 次）自己的准备阶段被「所罗门的律法书」跳过的场合，融合召唤的处理不进行（「未来融合」继续留在场上）。",
+  "before": "修前：引擎只在准备阶段真正开始时才把「未来融合」的计数加 1，被跳过的准备阶段不算。于是 (A) 第 1 次准备阶段被跳过后，再下一个自己的回合仍把素材送去墓地、之后还融合召唤；(B) 第 2 次准备阶段被跳过后，再下一个自己的回合仍然融合召唤。",
+  "change": "「未来融合」脚本 c77565204.lua：发动时登记的计数效果（第 45–57 行）每到自己的准备阶段开始就把计数加 1（原第 66 行 ct=ct+1），①在计数为 1、②在计数为 2 的准备阶段发动；准备阶段被跳过时这个时点不出现，计数也就不加。改成发动时记下自己已经进行过的回合数（第 54 行），之后每到自己的准备阶段，把计数设为『发动后自己的第几个回合』（第 67–68 行），被跳过的准备阶段（或回合）也算在内。所以第 1 次准备阶段被跳过时，下一次自己的准备阶段已是第 2 次，①不再处理；第 2 次被跳过时，之后也不会再融合召唤。",
+  "files": [
+    "c77565204.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

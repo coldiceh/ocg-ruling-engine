@@ -1,0 +1,13 @@
+.git
+build/out
+build/before
+build/after
+build/mycard
+issues
+downloads
+fixed
+other-bugs
+docs
+tests
+tools
+**/__pycache__

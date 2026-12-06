@@ -1,0 +1,43 @@
+{
+  "id": "20356",
+  "kind": "official-qa",
+  "cards": [
+    "炽热的决斗者们(88851326)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20356&request_locale=ja",
+  "ruling": "官方 20356：「炽热的决斗者们」『②：只要这张卡在魔法与陷阱区域存在，双方 1 回合只能从手卡把 1 张魔法·陷阱卡盖放……』是这张卡在魔法与陷阱区域表侧表示存在期间，双方 1 回合只能从手卡盖放 1 张魔法·陷阱卡的效果。这张卡发动之前从手卡盖放的魔法·陷阱卡不算在内，所以这个回合在这个效果适用期间，自己还可以从手卡盖放 1 张魔法·陷阱卡。",
+  "before": "修前：自己先从手卡盖放「强欲之瓶」，再发动「炽热的决斗者们」，之后引擎不让自己从手卡再盖放魔法·陷阱卡（发动之前盖的那张被算进去了）。",
+  "change": "「炽热的决斗者们」脚本 c88851326.lua 第 62–71 行：『这回合已从手卡盖放过』的计数从决斗开始就一直在记，不管这张卡当时是否在场。改为只在场上有表侧表示、效果没有被无效的「炽热的决斗者们」时才计数。",
+  "files": [
+    "c88851326.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "22233",
+  "kind": "official-qa",
+  "cards": [
+    "禁忌的圣枪(27243130)",
+    "电子化天使-韦驮天-(3629090)",
+    "应身之机械天使(91946859)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22233&request_locale=ja",
+  "ruling": "官方 22233：自己怪兽区域只有「电子化天使-韦驮天-」，它受到「禁忌的圣枪」的效果（攻击力下降 800，不受这张卡以外的魔法·陷阱卡的效果影响），所以不受「应身之机械天使」『自己的「电子化天使」仪式怪兽不会被战斗破坏』的效果，被战斗破坏了。这时自己受到战斗伤害、要发动「应身之机械天使」的②效果（把自己手卡·场上 1 只「电子化天使」仪式怪兽解放，从手卡把 1 只「电子化天使」仪式怪兽当作仪式召唤特殊召唤）的场合，不能解放那只已被战斗破坏的「电子化天使」仪式怪兽；能解放其他手卡或场上的「电子化天使」仪式怪兽的话，可以发动。",
+  "before": "修前：手卡只有「电子化天使-荼吉尼-」时，引擎仍然允许把已被战斗破坏、还没送去墓地的「电子化天使-韦驮天-」解放来发动「应身之机械天使」的②效果，并把「电子化天使-荼吉尼-」特殊召唤。",
+  "change": "「应身之机械天使」脚本 c91946859.lua 第 38–39 行：作为代价解放的「电子化天使」仪式怪兽，没有排除已被战斗破坏、还在场上等待送去墓地的怪兽。加上这个条件。",
+  "files": [
+    "c91946859.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b1-direct.json",
+      "after": "auto-b1-direct.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

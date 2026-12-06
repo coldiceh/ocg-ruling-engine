@@ -1,0 +1,29 @@
+--- a/c47737087.lua
++++ b/c47737087.lua
+@@ -26,6 +26,16 @@
+ 	e4:SetCondition(c47737087.dacon)
+ 	e4:SetValue(1)
+ 	c:RegisterEffect(e4)
++	--in defense position it can only attack directly: the opponent's monsters do not count as its attack targets
++	--(so a change to defense position during the battle step replays the attack)
++	local e6=Effect.CreateEffect(c)
++	e6:SetType(EFFECT_TYPE_FIELD)
++	e6:SetCode(EFFECT_IGNORE_BATTLE_TARGET)
++	e6:SetRange(LOCATION_MZONE)
++	e6:SetTargetRange(0,LOCATION_MZONE)
++	e6:SetProperty(EFFECT_FLAG_SET_AVAILABLE+EFFECT_FLAG_IGNORE_IMMUNE)
++	e6:SetValue(c47737087.igval)
++	c:RegisterEffect(e6)
+ 	--atkdown
+ 	local e5=Effect.CreateEffect(c)
+ 	e5:SetType(EFFECT_TYPE_SINGLE)
+@@ -40,6 +50,9 @@
+ function c47737087.dacon(e)
+ 	return e:GetHandler():IsDefensePos()
+ end
++function c47737087.igval(e,c)
++	return c==e:GetHandler() and c:IsDefensePos()
++end
+ function c47737087.atkcon(e)
+ 	if Duel.GetCurrentPhase()~=PHASE_DAMAGE_CAL then return false end
+ 	local c=e:GetHandler()

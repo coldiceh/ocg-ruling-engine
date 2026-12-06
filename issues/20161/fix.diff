@@ -1,0 +1,12 @@
+--- a/c47882565.lua
++++ b/c47882565.lua
+@@ -47,7 +47,8 @@
+ 		sc:SetMaterial(Group.FromCards(tc))
+ 		Duel.Overlay(sc,Group.FromCards(tc))
+ 		Duel.SpecialSummon(sc,SUMMON_TYPE_XYZ,tp,tp,false,false,POS_FACEUP)
+-		local e1=Effect.CreateEffect(c)
++		--the gained effect is a monster effect of the summoned monster (it is negated while that monster's effects are)
++		local e1=Effect.CreateEffect(sc)
+ 		e1:SetType(EFFECT_TYPE_SINGLE)
+ 		e1:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
+ 		e1:SetCode(EFFECT_UPDATE_ATTACK)

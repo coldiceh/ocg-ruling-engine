@@ -1,0 +1,156 @@
+{
+  "id": "24402",
+  "kind": "official-qa",
+  "cards": [
+    "海造贼-庄重之大地号(85969517)",
+    "DDD 赦俿王 死亡机降神(46593546)",
+    "异色眼灵摆读龙(66425726)",
+    "大精灵机巧军-灵摆支配者(68508433)",
+    "G·B·猎人(4130270)",
+    "大宇宙(30241314)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24402&request_locale=ja",
+  "ruling": "官方 24402：自己的灵摆区域有空位时，「DDD 赦俿王 死亡机降神」发动了『这张卡在自己的灵摆区域放置』的效果；同一连锁上发动的别的效果让灵摆区域没有空位了。这时放不进灵摆区域的那张卡从怪兽区域表侧加入额外卡组。「G·B·猎人」『双方不能让场上的卡回到卡组』的效果适用时，改为送去墓地；『送去墓地的卡不去墓地而除外』的效果适用时，改为除外。以下怪兽效果发动后、处理时灵摆区域没有空位的场合也同样处理：「异色眼灵摆读龙」②（不进行无效和之后的特殊召唤）、「大精灵机巧军-灵摆支配者」④、「海造贼-庄重之大地号」②（『那张卡加入手卡』的处理照常进行）。",
+  "before": "修前：「海造贼-庄重之大地号」的②（以自己墓地 1 张「海造贼」卡为对象，那张卡加入手卡，这张卡在自己的灵摆区域放置）处理时，如果同一连锁上发动的「旋风」已经占掉了最后一个灵摆区域，墓地的卡照常加入手卡，但「庄重之大地号」留在怪兽区域不动：没有加入额外卡组；「G·B·猎人」适用时没有送去墓地；再加上「大宇宙」适用时也没有除外。",
+  "change": "「海造贼-庄重之大地号」脚本 c85969517.lua 第 141–143 行（②的处理）：放置之前多查了一句『自己的灵摆区域还有没有空位』，没有空位就跳过放置，卡于是留在怪兽区域。删掉这一句，和「DDD 赦俿王 死亡机降神」等卡一样直接执行放置；没有空位时由引擎按规则处理（从场上表侧加入额外卡组；不能回到卡组时送去墓地；适用送墓改除外时除外）。发动时要求灵摆区域有空位的条件（第 133 行）不变。",
+  "files": [
+    "c85969517.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-j.json",
+      "after": "auto-j.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-k.json",
+      "after": "auto-k.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-l.json",
+      "after": "auto-l.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-j-control1.json",
+      "after": "auto-j-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-k-control1.json",
+      "after": "auto-k-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-l-control1.json",
+      "after": "auto-l-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-d-adjacent.json",
+      "after": "auto-d-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-e-adjacent.json",
+      "after": "auto-e-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-f-adjacent.json",
+      "after": "auto-f-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-g-adjacent.json",
+      "after": "auto-g-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-h-adjacent.json",
+      "after": "auto-h-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-i-adjacent.json",
+      "after": "auto-i-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

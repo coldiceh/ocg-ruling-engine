@@ -1,0 +1,11 @@
+--- a/c55599882.lua
++++ b/c55599882.lua
+@@ -36,7 +36,7 @@
+ 	local c=e:GetHandler()
+ 	local bc=c:GetBattleTarget()
+ 	if chk==0 then return bc and bc:IsLocation(LOCATION_GRAVE) and bc:IsReason(REASON_BATTLE) and bc:IsType(TYPE_MONSTER)
+-		and c:GetBaseAttack()<=bc:GetAttack() and bc:IsAbleToRemove() end
++		and c:GetBaseAttack()<=bc:GetPreviousAttackOnField() and bc:IsAbleToRemove() end
+ 	Duel.SetOperationInfo(0,CATEGORY_REMOVE,bc,1,0,0)
+ end
+ function c55599882.rmfilter(c,code)

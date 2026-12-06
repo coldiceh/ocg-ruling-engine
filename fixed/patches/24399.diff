@@ -1,0 +1,86 @@
+--- a/script/c100268024.lua
++++ b/script/c100268024.lua
+@@ -49,8 +49,48 @@
+ 	c:RegisterEffect(e,true)
+ 	return e
+ end
+-function s.sumfilter(c)
++--the target is Tributed in place of 1 monster on your field, so this is a Tribute Summon to your own field
++--that Tributes from your field: no Tributes from the hand or of other opponent's monsters (e.g. a
++--"from your hand and your opponent's field" method), except opponent's monsters that also replace
++--monsters on your field, and no Summon to the opponent's field
++function s.regsumlimit(sc,tc,ec,tp)
++	local e1=Effect.CreateEffect(ec)
++	e1:SetType(EFFECT_TYPE_SINGLE)
++	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
++	e1:SetCode(EFFECT_TRIBUTE_LIMIT)
++	e1:SetLabel(tp)
++	e1:SetLabelObject(tc)
++	e1:SetValue(s.trlimit)
++	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
++	sc:RegisterEffect(e1,true)
++	local e2=Effect.CreateEffect(ec)
++	e2:SetType(EFFECT_TYPE_FIELD)
++	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	e2:SetCode(EFFECT_CANNOT_SUMMON)
++	e2:SetTargetRange(1,0)
++	e2:SetLabelObject(sc)
++	e2:SetTarget(s.sumlimit)
++	e2:SetReset(RESET_PHASE+PHASE_END)
++	Duel.RegisterEffect(e2,tp)
++	local e3=e2:Clone()
++	e3:SetCode(EFFECT_CANNOT_MSET)
++	Duel.RegisterEffect(e3,tp)
++	return {e1,e2,e3}
++end
++function s.trlimit(e,c)
++	if c==e:GetLabelObject() or c:IsOnField() and c:IsControler(e:GetLabel()) then return false end
++	return not (c:IsLocation(LOCATION_MZONE)
++		and (c:IsHasEffect(EFFECT_EXTRA_RELEASE) or c:IsHasEffect(EFFECT_EXTRA_RELEASE_SUM)))
++end
++function s.sumlimit(e,c,sump,sumtype,sumpos,toplayer)
++	return c==e:GetLabelObject() and toplayer~=sump
++end
++function s.sumfilter(c,tc,ec,tp)
++	local limits=s.regsumlimit(c,tc,ec,tp)
+ 	local res=c:IsSummonable(true,nil,1) or c:IsMSetable(true,nil,1)
++	for _,le in ipairs(limits) do
++		le:Reset()
++	end
+ 	return res
+ end
+ function s.activate(e,tp,eg,ep,ev,re,r,rp)
+@@ -58,7 +98,7 @@
+ 	if tc:IsRelateToChain() and tc:IsType(TYPE_MONSTER) then
+ 		local b1=true
+ 		local tse=s.regeffect(tc,e:GetHandler())
+-		local b2=Duel.IsExistingMatchingCard(s.sumfilter,tp,LOCATION_HAND,0,1,nil,e)
++		local b2=Duel.IsExistingMatchingCard(s.sumfilter,tp,LOCATION_HAND,0,1,nil,tc,e:GetHandler(),tp)
+ 		tse:Reset()
+ 		local op=aux.SelectFromOptions(tp,
+ 			{b1,aux.Stringid(id,2),1},
+@@ -68,13 +108,13 @@
+ 		else
+ 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SUMMON)
+ 			tse=s.regeffect(tc,e:GetHandler())
+-			local g=Duel.SelectMatchingCard(tp,s.sumfilter,tp,LOCATION_HAND,0,1,1,nil,e)
++			local g=Duel.SelectMatchingCard(tp,s.sumfilter,tp,LOCATION_HAND,0,1,1,nil,tc,e:GetHandler(),tp)
+ 			tse:Reset()
+ 			local sc=g:GetFirst()
+ 			if sc then
+ 				local se=s.regeffect(tc,e:GetHandler())
+ 				local restored=false
+-				local cleanups={}
++				local cleanups=s.regsumlimit(sc,tc,e:GetHandler(),tp)
+ 				local function restore()
+ 					if restored then return end
+ 					restored=true
+@@ -97,6 +137,8 @@
+ 				reg_restore(EVENT_RELEASE,function(e2,tp,eg,ep,ev,re,r,rp)
+ 					return r&REASON_SUMMON~=0
+ 				end)
++				--the Summon is done right after this chain link: clear the limits by the end of the chain at the latest
++				reg_restore(EVENT_CHAIN_END)
+ 				local s1=sc:IsSummonable(true,nil,1)
+ 				local s2=sc:IsMSetable(true,nil,1)
+ 				if (s1 and s2 and Duel.SelectPosition(tp,sc,POS_FACEUP_ATTACK+POS_FACEDOWN_DEFENSE)==POS_FACEUP_ATTACK) or not s2 then

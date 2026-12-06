@@ -1,0 +1,16 @@
+--- a/c41578483.lua
++++ b/c41578483.lua
+@@ -72,7 +72,12 @@
+ 	end
+ end
+ function c41578483.eqlimit(e,c)
+-	return e:GetOwner()==c
++	return e:GetOwner()==c and not c41578483.selfdis(c)
++end
++--③ also applies to this card itself when a monster it equipped has the same name: that negates the effect that equipped them too
++function c41578483.selfdis(c)
++	local g=c:GetEquipGroup():Filter(c41578483.disfilter,nil)
++	return g:IsExists(Card.IsOriginalCodeRule,1,nil,c:GetOriginalCodeRule())
+ end
+ function c41578483.equip_monster(c,tp,tc)
+ 	if not Duel.Equip(tp,tc,c,false) then return end

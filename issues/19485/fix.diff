@@ -1,0 +1,164 @@
+--- a/c14235211.lua
++++ b/c14235211.lua
+@@ -35,11 +35,13 @@
+ end
+ function c14235211.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	if not c:IsRelateToEffect(e) then return end
+ 	if c:IsLocation(LOCATION_MZONE) and c:IsFacedown() then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or tc:IsControler(1-tp) or tc:IsFacedown() or not tc:IsRelateToEffect(e) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	Duel.Equip(tp,c,tc)
+--- a/c20563387.lua
++++ b/c20563387.lua
+@@ -39,10 +39,12 @@
+ end
+ function c20563387.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or tc:IsControler(1-tp) or tc:IsFacedown() or not tc:IsRelateToEffect(e) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	Duel.Equip(tp,c,tc)
+--- a/c31768112.lua
++++ b/c31768112.lua
+@@ -66,10 +66,12 @@
+ end
+ function c31768112.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c31768112.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c31768112.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c47228077.lua
++++ b/c47228077.lua
+@@ -66,10 +66,12 @@
+ end
+ function c47228077.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c47228077.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c47228077.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c48568432.lua
++++ b/c48568432.lua
+@@ -66,10 +66,12 @@
+ end
+ function c48568432.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c48568432.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c48568432.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c63676256.lua
++++ b/c63676256.lua
+@@ -72,10 +72,12 @@
+ end
+ function c63676256.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c63676256.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c63676256.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c65685470.lua
++++ b/c65685470.lua
+@@ -80,10 +80,12 @@
+ end
+ function c65685470.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c65685470.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c65685470.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c84313685.lua
++++ b/c84313685.lua
+@@ -66,10 +66,12 @@
+ end
+ function c84313685.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
+-	if not tc:IsRelateToEffect(e) or not c84313685.filter(tc) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++	if not tc:IsRelateToEffect(e) or tc:IsControler(1-tp) or not c84313685.filter(tc) then
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	if not Duel.Equip(tp,c,tc,false) then return end
+--- a/c90361010.lua
++++ b/c90361010.lua
+@@ -34,11 +34,13 @@
+ end
+ function c90361010.eqop(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
++	--it stays where it is if its control switched before resolution
++	if not c:IsControler(tp) then return end
+ 	if not c:IsRelateToEffect(e) then return end
+ 	if c:IsLocation(LOCATION_MZONE) and c:IsFacedown() then return end
+ 	local tc=Duel.GetFirstTarget()
+ 	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 or tc:IsControler(1-tp) or tc:IsFacedown() or not tc:IsRelateToEffect(e) then
+-		Duel.SendtoGrave(c,REASON_EFFECT)
++		Duel.SendtoGrave(c,REASON_RULE)
+ 		return
+ 	end
+ 	Duel.Equip(tp,c,tc)
+--- a/utility.lua
++++ b/utility.lua
+@@ -409,7 +409,8 @@
+ 	return	function(e,tp,eg,ep,ev,re,r,rp)
+ 				local c=e:GetHandler()
+ 				local tc=Duel.GetFirstTarget()
+-				if not c:IsRelateToEffect(e) or c:IsFacedown() then return end
++				--it stays where it is if it was changed to face-down or its control switched before resolution
++				if not c:IsRelateToEffect(e) or c:IsFacedown() or not c:IsControler(tp) then return end
+ 				if not tc:IsRelateToEffect(e) or not equip_filter(tc,tp) then
+ 					Duel.SendtoGrave(c,REASON_RULE)
+ 					return

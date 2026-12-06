@@ -1,0 +1,14 @@
+--- a/c8719957.lua
++++ b/c8719957.lua
+@@ -57,5 +57,11 @@
+ function c8719957.negop(e,tp,eg,ep,ev,re,r,rp)
+ 	if Duel.NegateEffect(ev) then
+ 		Duel.SendtoGrave(e:GetHandler(),REASON_EFFECT)
++	else
++		--another copy of this card has just negated the same effect: this copy applies together with it
++		local de=Duel.GetChainInfo(ev,CHAININFO_DISABLE_REASON)
++		if de and de:GetCode()==EVENT_CHAIN_SOLVING and de:GetHandler():IsOriginalCodeRule(8719957) then
++			Duel.SendtoGrave(e:GetHandler(),REASON_EFFECT)
++		end
+ 	end
+ end

@@ -1,0 +1,29 @@
+--- a/c44968687.lua
++++ b/c44968687.lua
+@@ -114,14 +114,24 @@
+ 		e2:SetCode(EFFECT_CHANGE_BATTLE_DAMAGE)
+ 		e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 		e2:SetTargetRange(0,1)
++		e2:SetCondition(c44968687.bdcon)
+ 		e2:SetValue(DOUBLE_DAMAGE)
+-		e2:SetReset(RESET_PHASE+PHASE_DAMAGE_CAL+PHASE_END)
++		e2:SetReset(RESET_PHASE+PHASE_END)
+ 		Duel.RegisterEffect(e2,tp)
+ 	end
+ end
++function c44968687.bdcon(e)
++	return Duel.GetFlagEffect(e:GetHandlerPlayer(),44968687)>0
++end
+ function c44968687.damval(e,re,val,r,rp,rc)
+ 	local tp=e:GetHandlerPlayer()
+-	if Duel.GetFlagEffect(tp,44968687)==0 or bit.band(r,REASON_EFFECT)==0 then return val end
++	if Duel.GetFlagEffect(tp,44968687)==0 then return val end
++	if bit.band(r,REASON_BATTLE)~=0 then
++		--battle damage was already doubled by EFFECT_CHANGE_BATTLE_DAMAGE, only use up the "once"
++		Duel.ResetFlagEffect(tp,44968687)
++		return val
++	end
++	if bit.band(r,REASON_EFFECT)==0 then return val end
+ 	Duel.ResetFlagEffect(tp,44968687)
+ 	return val*2
+ end

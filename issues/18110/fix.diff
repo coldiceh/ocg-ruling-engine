@@ -1,0 +1,33 @@
+--- a/c50371210.lua
++++ b/c50371210.lua
+@@ -16,10 +16,18 @@
+ 	e2:SetValue(c50371210.val)
+ 	c:RegisterEffect(e2)
+ 	--remove
++	--whether its effects are negated is checked just before it leaves the field: if they are, the monster is not banished
++	local e0=Effect.CreateEffect(c)
++	e0:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e0:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e0:SetCode(EVENT_LEAVE_FIELD_P)
++	e0:SetOperation(c50371210.checkop)
++	c:RegisterEffect(e0)
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+ 	e3:SetCode(EVENT_LEAVE_FIELD)
+ 	e3:SetOperation(c50371210.rmop)
++	e3:SetLabelObject(e0)
+ 	c:RegisterEffect(e3)
+ 	--cannot attack
+ 	local e4=Effect.CreateEffect(c)
+@@ -80,7 +88,11 @@
+ 		Duel.SpecialSummonComplete()
+ 	end
+ end
++function c50371210.checkop(e,tp,eg,ep,ev,re,r,rp)
++	if e:GetHandler():IsDisabled() then e:SetLabel(1) else e:SetLabel(0) end
++end
+ function c50371210.rmop(e,tp,eg,ep,ev,re,r,rp)
++	if e:GetLabelObject():GetLabel()~=0 then return end
+ 	local tc=e:GetHandler():GetEquipTarget()
+ 	if tc then
+ 		Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)

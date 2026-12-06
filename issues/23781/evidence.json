@@ -1,0 +1,44 @@
+{
+  "id": "23781",
+  "kind": "official-qa",
+  "cards": [
+    "永恒进化光焰(81193865)",
+    "铠皇龙-电子暗黑终结龙(37542782)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23781&request_locale=ja",
+  "ruling": "官方 23781：「铠皇龙-电子暗黑终结龙」用自己的②装备了 1 只怪兽之后，又装备了「永恒进化光焰」；对方场上有 3 只怪兽时，它可以向对方怪兽攻击 3 次。要攻击 3 次，必须先用铠皇龙自己③的效果攻击 2 次，在第 2 次攻击的伤害步骤结束时发动·适用永恒进化光焰的②（装备怪兽向对方怪兽攻击的伤害步骤结束时，从自己墓地把 1 只「电子龙」怪兽除外发动：装备怪兽可以向对方怪兽继续攻击）。在第 1 次攻击的伤害步骤结束时不能发动永恒进化光焰的②。",
+  "before": "修前：第 1 次攻击的伤害步骤结束时，引擎就问要不要发动永恒进化光焰。",
+  "change": "脚本 c81193865.lua（永恒进化光焰）：②的发动检查 catg（原文件第 116–119 行）用『能否继续攻击』（IsChainAttackable(0,true)）判断，参数 0 让它不管这只怪兽这个战斗阶段是否还有自己的攻击次数。改成再要求装备怪兽已经没有自己的攻击次数可用：按它已宣言攻击的次数和『可以攻击 2 次』等效果（EFFECT_EXTRA_ATTACK / EFFECT_EXTRA_ATTACK_MONSTER）给的次数比较，还没用完就不能发动（新增 1 行条件和一个 15 行的小函数，判断方法和内核决定能否再攻击的规则相同）。",
+  "files": [
+    "c81193865.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

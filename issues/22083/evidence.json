@@ -1,0 +1,43 @@
+{
+  "id": "22083",
+  "kind": "official-qa",
+  "cards": [
+    "奈芙提斯之护卫者(51782995)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22083&request_locale=ja",
+  "ruling": "官方 22083：「奈芙提斯之护卫者」的①效果（选 1 张手卡破坏，从手卡把「奈芙提斯之护卫者」以外的 4 星以下「奈芙提斯」怪兽特殊召唤）在自己手卡只有 1 张时不能发动。效果处理时手卡只剩 1 张的话，进行『选 1 张手卡破坏』的处理，效果处理到此结束。",
+  "before": "修前：手卡 2 张时发动①效果，连锁用掉 1 张手卡；处理时手卡只剩 1 张「奈芙提斯之祈祷者」，引擎什么都不做，那张手卡没有被破坏。",
+  "change": "脚本 c51782995.lua 第 47–48 行处理时只找『破坏之后手卡里还剩可以特殊召唤的怪兽』的手卡，找不到就直接结束。改成找不到时仍然选 1 张手卡破坏，然后结束（不特殊召唤）。",
+  "files": [
+    "c51782995.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

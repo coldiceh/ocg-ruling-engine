@@ -1,0 +1,74 @@
+{
+  "id": "24151",
+  "kind": "official-qa",
+  "cards": [
+    "至爱接触(75047173)",
+    "邪心英雄 新宇支配者(13708888)",
+    "元素英雄 新宇侠(89943723)",
+    "虹光新宇侠(86346643)",
+    "三眼怪(26202165)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24151&request_locale=ja",
+  "ruling": "官方 24151：用「至爱接触」可以特殊召唤「邪心英雄 新宇支配者」。处理时，自己的手卡·场上·墓地·除外状态（表侧）有「元素英雄 新宇侠」，或者有融合素材栏写着「元素英雄 新宇侠」的融合怪兽，并且自己的怪兽区域有表侧表示或里侧守备表示的效果怪兽，就可以让那 2 只怪兽回到卡组·额外卡组，把「邪心英雄 新宇支配者」特殊召唤。适用「至爱接触」时也要满足新宇支配者素材栏里『场上的效果怪兽』这一部分，所以效果怪兽必须从怪兽区域选。",
+  "before": "修前：用「至爱接触」特殊召唤「邪心英雄 新宇支配者」时，素材里必须实际有 1 张「英雄」卡。用素材栏写着新宇侠、本身不是「英雄」的融合怪兽（例：墓地的「虹光新宇侠」）配本身不是「英雄」的效果怪兽（例：场上的「三眼怪」）时，「至爱接触」不能发动。",
+  "change": "「至爱接触」脚本 c75047173.lua 检查素材时，对没有自定义检查的融合怪兽一律追加『素材里至少有 1 张「英雄」卡』（第 29 行 s.fscheck，第 24、51 行使用），融合怪兽可以用自己的 hero_fusion_check 代替这一条；「邪心英雄 新宇支配者」脚本 c13708888.lua 没有定义它。在 c13708888.lua 第 53–55 行加上 hero_fusion_check：素材里有「英雄」卡，或者有记着「元素英雄 新宇侠」卡名的融合怪兽（就是它素材栏里新宇侠的替代选项），就算满足。",
+  "files": [
+    "c13708888.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "rainbow-sangan-resolve.json",
+      "after": "rainbow-sangan-resolve.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

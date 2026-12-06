@@ -1,0 +1,202 @@
+{
+ "qa_id": 24390,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "hand": [
+     99522650
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 2468169,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     23434538,
+     84192580
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 84192580,
+     "from": "hand"
+    },
+    "note": "opponent: Mulcharmy Purulia from hand (no cards on own field)"
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 23434538,
+     "from": "hand"
+    },
+    "note": "opponent chains Maxx C"
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 99522650,
+     "from": "hand"
+    },
+    "note": "Silent Magician (pre-release card) by its own procedure from the hand"
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 2468169,
+       "from": "mzone"
+      }
+     ]
+    },
+    "note": "tribute a Lv3 Spellcaster"
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "mzone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 99522650,
+     "from": "mzone",
+     "desc": 1592362400,
+     "nth": 0
+    },
+    "note": "first activation of effect 2"
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "choose": {
+     "card": 99522650,
+     "from": "mzone",
+     "desc": 1592362400,
+     "nth": 0
+    },
+    "note": "second activation of effect 2 (second draw by the opponent)"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 84192580,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 23434538,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 99522650,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "fields": {
+    "player": 1
+   },
+   "after": {
+    "step": 2
+   },
+   "count": 2
+  },
+  {
+   "type": "draw_count",
+   "player": 1,
+   "count": 2
+  },
+  {
+   "type": "offered_at_step",
+   "step": 6,
+   "card": 99522650,
+   "desc": 1592362400,
+   "count": 2
+  }
+ ],
+ "assertions": [
+  {
+   "type": "chaining_count",
+   "card": 99522650,
+   "player": 0,
+   "count": 2
+  },
+  {
+   "type": "event_count",
+   "event": "draw",
+   "fields": {
+    "player": 0
+   },
+   "after": {
+    "step": 7
+   },
+   "count": 2
+  },
+  {
+   "type": "draw_count",
+   "player": 0,
+   "count": 2
+  }
+ ],
+ "case_note": "control (not recorded as target): same scenario as work/p02-pre/24390.json, plus setup step 7 = the second activation of effect 2 actually performed; used for the after replay so the difference is visible"
+}

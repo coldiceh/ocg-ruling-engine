@@ -1,0 +1,12 @@
+--- a/c96592102.lua
++++ b/c96592102.lua
+@@ -9,7 +9,8 @@
+ 	e1:SetCategory(CATEGORY_ATKCHANGE)
+ 	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+ 	e1:SetCode(EVENT_SPSUMMON_SUCCESS)
+-	e1:SetProperty(EFFECT_FLAG_DELAY)
++	--the LP condition is checked when the effect is activated (e.g. after the chain it was summoned in)
++	e1:SetProperty(EFFECT_FLAG_DELAY+EFFECT_FLAG_ACTIVATE_CONDITION)
+ 	e1:SetCondition(c96592102.atkcon)
+ 	e1:SetOperation(c96592102.atkop)
+ 	c:RegisterEffect(e1)

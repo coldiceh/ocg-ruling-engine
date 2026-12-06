@@ -1,0 +1,171 @@
+{
+ "id": "R29",
+ "title": "P23c 整局只用回答重放：不写任何步骤，把每个决定的选择（包括跳过的窗口和自动选的区域）按编号送回去，对局记录与 P23c 逐字节相同",
+ "origin": "2026-12-04 the production section of P22, driven one decision at a time instead of by a plan written in one go; a duel is its scenario plus its list of answers",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 36346532,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     },
+     {
+      "seq": 0,
+      "code": 13179332,
+      "position": "facedown_defense"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     73580471
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 63977008,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [],
+  "answers": [
+   {
+    "decision": 1,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 2,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 3,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 4,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 5,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 6,
+    "choice": "pass"
+   },
+   {
+    "decision": 7,
+    "choice": "pass"
+   },
+   {
+    "decision": 8,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 9,
+    "choice": "pass"
+   },
+   {
+    "decision": 10,
+    "choice": "pass"
+   },
+   {
+    "decision": 11,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 12,
+    "choice": "pass"
+   },
+   {
+    "decision": 13,
+    "choice": "pass"
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "completion",
+   "kind": "action_window"
+  },
+  {
+   "type": "card_count",
+   "card": 36346532,
+   "player": 0,
+   "location": "removed",
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 13179332,
+   "player": 0,
+   "location": "mzone",
+   "count": 1,
+   "position": "facedown_defense"
+  },
+  {
+   "type": "card_count",
+   "card": 73580471,
+   "player": 1,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "ea72a9139a695fc17994aad0b8dbe898baaa3b0167fdfc4598aed89e9cfbcebb"
+}

@@ -1,0 +1,14 @@
+--- a/c91677585.lua
++++ b/c91677585.lua
+@@ -15,8 +15,10 @@
+ 	return Duel.GetTurnPlayer()==tp and (Duel.GetCurrentPhase()>=PHASE_BATTLE_START and Duel.GetCurrentPhase()<=PHASE_BATTLE)
+ end
+ function c91677585.filter(c)
++	--has battled and declared exactly 1 attack; a monster that can already attack twice may be targeted
++	--(EFFECT_EXTRA_ATTACK values do not stack, so it still cannot attack 3 times)
+ 	return c:IsFaceup() and c:IsType(TYPE_XYZ)
+-		and c:GetBattledGroupCount()==1 and c:GetEffectCount(EFFECT_EXTRA_ATTACK)==0
++		and c:GetBattledGroupCount()>0 and c:GetAttackAnnouncedCount()==1
+ end
+ function c91677585.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c91677585.filter(chkc) end

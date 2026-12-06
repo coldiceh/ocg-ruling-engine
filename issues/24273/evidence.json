@@ -1,0 +1,156 @@
+{
+  "id": "24273",
+  "kind": "official-qa",
+  "cards": [
+    "解放之阿里阿德涅(98301564)",
+    "神之密告(78114463)",
+    "红色重启(23002292)",
+    "拥抱过咎的魔瞳(61822419)",
+    "恐啡肽狂龙·乔斯坦伯格隐形翼龙(74936480)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24273&request_locale=ja",
+  "ruling": "官方 24273：自己的「解放之阿里阿德涅」『反击陷阱卡发动要支付的基本分变成不需要』适用中，发动「神之密告」时告诉对方选哪个●发动，两个●都不支付基本分；「红色重启」从手卡发动时也不支付基本分，直接从手卡发动。「拥抱过咎的魔瞳」『自己为发动魔法·陷阱卡支付的基本分变成不需要』、「恐啡肽狂龙·乔斯坦伯格隐形翼龙」①『自己基本分2000以下时，发动陷阱卡要支付的基本分变成不需要』适用中也同样。",
+  "before": "修前：拥抱过咎的魔瞳或乔斯坦伯格隐形翼龙（基本分2000以下）的效果适用中，从手卡发动红色重启时仍要支付一半基本分。",
+  "change": "两张卡的『支付基本分变成不需要』（EFFECT_LPCOST_CHANGE）只认卡的发动本身（EFFECT_TYPE_ACTIVATE）；红色重启从手卡发动要付的基本分是记在『这张卡可以从手卡发动』（EFFECT_TRAP_ACT_IN_HAND）这个效果上的，所以没有免掉。照已经一致的阿里阿德涅的写法，把『从手卡发动』『盖放的回合发动』（EFFECT_TRAP_ACT_IN_HAND、EFFECT_TRAP_ACT_IN_SET_TURN）要付的基本分也算进去：c61822419.lua 第 67 行、c74936480.lua 第 43 行。",
+  "files": [
+    "c61822419.lua",
+    "c74936480.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-s61822419b.json",
+      "after": "auto-s61822419b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s74936480b.json",
+      "after": "auto-s74936480b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s61822419b-control1.json",
+      "after": "auto-s61822419b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s61822419b-control2.json",
+      "after": "auto-s61822419b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s61822419b-control3.json",
+      "after": "auto-s61822419b-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s74936480b-control1.json",
+      "after": "auto-s74936480b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s74936480b-control2.json",
+      "after": "auto-s74936480b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s74936480b-control3.json",
+      "after": "auto-s74936480b-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a1-adjacent.json",
+      "after": "auto-a1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a2-adjacent.json",
+      "after": "auto-a2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s61822419a1-adjacent.json",
+      "after": "auto-s61822419a1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s61822419a2-adjacent.json",
+      "after": "auto-s61822419a2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s74936480a1-adjacent.json",
+      "after": "auto-s74936480a1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-s74936480a2-adjacent.json",
+      "after": "auto-s74936480a2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

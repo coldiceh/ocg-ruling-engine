@@ -1,0 +1,11 @@
+--- a/script/c33609093.lua
++++ b/script/c33609093.lua
+@@ -20,7 +20,7 @@
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetDescription(aux.Stringid(33609093,1))
+ 	e3:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+-	e3:SetProperty(EFFECT_FLAG_DELAY)
++	e3:SetProperty(EFFECT_FLAG_DELAY+EFFECT_FLAG_ACTIVATE_CONDITION)
+ 	e3:SetCode(EVENT_TO_GRAVE)
+ 	e3:SetCountLimit(1,33609094)
+ 	e3:SetCondition(c33609093.tfcon)

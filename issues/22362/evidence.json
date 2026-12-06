@@ -1,0 +1,36 @@
+{
+  "id": "22362",
+  "kind": "official-qa",
+  "cards": [
+    "救金鱼(9251497)",
+    "落空哥布林(12057781)",
+    "活死人的呼声(97077563)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22362&request_locale=ja",
+  "ruling": "官方 22362：「救金鱼」的①效果（以对方墓地 1 只怪兽为对象发动，翻开自己卡组最上面的卡，是和对象怪兽属性相同的怪兽的话加入手卡、对象怪兽回到对方卡组，不是的话翻开的卡送去墓地、这张卡破坏）以对方墓地的「落空哥布林」为对象发动，对方连锁发动「活死人的呼声」把它特殊召唤、效果处理时它已经不在墓地的场合，效果的处理不适用，连『翻开自己卡组最上面的卡』在内全部不进行。",
+  "before": "修前：对象已经不在对方墓地时，引擎仍然翻开（双方确认）了自己卡组最上面的卡，之后才不进行其余处理。",
+  "change": "「救金鱼」脚本 c9251497.lua 第 28–41 行：先翻开卡组最上面的卡，再检查对象是否还有效。改成先检查对象，对象已经无效（或卡组没有卡）就什么都不做，之后的处理不变。",
+  "files": [
+    "c9251497.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

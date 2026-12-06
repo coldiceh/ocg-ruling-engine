@@ -1,0 +1,46 @@
+{
+  "id": "24013",
+  "kind": "official-qa",
+  "cards": [
+    "科技属 戟炮手(97836203)",
+    "月之书(14087893)",
+    "强制脱出装置(94192409)",
+    "岛龟(4042268)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24013&request_locale=ja",
+  "ruling": "官方 24013：对怪兽的反转召唤发动了「科技属 戟炮手」①（自己或对方把怪兽召唤·反转召唤·特殊召唤之际：这张卡在场上表侧表示存在的场合，那个无效，那些怪兽破坏）。在这个连锁上，正要反转召唤的怪兽当作怪兽区域的表侧表示怪兽（是效果怪兽的话，它的效果还没有发动或适用），可以作为效果的对象。无效反转召唤的效果在处理时，只有那只怪兽仍表侧表示存在于怪兽区域，才无效那次反转召唤；否则不适用。(A) 可以对它发动「月之书」，适用后戟炮手的效果不适用，那只怪兽以里侧守备表示留在怪兽区域。(B) 可以对它发动「强制脱出装置」，适用后戟炮手的效果不适用，那只怪兽留在手卡。",
+  "before": "修前：(A)「月之书」把那只怪兽变回里侧守备表示后，戟炮手处理时仍把它破坏；(B)「强制脱出装置」把它弹回手卡后，戟炮手处理时把手卡里的它破坏送去墓地。",
+  "change": "「科技属 戟炮手」脚本 c97836203.lua 的效果处理（第 54 行起）先『无效召唤』，再无条件『破坏那些怪兽』。内核在怪兽离场、或从表侧变成里侧时已经清掉『正在反转召唤』的状态，所以『无效召唤』这一步本来就不生效，但随后的破坏照样执行。第 57 行加一句：处理的是反转召唤、而那只怪兽已经不在『正在反转召唤』的状态时，整个效果不处理。对通常召唤、特殊召唤的处理不变。",
+  "files": [
+    "c97836203.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "no-response.json",
+      "after": "no-response.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

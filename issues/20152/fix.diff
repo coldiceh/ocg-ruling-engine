@@ -1,0 +1,17 @@
+--- a/c15248873.lua
++++ b/c15248873.lua
+@@ -17,7 +17,13 @@
+ 	return c:IsType(TYPE_FIELD) and c:GetActivateEffect():IsActivatable(tp,true,true)
+ end
+ function c15248873.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.IsExistingMatchingCard(c15248873.filter,tp,LOCATION_DECK,0,1,nil,tp) end
++	if chk==0 then
++		--activated from the hand, this card is one more spell/trap card on the field when the field spell is activated:
++		--under a limit on spell/trap cards (EFFECT_MAX_SZONE) one more place must be left for the field spell
++		if e:GetHandler():IsLocation(LOCATION_HAND) and Duel.IsPlayerAffectedByEffect(tp,EFFECT_MAX_SZONE)
++			and Duel.GetLocationCount(tp,LOCATION_SZONE)<2 then return false end
++		return Duel.IsExistingMatchingCard(c15248873.filter,tp,LOCATION_DECK,0,1,nil,tp)
++	end
+ 	if not Duel.CheckPhaseActivity() then e:SetLabel(1) else e:SetLabel(0) end
+ end
+ function c15248873.operation(e,tp,eg,ep,ev,re,r,rp)

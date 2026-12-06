@@ -1,0 +1,10 @@
+--- a/c9334391.lua
++++ b/c9334391.lua
+@@ -25,6 +25,7 @@
+ 	Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
+ end
+ function c9334391.activate(e,tp,eg,ep,ev,re,r,rp)
++	if Duel.GetLocationCount(tp,LOCATION_SZONE)<=0 then return end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+ 	local g1=Duel.SelectMatchingCard(tp,c9334391.thfilter,tp,LOCATION_DECK,0,1,1,nil,tp)
+ 	if g1:GetCount()>0 and Duel.SendtoHand(g1,nil,REASON_EFFECT)~=0

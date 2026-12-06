@@ -1,0 +1,101 @@
+{
+  "id": "22667",
+  "kind": "official-qa",
+  "cards": [
+    "地狱公路巡警(13521194)",
+    "蜂军-连击之双弩蜂(54772065)",
+    "蜂军巢(25221249)",
+    "活死人的呼声(97077563)",
+    "门之防壁(8102334)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22667&request_locale=ja",
+  "ruling": "官方 22667：自己用「地狱公路巡警」选择对方的「蜂军-连击之双弩蜂」作为攻击对象时，对方发动「蜂军巢」的①效果（从手卡·卡组把 1 只「蜂军」怪兽特殊召唤，给这张卡放置 1 个指示物，那之后战斗阶段结束），自己连锁发动「活死人的呼声」把墓地的「门之防壁」特殊召唤。这时「蜂军巢」的效果在「门之防壁」的①效果（对方不能给场上的卡放置指示物）适用的状态下处理：对方特殊召唤「蜂军」怪兽，但不能放置指示物，所以『那之后，战斗阶段结束』不适用，发生攻击的卷回。另外，「门之防壁」已经在场、效果适用中时，不能发动「蜂军巢」的效果。",
+  "before": "修前：门之防壁的效果适用中、指示物放不上去时，「蜂军巢」仍然结束了战斗阶段，没有发生攻击的卷回。另外，能特殊召唤的「蜂军」怪兽只在手卡时，「蜂军巢」可以发动，处理时却什么都不特殊召唤（只从卡组选）。",
+  "change": "「蜂军巢」脚本 c25221249.lua 第 46 行：用 AddCounter(...)~=0 判断“指示物放置成功”，但 AddCounter 返回的是真/假，在 Lua 里 false~=0 也成立，所以没放上指示物也会结束战斗阶段。去掉 ~=0，直接用 AddCounter 的返回值判断。另外第 45 行处理时只从卡组选要特殊召唤的怪兽，卡文和官方都是『从手卡·卡组』（发动时的检查本来就查了手卡和卡组），改成从手卡·卡组选。",
+  "files": [
+    "c25221249.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "nest-from-hand-full.json",
+      "after": "nest-from-hand-full.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "nest-hand-and-deck-pick-hand.json",
+      "after": "nest-hand-and-deck-pick-hand.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "nest-hand-no-gate.json",
+      "after": "nest-hand-no-gate.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "nest-hand-and-deck-pick-deck.json",
+      "after": "nest-hand-and-deck-pick-deck.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "nest-from-deck.json",
+      "after": "nest-from-deck.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "nest-no-gate-both-pick-deck.json",
+      "after": "nest-no-gate-both-pick-deck.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

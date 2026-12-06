@@ -1,0 +1,23 @@
+--- a/c30459350.lua
++++ b/c30459350.lua
+@@ -14,4 +14,20 @@
+ 	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+ 	e2:SetTargetRange(1,1)
+ 	c:RegisterEffect(e2)
++	--this card's own effect stops applying to it once it leaves the field, so while an effect that banishes cards
++	--sent to the GY instead applies to it (e.g. Macro Cosmos), it cannot be sent to the GY as a cost
++	local e3=Effect.CreateEffect(c)
++	e3:SetType(EFFECT_TYPE_SINGLE)
++	e3:SetProperty(EFFECT_FLAG_SINGLE_RANGE+EFFECT_FLAG_CANNOT_DISABLE)
++	e3:SetCode(EFFECT_CANNOT_TO_GRAVE_AS_COST)
++	e3:SetRange(LOCATION_SZONE)
++	e3:SetCondition(c30459350.costcon)
++	c:RegisterEffect(e3)
++end
++function c30459350.costcon(e)
++	for _,te in ipairs({e:GetHandler():IsHasEffect(EFFECT_TO_GRAVE_REDIRECT)}) do
++		local v=te:GetValue()
++		if type(v)=="number" and v&LOCATION_REMOVED~=0 then return true end
++	end
++	return false
+ end

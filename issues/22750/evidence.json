@@ -1,0 +1,36 @@
+{
+  "id": "22750",
+  "kind": "official-qa",
+  "cards": [
+    "剑斗兽 女斗(52502677)",
+    "禁忌的圣杯(25789292)",
+    "剑斗兽 亚历山大(42592719)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22750&request_locale=ja",
+  "ruling": "官方 22750：自己怪兽区域有因自身①『这张卡被「剑斗兽」怪兽的效果特殊召唤成功的场合，从卡组·额外卡组把「剑斗兽 女斗」以外的 1 只「剑斗兽」怪兽送去墓地才能发动。直到结束阶段，这张卡变成和送去墓地的怪兽相同的等级，当作同名卡使用』而等级变成 6、卡名当作「剑斗兽 亚历山大」的「剑斗兽 女斗」。这时「禁忌的圣杯」的效果适用、它的怪兽效果被无效的场合，等级回到「剑斗兽 女斗」原本的 4，卡名则直到这个回合的结束阶段仍当作「剑斗兽 亚历山大」。",
+  "before": "修前：被「禁忌的圣杯」无效之后，「剑斗兽 女斗」的等级仍是 6（卡名当作「剑斗兽 亚历山大」这点本来就对）。",
+  "change": "「剑斗兽 女斗」脚本 c52502677.lua 第 50 行：改变等级的效果是从改变卡名的效果复制出来的，连『不会被无效』的属性也一起复制了，所以怪兽效果被无效后等级仍保持。复制后去掉等级这一条的『不会被无效』，卡名那一条不变。",
+  "files": [
+    "c52502677.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

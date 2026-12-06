@@ -1,0 +1,16 @@
+--- a/c45001322.lua
++++ b/c45001322.lua
+@@ -57,11 +57,11 @@
+ 	return c==e:GetHandler() and r==REASON_EFFECT
+ end
+ function s.regop(e,tp,eg,ep,ev,re,r,rp)
+-	e:GetHandler():RegisterFlagEffect(id,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_CHAIN,0,1)
++	e:GetHandler():RegisterFlagEffect(id+o,RESET_EVENT+RESETS_STANDARD-RESET_TURN_SET+RESET_CHAIN,0,1)
+ end
+ function s.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	return ep~=tp and c:GetAttack()<3000 and c:GetFlagEffect(id)~=0
++	return ep~=tp and c:GetAttack()<3000 and c:GetFlagEffect(id+o)~=0
+ end
+ function s.atkop(e,tp,eg,ep,ev,re,r,rp)
+ 	Duel.Hint(HINT_CARD,0,id)

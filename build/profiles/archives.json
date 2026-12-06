@@ -1,0 +1,67 @@
+{
+ "stable-base": {
+  "file": "stable-base.tar.gz",
+  "sha256": "8dfbf0f3b6c97504a1f773e2c6b3a2dab902d6e2ec93e1746d704b16e9629b68",
+  "files": 13753
+ },
+ "stable-fix": {
+  "file": "stable-fix.tar.gz",
+  "sha256": "f9d16ccc87da7a7b91550f0588751375f1cedafa6dc29c87b96777ac6c3fceac",
+  "files": 801
+ },
+ "upstream-base": {
+  "file": "upstream-base.tar.gz",
+  "sha256": "12f045b7d82eaa6aa75ac663ae905df01f25faeb0b01ad25013bf12765b083b7",
+  "files": 24
+ },
+ "upstream-fix": {
+  "file": "upstream-fix.tar.gz",
+  "sha256": "09db11e6d293588f9dcd35e3b952f44719afd59631bdbaf26aabfc15057422f7",
+  "files": 802
+ },
+ "mycard-review-base": {
+  "file": "mycard-review-base.tar.gz",
+  "sha256": "2e8dbe5184bf83148b440422b1246ef50936f69b3ea520981333a6dd0757583b",
+  "files": 1
+ },
+ "mycard-review-fix": {
+  "file": "mycard-review-fix.tar.gz",
+  "sha256": "f9d16ccc87da7a7b91550f0588751375f1cedafa6dc29c87b96777ac6c3fceac",
+  "files": 801
+ },
+ "upstream-fixed-12645-7965": {
+  "file": "upstream-fixed-12645-7965.tar.gz",
+  "sha256": "0d119a48ee666ed92b3eb5afe2c3c4f2ee711613dd3f8d5f2adecd3982a49492",
+  "files": 4
+ },
+ "mycard-fixed-12645-7965": {
+  "file": "mycard-fixed-12645-7965.tar.gz",
+  "sha256": "0d119a48ee666ed92b3eb5afe2c3c4f2ee711613dd3f8d5f2adecd3982a49492",
+  "files": 4
+ },
+ "stable-12645-7965": {
+  "file": "stable-12645-7965.tar.gz",
+  "sha256": "0d119a48ee666ed92b3eb5afe2c3c4f2ee711613dd3f8d5f2adecd3982a49492",
+  "files": 4
+ },
+ "16718-client-d5dfaeec25c2": {
+  "file": "16718-client-d5dfaeec25c2.tar.gz",
+  "sha256": "57ba203168861121b2bc3c154322476831db8b0850db2ab477325ac7793759b6",
+  "files": 1
+ },
+ "18887-option-labels-replay": {
+  "file": "18887-option-labels-replay.tar.gz",
+  "sha256": "100f70ea807512700d7ed75e2ea640a88071b8d97149832aeb0261ca4b0cfbb9",
+  "files": 1
+ },
+ "18887-option-labels-stable": {
+  "file": "18887-option-labels-stable.tar.gz",
+  "sha256": "d84c4f71807471bf99914bc6a73c442623e2cdebfb93b523c7f572beb536a0d0",
+  "files": 1
+ },
+ "rulings-11267-12645-18723": {
+  "file": "rulings-11267-12645-18723.tar.gz",
+  "sha256": "774658abaaaf55237fa05deccccc115a6c19e5206e89f5e9617a8184f93d7e02",
+  "files": 16
+ }
+}

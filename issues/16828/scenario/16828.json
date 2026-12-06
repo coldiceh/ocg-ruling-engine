@@ -1,0 +1,218 @@
+{
+ "qa_id": 16828,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 68124775,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "synchro",
+       "from": "extra"
+      }
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 2542230,
+      "position": "facedown"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 40640057,
+      "position": "faceup_attack"
+     }
+    ],
+    "szone": [
+     {
+      "seq": 0,
+      "code": 97077563,
+      "position": "facedown"
+     }
+    ],
+    "grave": [
+     26202165
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 2542230,
+     "from": "szone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 68124775,
+       "controller": 0,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "to_bp"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "battle",
+    "choose": {
+     "cmd": "attack",
+     "card": 68124775,
+     "from": "mzone"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 40640057,
+       "controller": 1,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "chain",
+    "choose": {
+     "card": 97077563,
+     "from": "szone"
+    },
+    "at": "attack_declaration"
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26202165,
+       "controller": 1,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 3
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "yesno",
+    "choose": {
+     "answer": false
+    },
+    "note": "desc 30 战斗回卷，是否继续攻击？→ 否（取消攻击）"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 2542230,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 2542230,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 0,
+    "location": "mzone",
+    "seq": 2,
+    "card": 68124775
+   }
+  },
+  {
+   "type": "chaining_count",
+   "card": 97077563,
+   "player": 1,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 26202165,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "event",
+   "event": "battle",
+   "present": false
+  }
+ ],
+ "assertions": [
+  {
+   "type": "card_state",
+   "card": 40640057,
+   "player": 1,
+   "location": "mzone",
+   "field": "disabled",
+   "value": false
+  },
+  {
+   "type": "card_state",
+   "card": 26202165,
+   "player": 1,
+   "location": "mzone",
+   "field": "disabled",
+   "value": false
+  }
+ ]
+}

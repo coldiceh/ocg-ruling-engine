@@ -1,0 +1,94 @@
+{
+  "id": "19576",
+  "kind": "official-qa",
+  "cards": [
+    "水晶机巧-绿晶龟(56049970)",
+    "水晶机巧-烟晶虎(83443619)",
+    "水晶机巧-紫晶龙(29838323)",
+    "水晶机巧-红晶雀(55326322)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19576&request_locale=ja",
+  "ruling": "官方 19576：「水晶机巧-绿晶龟」的①（以自己场上 1 张表侧表示的卡为对象才能发动：那张卡破坏，从卡组把 1 只「水晶机巧」调整特殊召唤）是从卡组特殊召唤怪兽的效果。自己的主要怪兽区域 5 格都有怪兽时发动，要以自己主要怪兽区域的表侧表示怪兽为对象；不能以自己魔法与陷阱区域、场地区域的表侧表示的卡，或额外怪兽区域的自己怪兽为对象发动。「水晶机巧-烟晶虎」「水晶机巧-紫晶龙」「水晶机巧-红晶雀」同样处理。",
+  "before": "修前：主要怪兽区域 5 格全满时，引擎已经不让选魔法与陷阱区域、场地区域的卡，但仍然可以选额外怪兽区域的自己怪兽当对象；破坏它之后主要怪兽区域还是满的，卡组的调整特殊召唤不出来。",
+  "change": "四张卡的脚本 c56049970.lua、c83443619.lua、c29838323.lua、c55326322.lua（①的对象条件 desfilter 和对象选择）：主要怪兽区域没有空格时，原来只把可选范围缩到『怪兽区域』（LOCATION_MZONE），而怪兽区域也包括额外怪兽区域。在对象条件里加上『这张卡离开后，自己的主要怪兽区域能空出格子』（Duel.GetMZoneCount(tp,c)>0）。主要怪兽区域有空格时，可选范围和原来一样。",
+  "files": [
+    "c29838323.lua",
+    "c55326322.lua",
+    "c56049970.lua",
+    "c83443619.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s83443619.json",
+      "after": "auto-s83443619-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s29838323.json",
+      "after": "auto-s29838323-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-s55326322.json",
+      "after": "auto-s55326322-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s29838323-control1.json",
+      "after": "auto-s29838323-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s55326322-control1.json",
+      "after": "auto-s55326322-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-s83443619-control1.json",
+      "after": "auto-s83443619-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

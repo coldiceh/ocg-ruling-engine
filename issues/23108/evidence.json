@@ -1,0 +1,82 @@
+{
+  "id": "23108",
+  "kind": "official-qa",
+  "cards": [
+    "梦魔镜的使徒-涅洛伊(18189187)",
+    "魔术礼帽(81210420)",
+    "圣光之梦魔镜(74665651)",
+    "黯黑之梦魔镜(1050355)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23108&request_locale=ja",
+  "ruling": "官方 23108：战斗阶段中，「魔术礼帽」的效果把「圣光之梦魔镜」当作怪兽盖放，之后那张「圣光之梦魔镜」变成了表侧表示。这种情况下场上也存在「圣光之梦魔镜」，所以「梦魔镜的使徒-涅洛伊」的②可以发动，『场上有「圣光之梦魔镜」存在的场合，可以选对方场上 1 张魔法·陷阱卡回到持有者手卡』的处理也能适用。",
+  "before": "修前：「圣光之梦魔镜」作为表侧表示的怪兽在怪兽区域时，「梦魔镜的使徒-涅洛伊」的②不询问、也不进行把对方魔法·陷阱卡弹回手卡的处理（只进行了「黯黑之梦魔镜」那部分的抽卡）。另外，「黯黑之梦魔镜」只在怪兽区域（表侧表示）、场地区域没有时，②的抽卡也不进行。",
+  "change": "「梦魔镜的使徒-涅洛伊」脚本 c18189187.lua 第 63 行和第 72 行：判断『场上有「圣光之梦魔镜」存在』时只查场地区域（IsEnvironment 指定了 LOCATION_FZONE），怪兽区域里表侧表示的「圣光之梦魔镜」没有被算进去。改为查整个场上（LOCATION_ONFIELD，表侧表示的才算）。同一个效果里判断『场上有「黯黑之梦魔镜」存在』的第 66 行和第 82 行也一样只查场地区域，同样改为查整个场上。",
+  "files": [
+    "c18189187.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "dark-monster-only-draws.json",
+      "after": "dark-monster-only-draws.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control2.json",
+      "after": "auto-b1-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "dark-field-control.json",
+      "after": "dark-field-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "dark-monster-facedown-no-draw.json",
+      "after": "dark-monster-facedown-no-draw.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "dark-monster-facedown-field-draws.json",
+      "after": "dark-monster-facedown-field-draws.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

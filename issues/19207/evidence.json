@@ -1,0 +1,53 @@
+{
+  "id": "19207",
+  "kind": "official-qa",
+  "cards": [
+    "方界轮回(71442223)",
+    "金色零件(55010259)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19207&request_locale=ja",
+  "ruling": "官方 19207：自己手卡有 4 星以下「方界」怪兽的状况下，对方的「金色零件」直接攻击宣言时，自己以连锁 1 发动「方界轮回」；连锁它发动的效果让自己手卡的 4 星以下「方界」怪兽一只也没有了。这时「方界轮回」照卡文处理：对方把同名怪兽尽可能从手卡·卡组·墓地攻击表示特殊召唤，作为对象的怪兽和这样特殊召唤的怪兽攻击力变成 0、各放 1 个方界指示物（不能攻击，效果无效化）；因为手卡没有 4 星以下的「方界」怪兽，『那之后，从手卡特殊召唤「方界」怪兽』不进行。「方界轮回」特殊召唤「金色零件」之后没有再进行别的处理，所以这一连串连锁处理完后，这次特殊召唤的「金色零件」可以发动①的效果（但效果被无效）。",
+  "before": "修前：手卡没有「方界」怪兽、『那之后』的特殊召唤不进行时，引擎仍在特殊召唤「金色零件」之后插入了一次『那之后』的分隔，于是对方特殊召唤的「金色零件」的①被当成错过时点，不能发动。",
+  "change": "「方界轮回」脚本 c71442223.lua 第 65–71 行：放完方界指示物后，不管手卡有没有能特殊召唤的「方界」怪兽，都先执行 Duel.BreakEffect()（把之后的处理当成『那之后』的另一步），这会让前面那次特殊召唤的『……时』诱发效果错过时点。改成先找手卡里能特殊召唤的 4 星以下「方界」怪兽，有的时候才分隔并特殊召唤。手卡有的时候处理和原来一样（这时「金色零件」照常错过时点，题包局面 False.json 修后仍然符合）。",
+  "files": [
+    "c71442223.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "activate-negated.json",
+      "after": "activate-negated.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

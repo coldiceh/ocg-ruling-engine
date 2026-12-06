@@ -1,0 +1,60 @@
+{
+ "id": "7105",
+ "before": {
+  "engine_profile": "legacy",
+  "source_yrp_sha256": "74a4d8f95b91dfde0b3fdf9cd0c74ee01e93fcbdb8f1d7e7f484130928e60ef6",
+  "source_lua_sha256": "71412a1de983002b96998dc8943eaf035f8907d9a9414eb85daa2765b96cfd0a",
+  "gif_start_seconds": 8.3,
+  "gif_length_seconds": 6.07,
+  "files": {
+   "before.mp4": {
+    "sha256": "0a0ec1ad61af233947428e7a69880408c92527d0194dca4f6c35c0a21c76a13a",
+    "bytes": 828800
+   },
+   "before.gif": {
+    "sha256": "1281701c1cad36a8ecadd27a814746900266799b42eb4bac70b84ab3614b22e6",
+    "bytes": 379567
+   }
+  },
+  "recorded_sha256": {
+   "client": "ebaf517084da242445efa50db4c46c3df00734cb730b3fff2be466617e210972",
+   "card_database": "ff10122aacffb77224310245b790ac59bc404f20111a5d76f8889da05ec55ec2",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "ccd1e4cc00d83e4b6b1589129d3a4736d342d786b20d5860a7f5f917f96310ff"
+  },
+  "base_revisions": {
+   "core": "6a56aa0",
+   "scripts": "7aaa890",
+   "database": "2ec5397"
+  }
+ },
+ "after": {
+  "engine_profile": "legacy",
+  "source_yrp_sha256": "15f7c81395feb8da7daabf10e0bbc6da0929638968283acf443a83a286f3ab19",
+  "source_lua_sha256": "71412a1de983002b96998dc8943eaf035f8907d9a9414eb85daa2765b96cfd0a",
+  "gif_start_seconds": 8.7,
+  "gif_length_seconds": 6.93,
+  "files": {
+   "after.mp4": {
+    "sha256": "b56ada191e1f462435f6fecb2bdc19a367d857be7b103077a67c20b94721a716",
+    "bytes": 837924
+   },
+   "after.gif": {
+    "sha256": "9b33d154abae18aeb2c54991528ab96f912855ef399fc4061853dcd685a6ca26",
+    "bytes": 382490
+   }
+  },
+  "patch_sha256": "ddc138400503b162b49f71f813740573b955aeeb5b091c8d9b5a2ac80c030f48",
+  "recorded_sha256": {
+   "client": "ebaf517084da242445efa50db4c46c3df00734cb730b3fff2be466617e210972",
+   "card_database": "ff10122aacffb77224310245b790ac59bc404f20111a5d76f8889da05ec55ec2",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "b57e1ab5c03686ba49c89b80712dbdebf78a045f82afabf0a4d3714ea171a56f"
+  },
+  "base_revisions": {
+   "core": "6a56aa0",
+   "scripts": "7aaa890",
+   "database": "2ec5397"
+  }
+ }
+}

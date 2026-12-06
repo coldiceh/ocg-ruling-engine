@@ -1,0 +1,35 @@
+{
+  "id": "6539",
+  "kind": "official-qa",
+  "cards": [
+    "邪神 神之化身(21208154)",
+    "邪神 恐惧之源(62180201)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6539&request_locale=ja",
+  "ruling": "官方 6539：「邪神 神之化身」和「邪神 恐惧之源」都在场上的场合，后召唤到场上的那只怪兽的效果最终适用。「邪神 恐惧之源」在场时后召唤「邪神 神之化身」的场合，最终适用「邪神 神之化身」的效果，它的攻击力·守备力是（它以外）攻击力最高的怪兽的攻击力+100。「邪神 神之化身」在场时后召唤「邪神 恐惧之源」的场合，最终适用「邪神 恐惧之源」的效果，「邪神 神之化身」的攻击力·守备力变成一半。",
+  "before": "修前：「邪神 恐惧之源」在场时后召唤「邪神 神之化身」，神之化身的攻守仍被恐惧之源减半（场上只有这两只时是 2050，官方是 4100）。",
+  "change": "引擎计算攻守时，同一类“最终设定”效果按出场先后适用，但卡自身的这类效果总排在别的卡的效果前面。「邪神 神之化身」把自身攻守设为“最高攻击力+100”的效果原来写成自身效果，所以不管谁后召唤，「邪神 恐惧之源」的减半总在最后。脚本 c21208154.lua 第 22–31 行把它改成只对自己适用的场地效果（第 63–65 行是对象判断），这样两只邪神的效果按各自出场的先后适用，后召唤的那只最后适用。神之化身先在场、后召唤恐惧之源的场合仍然减半（分支 b 仍一致）。",
+  "files": [
+    "c21208154.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

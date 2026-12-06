@@ -1,0 +1,36 @@
+{
+  "id": "12641",
+  "kind": "official-qa",
+  "cards": [
+    "古代的机械融合(64061284)",
+    "古代的机械巨人(83104731)",
+    "禁忌的圣枪(27243130)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12641&request_locale=ja",
+  "ruling": "官方 12641：自己怪兽区只有适用着「禁忌的圣枪」效果（不受这张卡以外的魔法·陷阱卡的效果影响）的「古代的机械巨人」时，它不受魔法卡的效果影响，不能作为融合素材；所以除非只用自己手卡的怪兽就凑齐「古代机械」融合怪兽的一组融合素材、能够融合召唤，否则「古代的机械融合」本身就不能发动。",
+  "before": "修前：只有受「禁忌的圣枪」影响的「古代的机械巨人」在场、手卡凑不齐素材时，引擎仍允许发动「古代的机械融合」；发动后取不了素材，什么都没融合召唤。",
+  "change": "「古代的机械融合」脚本 c64061284.lua 第 34 行：发动时检查能否融合召唤，用的场上·手卡素材没有排除『不受这张卡效果影响』的怪兽（处理时第 56 行有排除），于是把受圣枪影响的巨人当成了可用素材，连带也把卡组的怪兽算成可用素材。改成发动时也先排除不受这张卡效果影响的怪兽。手卡凑得齐一组素材时仍然可以发动。",
+  "files": [
+    "c64061284.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

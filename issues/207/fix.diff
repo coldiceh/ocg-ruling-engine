@@ -1,0 +1,11 @@
+--- a/c9074847.lua
++++ b/c9074847.lua
+@@ -11,7 +11,7 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c9074847.confilter(c,tp)
+-	return c:IsControler(tp) and c:IsPreviousLocation(LOCATION_MZONE)
++	return c:IsControler(tp) and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousControler(tp)
+ end
+ function c9074847.condition(e,tp,eg,ep,ev,re,r,rp)
+ 	return rp==1-tp and eg:IsExists(c9074847.confilter,1,nil,tp)

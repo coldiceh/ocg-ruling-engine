@@ -1,0 +1,107 @@
+--- a/c27157996.lua
++++ b/c27157996.lua
+@@ -38,7 +38,9 @@
+ function c27157996.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(c27157996.filter,tp,LOCATION_MZONE,0,nil)
+ 	if Duel.Remove(g,POS_FACEUP,REASON_EFFECT)~=0 then
+-		local ct=Duel.GetOperatedGroup():Filter(Card.IsLocation,nil,LOCATION_REMOVED):GetCount()
++		local og=Duel.GetOperatedGroup():Filter(Card.IsLocation,nil,LOCATION_REMOVED)
++		--cards banished by their own "banish it when it leaves the field" are not banished by this effect
++		local ct=(og-og:Filter(Card.IsReason,nil,REASON_REDIRECT)):GetCount()
+ 		local sg=Duel.GetMatchingGroup(c27157996.spfilter,tp,LOCATION_REMOVED,0,nil,e,tp)
+ 		local ft=Duel.GetLocationCount(tp,LOCATION_MZONE)
+ 		if ft>1 and Duel.IsPlayerAffectedByEffect(tp,59822133) then ft=1 end
+--- a/c33282498.lua
++++ b/c33282498.lua
+@@ -43,6 +43,8 @@
+ function c33282498.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(c33282498.filter,tp,0,LOCATION_ONFIELD,nil)
+ 	local ct=Duel.Remove(g,POS_FACEUP,REASON_EFFECT)
++	--cards banished by their own "banish it when it leaves the field" are not banished by this effect
++	if ct>0 then ct=ct-Duel.GetOperatedGroup():FilterCount(Card.IsReason,nil,REASON_REDIRECT) end
+ 	local c=e:GetHandler()
+ 	if ct>0 and c:IsFaceup() and c:IsRelateToEffect(e) then
+ 		local e1=Effect.CreateEffect(c)
+--- a/c3429238.lua
++++ b/c3429238.lua
+@@ -75,7 +75,8 @@
+ 	local g=Duel.SelectMatchingCard(tp,aux.TRUE,tp,LOCATION_HAND,0,1,1,nil)
+ 	if g:GetCount()>0 then
+ 		Duel.SendtoGrave(g,REASON_EFFECT+REASON_DISCARD)
+-		if c:IsRelateToEffect(e) and Duel.Remove(e:GetHandler(),POS_FACEUP,REASON_EFFECT)~=0 then
++		if c:IsRelateToEffect(e) and Duel.Remove(e:GetHandler(),POS_FACEUP,REASON_EFFECT)~=0
++			and not c:IsReason(REASON_REDIRECT) then
+ 			e:GetHandler():RegisterFlagEffect(3429238,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_STANDBY+RESET_SELF_TURN,0,1)
+ 		end
+ 	end
+--- a/c40155014.lua
++++ b/c40155014.lua
+@@ -41,7 +41,7 @@
+ function s.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+ 	if not tc:IsRelateToEffect(e) or Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)<1
+-		or not tc:IsLocation(LOCATION_REMOVED) then return end
++		or not tc:IsLocation(LOCATION_REMOVED) or tc:IsReason(REASON_REDIRECT) then return end
+ 	tc:RegisterFlagEffect(id,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_STANDBY,0,2)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+--- a/c41424250.lua
++++ b/c41424250.lua
+@@ -98,7 +98,9 @@
+ 	if aux.NecroValleyNegateCheck(ckg) then return end
+ 	local g=Duel.GetMatchingGroup(Card.IsAbleToRemove,tp,0,LOCATION_ONFIELD+LOCATION_GRAVE,nil)
+ 	if g:GetCount()>0 and Duel.Remove(g,POS_FACEUP,REASON_EFFECT)~=0 then
+-		local dam=Duel.GetOperatedGroup():Filter(Card.IsLocation,nil,LOCATION_REMOVED):GetCount()
++		local og=Duel.GetOperatedGroup():Filter(Card.IsLocation,nil,LOCATION_REMOVED)
++		--cards banished by their own "banish it when it leaves the field" are not banished by this effect
++		local dam=(og-og:Filter(Card.IsReason,nil,REASON_REDIRECT)):GetCount()
+ 		if dam>0 then
+ 			Duel.Damage(1-tp,dam*500,REASON_EFFECT)
+ 		end
+--- a/c43889633.lua
++++ b/c43889633.lua
+@@ -44,7 +44,8 @@
+ end
+ function c43889633.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc and tc:IsRelateToEffect(e) and tc:IsRace(RACE_FISH+RACE_SEASERPENT+RACE_AQUA) and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)~=0 and tc:IsLocation(LOCATION_REMOVED) then
++	if tc and tc:IsRelateToEffect(e) and tc:IsRace(RACE_FISH+RACE_SEASERPENT+RACE_AQUA) and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)~=0 and tc:IsLocation(LOCATION_REMOVED)
++		and not tc:IsReason(REASON_REDIRECT) then
+ 		local fid=e:GetHandler():GetFieldID()
+ 		tc:RegisterFlagEffect(43889634,RESET_EVENT+RESETS_STANDARD,0,1,fid)
+ 	end
+--- a/c60080151.lua
++++ b/c60080151.lua
+@@ -23,7 +23,8 @@
+ 	local tc=Duel.GetAttacker()
+ 	if tc and tc:IsAttackable() and tc:IsRelateToBattle() and not tc:IsStatus(STATUS_ATTACK_CANCELED) then
+ 		local dam=tc:GetAttack()
+-		if Duel.Damage(tp,dam,REASON_EFFECT)>0 and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)>0 and tc:IsLocation(LOCATION_REMOVED) then
++		if Duel.Damage(tp,dam,REASON_EFFECT)>0 and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)>0 and tc:IsLocation(LOCATION_REMOVED)
++			and not tc:IsReason(REASON_REDIRECT) then
+ 			local e1=Effect.CreateEffect(e:GetHandler())
+ 			e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 			e1:SetCountLimit(1)
+--- a/c61264008.lua
++++ b/c61264008.lua
+@@ -28,7 +28,7 @@
+ 	local tc=Duel.GetFirstTarget()
+ 	if tc:IsRelateToEffect(e) then
+ 		local ttp=tc:GetControler()
+-		if Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)~=0 then
++		if Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)~=0 and not tc:IsReason(REASON_REDIRECT) then
+ 			local g=Duel.GetOperatedGroup()
+ 			local tc2=g:GetFirst()
+ 			local code=tc2:GetOriginalCode()
+--- a/c71587526.lua
++++ b/c71587526.lua
+@@ -31,7 +31,8 @@
+ end
+ function c71587526.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=Duel.GetFirstTarget()
+-	if tc:IsFaceup() and tc:IsRelateToEffect(e) and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)~=0 then
++	if tc:IsFaceup() and tc:IsRelateToEffect(e) and Duel.Remove(tc,POS_FACEUP,REASON_EFFECT)~=0
++		and not tc:IsReason(REASON_REDIRECT) then
+ 		local rg=Duel.GetMatchingGroup(c71587526.rfilter,tp,0,LOCATION_GRAVE,nil,tc)
+ 		if #rg>0 then
+ 			Duel.BreakEffect()

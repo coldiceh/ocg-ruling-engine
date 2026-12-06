@@ -1,0 +1,53 @@
+{
+ "id": "103",
+ "before": {
+  "engine_profile": "upstream-original",
+  "source_yrp_sha256": "8faae7d9b87c0d383350cd6bbb66b813694b4149e2652123d8c96739441c71b1",
+  "source_lua_sha256": "66b39b0afebbf90447803c51a15bc587f147241f98d1ad7eba0e8cdd4b6b71f4",
+  "gif_start_seconds": 6.1,
+  "gif_length_seconds": 6.7,
+  "files": {
+   "before.mp4": {
+    "sha256": "af0b3206bce123bc9b48d0439f54f37654e5fb860d8b8eb5c670d5a9777975d0",
+    "bytes": 654828
+   },
+   "before.gif": {
+    "sha256": "1a84d73a72e40e494442836822f66d63585fde286a9c799c13c82e56c7d3d6e2",
+    "bytes": 446595
+   }
+  },
+  "recorded_sha256": {
+   "client": "aea0971be2f901f9f3cbeba1f673d8709207757a90fdfbdd82d747073dba9a2b",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "0e93da289f10b648db8e7e2d4611645cb32271f22e26042c28c9399fd085e95f",
+   "source_tree": "f4c1330f3fd1acf590f7eeca20699aec140bf8971bd444abdbcf46101689ccea",
+   "native_core": "5afc57a4f04a03c7952114fbbcdcf449354e3ba4ad38493bff51a5d468c08124"
+  }
+ },
+ "after": {
+  "engine_profile": "upstream-replay-20261205",
+  "source_yrp_sha256": "5ff373d0d2c59f2936945973085731bc8116b1eb20d3369af7bd796c7e918ddf",
+  "source_lua_sha256": "66b39b0afebbf90447803c51a15bc587f147241f98d1ad7eba0e8cdd4b6b71f4",
+  "gif_start_seconds": 5.7,
+  "gif_length_seconds": 6.2,
+  "files": {
+   "after.mp4": {
+    "sha256": "1f1721593a513428723f5a97cbdcbe00cf3d543ad2b132840a834160ec6d7b48",
+    "bytes": 598406
+   },
+   "after.gif": {
+    "sha256": "d21219e450ed48360d0d9225f67e879f46033a067bab29b7f0b41a8db2f2241a",
+    "bytes": 410307
+   }
+  },
+  "recorded_sha256": {
+   "client": "1b6077b28cee2d92759ce8084ce6d983d3f789d9fe6e490e20699a3c757b1aee",
+   "card_database": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+   "display_strings": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+   "card_scripts": "30fbfe4c0f817cdca54e034be43e9086b6526561ba72ba2a5ff9a489fc888dab",
+   "source_tree": "a02a4a2aa35d25b8ba420bfc12077f59136097a60906ba0321b126f06630853e",
+   "native_core": "10bcadc45a5181a2b45f0c1ffd5145971593e13c775ce40b07cb7fe6110b6c0e"
+  }
+ }
+}

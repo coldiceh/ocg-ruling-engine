@@ -1,0 +1,20 @@
+--- a/c47870325.lua
++++ b/c47870325.lua
+@@ -45,8 +45,15 @@
+ 		g:Merge(sg2)
+ 	end
+ 	if g:GetCount()>0 then
+-		Duel.Remove(g,POS_FACEDOWN,REASON_EFFECT)
+-		local og=Duel.GetOperatedGroup()
++		--each player banishes the cards chosen from that player's own GY: the banishing is done by that player
++		local og=Group.CreateGroup()
++		for p=0,1 do
++			local pg=g:Filter(Card.IsControler,nil,p)
++			if pg:GetCount()>0 then
++				Duel.Remove(pg,POS_FACEDOWN,REASON_EFFECT,p)
++				og:Merge(Duel.GetOperatedGroup())
++			end
++		end
+ 		if og:GetCount()==0 then return end
+ 		local sg=e:GetLabelObject()
+ 		if c:GetFlagEffect(47870325)==0 then

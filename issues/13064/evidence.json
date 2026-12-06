@@ -1,0 +1,55 @@
+{
+  "id": "13064",
+  "kind": "official-qa",
+  "cards": [
+    "命运英雄 梦乡人(66262416)",
+    "禁忌的圣典(54773234)",
+    "神兽王 巴巴罗斯(78651105)",
+    "命运英雄 冲刺人(81866673)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13064&request_locale=ja",
+  "ruling": "官方 13064：「命运英雄 梦乡人」的①（这张卡在墓地存在，自己的「命运英雄」怪兽进行战斗的伤害计算时才能发动，把这张卡从墓地特殊召唤……）是在墓地发动的诱发效果。对方回合，对方用不解放召唤的「神兽王 巴巴罗斯」攻击自己的「命运英雄 冲刺人」，到了伤害计算时：在对方发动「禁忌的圣典」之前，先由自己选择是否发动墓地的梦乡人；发动了的话，对方可以连锁它发动圣典。不能连锁对方发动的圣典来发动梦乡人。",
+  "before": "修前：梦乡人的效果被当成快速效果。伤害计算时先由回合玩家（对方）得到连锁窗口，可以抢先发动「禁忌的圣典」；之后自己还能连锁圣典发动梦乡人。",
+  "change": "「命运英雄 梦乡人」脚本 c66262416.lua 第 7 行：效果类型写成了快速效果（EFFECT_TYPE_QUICK_O），伤害计算时双方的任何连锁窗口里都能发动。改成墓地里的诱发效果（EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_O，时点不变，仍是伤害计算时），和引擎里「时间沉默」②（同样是墓地里『伤害计算时才能发动』）的写法相同。改后伤害计算一开始，引擎先单独问是否发动梦乡人，然后才给双方连锁窗口。",
+  "files": [
+    "c66262416.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "dream-offered.json",
+      "after": "dream-offered.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "scripture-offered-no-dream.json",
+      "after": "scripture-offered-no-dream.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

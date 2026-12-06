@@ -1,0 +1,35 @@
+{
+  "id": "15989",
+  "kind": "official-qa",
+  "cards": [
+    "反转重用(93775296)",
+    "活死人的呼声(97077563)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15989&request_locale=ja",
+  "ruling": "官方 15989：以自己墓地 2 只反转怪兽为对象发动「反转重用」的①效果（把那些怪兽以表侧守备表示或里侧守备表示在对方场上特殊召唤），对方连锁发动「活死人的呼声」、效果处理时对方的怪兽区域只剩 1 个空位的场合，由发动「反转重用」的玩家从对象怪兽中选 1 只在对方的怪兽区域特殊召唤，剩下的 1 只留在墓地。",
+  "before": "修前：处理时对方怪兽区域只剩 1 个空位，引擎一只也不特殊召唤，两只对象怪兽都留在墓地。",
+  "change": "「反转重用」脚本 c93775296.lua 第 33 行：对象怪兽的数量多于对方怪兽区域的空位时直接结束处理。改成这时由发动的玩家从对象怪兽中选出和空位数相同数量的怪兽特殊召唤；「青眼精灵龙」适用中不能同时特殊召唤 2 只以上的限制保持原样。",
+  "files": [
+    "c93775296.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

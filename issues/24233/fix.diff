@@ -1,0 +1,11 @@
+--- a/c30581601.lua
++++ b/c30581601.lua
+@@ -68,7 +68,7 @@
+ 	Duel.PayLPCost(tp,100)
+ end
+ function s.mfilter(c)
+-	return c:IsSetCard(0x1ca) and c:IsType(TYPE_MONSTER) and c:IsFaceup()
++	return c:IsSetCard(0x1ca) and c:IsType(TYPE_MONSTER) and c:IsFaceupEx()
+ end
+ function s.syncheck(g,tp,syncard)
+ 	return g:IsExists(s.mfilter,1,nil) and aux.SynMixHandCheck(g,tp,syncard) and syncard:IsSynchroSummonable(nil,g,#g-1,#g-1)

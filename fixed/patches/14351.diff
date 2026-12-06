@@ -1,0 +1,12 @@
+--- a/c51316684.lua
++++ b/c51316684.lua
+@@ -81,7 +81,8 @@
+ 	g:DeleteGroup()
+ end
+ function c51316684.rmcon(e,tp,eg,ep,ev,re,r,rp)
+-	return Duel.GetTurnPlayer()==tp and e:GetHandler():GetBattledGroup():GetCount()>0
++	local c=e:GetHandler()
++	return c:GetBattledGroup():IsExists(aux.IsInGroup,1,nil,c:GetAttackedGroup())
+ end
+ function c51316684.rmtg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.IsExistingMatchingCard(Card.IsAbleToRemove,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,nil) end

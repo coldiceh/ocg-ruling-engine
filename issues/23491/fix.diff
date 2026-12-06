@@ -1,0 +1,56 @@
+--- a/c27660735.lua
++++ b/c27660735.lua
+@@ -16,14 +16,18 @@
+ 	return Duel.GetTurnPlayer()~=tp and aux.bpcon(e,tp,eg,ep,ev,re,r,rp)
+ end
+ function c27660735.operation(e,tp,eg,ep,ev,re,r,rp)
+-	if Duel.GetAttacker() then Duel.NegateAttack()
++	local e1=Effect.CreateEffect(e:GetHandler())
++	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e1:SetCode(EVENT_ATTACK_ANNOUNCE)
++	e1:SetReset(RESET_PHASE+PHASE_END)
++	e1:SetCountLimit(1)
++	e1:SetOperation(c27660735.disop)
++	if Duel.GetAttacker() then
++		--an attack is already declared: it is negated by this lingering effect too, not by the activated effect
++		e1:SetCode(EVENT_CUSTOM+27660735)
++		Duel.RegisterEffect(e1,tp)
++		Duel.RaiseEvent(e:GetHandler(),EVENT_CUSTOM+27660735,e,0,tp,tp,0)
+ 	else
+-		local e1=Effect.CreateEffect(e:GetHandler())
+-		e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+-		e1:SetCode(EVENT_ATTACK_ANNOUNCE)
+-		e1:SetReset(RESET_PHASE+PHASE_END)
+-		e1:SetCountLimit(1)
+-		e1:SetOperation(c27660735.disop)
+ 		Duel.RegisterEffect(e1,tp)
+ 	end
+ end
+--- a/c4906301.lua
++++ b/c4906301.lua
+@@ -16,14 +16,18 @@
+ 	return Duel.GetTurnPlayer()~=tp and aux.bpcon(e,tp,eg,ep,ev,re,r,rp)
+ end
+ function c4906301.operation(e,tp,eg,ep,ev,re,r,rp)
+-	if Duel.GetAttacker() then Duel.NegateAttack()
++	local e1=Effect.CreateEffect(e:GetHandler())
++	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e1:SetCode(EVENT_ATTACK_ANNOUNCE)
++	e1:SetReset(RESET_PHASE+PHASE_END)
++	e1:SetCountLimit(1)
++	e1:SetOperation(c4906301.disop)
++	if Duel.GetAttacker() then
++		--an attack is already declared: it is negated by this lingering effect too, not by the activated effect
++		e1:SetCode(EVENT_CUSTOM+4906301)
++		Duel.RegisterEffect(e1,tp)
++		Duel.RaiseEvent(e:GetHandler(),EVENT_CUSTOM+4906301,e,0,tp,tp,0)
+ 	else
+-		local e1=Effect.CreateEffect(e:GetHandler())
+-		e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+-		e1:SetCode(EVENT_ATTACK_ANNOUNCE)
+-		e1:SetReset(RESET_PHASE+PHASE_END)
+-		e1:SetCountLimit(1)
+-		e1:SetOperation(c4906301.disop)
+ 		Duel.RegisterEffect(e1,tp)
+ 	end
+ end

@@ -1,0 +1,194 @@
+{
+  "id": "18887",
+  "kind": "official-qa",
+  "cards": [
+    "炼装勇士·山铜狂战士(28016193)",
+    "流星直击(97687912)",
+    "真龙皇 阿耆尼马兹德·消灭(96746083)",
+    "超重武者 大弁庆-K(3117804)",
+    "道化一座 空竹魔小丑(31533473)",
+    "右手持盾左手持剑(52097679)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18887&request_locale=ja",
+  "ruling": "官方 18887：装备「流星直击」、攻击力 2800 的「炼装勇士·山铜狂战士」攻击守备力 1900 的守备表示怪兽时，可以选择用哪个效果给与对方战斗伤害：选「流星直击」的『超过守备力的数值给与战斗伤害』是 900，选山铜狂战士①的『超过守备力的数值的 2 倍给与战斗伤害』是 1800。",
+  "before": "修前：只要攻击怪兽有『2 倍贯穿』的效果，内核就直接按 2 倍算（1800），不询问，选普通贯穿（900）的打法做不到。",
+  "change": "内核 processor.cpp 的伤害计算（calculate_battle_damage）在攻击怪兽有贯穿效果时，只要其中有一个是 2 倍贯穿（值为 DOUBLE_DAMAGE）就加倍，没有让玩家选的步骤。改成：进入伤害计算时（process_battle_command 第 26 步，记录攻守之前；效果进行的伤害计算也从这里进；第 2940–2970 行），攻击怪兽同时有普通贯穿和 2 倍贯穿、对象是守备表示、会贯穿的场合，先询问攻击怪兽的控制者用哪个（二选一，选项用两个效果的说明），选普通贯穿时这次伤害计算不加倍（第 3453 行）；field.h 加一个只在这次伤害计算里用的记录 pierce_choice，算完清零（第 2995 行）。只有一种贯穿、或不会贯穿时不询问，结果和原来一样。『会不会贯穿』（第 2956–2961 行）和伤害计算用同样的数值判断：攻击怪兽的战斗用攻击力；攻击怪兽是表侧守备表示、并且适用『用守备力当作攻击力进行伤害计算』（EFFECT_DEFENSE_ATTACK，如「超重武者 大弁庆-K」②）时用它的战斗用守备力；对象用战斗用守备力。",
+  "files": [
+    "field.h",
+    "processor.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "choose-double-piercing.json",
+      "after": "choose-double-piercing.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "clayman-1600.json",
+      "after": "clayman-1600.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "clayman-800.json",
+      "after": "clayman-800.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "defense-attack-try-normal.json",
+      "after": "defense-attack-try-normal.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "defense-attack-choose-double.json",
+      "after": "defense-attack-choose-double.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "defense-attack-zero-def-control.json",
+      "after": "defense-attack-zero-def-control.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-tungsten-choose-meteor.json",
+      "after": "adj-tungsten-choose-meteor.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-tungsten-choose-double.json",
+      "after": "adj-tungsten-choose-double.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-chaos-max-meteor-choose-meteor.json",
+      "after": "adj-chaos-max-meteor-choose-meteor.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "swapped-stats-no-piercing.json",
+      "after": "swapped-stats-no-piercing.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-attack-position-target.json",
+      "after": "adj-attack-position-target.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-def-not-exceeded.json",
+      "after": "adj-def-not-exceeded.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-two-normal-piercing.json",
+      "after": "adj-two-normal-piercing.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-defense-attack-only-meteor.json",
+      "after": "adj-defense-attack-only-meteor.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-defense-attack-only-double.json",
+      "after": "adj-defense-attack-only-double.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-defense-attack-def-not-exceeded.json",
+      "after": "adj-defense-attack-def-not-exceeded.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-benkei-attack-position.json",
+      "after": "adj-benkei-attack-position.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ],
+  "option-labels.sql": "仅补充这两张卡的中文选项名称，不改变效果值或操作编号。"
+}

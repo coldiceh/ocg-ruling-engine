@@ -1,0 +1,12 @@
+--- a/c58332301.lua
++++ b/c58332301.lua
+@@ -33,7 +33,8 @@
+ 	local s=0
+ 	local tc=g:GetFirst()
+ 	while tc do
+-		local a=tc:GetBaseAttack()
++		--the printed original ATK, as when the material is sent to the GY ("?" counts as 0)
++		local a=math.max(tc:GetTextAttack(),0)
+ 		s=s+a
+ 		tc=g:GetNext()
+ 	end

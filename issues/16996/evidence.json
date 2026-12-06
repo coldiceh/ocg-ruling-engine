@@ -1,0 +1,74 @@
+{
+  "id": "16996",
+  "kind": "official-qa",
+  "cards": [
+    "P·M 捕获者(13760677)",
+    "酒吞童子(65422840)",
+    "马头鬼(92826944)",
+    "DNA改造手术(74701381)",
+    "德拉科尼亚的兽龙骑兵(73779005)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16996&request_locale=ja",
+  "ruling": "官方 16996：自己灵摆区域有「德拉科尼亚的兽龙骑兵」和「P·M 捕获者」，自己同时灵摆召唤不死族的「酒吞童子」和「马头鬼」时，发动「P·M 捕获者」的灵摆效果『①：自己把不死族怪兽灵摆召唤成功时才能发动。那只怪兽在这个回合不会被战斗·效果破坏』，对这个发动连锁发动「DNA改造手术」并宣言龙族。即使处理时这两只怪兽因「DNA改造手术」被当作别的种族，效果也照常适用：「酒吞童子」和「马头鬼」这个回合都不会被战斗·效果破坏。",
+  "before": "修前：处理时两只怪兽已被当作龙族，效果没有适用，之后会被「黑洞」破坏，也会被战斗破坏。",
+  "change": "「P·M 捕获者」脚本 c13760677.lua 第 41 行：处理时又按『现在是不是不死族』把对象筛了一遍，被「DNA改造手术」改成别的种族的怪兽就被漏掉。对象已经在发动时按『灵摆召唤时是不死族』选好（问答 17099 的修复），处理时改成只看对象是否仍和这个效果相关，不再查种族。",
+  "files": [
+    "c13760677.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "protect-battle.json",
+      "after": "protect-battle.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control3.json",
+      "after": "auto-a-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control4.json",
+      "after": "auto-a-control4.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

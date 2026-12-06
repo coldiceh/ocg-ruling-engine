@@ -1,0 +1,14 @@
+--- a/c15610297.lua
++++ b/c15610297.lua
+@@ -63,6 +63,11 @@
+ 		e2:SetCode(EFFECT_DISABLE)
+ 		bc:RegisterEffect(e2)
+ 	end
++	--a card that only gained this effect by copying it (e.g. "Phantom of Chaos") no longer has it in the Spell & Trap Zone,
++	--so nothing keeps it there as a Continuous Spell: it is sent to the GY at once (the Cubic Counter stays)
++	if e:IsHasProperty(EFFECT_FLAG_COPY) and c:IsLocation(LOCATION_SZONE) then
++		Duel.SendtoGrave(c,REASON_RULE)
++	end
+ end
+ function c15610297.condition(e)
+ 	return e:GetHandler():GetCounter(0x1038)>0

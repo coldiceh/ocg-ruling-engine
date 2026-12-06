@@ -1,0 +1,35 @@
+{
+  "id": "20089",
+  "kind": "official-qa",
+  "cards": [
+    "一时休战(33782437)",
+    "不知火流 轮回之阵(78765160)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20089&request_locale=ja",
+  "ruling": "官方 20089：对方发动的「一时休战」『直到下次的对方回合结束时，双方受到的全部伤害变成 0』的效果适用的回合，自己不能发动「不知火流 轮回之阵」的『●把自己场上 1 只表侧表示的不死族怪兽除外才能发动。这个回合，自己受到的全部伤害变成 0』的效果。",
+  "before": "修前：「一时休战」适用中，自己仍然可以把不死族怪兽除外，发动「不知火流 轮回之阵」让自己受到的伤害变成 0 的效果。",
+  "change": "「不知火流 轮回之阵」脚本 c78765160.lua：这个效果（第 11–20 行）没有任何发动检查，只要能支付代价就能发动。加上发动检查（第 18 行，判断在第 43–53 行）：自己已经同时受到『受到的伤害变成 0』（数值固定为 0）和『不受效果伤害』两种效果时（「一时休战」正是这样适用的），这个效果发动也不会改变任何东西，不能发动。",
+  "files": [
+    "c78765160.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

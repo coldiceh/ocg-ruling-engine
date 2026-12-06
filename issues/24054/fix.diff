@@ -1,0 +1,464 @@
+--- a/c55795155.lua
++++ b/c55795155.lua
+@@ -87,81 +87,18 @@
+ function c55795155.pcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.GetFlagEffect(tp,55795155)>0
+ end
++--"Pendulum Summon": the player performs it with the Pendulum Summon procedure right after this chain link resolves
++--(Duel.SpecialSummonRule with SUMMON_TYPE_PENDULUM); it is not the player's Pendulum Summon of the turn
+ function c55795155.ptg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then
+-		local c=e:GetHandler()
+ 		local lpz=Duel.GetFieldCard(tp,LOCATION_PZONE,0)
+-		local rpz=Duel.GetFieldCard(tp,LOCATION_PZONE,1)
+-		if lpz==nil or rpz==nil then return false end
+-		local loc=0
+-		if Duel.GetLocationCount(tp,LOCATION_MZONE)>0 then loc=loc+LOCATION_HAND end
+-		if Duel.GetLocationCountFromEx(tp,tp,nil,TYPE_PENDULUM)>0 then loc=loc+LOCATION_EXTRA end
+-		if loc==0 then return false end
+-		local e1=Effect.CreateEffect(c)
+-		e1:SetType(EFFECT_TYPE_FIELD)
+-		e1:SetCode(EFFECT_EXTRA_PENDULUM_SUMMON)
+-		e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+-		e1:SetTargetRange(1,0)
+-		e1:SetValue(aux.TRUE)
+-		e1:SetReset(RESET_PHASE+PHASE_END)
+-		Duel.RegisterEffect(e1,tp)
+-		local eset={e1}
+-		local lscale=lpz:GetLeftScale()
+-		local rscale=rpz:GetRightScale()
+-		if lscale>rscale then lscale,rscale=rscale,lscale end
+-		local g=Duel.GetFieldGroup(tp,loc,0)
+-		local res=g:IsExists(aux.PConditionFilter,1,nil,e,tp,lscale,rscale,eset)
+-		e1:Reset()
+-		return res
++		return lpz~=nil and aux.PendCondition(e,lpz,nil,true)
+ 	end
+ 	Duel.Hint(HINT_OPSELECTED,1-tp,e:GetDescription())
+ end
+ function c55795155.pop(e,tp,eg,ep,ev,re,r,rp)
+-	local c=e:GetHandler()
+-	local e1=Effect.CreateEffect(c)
+-	e1:SetType(EFFECT_TYPE_FIELD)
+-	e1:SetCode(EFFECT_EXTRA_PENDULUM_SUMMON)
+-	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
+-	e1:SetTargetRange(1,0)
+-	e1:SetValue(aux.TRUE)
+-	e1:SetReset(RESET_PHASE+PHASE_END)
+-	Duel.RegisterEffect(e1,tp)
+-	local eset={e1}
+ 	local lpz=Duel.GetFieldCard(tp,LOCATION_PZONE,0)
+-	local rpz=Duel.GetFieldCard(tp,LOCATION_PZONE,1)
+-	local lscale=lpz:GetLeftScale()
+-	local rscale=rpz:GetRightScale()
+-	if lscale>rscale then lscale,rscale=rscale,lscale end
+-	local loc=0
+-	local ft1=Duel.GetLocationCount(tp,LOCATION_MZONE)
+-	local ft2=Duel.GetLocationCountFromEx(tp,tp,nil,TYPE_PENDULUM)
+-	local ft=Duel.GetUsableMZoneCount(tp)
+-	local ect=c29724053 and Duel.IsPlayerAffectedByEffect(tp,29724053) and c29724053[tp]
+-	if ect and ect<ft2 then ft2=ect end
+-	if Duel.IsPlayerAffectedByEffect(tp,59822133) then
+-		if ft1>0 then ft1=1 end
+-		if ft2>0 then ft2=1 end
+-		ft=1
+-	end
+-	if ft1>0 then loc=loc|LOCATION_HAND end
+-	if ft2>0 then loc=loc|LOCATION_EXTRA end
+-	local tg=Duel.GetMatchingGroup(aux.PConditionFilter,tp,loc,0,nil,e,tp,lscale,rscale,eset)
+-	tg=tg:Filter(aux.PConditionExtraFilterSpecific,nil,e,tp,lscale,rscale,e1)
+-	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+-	aux.GCheckAdditional=aux.PendOperationCheck(ft1,ft2,ft)
+-	local g=tg:SelectSubGroup(tp,aux.TRUE,false,1,math.min(#tg,ft))
+-	aux.GCheckAdditional=nil
+-	if not g then
+-		e1:Reset()
+-		return
+-	end
+-	local sg=Group.CreateGroup()
+-	sg:Merge(g)
+-	Duel.HintSelection(Group.FromCards(lpz))
+-	Duel.HintSelection(Group.FromCards(rpz))
+-	Duel.RaiseEvent(sg,EVENT_SPSUMMON_SUCCESS_G_P,e,REASON_EFFECT,tp,tp,0)
+-	Duel.SpecialSummon(sg,SUMMON_TYPE_PENDULUM,tp,tp,true,true,POS_FACEUP)
+-	e1:Reset()
++	if lpz then Duel.SpecialSummonRule(tp,lpz,SUMMON_TYPE_PENDULUM) end
+ end
+ function c55795155.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.IsAbleToEnterBP()
+--- a/c6992184.lua
++++ b/c6992184.lua
+@@ -19,12 +19,17 @@
+ 	return Duel.GetTurnPlayer()==1-tp
+ 		and (Duel.GetCurrentPhase()==PHASE_MAIN1 or Duel.GetCurrentPhase()==PHASE_MAIN2)
+ end
++--"Pendulum Summon Pendulum Monsters": the player performs it with the Pendulum Summon procedure right after this chain
++--link resolves (Duel.SpecialSummonRule with SUMMON_TYPE_PENDULUM, limited by EFFECT_PENDULUM_BY_EFFECT_LIMIT)
+ function c6992184.check(e,tp,exc)
+ 	local lpz=Duel.GetFieldCard(tp,LOCATION_PZONE,0)
+ 	if lpz==nil then return false end
+ 	local g=Duel.GetMatchingGroup(Card.IsType,tp,LOCATION_HAND+LOCATION_EXTRA,0,exc,TYPE_PENDULUM)
+ 	if #g==0 then return false end
+-	return aux.PendCondition(e,lpz,g)
++	return aux.PendCondition(e,lpz,g,true)
++end
++function c6992184.pendlimit(e,c)
++	return c:IsType(TYPE_PENDULUM)
+ end
+ function c6992184.cfilter(c,e,tp)
+ 	return c:IsDiscardable() and c6992184.check(e,tp,c)
+@@ -74,11 +79,15 @@
+ 	if lpz==nil then return end
+ 	local g=Duel.GetMatchingGroup(Card.IsType,tp,LOCATION_HAND+LOCATION_EXTRA,0,nil,TYPE_PENDULUM)
+ 	if #g==0 then return end
+-	--the summon should be done after the chain end
+-	local sg=Group.CreateGroup()
+-	aux.PendOperation(e,tp,eg,ep,ev,re,r,rp,lpz,sg,g)
+-	Duel.RaiseEvent(sg,EVENT_SPSUMMON_SUCCESS_G_P,e,REASON_EFFECT,tp,tp,0)
+-	Duel.SpecialSummon(sg,SUMMON_TYPE_PENDULUM,tp,tp,true,true,POS_FACEUP)
++	local e4=Effect.CreateEffect(e:GetHandler())
++	e4:SetType(EFFECT_TYPE_FIELD)
++	e4:SetCode(EFFECT_PENDULUM_BY_EFFECT_LIMIT)
++	e4:SetProperty(EFFECT_FLAG_PLAYER_TARGET)
++	e4:SetTargetRange(1,0)
++	e4:SetValue(c6992184.pendlimit)
++	e4:SetReset(RESET_PHASE+PHASE_END)
++	Duel.RegisterEffect(e4,tp)
++	Duel.SpecialSummonRule(tp,lpz,SUMMON_TYPE_PENDULUM)
+ end
+ function c6992184.retop(e,tp,eg,ep,ev,re,r,rp)
+ 	local tg=Duel.GetFieldGroup(tp,LOCATION_PZONE,0)
+--- a/constant.lua
++++ b/constant.lua
+@@ -343,9 +343,11 @@
+ EFFECT_FLAG_FUSION_SUMMON	=0x400000000	--
+ 
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
++EFFECT_FLAG2_SUMMON_SELF			=0x20000000	--从手卡发动、通常召唤（上级召唤）这张卡自身的诱发效果：和特殊召唤自身的同样算作“手卡发动、让自身召唤的诱发效果”（同一连锁只能发动 1 个）
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
++EFFECT_FLAG2_MZONE_IN_ORDER			=0x40000000	--必须按固定顺序使用主要怪兽区域（如“从可用的最左边的格子起依次使用”）的EFFECT_MUST_USE_MZONE：几只怪兽能否一起出场取决于放置顺序
+ 
+ --========== Codes ==========	--对永续性效果表示效果类型(EFFECT开头)，对诱发型效果表示触发效果的事件/时点(EVENT开头)
+ EFFECT_IMMUNE_EFFECT			=1		--效果免疫
+@@ -595,6 +597,7 @@
+ EFFECT_EXTRA_LINK_MATERIAL		=358	--手卡的连接素材
+ EFFECT_QP_ACT_IN_SET_TURN		=359	--速攻魔法可以在盖放的回合发动
+ EFFECT_EXTRA_PENDULUM_SUMMON	=360	--extra pendulum summon
++EFFECT_PENDULUM_BY_EFFECT_LIMIT	=960	--由效果进行的灵摆召唤（Duel.SpecialSummonRule(tp,左边灵摆区域的卡,SUMMON_TYPE_PENDULUM)）只能召唤value(e,c)为真的怪兽（如「灵摆返场」只召唤灵摆怪兽）；那次灵摆召唤选完怪兽后重置
+ EFFECT_MATERIAL_LIMIT			=361	--
+ EFFECT_SET_BATTLE_ATTACK		=362	--战斗的伤害计算用设置的攻击力进行
+ EFFECT_SET_BATTLE_DEFENSE		=363	--战斗的伤害计算用设置的守备力进行
+@@ -616,6 +619,7 @@
+ EFFECT_CHANGE_CARD_TYPE			=379	--改变卡片种类
+ EFFECT_OPPO_SELECT_SPSUMMON_ZONE	=380	--特殊召唤到的区域改为对手选择
+ EFFECT_SYNCHRO_MATERIAL_REQUIRE	=381	--同调素材必须包含特定卡
++EFFECT_CANNOT_ATTACK_MONSTER	=900	--不能攻击X（value(e,c)为真的怪兽；攻击宣言后对象变成X也会引起战斗卷回，和“不能选为攻击对象”不同）
+ EFFECT_FLAG_EFFECT				=0x20000000	--标记类效果，即RegisterFlagEffect()创建的效果
+ 
+ --下面是诱发效果的诱发事件、时点 （如果是TYPE_SINGLE则自己发生以下事件后触发，如果TYPE_FIELD则场上任何卡发生以下事件都触发）
+@@ -917,3 +921,4 @@
+ FLAG_ID_ALLURE_QUEEN	=4
+ FLAG_ID_ARCANA_COIN     =5
+ FLAG_ID_REVERSAL_OF_FATE=36690018
++EFFECT_FLAG2_RETOSS			=0x10000000	--重新掷骰子（如「反转骰子」）的EVENT_TOSS_DICE_NEGATE持续处理：不论控制者，先于同一次掷骰的其他处理决定；重掷的场合，其他处理只对新掷出的结果适用
+--- a/procedure.lua
++++ b/procedure.lua
+@@ -394,16 +394,32 @@
+ 	local hg=g:Filter(Auxiliary.SynMixHandFilter,nil,tp,syncard)
+ 	local hct=hg:GetCount()
+ 	if hct>0 then
+-		local found=false
++		--each material in hand is added by one material on the field that allows it,
++		--and each of those adds at most its own number of materials from the hand
++		local prov={}
+ 		for c in Auxiliary.Next(g) do
+ 			local he,hf,hmin,hmax=c:GetHandSynchro()
+ 			if he then
+-				found=true
+-				if hf and hg:IsExists(Auxiliary.SynLimitFilter,1,c,hf,he,syncard) then return false end
+-				if (hmin and hct<hmin) or (hmax and hct>hmax) then return false end
++				if hmin and hct<hmin then return false end
++				prov[#prov+1]={he,hf,hmax or 99,0}
+ 			end
+ 		end
+-		if not found then return false end
++		if #prov==0 then return false end
++		local hl={}
++		for hc in Auxiliary.Next(hg) do hl[#hl+1]=hc end
++		local function assign(i)
++			if i>#hl then return true end
++			for _,p in ipairs(prov) do
++				if p[4]<p[3] and not Auxiliary.SynLimitFilter(hl[i],p[2],p[1],syncard) then
++					p[4]=p[4]+1
++					local ok=assign(i+1)
++					p[4]=p[4]-1
++					if ok then return true end
++				end
++			end
++			return false
++		end
++		if not assign(1) then return false end
+ 	end
+ 	return true
+ end
+@@ -968,7 +984,8 @@
+ 	local chkf=chkfnf&0xff
+ 	local not_fusion=chkfnf&(0x100|0x200)>0
+ 	if not not_fusion and sg:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,sg,EFFECT_TUNE_MAGICIAN_F) then return false end
+-	if not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
++	--"must be used as Fusion Material" only restricts Fusion Summons
++	if not not_fusion and not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
+ 	local g=Group.CreateGroup()
+ 	return sg:IsExists(Auxiliary.FCheckMix,1,nil,sg,g,fc,sub,...) and (chkf==PLAYER_NONE or Duel.GetLocationCountFromEx(tp,tp,sg,fc)>0)
+ 		and (not Auxiliary.FCheckAdditional or Auxiliary.FCheckAdditional(tp,sg,fc))
+@@ -1102,7 +1119,8 @@
+ function Auxiliary.FCheckMixRepGoalCheck(tp,sg,fc,chkfnf)
+ 	local not_fusion=chkfnf&(0x100|0x200)>0
+ 	if not not_fusion and sg:IsExists(Auxiliary.TuneMagicianCheckX,1,nil,sg,EFFECT_TUNE_MAGICIAN_F) then return false end
+-	if not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
++	--"must be used as Fusion Material" only restricts Fusion Summons
++	if not not_fusion and not Auxiliary.MustMaterialCheck(sg,tp,EFFECT_MUST_BE_FMATERIAL) then return false end
+ 	if Auxiliary.FGoalCheckAdditional and not Auxiliary.FGoalCheckAdditional(tp,sg,fc) then return false end
+ 	return true
+ end
+@@ -1382,7 +1400,9 @@
+ 					exg=Duel.GetMatchingGroup(Auxiliary.FShaddollExFilter,tp,0,LOCATION_MZONE,mg,c,attr,fe)
+ 				end
+ 				if gc then
+-					if not mg:IsContains(gc) then return false end
++					if not mg:IsContains(gc) then
++						return exg~=nil and exg:IsContains(gc) and mg:IsExists(Auxiliary.FShaddollSpFilter2,1,nil,c,tp,gc,attr,chkf)
++					end
+ 					return Auxiliary.FShaddollSpFilter1(gc,c,tp,mg,exg,attr,chkf)
+ 				end
+ 				return mg:IsExists(Auxiliary.FShaddollSpFilter1,1,nil,c,tp,mg,exg,attr,chkf)
+@@ -1399,6 +1419,15 @@
+ 					exg=Duel.GetMatchingGroup(Auxiliary.FShaddollExFilter,tp,0,LOCATION_MZONE,mg,c,attr,fe)
+ 				end
+ 				local g=nil
++				if gc and not mg:IsContains(gc) and exg and exg:IsContains(gc) then
++					fc:RemoveCounter(tp,0x16,3,REASON_EFFECT)
++					g=Group.FromCards(gc)
++					Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FMATERIAL)
++					local sg=mg:FilterSelect(tp,Auxiliary.FShaddollSpFilter2,1,1,nil,c,tp,gc,attr,chkf)
++					g:Merge(sg)
++					Duel.SetFusionMaterial(g)
++					return
++				end
+ 				if gc then
+ 					g=Group.FromCards(gc)
+ 					mg:RemoveCard(gc)
+@@ -1983,7 +2012,17 @@
+ 	end
+ 	return false
+ end
+-function Auxiliary.PConditionFilter(c,e,tp,lscale,rscale,eset)
++--byeffect: a Pendulum Summon that the resolution of an effect lets the player perform ("Pendulum Evolution", "Pendulum Encore"):
++--it is not the player's Pendulum Summon of the turn, so it neither needs nor uses it, nor an additional one granted by
++--EFFECT_EXTRA_PENDULUM_SUMMON; the effect may limit the monsters with EFFECT_PENDULUM_BY_EFFECT_LIMIT
++function Auxiliary.PConditionByEffectLimit(c,tp)
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(tp,EFFECT_PENDULUM_BY_EFFECT_LIMIT)}) do
++		local f=te:GetValue()
++		if f and not f(te,c) then return false end
++	end
++	return true
++end
++function Auxiliary.PConditionFilter(c,e,tp,lscale,rscale,eset,byeffect)
+ 	local lv=0
+ 	if c.pendulum_level then
+ 		lv=c.pendulum_level
+@@ -1994,13 +2033,16 @@
+ 	return (c:IsLocation(LOCATION_HAND) or (c:IsFaceup() and c:IsType(TYPE_PENDULUM)))
+ 		and lv>lscale and lv<rscale and c:IsCanBeSpecialSummoned(e,SUMMON_TYPE_PENDULUM,tp,bool,bool)
+ 		and not c:IsForbidden()
+-		and (Auxiliary.PendulumChecklist&(0x1<<tp)==0 or Auxiliary.PConditionExtraFilter(c,e,tp,lscale,rscale,eset))
++		and (byeffect and Auxiliary.PConditionByEffectLimit(c,tp)
++			or not byeffect and (Auxiliary.PendulumChecklist&(0x1<<tp)==0 or Auxiliary.PConditionExtraFilter(c,e,tp,lscale,rscale,eset)))
+ end
+-function Auxiliary.PendCondition(e,c,og)
++function Auxiliary.PendCondition(e,c,og,byeffect)
+ 	if c==nil then return true end
+ 	local tp=c:GetControler()
+ 	local eset={Duel.IsPlayerAffectedByEffect(tp,EFFECT_EXTRA_PENDULUM_SUMMON)}
+-	if Auxiliary.PendulumChecklist&(0x1<<tp)~=0 and #eset==0 then return false end
++	--performed by an effect: see Auxiliary.PConditionByEffectLimit
++	if byeffect then eset={} end
++	if not byeffect and Auxiliary.PendulumChecklist&(0x1<<tp)~=0 and #eset==0 then return false end
+ 	local rpz=Duel.GetFieldCard(tp,LOCATION_PZONE,1)
+ 	if rpz==nil or c==rpz then return false end
+ 	local lscale=c:GetLeftScale()
+@@ -2016,7 +2058,7 @@
+ 	else
+ 		g=Duel.GetFieldGroup(tp,loc,0)
+ 	end
+-	return g:IsExists(Auxiliary.PConditionFilter,1,nil,e,tp,lscale,rscale,eset)
++	return g:IsExists(Auxiliary.PConditionFilter,1,nil,e,tp,lscale,rscale,eset,byeffect)
+ end
+ function Auxiliary.PendOperationCheck(ft1,ft2,ft)
+ 	return	function(g)
+@@ -2025,12 +2067,42 @@
+ 				return #g<=ft and #exg<=ft2 and #mg<=ft1
+ 			end
+ end
++--whether an effect makes tp fill the Main Monster Zones in a fixed order (EFFECT_MUST_USE_MZONE with
++--EFFECT_FLAG2_MZONE_IN_ORDER) when tp summons one of the cards in g
++function Auxiliary.MZoneInOrder(tp,g)
++	local function inorder(...)
++		for _,te in ipairs({...}) do
++			if te:IsHasProperty(0,EFFECT_FLAG2_MZONE_IN_ORDER) then return true end
++		end
++		return false
++	end
++	return inorder(Duel.IsPlayerAffectedByEffect(tp,EFFECT_MUST_USE_MZONE))
++		or g:IsExists(function(c) return inorder(c:IsHasEffect(EFFECT_MUST_USE_MZONE)) end,1,nil)
++end
++--with the zones filled in a fixed order: limits that hold for every part of the selection
++function Auxiliary.PendOperationCheckInOrder(ft1,ft,ect)
++	return	function(g)
++				local exg=g:Filter(Card.IsLocation,nil,LOCATION_EXTRA)
++				return #g<=ft and #(g-exg)<=ft1 and (not ect or #exg<=ect)
++			end
++end
++--with the zones filled in a fixed order: whether the selected monsters can all be put into the zones (in some order)
++function Auxiliary.PendPlacementCheck(tp)
++	return	function(g)
++				return Duel.CheckMZonePlacement(tp,g)
++			end
++end
+ function Auxiliary.PendOperation(e,tp,eg,ep,ev,re,r,rp,c,sg,og)
+ 	local rpz=Duel.GetFieldCard(tp,LOCATION_PZONE,1)
+ 	local lscale=c:GetLeftScale()
+ 	local rscale=rpz:GetRightScale()
+ 	if lscale>rscale then lscale,rscale=rscale,lscale end
+ 	local eset={Duel.IsPlayerAffectedByEffect(tp,EFFECT_EXTRA_PENDULUM_SUMMON)}
++	--the Pendulum Summon that the resolution of an effect lets the player perform: started with Duel.SpecialSummonRule, so
++	--as for the other summon procedures performed by an effect Duel.IsSummonCancelable() is false (the selection cannot be
++	--cancelled either); see Auxiliary.PConditionByEffectLimit
++	local byeffect=not Duel.IsSummonCancelable()
++	if byeffect then eset={} end
+ 	local tg=nil
+ 	local loc=0
+ 	local ft1=Duel.GetLocationCount(tp,LOCATION_MZONE)
+@@ -2043,12 +2115,16 @@
+ 		if ft2>0 then ft2=1 end
+ 		ft=1
+ 	end
++	--the Main Monster Zones have to be filled in a fixed order (e.g. the leftmost available zone first): whether the
++	--monsters can be summoned together depends on the order they are put in, so the whole selection is checked with
++	--Duel.CheckMZonePlacement instead of a fixed number for the hand and one for the Extra Deck
++	local inorder=Auxiliary.MZoneInOrder(tp,Duel.GetFieldGroup(tp,LOCATION_HAND+LOCATION_EXTRA,0))
+ 	if ft1>0 then loc=loc|LOCATION_HAND end
+-	if ft2>0 then loc=loc|LOCATION_EXTRA end
++	if ft2>0 or inorder and ft1>0 then loc=loc|LOCATION_EXTRA end
+ 	if og then
+-		tg=og:Filter(Card.IsLocation,nil,loc):Filter(Auxiliary.PConditionFilter,nil,e,tp,lscale,rscale,eset)
++		tg=og:Filter(Card.IsLocation,nil,loc):Filter(Auxiliary.PConditionFilter,nil,e,tp,lscale,rscale,eset,byeffect)
+ 	else
+-		tg=Duel.GetMatchingGroup(Auxiliary.PConditionFilter,tp,loc,0,nil,e,tp,lscale,rscale,eset)
++		tg=Duel.GetMatchingGroup(Auxiliary.PConditionFilter,tp,loc,0,nil,e,tp,lscale,rscale,eset,byeffect)
+ 	end
+ 	local ce=nil
+ 	local b1=Auxiliary.PendulumChecklist&(0x1<<tp)==0
+@@ -2074,14 +2150,22 @@
+ 		tg=tg:Filter(Auxiliary.PConditionExtraFilterSpecific,nil,e,tp,lscale,rscale,ce)
+ 	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+-	Auxiliary.GCheckAdditional=Auxiliary.PendOperationCheck(ft1,ft2,ft)
+-	local g=tg:SelectSubGroup(tp,Auxiliary.TRUE,true,1,math.min(#tg,ft))
++	if inorder then
++		Auxiliary.GCheckAdditional=Auxiliary.PendOperationCheckInOrder(ft1,ft,ect)
++	else
++		Auxiliary.GCheckAdditional=Auxiliary.PendOperationCheck(ft1,ft2,ft)
++	end
++	local g=tg:SelectSubGroup(tp,inorder and Auxiliary.PendPlacementCheck(tp) or Auxiliary.TRUE,true,1,math.min(#tg,ft))
+ 	Auxiliary.GCheckAdditional=nil
++	--performed by an effect: the limits of that effect are used up
++	if byeffect then
++		for _,te in ipairs({Duel.IsPlayerAffectedByEffect(tp,EFFECT_PENDULUM_BY_EFFECT_LIMIT)}) do te:Reset() end
++	end
+ 	if not g then return end
+ 	if ce then
+ 		Duel.Hint(HINT_CARD,0,ce:GetOwner():GetOriginalCode())
+ 		ce:UseCountLimit(tp)
+-	else
++	elseif not byeffect then
+ 		Auxiliary.PendulumChecklist=Auxiliary.PendulumChecklist|(0x1<<tp)
+ 	end
+ 	sg:Merge(g)
+--- a/card.cpp
++++ b/card.cpp
+@@ -2903,7 +2903,7 @@
+ 		}
+ 	}
+ }
+-void card::filter_spsummon_procedure_g(uint8_t playerid, effect_set* peset) {
++void card::filter_spsummon_procedure_g(uint8_t playerid, effect_set* peset, uint32_t by_effect) {
+ 	effect_collection proc_set;
+ 	filter_effect_container(field_effect, EFFECT_SPSUMMON_PROC_G, accept_filter, proc_set);
+ 	for (auto& peffect : proc_set) {
+@@ -2918,7 +2918,14 @@
+ 		pduel->game_field->save_lp_cost();
+ 		pduel->lua->add_param(peffect, PARAM_TYPE_EFFECT);
+ 		pduel->lua->add_param(this, PARAM_TYPE_CARD);
+-		if(pduel->lua->check_condition(peffect->condition, 2))
++		// Pendulum Summon performed by the resolution of an effect: the condition gets (e, c, og = nil, by_effect = true)
++		uint32_t param_count = 2;
++		if(by_effect) {
++			pduel->lua->add_param(nullptr, PARAM_TYPE_GROUP);
++			pduel->lua->add_param(TRUE, PARAM_TYPE_BOOLEAN);
++			param_count = 4;
++		}
++		if(pduel->lua->check_condition(peffect->condition, param_count))
+ 			peset->push_back(peffect);
+ 		pduel->game_field->restore_lp_cost();
+ 		pduel->game_field->core.reason_effect = oreason;
+--- a/card.h
++++ b/card.h
+@@ -348,7 +348,8 @@
+ 	int32_t filter_set_procedure(uint8_t playerid, effect_set* eset, uint8_t ignore_count, uint8_t min_tribute, uint32_t zone);
+ 	int32_t check_set_procedure(effect* proc, uint8_t playerid, uint8_t ignore_count, uint8_t min_tribute, uint32_t zone);
+ 	void filter_spsummon_procedure(uint8_t playerid, effect_set* eset, uint32_t summon_type, material_info info = null_info);
+-	void filter_spsummon_procedure_g(uint8_t playerid, effect_set* eset);
++	// by_effect: a Pendulum Summon that the resolution of an effect lets the player perform (see special_summon_rule)
++	void filter_spsummon_procedure_g(uint8_t playerid, effect_set* eset, uint32_t by_effect = FALSE);
+ 	effect* find_effect(const effect_container& container, uint32_t code, effect_filter f);
+ 	effect* find_effect_with_target(const effect_container& container, uint32_t code, effect_filter_target f, card* target);
+ 	effect* is_affected_by_effect(uint32_t code);
+--- a/libgroup.cpp
++++ b/libgroup.cpp
+@@ -294,6 +294,11 @@
+ 	if(lua_gettop(L) > 4) {
+ 		cancelable = lua_toboolean(L, 5);
+ 	}
++	// the Pendulum Summon procedure run by an effect (Duel.SpecialSummonRule with SUMMON_TYPE_PENDULUM): like the other summon
++	// procedures performed by an effect (Duel.IsSummonCancelable() is false), its selection cannot be cancelled
++	effect* proc = pduel->game_field->core.reason_effect;
++	if(proc && proc->code == EFFECT_SPSUMMON_PROC_G && !pduel->game_field->core.summon_cancelable)
++		cancelable = FALSE;
+ 	uint32_t min = 1;
+ 	if(lua_gettop(L) > 5) {
+ 		min = (uint32_t)lua_tointeger(L, 6);
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -2709,7 +2709,8 @@
+ 		info.limit_link_minc = core.limit_link_minc;
+ 		info.limit_link_maxc = core.limit_link_maxc;
+ 		target->filter_spsummon_procedure(sumplayer, &eset, summon_type, info);
+-		target->filter_spsummon_procedure_g(sumplayer, &eset);
++		// Duel.SpecialSummonRule(tp, Pendulum Zone card, SUMMON_TYPE_PENDULUM): the Pendulum Summon that an effect lets the player perform
++		target->filter_spsummon_procedure_g(sumplayer, &eset, summon_type == SUMMON_TYPE_PENDULUM);
+ 		if(!eset.size()) {
+ 			core.units.begin()->step = 17;
+ 			return FALSE;
+@@ -3117,7 +3118,8 @@
+ 				cset.insert(pcard);
+ 			}
+ 		}
+-		if(cset.size()) {
++		// as in step 7: a Pendulum Summon performed while a chain is resolving (by an effect resolved as Chain Link 2 or higher) cannot be negated
++		if(cset.size() && core.current_chain.size() == 0) {
+ 			raise_event(cset, EVENT_SPSUMMON, core.units.begin()->peffect, 0, sumplayer, sumplayer, 0);
+ 			process_instant_event();
+ 			add_process(PROCESSOR_POINT_EVENT, 0, 0, 0, 0x101, TRUE);

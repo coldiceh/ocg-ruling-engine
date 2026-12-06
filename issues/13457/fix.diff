@@ -1,0 +1,12 @@
+--- a/c72648577.lua
++++ b/c72648577.lua
+@@ -32,7 +32,8 @@
+ 	local og=Duel.GetOperatedGroup()
+ 	if not og:IsExists(Card.IsLocation,1,nil,LOCATION_DECK+LOCATION_EXTRA) then return end
+ 	local dg=Duel.GetMatchingGroup(c72648577.thfilter,tp,LOCATION_DECK,0,nil)
+-	if dg:GetCount()>1 and Duel.SelectYesNo(tp,aux.Stringid(72648577,0)) then
++	if og:FilterCount(Card.IsLocation,nil,LOCATION_DECK+LOCATION_EXTRA)==3
++		and dg:GetCount()>1 and Duel.SelectYesNo(tp,aux.Stringid(72648577,0)) then
+ 		Duel.BreakEffect()
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+ 		local tg=dg:Select(tp,2,2,nil)

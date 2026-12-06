@@ -1,0 +1,44 @@
+{
+  "id": "20985",
+  "kind": "official-qa",
+  "cards": [
+    "异色眼枪兵龙(83347294)",
+    "异色眼幻影龙(93149655)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20985&request_locale=ja",
+  "ruling": "官方 20985：「异色眼枪兵龙」③（自己场上的「异色眼」卡被战斗·效果破坏的场合，可以作为代替把自己的手卡·怪兽区域·灵摆区域 1 张「异色眼」卡破坏）适用时，从怪兽区域选代替破坏的卡要选表侧表示的怪兽；自己怪兽区域里侧守备表示的「异色眼」怪兽不能选。",
+  "before": "修前：「异色眼枪兵龙」被效果破坏时，引擎让自己选怪兽区域里侧守备表示的「异色眼幻影龙」代替破坏；场上同时有表侧的「异色眼」怪兽时，里侧那只也列在可选的卡里。",
+  "change": "「异色眼枪兵龙」脚本 c83347294.lua 第 73–75 行：代替破坏的卡的条件只看『自己的、在手卡·怪兽区域·灵摆区域、是「异色眼」卡』，没有排除场上里侧表示的卡（里侧的卡不当作「异色眼」卡）。加上 IsFaceupEx（表侧表示，或者在手卡），手卡和灵摆区域的卡照旧可以选。",
+  "files": [
+    "c83347294.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "select-mixed.json",
+      "after": "select-mixed.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

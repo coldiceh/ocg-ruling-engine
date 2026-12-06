@@ -1,0 +1,23 @@
+--- a/c31759689.lua
++++ b/c31759689.lua
+@@ -5,7 +5,8 @@
+ 	e1:SetDescription(aux.Stringid(31759689,0))
+ 	e1:SetCategory(CATEGORY_POSITION+CATEGORY_ATKCHANGE+CATEGORY_MSET)
+ 	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_FLIP+EFFECT_TYPE_TRIGGER_O)
+-	e1:SetProperty(EFFECT_FLAG_DELAY+EFFECT_FLAG_CARD_TARGET)
++	e1:SetProperty(EFFECT_FLAG_DELAY+EFFECT_FLAG_CARD_TARGET+EFFECT_FLAG_ACTIVATE_CONDITION)
++	e1:SetCondition(c31759689.condition)
+ 	e1:SetTarget(c31759689.target)
+ 	e1:SetOperation(c31759689.operation)
+ 	c:RegisterEffect(e1)
+@@ -29,6 +30,10 @@
+ 	e3:SetOperation(c31759689.posop)
+ 	c:RegisterEffect(e3)
+ end
++function c31759689.condition(e,tp,eg,ep,ev,re,r,rp)
++	--cannot be activated when this card is destroyed by the battle in which it was flipped
++	return not e:GetHandler():IsStatus(STATUS_BATTLE_DESTROYED)
++end
+ function c31759689.filter(c)
+ 	return c:IsFaceup() and c:IsCanTurnSet() and c:GetBaseAttack()>0
+ end

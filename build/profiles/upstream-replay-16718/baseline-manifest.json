@@ -1,0 +1,22 @@
+{
+  "schema": "ocg-repro-build/v1",
+  "core": "5b97f8c4fb567c4e71716f5e11ba0e2a172b1981",
+  "scripts": "3eb2ee8601fa668bbf6907b6c64d56e85b374ff6",
+  "scripts_tree": "a8d44ab312d3c5e56fee1d7472dd9948791cc8c2",
+  "database": "91d921597cbef26a8acccc6e07921989b3829b6d",
+  "lua": "5.4.8",
+  "pool": {
+    "scripts_from_888": 0,
+    "scripts_from_prerelease": 0,
+    "cards_from_prerelease": 0,
+    "cards_updated_by_prerelease": 0,
+    "twins": 0
+  },
+  "sha256": {
+    "libocgcore.so": "9b1b68513cff69011d3ec2cf2e9734ee63afa2098681f3cdcffebaf1b1622044",
+    "cards.cdb": "d095c9ca1c639383d1054168b335f6203c9e5f985dbfa8f0bba70b46e74caf3b",
+    "strings.conf": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7",
+    "pool.json": "aea9b7be76ea2ffc8bb76fae015676032863902f9423f77958b55bb008a96c5d",
+    "script/": "aba59ec1846af0405927b48c74f72746938fc2c4cd73deb433725c590bdd73ef"
+  }
+}

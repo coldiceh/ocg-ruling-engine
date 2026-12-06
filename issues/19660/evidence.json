@@ -1,0 +1,53 @@
+{
+  "id": "19660",
+  "kind": "official-qa",
+  "cards": [
+    "水晶机巧-量子红雀白晶(2743001)",
+    "王家长眠之谷(47355498)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19660&request_locale=ja",
+  "ruling": "官方 19660：「王家长眠之谷」（②：只要这张卡在场地区域存在，双方不能把墓地的卡除外，涉及墓地的卡的效果无效化、不适用）适用中，自己同调召唤成功的「水晶机巧-量子红雀白晶」的①（同调召唤成功的场合才能发动，把对方场上·墓地的魔法·陷阱卡全部除外）：对方场上有魔法·陷阱卡的话就能发动。效果处理时对方墓地有魔法·陷阱卡的话，这个效果是『涉及墓地的卡的效果』，被无效化；对方墓地没有魔法·陷阱卡的话，把对方场上的魔法·陷阱卡全部除外。",
+  "before": "修前：对方场上和墓地都有魔法·陷阱卡时，效果没有被无效，对方场上的魔法·陷阱卡被除外了（墓地的因为不能除外而留下）。",
+  "change": "「水晶机巧-量子红雀白晶」脚本 c2743001.lua 不选对象地处理墓地的卡，「王家长眠之谷」只看效果的说明和对象来决定要不要无效，看不出这个效果涉及墓地。改法：效果处理时，对方墓地有受「王家长眠之谷」影响的魔法·陷阱卡，就把整个效果无效（第 42–43 行，用脚本里通用的『对不选对象的效果做王家长眠之谷检查』）。和题 22387 同样的原因、同样的改法。",
+  "files": [
+    "c2743001.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

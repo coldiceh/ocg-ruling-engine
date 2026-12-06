@@ -1,0 +1,106 @@
+{
+ "qa_id": 23603,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "first_turn_attack": false,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     89631139,
+     2311603
+    ],
+    "szone": [
+     {
+      "code": 63571750,
+      "seq": 0,
+      "position": "facedown"
+     },
+     {
+      "code": 68779682,
+      "seq": 1,
+      "position": "facedown"
+     }
+    ],
+    "grave": [
+     32864
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 63571750
+    }
+   },
+   {
+    "player": 0,
+    "decision": "chain",
+    "chain_links": 1,
+    "choose": {
+     "pass": true
+    },
+    "note": "post-fix variant: the recorded action is no longer offered; a neutral choice is made instead"
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 1,
+   "card": 63571750,
+   "fields": {
+    "player": 0
+   }
+  },
+  {
+   "type": "decision_at_step",
+   "step": 1,
+   "match": {
+    "player": 0,
+    "kind": "chain",
+    "chain_links": 1
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 1,
+   "value": false,
+   "card": 68779682,
+   "cmd": "chain"
+  },
+  {
+   "type": "event_count",
+   "event": "chaining",
+   "count": 0,
+   "card": 68779682,
+   "fields": {
+    "player": 0,
+    "link": 2
+   }
+  }
+ ]
+}

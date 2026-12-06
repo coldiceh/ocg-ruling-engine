@@ -1,0 +1,48 @@
+{
+ "qa_id": 22065,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [2311603, 2311603, 2311603],
+    "mzone": [
+     {"seq": 0, "code": 41729254, "position": "faceup_attack"},
+     {"seq": 1, "code": 5325155, "position": "faceup_defense"},
+     {"seq": 2, "code": 26202165, "position": "faceup_attack"}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1184620, 1184620],
+    "hand": [1184620],
+    "szone": [
+     {"seq": 0, "code": 53582587, "position": "facedown"}
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 1, "decision": "idle", "choose": {"cmd": "summon", "card": 1184620, "from": "hand"}},
+   {"player": 1, "decision": "select_place", "choose": {"place": {"player": 1, "zone": "mzone", "seq": 2}}},
+   {"player": 1, "decision": "chain", "choose": {"card": 53582587, "from": "szone", "seq": 0}}
+  ],
+  "probes": [
+   {"after": 3, "player": 0, "decision_kind": "chain", "target": {"card": 5325155, "cmd": "chain"}}
+  ]
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 53582587, "player": 1, "count": 1},
+  {"type": "card_count", "card": 41729254, "player": 0, "location": "grave", "count": 1},
+  {"type": "card_count", "card": 5325155, "player": 0, "location": "grave", "count": 1}
+ ],
+ "assertions": [
+  {"type": "probe_offered", "index": 0, "value": false}
+ ]
+}

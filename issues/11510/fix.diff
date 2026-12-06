@@ -1,0 +1,13 @@
+--- a/c47060347.lua
++++ b/c47060347.lua
+@@ -41,7 +41,8 @@
+ end
+ function c47060347.leave(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()
+-	if e:GetLabelObject():GetLabel()==0 and c:IsPreviousControler(tp) then
+-		Duel.Damage(tp,3000,REASON_EFFECT)
++	if e:GetLabelObject():GetLabel()==0 then
++		--the player who controlled this card on the field takes the damage (even if the card's owner is the other player)
++		Duel.Damage(c:GetPreviousControler(),3000,REASON_EFFECT)
+ 	end
+ end

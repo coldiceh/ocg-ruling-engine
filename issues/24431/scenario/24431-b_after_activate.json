@@ -1,0 +1,120 @@
+{
+ "qa_id": 24431,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 100272052,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "xyz",
+       "from": "extra"
+      }
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1184620,
+     1184620
+    ],
+    "hand": [
+     35480699
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 35480699,
+     "from": "hand"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 0,
+    "player": 1,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "activate",
+     "card": 35480699,
+     "from": "hand"
+    },
+    "note": "only monster on the field is Alucard (effect 1 applied): can Book of Eclipse be activated?"
+   }
+  ],
+  "snapshots": [
+   {
+    "name": "before_activate",
+    "before_step": 0
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "card_state",
+   "card": 100272052,
+   "player": 0,
+   "location": "mzone",
+   "field": "position",
+   "value": "faceup_attack"
+  },
+  {
+   "type": "card_state",
+   "card": 100272052,
+   "player": 0,
+   "location": "mzone",
+   "field": "disabled",
+   "value": false
+  },
+  {
+   "type": "card_count",
+   "card": 35480699,
+   "player": 1,
+   "location": "hand",
+   "count": 1,
+   "snapshot": "before_activate"
+  }
+ ],
+ "assertions": [
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": true
+  }
+ ],
+ "note_fix": "fixes/cases copy of 24431-b.json: same scenario, probe, evidence and assertions; setup now really activates the card (needs the fixed engine), so the hand-count evidence is read at snapshot before_activate (the moment of the idle decision) instead of the final board."
+}

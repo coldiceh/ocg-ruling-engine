@@ -1,0 +1,46 @@
+--- a/c45247637.lua
++++ b/c45247637.lua
+@@ -23,6 +23,8 @@
+ 	local e4=Effect.CreateEffect(c)
+ 	e4:SetType(EFFECT_TYPE_EQUIP)
+ 	e4:SetCode(EFFECT_SET_CONTROL)
++	--the ② effect negates this effect by its condition: when that ends, it applies again with its original timestamp
++	e4:SetProperty(0,EFFECT_FLAG2_NEGATION_CONDITION)
+ 	e4:SetCondition(c45247637.ctcon)
+ 	e4:SetValue(c45247637.ctval)
+ 	c:RegisterEffect(e4)
+--- a/constant.lua
++++ b/constant.lua
+@@ -342,6 +342,7 @@
+ EFFECT_FLAG_DICE			=0x200000000	--
+ EFFECT_FLAG_FUSION_SUMMON	=0x400000000	--
+ 
++EFFECT_FLAG2_NEGATION_CONDITION		=0x01000000	--这个效果的条件只表示“这个效果暂时被无效”（如“这张卡的①的效果直到下次的自己准备阶段无效”）：条件再次成立时，和无效结束的效果一样沿用原来的时间戳（不算新开始适用）
+ EFFECT_FLAG2_REPEAT_UPDATE			=0x0001 --最后计算的攻击力上升
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
+--- a/effect.cpp
++++ b/effect.cpp
+@@ -125,7 +125,8 @@
+ 	pduel->lua->add_param(this, PARAM_TYPE_EFFECT);
+ 	int32_t res = pduel->lua->check_condition(condition, 1);
+ 	if(res) {
+-		if(!(status & EFFECT_STATUS_AVAILABLE))
++		// rule: an effect whose negation ends keeps its timestamp, also when the negation is written as its condition
++		if(!(status & EFFECT_STATUS_AVAILABLE) && !(flag[1] & EFFECT_FLAG2_NEGATION_CONDITION))
+ 			id = pduel->game_field->infos.field_id++;
+ 		status |= EFFECT_STATUS_AVAILABLE;
+ 	} else
+--- a/effect.h
++++ b/effect.h
+@@ -132,6 +132,10 @@
+ #define EFFECT_STATUS_AVAILABLE	0x0001
+ //#define EFFECT_STATUS_ACTIVATED	0x0002
+ #define EFFECT_STATUS_SPSELF	0x0004
++// rule: an effect that applies again after its negation ends keeps its original timestamp. This flag (second flag word) marks
++// an effect whose condition only stands for "this effect is negated for the time being" (e.g. "the ① effect of this card is
++// negated until your next Standby Phase"): when the condition holds again it resumes with its old timestamp (effect::is_available)
++constexpr uint64_t EFFECT_FLAG2_NEGATION_CONDITION = 0x01000000;
+ 
+ #define EFFECT_COUNT_CODE_OATH	0x10000000U
+ #define EFFECT_COUNT_CODE_DUEL	0x20000000U

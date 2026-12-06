@@ -1,0 +1,193 @@
+--- a/c85551711.lua
++++ b/c85551711.lua
+@@ -8,6 +8,8 @@
+ 	e1:SetDescription(aux.Stringid(85551711,2))
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_QP_ACT_IN_NTPHAND)
++	--the material is detached first, then the card is placed and its activation declared (official Q&A 18867, 18868, 18865)
++	e1:SetProperty(0,EFFECT_FLAG2_PERMIT_COST_FIRST)
+ 	e1:SetRange(LOCATION_MZONE)
+ 	e1:SetTargetRange(LOCATION_HAND,0)
+ 	e1:SetCondition(c85551711.handcon)
+@@ -70,9 +72,10 @@
+ 	if Duel.GetLocationCount(tp,LOCATION_MZONE)<=0 then return end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+ 	local g=Duel.SelectMatchingCard(tp,c85551711.spfilter,tp,LOCATION_HAND+LOCATION_DECK,0,1,1,nil,e,tp)
++	if g:GetCount()==0 or Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)==0 then return end
++	--the cards on the field after the Special Summon (the monster just Summoned can also be chosen)
+ 	local dg=Duel.GetMatchingGroup(aux.TRUE,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,nil)
+-	if g:GetCount()>0 and Duel.SpecialSummon(g,0,tp,tp,false,false,POS_FACEUP)~=0
+-		and dg:GetCount()>0 and Duel.SelectYesNo(tp,aux.Stringid(85551711,0)) then
++	if dg:GetCount()>0 and Duel.SelectYesNo(tp,aux.Stringid(85551711,0)) then
+ 		Duel.BreakEffect()
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+ 		local sg=dg:Select(tp,1,1,nil)
+--- a/constant.lua
++++ b/constant.lua
+@@ -363,6 +363,7 @@
+ EFFECT_CANNOT_CHANGE_POSITION	=14		--不能改变表示形式
+ EFFECT_TRAP_ACT_IN_HAND			=15		--陷阱可以从手牌发动
+ EFFECT_TRAP_ACT_IN_SET_TURN		=16		--陷阱可以在盖放的回合发动
++EFFECT_FLAG2_PERMIT_COST_FIRST	=0x00400000	--（第二组属性）“可以从手卡发动/在盖放的回合发动”的许可效果：使用它时，先支付它的代价，再把卡放到场上、宣言发动（如「虚空之黑魔导师」：先取除超量素材，再宣言发动）
+ EFFECT_REMAIN_FIELD				=17		--X回合内留在场上（光之护封剑等）
+ EFFECT_MONSTER_SSET				=18		--怪兽可以在魔陷区放置
+ EFFECT_CANNOT_SUMMON			=20		--不能召唤怪兽
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -4008,6 +4008,13 @@
+ 	}
+ 	return TRUE;
+ }
++// A permission to activate a card from the hand or in the turn it was Set (EFFECT_TRAP_ACT_IN_HAND, EFFECT_QP_ACT_IN_NTPHAND,
++// EFFECT_TRAP_ACT_IN_SET_TURN, EFFECT_QP_ACT_IN_SET_TURN) whose cost is paid first: before the card is placed on the field and
++// its activation is declared (e.g. "detach 1 material, then declare the activation"). Given by the script of the permission.
++constexpr uint64_t EFFECT_FLAG2_PERMIT_COST_FIRST = 0x00400000;
++// chain.flag: the permission used for this activation was chosen before the card was placed (its cost already paid when it
++// has EFFECT_FLAG2_PERMIT_COST_FIRST); required_handorset_effects then holds only that permission
++constexpr uint32_t CHAIN_PERMIT_CHOSEN = 0x800;
+ int32_t field::add_chain(uint16_t step) {
+ 	switch (step) {
+ 	case 0: {
+@@ -4017,6 +4024,8 @@
+ 		effect* peffect = clit.triggering_effect;
+ 		card* phandler = peffect->get_handler();
+ 		effect_set eset;
++		// second pass after case 30-33 (CHAIN_PERMIT_CHOSEN): these were already paid in the first pass
++		if(!(clit.flag & CHAIN_PERMIT_CHOSEN))
+ 		filter_player_effect(clit.triggering_player, EFFECT_ACTIVATE_COST, &eset);
+ 		for(effect_set::size_type i = 0; i < eset.size(); ++i) {
+ 			pduel->lua->add_param(eset[i], PARAM_TYPE_EFFECT);
+@@ -4029,8 +4038,23 @@
+ 				add_process(PROCESSOR_EXECUTE_OPERATION, 0, eset[i], 0, clit.triggering_player, 0);
+ 			}
+ 		}
++		// a permission whose cost is paid before the card is placed and its activation declared (EFFECT_FLAG2_PERMIT_COST_FIRST):
++		// choose the zone, choose the permission and pay its cost first (case 30-33), then come back here
++		if((peffect->type & EFFECT_TYPE_ACTIVATE) && !(clit.flag & CHAIN_PERMIT_CHOSEN)) {
++			effect_set peset;
++			if(peffect->get_required_handorset_effects(&peset, clit.triggering_player, clit.evt) == 2) {
++				for(effect_set::size_type i = 0; i < peset.size(); ++i) {
++					if(peset[i]->flag[1] & EFFECT_FLAG2_PERMIT_COST_FIRST) {
++						clit.required_handorset_effects = peset;
++						core.units.begin()->step = 29;
++						return FALSE;
++					}
++				}
++			}
++		}
+ 		if(peffect->type & EFFECT_TYPE_ACTIVATE) {
+-			if(peffect->get_required_handorset_effects(&clit.required_handorset_effects, clit.triggering_player, clit.evt) != 2) {
++			// the permission already chosen in case 32-33 (CHAIN_PERMIT_CHOSEN) is kept
++			if(!(clit.flag & CHAIN_PERMIT_CHOSEN) && peffect->get_required_handorset_effects(&clit.required_handorset_effects, clit.triggering_player, clit.evt) != 2) {
+ 				clit.required_handorset_effects.clear();
+ 			}
+ 			if(phandler->current.location == LOCATION_HAND) {
+@@ -4051,6 +4075,9 @@
+ 				phandler->set_status(STATUS_ACT_FROM_HAND, TRUE);
+ 				if(phandler->data.type & TYPE_FIELD)
+ 					zone = 0x1U << 5;
++				// the zone chosen before the permission's cost was paid (case 30-31)
++				if(core.units.begin()->arg3)
++					zone = core.units.begin()->arg3;
+ 				move_to_field(phandler, phandler->current.controler, phandler->current.controler, LOCATION_SZONE, POS_FACEUP, FALSE, 0, (phandler->data.type & TYPE_PENDULUM) ? TRUE : FALSE, zone);
+ 			} else {
+ 				phandler->set_status(STATUS_ACT_FROM_HAND, FALSE);
+@@ -4221,6 +4248,9 @@
+ 	case 6: {
+ 		auto& clit = core.current_chain.back();
+ 		auto ceffect = clit.required_handorset_effects[returns.ivalue[0]];
++		// its cost was already paid before the card was placed (EFFECT_FLAG2_PERMIT_COST_FIRST, case 33)
++		if((clit.flag & CHAIN_PERMIT_CHOSEN) && (ceffect->flag[1] & EFFECT_FLAG2_PERMIT_COST_FIRST))
++			return FALSE;
+ 		ceffect->dec_count(clit.triggering_player);
+ 		if(ceffect->description) {
+ 			pduel->write_buffer8(MSG_HINT);
+@@ -4290,6 +4320,88 @@
+ 		adjust_all();
+ 		return TRUE;
+ 	}
++	// a permission whose cost is paid before the card is placed and its activation declared (EFFECT_FLAG2_PERMIT_COST_FIRST,
++	// from case 0): the zone for a card from the hand is chosen first, as move_to_field would ask it (case 30-31), then the
++	// permission to use (case 32) and its cost (case 33); then case 0 places the card in that zone and goes on as usual
++	case 30: {
++		auto& clit = core.new_chains.front();
++		effect* peffect = clit.triggering_effect;
++		card* phandler = peffect->get_handler();
++		core.units.begin()->arg3 = 0;
++		if(phandler->current.location != LOCATION_HAND || (phandler->data.type & (TYPE_FIELD | TYPE_PENDULUM))) {
++			core.units.begin()->step = 31;
++			return FALSE;
++		}
++		uint8_t playerid = phandler->current.controler;
++		uint32_t zone = 0xff;
++		if(peffect->is_flag(EFFECT_FLAG_LIMIT_ZONE)) {
++			pduel->lua->add_param(clit.triggering_player, PARAM_TYPE_INT);
++			pduel->lua->add_param(clit.evt.event_cards , PARAM_TYPE_GROUP);
++			pduel->lua->add_param(clit.evt.event_player, PARAM_TYPE_INT);
++			pduel->lua->add_param(clit.evt.event_value, PARAM_TYPE_INT);
++			pduel->lua->add_param(clit.evt.reason_effect , PARAM_TYPE_EFFECT);
++			pduel->lua->add_param(clit.evt.reason, PARAM_TYPE_INT);
++			pduel->lua->add_param(clit.evt.reason_player, PARAM_TYPE_INT);
++			zone = peffect->get_value(7);
++			if(!zone)
++				zone = 0xff;
++		}
++		uint32_t flag = 0;
++		get_useable_count(phandler, playerid, LOCATION_SZONE, playerid, LOCATION_REASON_TOFIELD, zone, &flag);
++		if((zone & (zone - 1)) == 0) {
++			core.units.begin()->arg3 = zone;
++			core.units.begin()->step = 31;
++			return FALSE;
++		}
++		flag = ((flag & 0xff) << 8) | 0xffff00ff;
++		flag |= 0xe080e080;
++		pduel->write_buffer8(MSG_HINT);
++		pduel->write_buffer8(HINT_SELECTMSG);
++		pduel->write_buffer8(playerid);
++		pduel->write_buffer32(phandler->data.code);
++		add_process(PROCESSOR_SELECT_PLACE, 0, 0, 0, playerid, flag, 1);
++		return FALSE;
++	}
++	case 31: {
++		core.units.begin()->arg3 = 0x1U << returns.bvalue[2];
++		return FALSE;
++	}
++	case 32: {
++		auto& clit = core.new_chains.front();
++		if(clit.required_handorset_effects.size() == 1) {
++			returns.ivalue[0] = 0;
++			return FALSE;
++		}
++		core.select_options.clear();
++		for(effect_set::size_type i = 0; i < clit.required_handorset_effects.size(); ++i)
++			core.select_options.push_back(clit.required_handorset_effects[i]->description);
++		add_process(PROCESSOR_SELECT_OPTION, 0, 0, 0, clit.triggering_player, 0);
++		return FALSE;
++	}
++	case 33: {
++		auto& clit = core.new_chains.front();
++		effect* ceffect = clit.required_handorset_effects[returns.ivalue[0]];
++		core.select_options.clear();
++		clit.required_handorset_effects.clear();
++		clit.required_handorset_effects.push_back(ceffect);
++		clit.flag |= CHAIN_PERMIT_CHOSEN;
++		if(ceffect->flag[1] & EFFECT_FLAG2_PERMIT_COST_FIRST) {
++			ceffect->dec_count(clit.triggering_player);
++			if(ceffect->description) {
++				pduel->write_buffer8(MSG_HINT);
++				pduel->write_buffer8(HINT_OPSELECTED);
++				pduel->write_buffer8(clit.triggering_player);
++				pduel->write_buffer32(ceffect->description);
++			}
++			if(ceffect->cost) {
++				pduel->lua->add_param(clit.triggering_effect, PARAM_TYPE_EFFECT);
++				core.sub_solving_event.push_back(clit.evt);
++				add_process(PROCESSOR_EXECUTE_COST, 0, ceffect, 0, clit.triggering_player, 0);
++			}
++		}
++		core.units.begin()->step = -1;
++		return FALSE;
++	}
+ 	}
+ 	return TRUE;
+ }

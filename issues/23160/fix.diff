@@ -1,0 +1,11 @@
+--- a/c42469671.lua
++++ b/c42469671.lua
+@@ -35,7 +35,7 @@
+ 	end
+ end
+ function c42469671.sgfilter(c,p)
+-	return c:IsLocation(LOCATION_GRAVE) and c:IsControler(p)
++	return c:IsLocation(LOCATION_GRAVE) and c:IsControler(p) and c:IsType(TYPE_MONSTER)
+ end
+ function c42469671.desop(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=Duel.GetMatchingGroup(Card.IsFaceup,tp,0,LOCATION_MZONE,nil)

@@ -1,0 +1,302 @@
+{
+  "id": "8792",
+  "kind": "official-qa",
+  "cards": [
+    "地缚神 卡帕克·阿普(46263076)",
+    "地缚神 乌鲁(15187079)",
+    "地缚神 阿斯利亚·皮斯科(10875327)",
+    "地缚神 卡拉伊瓦(79798060)",
+    "彼岸的诗人 维吉尔(601193)",
+    "光之护封剑(72302403)",
+    "停战协定(36468556)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8792&request_locale=ja",
+  "ruling": "官方 8792：场上已有表侧表示的「地缚神」时，不能把手卡的「地缚神」表侧召唤（可以里侧守备表示盖放，但不能反转召唤），也不能选为特殊召唤的对象；用「光之护封剑」等效果让另一只「地缚神」变成表侧时，后变成表侧的那只被破坏。多只「地缚神」同时变成表侧表示的场合，由玩家任选 1 只留下，其余全部破坏。官方 17229：2 只「彼岸的诗人 维吉尔」同时变成表侧时破坏其中 1 只，这样被破坏的卡不当作被战斗或效果破坏。",
+  "before": "修前：「光之护封剑」把对方的 2 只里侧「地缚神」同时翻开时，引擎按处理先后把后翻开的那只当作『后来变成表侧的』，自动破坏它，控制者不能选择留哪只（交换两只的格子，留下的也跟着换）。另外，后变成表侧的「地缚神 卡拉伊瓦」因『只能有 1 只』被破坏时，引擎让它『被这张卡的效果以外的效果破坏时』的效果发动，把场上的卡全部破坏。",
+  "change": "内核 operations.cpp 的 change_position（改变表示形式）逐张处理要翻开的卡，每翻开一张就立刻检查『场上只能有 1 只表侧』（check_unique_onfield），这时先翻开的那张已经是表侧，后翻开的那张就被记成违规的一方（unique_fieldid = UINT_MAX），之后自动被破坏。改成：这一次一起翻开的卡全部翻成表侧以后，再逐张做这项检查（第 4938、4962 行记下这次翻开的卡，第 5013–5020 行统一检查）。这样同时翻开的几只地位相同：原来场上就有表侧的那只时，同时翻开的全部被破坏（和原来一样）；原来没有时，内核原有的『选留下的卡』（field::self_destroy）就会询问控制者留哪只，其余破坏。field::self_destroy（第 1227–1235 行）原来把其余被破坏的卡记成『被先处理的那张卡（格子靠前、场上编号小的那张）的“只能有 1 只”破坏』。修前留下的总是先处理的那张，所以没有问题；能选以后，玩家留下别的、先处理的那张自己被破坏时，它就被记成『被自己的效果破坏』，「地缚神 阿斯利亚·皮斯科」⑤（因这张卡的效果以外的方法离场时发动）因此不发动，同一个选择只因格子先后结果不同。现在改为记成『被留下的那张卡的“只能有 1 只”破坏』（留下的卡自己没有这项限制时照旧），任何格子顺序下被破坏的卡都不会记成被自己的效果破坏。另外改了「地缚神 卡拉伊瓦」的脚本 c79798060.lua 第 41–42 行：它的效果条件原来只看『不是战斗破坏、破坏它的效果不是它自己的』，现在再排除『只能有 1 只』这项规则造成的破坏（看破坏它的效果是不是 EFFECT_UNIQUE_CHECK）。依据：官方 17229，因『只能有 1 只』被破坏的卡不当作被战斗或效果破坏；卡拉伊瓦的卡文是『这张卡的效果以外的效果让这张卡破坏时』，这种破坏不满足。",
+  "files": [
+    "c79798060.lua",
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b6.json",
+      "after": "auto-b6-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "keep-ccapac.json",
+      "after": "keep-ccapac.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "virgil-keep-one.json",
+      "after": "virgil-keep-one.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "official-board-keep-zone1.json",
+      "after": "official-board-keep-zone1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "official-board-keep-zone2.json",
+      "after": "official-board-keep-zone2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "aslla-destroyed-aslla-in-zone1.json",
+      "after": "aslla-destroyed-aslla-in-zone1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "aslla-destroyed-aslla-in-zone2.json",
+      "after": "aslla-destroyed-aslla-in-zone2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ccarayhua-destroyed-in-zone1.json",
+      "after": "ccarayhua-destroyed-in-zone1.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ccarayhua-destroyed-in-zone2.json",
+      "after": "ccarayhua-destroyed-in-zone2.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-aslla5-after-unique-destroy.json",
+      "after": "adj-aslla5-after-unique-destroy.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-ceasefire-on-opponents-turn.json",
+      "after": "adj-ceasefire-on-opponents-turn.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "adj-virgil-two-each-ceasefire.json",
+      "after": "adj-virgil-two-each-ceasefire.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "opp-keeps-zone2-aslla-leaves.json",
+      "after": "opp-keeps-zone2-aslla-leaves.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "three-flipped-keep-zone3.json",
+      "after": "three-flipped-keep-zone3.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "ccarayhua-later-flipped-destroyed.json",
+      "after": "ccarayhua-later-flipped-destroyed.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b3-adjacent.json",
+      "after": "auto-b3-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b5-adjacent.json",
+      "after": "auto-b5-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-existing-on-other-side.json",
+      "after": "adj-existing-on-other-side.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-turn-player-one-vs-two.json",
+      "after": "adj-turn-player-one-vs-two.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-existing-plus-two-flipped.json",
+      "after": "adj-existing-plus-two-flipped.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-one-each-side-ceasefire.json",
+      "after": "adj-one-each-side-ceasefire.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-one-each-side-ceasefire-swapped.json",
+      "after": "adj-one-each-side-ceasefire-swapped.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-virgil-change-of-heart.json",
+      "after": "adj-virgil-change-of-heart.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-aslla-later-flipped-destroyed.json",
+      "after": "adj-aslla-later-flipped-destroyed.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-aslla-self-destroy-field-gone.json",
+      "after": "adj-aslla-self-destroy-field-gone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-ccarayhua-destroyed-by-dark-hole.json",
+      "after": "adj-ccarayhua-destroyed-by-dark-hole.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-ccarayhua-self-destroy-field-gone.json",
+      "after": "adj-ccarayhua-self-destroy-field-gone.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "adj-sin-truth-flipped-paradigm-stays.json",
+      "after": "adj-sin-truth-flipped-paradigm-stays.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

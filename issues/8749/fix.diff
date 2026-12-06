@@ -1,0 +1,26 @@
+--- a/c83269557.lua
++++ b/c83269557.lua
+@@ -35,6 +35,23 @@
+ 	e4:SetTarget(c83269557.target2)
+ 	e4:SetOperation(c83269557.operation2)
+ 	c:RegisterEffect(e4)
++	--treated as a Normal Monster again: the Spell Counters on it are removed, and once it gains the effect
++	--again it can place a counter with that effect again
++	local e5=Effect.CreateEffect(c)
++	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
++	e5:SetCode(EVENT_ADJUST)
++	e5:SetRange(LOCATION_MZONE)
++	e5:SetLabelObject(e3)
++	e5:SetOperation(c83269557.normalop)
++	c:RegisterEffect(e5)
++end
++function c83269557.normalop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	if not c:IsFaceup() or c:IsDualState() then return end
++	local ct=c:GetCounter(0x1)
++	if ct>0 then c:RemoveCounter(tp,0x1,ct,REASON_RULE) end
++	e:GetLabelObject():SetCountLimit(1)
+ end
+ c83269557.mentioned_counter={
+ 	[0x1]=true,

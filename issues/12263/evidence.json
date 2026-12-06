@@ -1,0 +1,56 @@
+{
+  "id": "12263",
+  "kind": "official-qa",
+  "cards": [
+    "邪帝 盖乌斯(9748752)",
+    "地狱的冷枪(78783370)",
+    "DNA移植手术(56769674)",
+    "强化支援机械·重装武器(23265594)",
+    "熔岩谷锁链龙(34086406)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12263&request_locale=ja",
+  "ruling": "官方 12263：「邪帝 盖乌斯」『①：这张卡上级召唤成功的场合，以场上 1 张卡为对象发动。那张卡除外，除外的卡是暗属性怪兽卡的场合，给与对方 1000 伤害』的效果，如果作为对象的卡是场上表侧表示的暗属性怪兽卡，对方可以连锁发动「地狱的冷枪」。例如以当作装备卡使用的「强化支援机械·重装武器」为对象时可以连锁；但以因「DNA移植手术」的效果当作暗属性的「熔岩谷锁链龙」为对象时，对方不能连锁发动「地狱的冷枪」。",
+  "before": "修前：以因「DNA移植手术」当作暗属性的「熔岩谷锁链龙」为对象发动「邪帝 盖乌斯」的效果时，对方可以连锁发动「地狱的冷枪」。",
+  "change": "「邪帝 盖乌斯」脚本 c9748752.lua 第 26 行：发动时按对象在场上『现在的属性』决定要不要登记『给与伤害』，而「地狱的冷枪」正是看这个登记来判断能否发动。实际给不给伤害是在除外之后、按除外的卡判断的（第 35 行）；「DNA移植手术」只在场上适用，锁链龙除外后是原本的属性，不会造成伤害。改为按卡本身作为怪兽卡的原本属性判断（第 26–27 行）：原本是暗属性怪兽卡才登记伤害，当作装备卡的「强化支援机械·重装武器」仍然登记。",
+  "files": [
+    "c9748752.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c-after.json",
+      "after": "auto-c-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

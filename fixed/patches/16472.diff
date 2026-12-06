@@ -1,0 +1,20 @@
+--- a/c41373230.lua
++++ b/c41373230.lua
+@@ -13,7 +13,6 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+ 	e2:SetCode(EVENT_SPSUMMON_SUCCESS)
+-	e2:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 	e2:SetCondition(c41373230.imcon)
+ 	e2:SetOperation(c41373230.imop)
+ 	c:RegisterEffect(e2)
+--- a/c50855622.lua
++++ b/c50855622.lua
+@@ -6,7 +6,6 @@
+ 	--unaffected
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+-	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
+ 	e1:SetCode(EVENT_SPSUMMON_SUCCESS)
+ 	e1:SetCondition(c50855622.regcon)
+ 	e1:SetOperation(c50855622.regop)

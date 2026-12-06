@@ -1,0 +1,36 @@
+{
+  "id": "21486",
+  "kind": "official-qa",
+  "cards": [
+    "降频承办员(77058170)",
+    "余码语者(40669071)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21486&request_locale=ja",
+  "ruling": "官方 21486：自己额外怪兽区域的「降频承办员」所连接区有自己的「余码语者」。发动「降频承办员」的①效果（以这张卡所连接区 1 只表侧表示怪兽和对方场上 1 只表侧表示怪兽为对象，那只对方怪兽的攻击力直到回合结束时下降作为对象的所连接区怪兽的攻击力数值），对方连锁发动「强制脱出装置」使「降频承办员」自身回到额外卡组、不在场上的场合，效果处理不适用（对象的对方怪兽的攻击力不下降）。",
+  "before": "修前：「降频承办员」已经回到额外卡组时，对象的对方怪兽的攻击力仍然下降了（青眼白龙 3000 → 700）。",
+  "change": "「降频承办员」脚本 c77058170.lua 第 37 行：处理时只检查两个对象，没有检查这张卡自身是否还在场上。加上这项检查。",
+  "files": [
+    "c77058170.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

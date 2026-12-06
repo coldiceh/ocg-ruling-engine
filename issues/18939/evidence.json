@@ -1,0 +1,44 @@
+{
+  "id": "18939",
+  "kind": "official-qa",
+  "cards": [
+    "魔术师之袍(71696014)",
+    "雷破(4178474)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18939&request_locale=ja",
+  "ruling": "官方 18939：把手卡的「魔术师之袍」丢弃、在对方回合发动「雷破」的场合，「魔术师之袍」是在宣言发动「雷破」时作为代价丢弃的，不符合『这张卡在墓地存在的状态，对方回合自己把魔法·陷阱卡的效果发动的场合』，所以作为「雷破」的代价丢弃的「魔术师之袍」的②效果（从墓地特殊召唤这张卡）不能发动。",
+  "before": "修前：作为「雷破」的代价丢弃的「魔术师之袍」，在「雷破」发动后仍然可以发动②效果，从墓地特殊召唤。",
+  "change": "「魔术师之袍」脚本 c71696014.lua 第 58–62 行（修后行号）：②效果的条件只检查了对方回合、自己发动了魔法·陷阱卡的效果，没有区分这张卡是不是正好作为那次发动的代价送去墓地的。加上条件：作为那次发动的代价送去墓地的这张卡不能发动。",
+  "files": [
+    "c71696014.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b1-direct.json",
+      "after": "auto-b1-direct.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

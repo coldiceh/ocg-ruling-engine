@@ -1,0 +1,35 @@
+{
+  "id": "14611",
+  "kind": "official-qa",
+  "cards": [
+    "圣骑士 贝德维尔(30575681)",
+    "怀抱圣剑的王后 桂妮薇儿(19748583)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14611&request_locale=ja",
+  "ruling": "官方 14611：「圣骑士 贝德维尔」②（这张卡在场上表侧表示存在期间只有 1 次，以场上 1 张「圣剑」装备魔法卡和可以装备那张卡的 1 只怪兽为对象发动：那张装备魔法卡给作为正确对象的那只怪兽移转装备；对方回合也能发动）要移转的装备魔法卡，不能选当作装备魔法卡的「怀抱圣剑的王后 桂妮薇儿」。",
+  "before": "修前：桂妮薇儿用自己的效果当作装备魔法卡装备后，贝德维尔可以选它为对象、把它移转给别的怪兽。",
+  "change": "脚本 c30575681.lua（圣骑士 贝德维尔）：选要移转的装备卡的过滤 eqfilter1（原文件第 42–45 行）只查了卡名带「圣剑」、正装备着怪兽；桂妮薇儿的卡名也带「圣剑」，当作装备魔法卡装备时就被算了进去。改成再要求它原本就是装备魔法卡（GetOriginalType 带装备魔法类别，改第 43 行的 1 处）。",
+  "files": [
+    "c30575681.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+--- a/c69327790.lua
++++ b/c69327790.lua
+@@ -82,7 +82,8 @@
+ 			local gc=e:GetLabelObject()
+ 			local fc=sg1:GetFirst()
+ 			if fc==gc then fc=sg1:GetNext() end
+-			if fc:GetControler()==gc:GetControler() and fc:IsLocation(LOCATION_DECK) and gc:IsLocation(LOCATION_DECK) then
++			if fc:GetControler()==gc:GetControler() and fc:IsLocation(LOCATION_DECK) and gc:IsLocation(LOCATION_DECK)
++				and c69327790.ontop(fc) and c69327790.ontop(gc) then
+ 				local op=Duel.SelectOption(tp,aux.Stringid(69327790,3),aux.Stringid(69327790,4))
+ 				if op==0 then
+ 					Duel.MoveSequence(fc,SEQ_DECKTOP)
+@@ -100,6 +101,10 @@
+ 		end
+ 	end
+ end
++function c69327790.ontop(c)
++	--one of the 2 cards on top of the deck (not a card that was put elsewhere instead, e.g. at the bottom)
++	return c:GetSequence()>=Duel.GetFieldGroupCount(c:GetControler(),LOCATION_DECK,0)-2
++end
+ function c69327790.valcheck(e,c)
+ 	local g=c:GetMaterial()
+ 	if g:IsExists(Card.IsAttribute,1,nil,ATTRIBUTE_WIND) then

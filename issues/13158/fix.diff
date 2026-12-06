@@ -1,0 +1,16 @@
+--- a/c1248895.lua
++++ b/c1248895.lua
+@@ -17,7 +17,12 @@
+ 	c:RegisterEffect(e3)
+ end
+ function c1248895.filter(c,e)
+-	return c:IsFaceup() and c:IsAttackBelow(2000) and c:IsCanBeEffectTarget(e)
++	return c:IsFaceup() and c:IsAttackBelow(2000) and c:IsCanBeEffectTarget(e) and not c1248895.exonly(c)
++end
++--only the name of its own Extra Deck monster card: no card with that name can be in a hand or Deck
++function c1248895.exonly(c)
++	local code,code2=c:GetCode()
++	return c:GetOriginalType()&(TYPE_FUSION+TYPE_SYNCHRO+TYPE_XYZ+TYPE_LINK)~=0 and code==c:GetOriginalCode() and not code2
+ end
+ function c1248895.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return eg:IsContains(chkc) end

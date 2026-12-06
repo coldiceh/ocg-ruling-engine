@@ -1,0 +1,47 @@
+{
+  "id": "12478",
+  "kind": "official-qa",
+  "cards": [
+    "通灵盘(94212438)",
+    "暗黑圣域(16625614)",
+    "死之信息「E」(31893528)",
+    "死之信息「A」(67287533)",
+    "熔岩魔神(102380)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12478&request_locale=ja",
+  "ruling": "官方 12478：「暗黑圣域」的效果适用、作为通常怪兽特殊召唤的「死之信息「E」」和「死之信息「A」」，和普通的怪兽一样可以被解放。对方可以用『解放对方场上 2 只怪兽，在对方场上特殊召唤』的方法解放这两只，把「熔岩魔神」特殊召唤到自己场上。这时 E、A 已经离开场上，所以在熔岩魔神特殊召唤的时候，「通灵盘」②（自己场上的「通灵盘」或「死之信息」卡从场上离开时，自己场上的「通灵盘」以及「死之信息」卡全部送去墓地）适用，通灵盘也送去墓地。",
+  "before": "修前：对方解放 E、A 的同时（特殊召唤的手续还在进行中，熔岩魔神还没有出场），通灵盘就被送去墓地了，之后熔岩魔神才特殊召唤。",
+  "change": "「通灵盘」脚本 c94212438.lua 第 21–27 行：②写成离场时立即执行的永续效果，不管卡是怎么离场的都当场把通灵盘和死之信息送墓，所以作为特殊召唤的手续被解放时，就在手续中途执行了。改成：引起离场的是召唤手续（特殊召唤或通常召唤的手续效果）时先记下，等那次召唤成功时再适用（第 26 行、第 28–48 行、第 134 行起）；召唤被无效时，等无效它的连锁处理完再适用。其他方式离场照旧立即适用。和题 21740（施南）的修法相同。",
+  "files": [
+    "c94212438.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "golem-negated.json",
+      "after": "golem-negated.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

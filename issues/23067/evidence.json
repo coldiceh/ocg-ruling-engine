@@ -1,0 +1,64 @@
+{
+  "id": "23067",
+  "kind": "official-qa",
+  "cards": [
+    "龙仪巧-天龙流星DRA(69815951)",
+    "流星辉巧群(22398665)",
+    "超次元机器人 银河破坏王(66523544)",
+    "无限起动要塞 百万吨百臂狂风(69073023)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23067&request_locale=ja",
+  "ruling": "官方 23067：超量怪兽和连接怪兽没有等级，用于仪式召唤的超量怪兽、连接怪兽不影响『仪式召唤使用的怪兽的等级合计』。只用没有等级的怪兽仪式召唤的场合，没有使用有等级的怪兽，『仪式召唤使用的怪兽的等级合计』是 0，结果「龙仪巧-天龙流星DRA」②（这张卡的仪式召唤使用的怪兽的等级合计是 2 星以下的场合，这张卡可以向对方场上的特殊召唤的怪兽全部各作 1 次攻击）可以适用。同时使用有等级和没有等级的怪兽的场合，有等级的那些怪兽的等级合计在 2 星以下就可以适用。",
+  "before": "修前：只解放超量怪兽「超次元机器人 银河破坏王」（或只解放连接怪兽「无限起动要塞 百万吨百臂狂风」）仪式召唤「龙仪巧-天龙流星DRA」，它攻击对方 1 只特殊召唤的怪兽之后，引擎不让它再攻击对方另一只特殊召唤的怪兽。",
+  "change": "「龙仪巧-天龙流星DRA」脚本 c69815951.lua 第 71 行：判断②时先挑出有等级的素材，并要求『有等级的素材至少 1 只』且等级合计在 2 以下；只用没有等级的怪兽时一只都挑不出，就判成不适用。改为要求『仪式召唤使用了怪兽（素材不为空）』，有等级的素材合计在 2 以下（只用没有等级的怪兽时合计是 0）就适用。没有使用怪兽、被「龙仪巧-天龙流星DAD」③当作仪式召唤特殊召唤时②不适用（官方 24068），这一点不变。",
+  "files": [
+    "c69815951.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "link-second-attack.json",
+      "after": "link-second-attack.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "69815951_dad.json",
+      "after": "69815951_dad.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "9434",
+  "kind": "official-qa",
+  "cards": [
+    "一星同调士(56897896)",
+    "调和支援士(92676637)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9434&request_locale=ja",
+  "ruling": "官方 9434：用「一星同调士」作同调素材进行同调召唤时，其他同调素材怪兽的等级都当作 1。不能适用「调和支援士」的效果把它当作 2 星。",
+  "before": "修前：「一星同调士」和「调和支援士」两只可以同调召唤 3 星的同调怪兽（把「调和支援士」当作 2 星）。",
+  "change": "内核 card.cpp 的 get_mat_level（第 1068 行起）取同调素材等级时，先看素材自己的『可以当作 N 星』效果，有就直接用，绕过了这次检查里被指定的等级（「一星同调士」指定其他素材当作 1 星）。改成：这次检查里已经被指定了等级的素材，就用被指定的等级。",
+  "files": [
+    "card.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "level3-not-offered.json",
+      "after": "level3-not-offered.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

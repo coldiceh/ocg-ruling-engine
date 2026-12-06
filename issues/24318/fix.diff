@@ -1,0 +1,320 @@
+--- a/c47914440.lua
++++ b/c47914440.lua
+@@ -12,6 +12,7 @@
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_FIELD)
+ 	e2:SetCode(EFFECT_MUST_USE_MZONE)
++	e2:SetProperty(0,EFFECT_FLAG2_MZONE_IN_ORDER)
+ 	e2:SetRange(LOCATION_SZONE)
+ 	e2:SetTargetRange(0,LOCATION_EXTRA)
+ 	e2:SetTarget(s.frctg1)
+@@ -20,6 +21,7 @@
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetType(EFFECT_TYPE_FIELD)
+ 	e3:SetCode(EFFECT_MUST_USE_MZONE)
++	e3:SetProperty(0,EFFECT_FLAG2_MZONE_IN_ORDER)
+ 	e3:SetRange(LOCATION_SZONE)
+ 	e3:SetTargetRange(0,0xff)
+ 	e3:SetTarget(s.frctg2)
+--- a/constant.lua
++++ b/constant.lua
+@@ -346,6 +346,7 @@
+ EFFECT_FLAG2_COF					=0x0002 --通常魔法卡在MP1以外发动（邪恶的仪式的特殊处理）
+ EFFECT_FLAG2_WICKED					=0x0004	--神之化身/恐惧之源的攻击力变化最后计算
+ EFFECT_FLAG2_OPTION					=0x0008	--子機
++EFFECT_FLAG2_MZONE_IN_ORDER			=0x40000000	--必须按固定顺序使用主要怪兽区域（如“从可用的最左边的格子起依次使用”）的EFFECT_MUST_USE_MZONE：几只怪兽能否一起出场取决于放置顺序
+ 
+ --========== Codes ==========	--对永续性效果表示效果类型(EFFECT开头)，对诱发型效果表示触发效果的事件/时点(EVENT开头)
+ EFFECT_IMMUNE_EFFECT			=1		--效果免疫
+--- a/procedure.lua
++++ b/procedure.lua
+@@ -2025,6 +2025,31 @@
+ 				return #g<=ft and #exg<=ft2 and #mg<=ft1
+ 			end
+ end
++--whether an effect makes tp fill the Main Monster Zones in a fixed order (EFFECT_MUST_USE_MZONE with
++--EFFECT_FLAG2_MZONE_IN_ORDER) when tp summons one of the cards in g
++function Auxiliary.MZoneInOrder(tp,g)
++	local function inorder(...)
++		for _,te in ipairs({...}) do
++			if te:IsHasProperty(0,EFFECT_FLAG2_MZONE_IN_ORDER) then return true end
++		end
++		return false
++	end
++	return inorder(Duel.IsPlayerAffectedByEffect(tp,EFFECT_MUST_USE_MZONE))
++		or g:IsExists(function(c) return inorder(c:IsHasEffect(EFFECT_MUST_USE_MZONE)) end,1,nil)
++end
++--with the zones filled in a fixed order: limits that hold for every part of the selection
++function Auxiliary.PendOperationCheckInOrder(ft1,ft,ect)
++	return	function(g)
++				local exg=g:Filter(Card.IsLocation,nil,LOCATION_EXTRA)
++				return #g<=ft and #(g-exg)<=ft1 and (not ect or #exg<=ect)
++			end
++end
++--with the zones filled in a fixed order: whether the selected monsters can all be put into the zones (in some order)
++function Auxiliary.PendPlacementCheck(tp)
++	return	function(g)
++				return Duel.CheckMZonePlacement(tp,g)
++			end
++end
+ function Auxiliary.PendOperation(e,tp,eg,ep,ev,re,r,rp,c,sg,og)
+ 	local rpz=Duel.GetFieldCard(tp,LOCATION_PZONE,1)
+ 	local lscale=c:GetLeftScale()
+@@ -2043,8 +2068,12 @@
+ 		if ft2>0 then ft2=1 end
+ 		ft=1
+ 	end
++	--the Main Monster Zones have to be filled in a fixed order (e.g. the leftmost available zone first): whether the
++	--monsters can be summoned together depends on the order they are put in, so the whole selection is checked with
++	--Duel.CheckMZonePlacement instead of a fixed number for the hand and one for the Extra Deck
++	local inorder=Auxiliary.MZoneInOrder(tp,Duel.GetFieldGroup(tp,LOCATION_HAND+LOCATION_EXTRA,0))
+ 	if ft1>0 then loc=loc|LOCATION_HAND end
+-	if ft2>0 then loc=loc|LOCATION_EXTRA end
++	if ft2>0 or inorder and ft1>0 then loc=loc|LOCATION_EXTRA end
+ 	if og then
+ 		tg=og:Filter(Card.IsLocation,nil,loc):Filter(Auxiliary.PConditionFilter,nil,e,tp,lscale,rscale,eset)
+ 	else
+@@ -2074,8 +2103,12 @@
+ 		tg=tg:Filter(Auxiliary.PConditionExtraFilterSpecific,nil,e,tp,lscale,rscale,ce)
+ 	end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
+-	Auxiliary.GCheckAdditional=Auxiliary.PendOperationCheck(ft1,ft2,ft)
+-	local g=tg:SelectSubGroup(tp,Auxiliary.TRUE,true,1,math.min(#tg,ft))
++	if inorder then
++		Auxiliary.GCheckAdditional=Auxiliary.PendOperationCheckInOrder(ft1,ft,ect)
++	else
++		Auxiliary.GCheckAdditional=Auxiliary.PendOperationCheck(ft1,ft2,ft)
++	end
++	local g=tg:SelectSubGroup(tp,inorder and Auxiliary.PendPlacementCheck(tp) or Auxiliary.TRUE,true,1,math.min(#tg,ft))
+ 	Auxiliary.GCheckAdditional=nil
+ 	if not g then return end
+ 	if ce then
+--- a/effect.h
++++ b/effect.h
+@@ -226,6 +226,10 @@
+ 	EFFECT_FLAG2_COF					= 0x0002,
+ 	EFFECT_FLAG2_WICKED					= 0x0004,
+ 	EFFECT_FLAG2_OPTION					= 0x0008,
++	// added by this fixed engine (a high bit, away from the ones upstream will use next): an EFFECT_MUST_USE_MZONE effect
++	// that makes the player fill the Main Monster Zones in a fixed order (e.g. "the leftmost available zone first"),
++	// so whether several monsters can be summoned together depends on the order they are put in
++	EFFECT_FLAG2_MZONE_IN_ORDER			= 0x40000000,
+ };
+ constexpr effect_flag operator|(effect_flag flag1, effect_flag flag2) {
+ 	return static_cast<effect_flag>(static_cast<uint64_t>(flag1) | static_cast<uint64_t>(flag2));
+--- a/field.cpp
++++ b/field.cpp
+@@ -862,6 +862,63 @@
+ 			*flag |= ~(value >> 16) & 0x7f;
+ 	}
+ }
++// whether an effect that makes uplayer fill the Main Monster Zones in a fixed order (EFFECT_MUST_USE_MZONE with
++// EFFECT_FLAG2_MZONE_IN_ORDER) applies when uplayer puts pcard into a Monster Zone
++int32_t field::is_mzone_in_order(card* pcard, uint8_t uplayer) {
++	effect_set eset;
++	if(uplayer < 2)
++		filter_player_effect(uplayer, EFFECT_MUST_USE_MZONE, &eset);
++	if(pcard)
++		pcard->filter_effect(EFFECT_MUST_USE_MZONE, &eset);
++	for(effect_set::size_type i = 0; i < eset.size(); ++i) {
++		if(eset[i]->is_flag(EFFECT_FLAG2_MZONE_IN_ORDER))
++			return TRUE;
++	}
++	return FALSE;
++}
++// Several monsters put into the Monster Zones of playerid one after another (special summoned by uplayer from where
++// they are), e.g. the monsters of one Pendulum Summon: each goes into a zone the rules allow at that moment, which can
++// depend on the zones the earlier ones took (EFFECT_MUST_USE_MZONE "the leftmost available zone first", Extra Deck
++// monsters only into the zones Link Monsters point to). The zones taken are simulated in used_location.
++// get_mzone_placement_zones: the zones (bits 0-6) into which cards[index] can be put now so that the cards in left
++// (bit k = cards[k]) can all still be put afterwards; with all = FALSE it stops at the first such zone.
++uint32_t field::get_mzone_placement_zones(const card_vector& cards, uint32_t index, uint32_t left, uint8_t playerid, uint8_t uplayer, std::unordered_map<uint64_t, int32_t>& memo, int32_t all) {
++	uint32_t flag = 0;
++	if(get_useable_count(cards[index], playerid, LOCATION_MZONE, uplayer, LOCATION_REASON_TOFIELD, 0xff, &flag) <= 0)
++		return 0;
++	uint32_t zones = 0;
++	for(uint32_t seq = 0; seq < 7; ++seq) {
++		if(flag & (0x1U << seq))
++			continue;
++		uint32_t used = player[playerid].used_location;
++		// a monster in one Extra Monster Zone also keeps the player from using the other one
++		player[playerid].used_location |= (seq >= 5) ? ((0x1U << 5) | (0x1U << 6)) : (0x1U << seq);
++		int32_t ok = check_mzone_placement(cards, left, playerid, uplayer, memo);
++		player[playerid].used_location = used;
++		if(ok) {
++			zones |= 0x1U << seq;
++			if(!all)
++				break;
++		}
++	}
++	return zones;
++}
++// check_mzone_placement: whether the cards in left can all be put, one after another in some order
++int32_t field::check_mzone_placement(const card_vector& cards, uint32_t left, uint8_t playerid, uint8_t uplayer, std::unordered_map<uint64_t, int32_t>& memo) {
++	if(!left)
++		return TRUE;
++	uint64_t key = ((uint64_t)player[playerid].used_location << 32) | left;
++	auto it = memo.find(key);
++	if(it != memo.end())
++		return it->second;
++	int32_t res = FALSE;
++	for(uint32_t i = 0; i < cards.size() && i < 32 && !res; ++i) {
++		if(left & (0x1U << i))
++			res = get_mzone_placement_zones(cards, i, left & ~(0x1U << i), playerid, uplayer, memo, FALSE) != 0;
++	}
++	memo[key] = res;
++	return res;
++}
+ void field::get_linked_cards(uint8_t self, uint8_t s, uint8_t o, card_set* cset) {
+ 	cset->clear();
+ 	uint8_t c = s;
+--- a/field.h
++++ b/field.h
+@@ -402,6 +402,9 @@
+ 	uint32_t get_linked_zone(int32_t playerid);
+ 	uint32_t get_rule_zone_fromex(int32_t playerid, card* pcard);
+ 	void filter_must_use_mzone(uint8_t playerid, uint8_t uplayer, uint32_t reason, card* pcard, uint32_t* flag);
++	int32_t is_mzone_in_order(card* pcard, uint8_t uplayer);
++	uint32_t get_mzone_placement_zones(const card_vector& cards, uint32_t index, uint32_t left, uint8_t playerid, uint8_t uplayer, std::unordered_map<uint64_t, int32_t>& memo, int32_t all);
++	int32_t check_mzone_placement(const card_vector& cards, uint32_t left, uint8_t playerid, uint8_t uplayer, std::unordered_map<uint64_t, int32_t>& memo);
+ 	void get_linked_cards(uint8_t self, uint8_t s, uint8_t o, card_set* cset);
+ 	int32_t check_extra_link(int32_t playerid);
+ 	int32_t check_extra_link(int32_t playerid, card* pcard, int32_t sequence);
+--- a/libduel.cpp
++++ b/libduel.cpp
+@@ -2213,6 +2213,27 @@
+ 	lua_pushinteger(L, pduel->game_field->get_linked_zone(playerid));
+ 	return 1;
+ }
++// Duel.CheckMZonePlacement(player, group): whether all the cards of the group can be special summoned by player into
++// their own Monster Zones one after another, in some order, each into a zone the rules allow at that moment (taking the
++// zones of the earlier ones into account), e.g. while an effect makes the player fill the zones from the left in order
++int32_t scriptlib::duel_check_mzone_placement(lua_State *L) {
++	check_param_count(L, 2);
++	int32_t playerid = (int32_t)lua_tointeger(L, 1);
++	if(playerid != 0 && playerid != 1)
++		return 0;
++	check_param(L, PARAM_TYPE_GROUP, 2);
++	group* pgroup = *(group**) lua_touserdata(L, 2);
++	duel* pduel = pgroup->pduel;
++	card_vector cards(pgroup->container.begin(), pgroup->container.end());
++	if(cards.size() >= 32) {
++		lua_pushboolean(L, 0);
++		return 1;
++	}
++	std::unordered_map<uint64_t, int32_t> memo;
++	uint32_t left = (0x1U << cards.size()) - 1;
++	lua_pushboolean(L, pduel->game_field->check_mzone_placement(cards, left, (uint8_t)playerid, (uint8_t)playerid, memo));
++	return 1;
++}
+ int32_t scriptlib::duel_get_field_card(lua_State *L) {
+ 	check_param_count(L, 3);
+ 	int32_t playerid = (int32_t)lua_tointeger(L, 1);
+@@ -4944,6 +4965,7 @@
+ 	{ "GetLinkedGroup", scriptlib::duel_get_linked_group },
+ 	{ "GetLinkedGroupCount", scriptlib::duel_get_linked_group_count },
+ 	{ "GetLinkedZone", scriptlib::duel_get_linked_zone },
++	{ "CheckMZonePlacement", scriptlib::duel_check_mzone_placement },
+ 	{ "GetFieldCard", scriptlib::duel_get_field_card },
+ 	{ "CheckLocation", scriptlib::duel_check_location },
+ 	{ "GetCurrentChain", scriptlib::duel_get_current_chain },
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -3066,28 +3066,59 @@
+ 			return FALSE;
+ 		}
+ 		card* pcard = *pgroup->it;
++		uint32_t zone = 0xff;
++		// the summoning player has to fill the Main Monster Zones in a fixed order (EFFECT_FLAG2_MZONE_IN_ORDER, e.g. the
++		// leftmost available zone first): put the monsters in in an order in which every one of them can be put in, and
++		// keep a monster out of the zones it may use only when that is needed to leave room for the rest
++		card_vector rest;
++		int32_t in_order = FALSE;
++		for(auto& pc : pgroup->container) {
++			if(pc->is_status(STATUS_SUMMONING))
++				continue;
++			rest.push_back(pc);
++			if(!in_order && is_mzone_in_order(pc, sumplayer))
++				in_order = TRUE;
++		}
++		if(in_order && !rest.empty() && rest.size() < 32) {
++			std::unordered_map<uint64_t, int32_t> memo;
++			uint32_t all = (0x1U << rest.size()) - 1;
++			pcard = rest.front();
++			for(uint32_t i = 0; i < rest.size(); ++i) {
++				uint32_t zones = get_mzone_placement_zones(rest, i, all & ~(0x1U << i), sumplayer, sumplayer, memo, TRUE);
++				if(zones) {
++					pcard = rest[i];
++					uint32_t flag = 0;
++					get_useable_count(pcard, sumplayer, LOCATION_MZONE, sumplayer, LOCATION_REASON_TOFIELD, 0xff, &flag);
++					if(zones != (~flag & 0x7f))
++						zone = zones;
++					break;
++				}
++			}
++			core.units.begin()->ptr2 = pcard;
++		}
+ 		pcard->enable_field_effect(false);
+ 		pcard->current.reason = REASON_SPSUMMON;
+ 		pcard->current.reason_effect = peffect;
+ 		pcard->current.reason_player = sumplayer;
+ 		pcard->summon_player = sumplayer;
+ 		pcard->summon_info = (peffect->get_value(pcard) & DEFAULT_SUMMON_TYPE) | SUMMON_TYPE_SPECIAL | ((uint32_t)pcard->current.location << 16);
+-		uint32_t zone = 0xff;
+-		uint32_t flag1, flag2;
+-		int32_t ct1 = get_tofield_count(pcard, sumplayer, LOCATION_MZONE, sumplayer, LOCATION_REASON_TOFIELD, zone, &flag1);
+-		int32_t ct2 = get_spsummonable_count_fromex(pcard, sumplayer, sumplayer, zone, &flag2);
+-		for(auto it = pgroup->it; it != pgroup->container.end(); ++it) {
+-			if((*it)->current.location != LOCATION_EXTRA)
+-				--ct1;
+-			else
+-				--ct2;
+-		}
+-		if(pcard->current.location != LOCATION_EXTRA) {
+-			if(ct2 == 0)
+-				zone = flag2;
+-		} else {
+-			if(ct1 == 0)
+-				zone = flag1;
++		if(!core.units.begin()->ptr2) {
++			uint32_t flag1, flag2;
++			int32_t ct1 = get_tofield_count(pcard, sumplayer, LOCATION_MZONE, sumplayer, LOCATION_REASON_TOFIELD, zone, &flag1);
++			int32_t ct2 = get_spsummonable_count_fromex(pcard, sumplayer, sumplayer, zone, &flag2);
++			for(auto it = pgroup->it; it != pgroup->container.end(); ++it) {
++				if((*it)->current.location != LOCATION_EXTRA)
++					--ct1;
++				else
++					--ct2;
++			}
++			if(pcard->current.location != LOCATION_EXTRA) {
++				if(ct2 == 0)
++					zone = flag2;
++			} else {
++				if(ct1 == 0)
++					zone = flag1;
++			}
+ 		}
+ 		uint8_t positions = pcard->get_spsummonable_position(peffect, ((peffect->get_value(pcard) & 0xff00ffff) | SUMMON_TYPE_SPECIAL), POS_FACEUP, sumplayer, sumplayer);
+ 		move_to_field(pcard, sumplayer, sumplayer, LOCATION_MZONE, positions, FALSE, 0, FALSE, zone, MOVETOFIELD_IS_SPSUMMON);
+@@ -3099,6 +3130,11 @@
+ 			return FALSE;
+ 		}
+ 		card* pcard = *pgroup->it;
++		if(core.units.begin()->ptr2) {
++			// placed in a fixed zone order (step 23): pgroup->it only counts the monsters placed so far
++			pcard = (card*)core.units.begin()->ptr2;
++			core.units.begin()->ptr2 = nullptr;
++		}
+ 		++pgroup->it;
+ 		set_control(pcard, pcard->current.controler, 0, 0);
+ 		pcard->set_status(STATUS_SUMMONING, TRUE);
+--- a/scriptlib.h
++++ b/scriptlib.h
+@@ -511,6 +511,7 @@
+ 	static int32_t duel_get_linked_group(lua_State *L);
+ 	static int32_t duel_get_linked_group_count(lua_State *L);
+ 	static int32_t duel_get_linked_zone(lua_State *L);
++	static int32_t duel_check_mzone_placement(lua_State *L);
+ 	static int32_t duel_get_field_card(lua_State *L);
+ 	static int32_t duel_check_location(lua_State *L);
+ 	static int32_t duel_get_current_chain(lua_State *L);

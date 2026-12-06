@@ -1,0 +1,34 @@
+--- a/c49161188.lua
++++ b/c49161188.lua
+@@ -30,6 +30,14 @@
+ 	e3:SetLabelObject(e2)
+ 	e3:SetCondition(c49161188.xacon)
+ 	c:RegisterEffect(e3)
++	--the material condition only holds while the card stays face-up on the field after being fusion summoned
++	local e5=Effect.CreateEffect(c)
++	e5:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
++	e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e5:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e5:SetLabelObject(e2)
++	e5:SetOperation(c49161188.regop)
++	c:RegisterEffect(e5)
+ 	--atk up
+ 	local e4=Effect.CreateEffect(c)
+ 	e4:SetDescription(aux.Stringid(49161188,1))
+@@ -81,9 +89,15 @@
+ 		e:SetLabel(0)
+ 	end
+ end
++function c49161188.regop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	if c:IsSummonType(SUMMON_TYPE_FUSION) and e:GetLabelObject():GetLabel()==1 then
++		c:RegisterFlagEffect(49161188,RESET_EVENT+RESETS_STANDARD,0,1)
++	end
++end
+ function c49161188.xacon(e)
+ 	local flag=e:GetLabelObject():GetLabel()
+-	return e:GetHandler():IsSummonType(SUMMON_TYPE_FUSION) and flag==1
++	return e:GetHandler():IsSummonType(SUMMON_TYPE_FUSION) and flag==1 and e:GetHandler():GetFlagEffect(49161188)~=0
+ end
+ function c49161188.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local c=e:GetHandler()

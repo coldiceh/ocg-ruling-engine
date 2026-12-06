@@ -1,0 +1,63 @@
+{
+  "id": "20334",
+  "kind": "official-qa",
+  "cards": [
+    "白之衣(49306994)",
+    "青眼白龙(89631139)",
+    "精灵剑士(91152256)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20334&request_locale=ja",
+  "ruling": "官方 20334：可以以对方的怪兽为对象发动「白之衣」并装备。这时控制「白之衣」的仍是发动它的自己，各效果都从「白之衣」的控制者来看：③（装备怪兽战斗破坏对方怪兽时才能发动，对方场上的魔法·陷阱卡全部破坏）是在装备怪兽战斗破坏了『从「白之衣」的控制者来看是对方的怪兽』时发动。（①②④也按「白之衣」的控制者来适用，④的 3000 伤害由发动它的自己受到。）",
+  "before": "修前：自己的「白之衣」装备在对方的「青眼白龙」上，「青眼白龙」攻击并战斗破坏了自己的「精灵剑士」，引擎仍然询问自己是否发动③，发动后对方场上的魔法·陷阱卡全部被破坏。",
+  "change": "「白之衣」脚本 c49306994.lua 第 114–120 行：③的发动条件只检查了『战斗破坏怪兽的是装备怪兽』，没有检查被破坏的怪兽是不是对方的怪兽。加上：被装备怪兽战斗破坏的那只怪兽，破坏之前由「白之衣」的控制者的对方控制。",
+  "files": [
+    "c49306994.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b3.json",
+      "after": "auto-b3-after-window.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b3-control1.json",
+      "after": "auto-b3-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b4-adjacent.json",
+      "after": "auto-b4-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

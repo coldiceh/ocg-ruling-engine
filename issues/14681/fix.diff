@@ -1,0 +1,19 @@
+--- a/c21313376.lua
++++ b/c21313376.lua
+@@ -39,9 +39,15 @@
+ 	if chk==0 then return Duel.IsExistingMatchingCard(c21313376.filter,tp,LOCATION_MZONE,LOCATION_MZONE,1,nil,atk) end
+ 	local g=Duel.GetMatchingGroup(c21313376.filter,tp,LOCATION_MZONE,LOCATION_MZONE,nil,atk)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,g:GetCount(),0,0)
++	--the destroyed monster must still be in the GY when this resolves
++	local bc=e:GetHandler():GetBattleTarget()
++	bc:CreateEffectRelation(e)
++	e:SetLabelObject(bc)
+ end
+ function c21313376.desop(e,tp,eg,ep,ev,re,r,rp)
+-	local atk=e:GetHandler():GetBattleTarget():GetBaseAttack()
++	local bc=e:GetLabelObject()
++	if not bc or not bc:IsRelateToEffect(e) or not bc:IsLocation(LOCATION_GRAVE) then return end
++	local atk=bc:GetBaseAttack()
+ 	local g=Duel.GetMatchingGroup(c21313376.filter,tp,LOCATION_MZONE,LOCATION_MZONE,nil,atk)
+ 	Duel.Destroy(g,REASON_EFFECT)
+ end

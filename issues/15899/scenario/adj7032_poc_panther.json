@@ -1,0 +1,167 @@
+{
+ "qa_id": 15899,
+ "note": "相邻官方 7032：混沌幻影用①得到墓地黑暗豹的效果，再用得到的黑暗豹效果得到对方混沌幻影的效果；得到的混沌幻影效果不能发动（墓地还有三眼怪可作对象）。前提：得到的黑暗豹效果可以发动。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 30312361,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     43237273,
+     26202165
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 30312361,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 30312361,
+     "controller": 0,
+     "desc": 484997776
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 43237273,
+       "from": "grave"
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 30312361,
+     "controller": 0,
+     "desc": 691796368
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 30312361,
+       "controller": 1
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 4,
+    "player": 0,
+    "decision_kind": "idle",
+    "target": {
+     "cmd": "activate",
+     "card": 30312361,
+     "controller": 0,
+     "desc": 484997776
+    }
+   }
+  ],
+  "snapshots": [
+   {
+    "name": "after_first",
+    "before_step": 2
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 30312361,
+   "player": 0,
+   "count": 2
+  },
+  {
+   "type": "card_state",
+   "snapshot": "after_first",
+   "card": 30312361,
+   "player": 0,
+   "location": "mzone",
+   "field": "current_code",
+   "value": 43237273
+  },
+  {
+   "type": "card_state",
+   "card": 30312361,
+   "player": 0,
+   "location": "mzone",
+   "field": "current_code",
+   "value": 30312361
+  },
+  {
+   "type": "card_count",
+   "card": 26202165,
+   "player": 0,
+   "location": "grave",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "cmd": "activate",
+   "card": 30312361,
+   "controller": 0,
+   "desc": 691796368,
+   "value": true
+  },
+  {
+   "type": "probe_offered",
+   "index": 0,
+   "value": false
+  }
+ ]
+}

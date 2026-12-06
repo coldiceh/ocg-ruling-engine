@@ -1,0 +1,64 @@
+--- a/c5253985.lua
++++ b/c5253985.lua
+@@ -75,7 +75,13 @@
+ 	local tc=eg:GetFirst()
+ 	local g=tc:GetMaterial()
+ 	if g and g:IsExists(c5253985.cfilter,1,nil,tp) then
+-		Duel.AddCustomActivityCounter(5253985,ACTIVITY_CHAIN,c5253985.chainfilter)
++		--count every activation from now on, including one whose activation is negated afterwards
++		local e4=Effect.CreateEffect(c)
++		e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++		e4:SetCode(EVENT_CHAINING)
++		e4:SetOperation(c5253985.countop)
++		e4:SetReset(RESET_PHASE+PHASE_END,2)
++		Duel.RegisterEffect(e4,tp)
+ 		--activate limit
+ 		local e3=Effect.CreateEffect(c)
+ 		e3:SetType(EFFECT_TYPE_FIELD)
+@@ -97,9 +103,14 @@
+ function c5253985.chainfilter(re,tp,cid)
+ 	return re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsRace(RACE_DIVINE)
+ end
++function c5253985.countop(e,tp,eg,ep,ev,re,r,rp)
++	if rp==tp and not (re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsRace(RACE_DIVINE)) then
++		Duel.RegisterFlagEffect(tp,5253985,RESET_PHASE+PHASE_END,0,1)
++	end
++end
+ function c5253985.actcon(e)
+ 	local tp=e:GetHandlerPlayer()
+-	return Duel.GetCustomActivityCount(5253985,tp,ACTIVITY_CHAIN)~=0
++	return Duel.GetFlagEffect(tp,5253985)~=0
+ end
+ function c5253985.aclimit(e,re,tp)
+ 	return not (re:IsActiveType(TYPE_MONSTER) and re:GetHandler():IsRace(RACE_DIVINE))
+--- a/c856784.lua
++++ b/c856784.lua
+@@ -55,7 +55,13 @@
+ 	e1:SetReset(RESET_PHASE+PHASE_END)
+ 	e1:SetTargetRange(1,0)
+ 	Duel.RegisterEffect(e1,tp)
+-	Duel.AddCustomActivityCounter(856784,ACTIVITY_CHAIN,c856784.chainfilter)
++	--count every activation from now on, including one whose activation is negated afterwards
++	local e4=Effect.CreateEffect(c)
++	e4:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e4:SetCode(EVENT_CHAINING)
++	e4:SetOperation(c856784.countop)
++	e4:SetReset(RESET_PHASE+PHASE_END)
++	Duel.RegisterEffect(e4,tp)
+ 	--activate limit
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetType(EFFECT_TYPE_FIELD)
+@@ -70,7 +76,12 @@
+ function c856784.chainfilter(re,tp,cid)
+ 	return false
+ end
++function c856784.countop(e,tp,eg,ep,ev,re,r,rp)
++	if rp==tp then
++		Duel.RegisterFlagEffect(tp,856784,RESET_PHASE+PHASE_END,0,1)
++	end
++end
+ function c856784.actcon(e)
+ 	local tp=e:GetHandlerPlayer()
+-	return Duel.GetCustomActivityCount(856784,tp,ACTIVITY_CHAIN)~=0
++	return Duel.GetFlagEffect(tp,856784)~=0
+ end

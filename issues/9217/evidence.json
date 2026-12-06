@@ -1,0 +1,35 @@
+{
+  "id": "9217",
+  "kind": "official-qa",
+  "cards": [
+    "限制苏生(27551)",
+    "盾虫(15939448)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9217&request_locale=ja",
+  "ruling": "官方 9217：用「限制苏生」特殊召唤的「盾虫」因自己的效果变成守备表示时，先处理完『把对方卡组最上面的卡送去墓地』，之后才由「限制苏生」的效果把「盾虫」和「限制苏生」破坏。",
+  "before": "修前：「盾虫」的效果处理中一变成守备表示，「限制苏生」就立刻把「盾虫」和自己破坏，对方卡组的卡没有送去墓地。",
+  "change": "脚本 c27551.lua 第 73–78 行在『变成守备表示』的那一刻立即破坏。改成：表示形式是在某个效果处理途中改变的话，等那个效果处理完再破坏；不在效果处理途中时照旧立即破坏。",
+  "files": [
+    "c27551.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

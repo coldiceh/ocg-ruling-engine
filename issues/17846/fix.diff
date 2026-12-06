@@ -1,0 +1,77 @@
+--- a/c10321588.lua
++++ b/c10321588.lua
+@@ -12,7 +12,8 @@
+ 	c:RegisterEffect(e1)
+ end
+ function c10321588.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>0 end
++	if chk==0 then return Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>0
++		and Duel.IsExistingMatchingCard(Card.IsAbleToHand,tp,LOCATION_DECK,0,1,nil) end
+ end
+ function c10321588.operation(e,tp,eg,ep,ev,re,r,rp)
+ 	if Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)==0 then return end
+--- a/c10406322.lua
++++ b/c10406322.lua
+@@ -29,7 +29,8 @@
+ 	c:RegisterEffect(e2)
+ end
+ function c10406322.target(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.IsPlayerCanDiscardDeck(tp,1) end
++	if chk==0 then return Duel.IsPlayerCanDiscardDeck(tp,1)
++		and Duel.IsExistingMatchingCard(Card.IsAbleToHand,tp,LOCATION_DECK,0,1,nil) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_CODE)
+ 	getmetatable(e:GetHandler()).announce_filter={TYPE_FUSION+TYPE_SYNCHRO+TYPE_XYZ+TYPE_LINK,OPCODE_ISTYPE,OPCODE_NOT}
+ 	local ac=Duel.AnnounceCard(tp,table.unpack(getmetatable(e:GetHandler()).announce_filter))
+--- a/c15521027.lua
++++ b/c15521027.lua
+@@ -61,7 +61,8 @@
+ 	return e:GetHandler():IsAttackPos()
+ end
+ function c15521027.tga(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>0 end
++	if chk==0 then return Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>0
++		and Duel.IsExistingMatchingCard(Card.IsAbleToHand,tp,LOCATION_DECK,0,1,nil) end
+ 	Duel.SetOperationInfo(0,CATEGORY_DICE,nil,0,tp,1)
+ end
+ function c15521027.filter(c)
+--- a/c25550531.lua
++++ b/c25550531.lua
+@@ -26,11 +26,7 @@
+ 	c:RegisterEffect(e3)
+ end
+ function s.tdtg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then
+-		if Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)<3 then return false end
+-		local g=Duel.GetDecktopGroup(tp,3)
+-		return g:FilterCount(Card.IsAbleToHand,nil)>0
+-	end
++	if chk==0 then return Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>=3 end
+ 	Duel.SetTargetPlayer(tp)
+ end
+ function s.tdfilter(c)
+--- a/c62017867.lua
++++ b/c62017867.lua
+@@ -32,9 +32,10 @@
+ end
+ function c62017867.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.GetAttacker():IsControler(1-tp) and Duel.GetAttackTarget()==nil
++		and Duel.IsExistingMatchingCard(Card.IsAbleToHand,tp,LOCATION_DECK,0,1,nil)
+ end
+ function c62017867.atktg(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return Duel.IsPlayerCanDiscardDeck(tp,1) end
++	if chk==0 then return Duel.IsPlayerCanDiscardDeck(tp,1) and Duel.GetAttacker():GetAttack()>0 end
+ end
+ function c62017867.atkop(e,tp,eg,ep,ev,re,r,rp)
+ 	if not Duel.IsPlayerCanDiscardDeck(tp,1) then return end
+--- a/c87800375.lua
++++ b/c87800375.lua
+@@ -28,7 +28,8 @@
+ end
+ function c87800375.target(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	local ct=Duel.GetMatchingGroupCount(c87800375.filter,tp,LOCATION_ONFIELD,0,nil)
+-	if chk==0 then return ct>0 and Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>=ct end
++	if chk==0 then return ct>0 and Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>=ct
++		and Duel.IsExistingMatchingCard(Card.IsAbleToHand,tp,LOCATION_DECK,0,1,nil) end
+ end
+ function c87800375.activate(e,tp,eg,ep,ev,re,r,rp)
+ 	local ct=Duel.GetMatchingGroupCount(c87800375.filter,tp,LOCATION_ONFIELD,0,nil)

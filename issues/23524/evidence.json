@@ -1,0 +1,54 @@
+{
+  "id": "23524",
+  "kind": "official-qa",
+  "cards": [
+    "烙印丧失(10065487)",
+    "阿不思的落胤(68468459)",
+    "融合(24094653)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23524&request_locale=ja",
+  "ruling": "官方 23524：「烙印丧失」的『这个回合的结束阶段，双方可以各自从自身的额外卡组把 1 只以「阿不思的落胤」为融合素材的融合怪兽特殊召唤』是「烙印丧失」的处理，在这个回合发动「烙印丧失」的玩家进行效果的发动·处理的时机进行。进行这个处理时，先由回合玩家选择是否从额外卡组特殊召唤，对方确认之后再选择是否特殊召唤。双方都特殊召唤的场合，2 只当作同时特殊召唤的怪兽处理。",
+  "before": "修前：双方都特殊召唤时分成两次特殊召唤，不算同时特殊召唤。",
+  "change": "「烙印丧失」脚本 c10065487.lua 结束阶段的处理（第 43–52 行）对回合玩家和对方各调用一次 Duel.SpecialSummon，分成了两次特殊召唤。改成两边都用逐只特殊召唤（SpecialSummonStep，第 62 行）放上场，双方都选完后一起完成（第 51 行 SpecialSummonComplete）。回合玩家先选、对方看到之后再选的顺序不变。",
+  "files": [
+    "c10065487.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control2.json",
+      "after": "auto-b2-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

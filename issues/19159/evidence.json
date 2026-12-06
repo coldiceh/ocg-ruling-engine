@@ -1,0 +1,45 @@
+{
+  "id": "19159",
+  "kind": "official-qa",
+  "cards": [
+    "魔术师的守护(89448140)",
+    "黑魔术少女(38033121)",
+    "内置式爆弹(18252559)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19159&request_locale=ja",
+  "ruling": "官方 19159：「魔术师的守护」①（自己场上有魔法师族怪兽存在期间，自己受到的全部伤害变成一半）是“受到的全部伤害变成一半”的效果，所以即使 2 张「魔术师的守护」的效果都在适用，自己受到的伤害也只变成一半。自己场上有 2 张「魔术师的守护」和「黑魔术少女」时，受到对方「内置式爆弹」②的 1000 伤害是 500。",
+  "before": "修前：2 张「魔术师的守护」各减半一次，受到的伤害是 250。",
+  "change": "「魔术师的守护」脚本 c89448140.lua 第 35–43 行（①的伤害数值）：每张卡的效果各自把伤害减半，同名卡有几张就减几次。改成同名卡的这个效果同时适用时只由其中 1 张（先到场的那张）减半，其余的不再改变伤害。只有 1 张时照常减半（对照 single-magicians-defense.json）。",
+  "files": [
+    "c89448140.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

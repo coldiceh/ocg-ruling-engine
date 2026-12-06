@@ -1,0 +1,37 @@
+--- a/c1197847.lua
++++ b/c1197847.lua
+@@ -35,6 +35,20 @@
+ 	e4:SetTarget(c1197847.sptg)
+ 	e4:SetOperation(c1197847.spop)
+ 	c:RegisterEffect(e4)
++	--remember the monster that battled while equipped with this card
++	local e5=Effect.CreateEffect(c)
++	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e5:SetCode(EVENT_BATTLED)
++	e5:SetRange(LOCATION_SZONE)
++	e5:SetOperation(c1197847.btop)
++	c:RegisterEffect(e5)
++end
++function c1197847.btop(e,tp,eg,ep,ev,re,r,rp)
++	local c=e:GetHandler()
++	local ec=c:GetEquipTarget()
++	if ec and (Duel.GetAttacker()==ec or Duel.GetAttackTarget()==ec) then
++		c:RegisterFlagEffect(1197847,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1,ec:GetFieldID())
++	end
+ end
+ function c1197847.eqlimit(e,c)
+ 	return c:IsType(TYPE_NORMAL)
+@@ -61,7 +75,12 @@
+ end
+ function c1197847.spcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local ec=e:GetHandler():GetEquipTarget()
+-	return ec and ec:GetBattledGroupCount()>0
++	if not (ec and ec:GetBattledGroupCount()>0) then return false end
++	--the equipped monster must have battled while this card was equipped to it
++	for _,fid in ipairs({e:GetHandler():GetFlagEffectLabel(1197847)}) do
++		if fid==ec:GetFieldID() then return true end
++	end
++	return false
+ end
+ function c1197847.spfilter(c,e,tp)
+ 	return c:IsCode(56649609) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)

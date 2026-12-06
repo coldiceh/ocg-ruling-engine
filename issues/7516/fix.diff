@@ -1,0 +1,11 @@
+--- a/c11067666.lua
++++ b/c11067666.lua
+@@ -28,6 +28,8 @@
+ 		and Duel.IsChainDisablable(ev) and not Duel.IsChainDisabled(ev)
+ end
+ function c11067666.operation(e,tp,eg,ep,ev,re,r,rp)
++	--another effect applied at the same time (e.g. Unicore) may already have negated it
++	if Duel.IsChainDisabled(ev) then return end
+ 	if Duel.SelectEffectYesNo(tp,e:GetHandler()) then
+ 		Duel.Hint(HINT_CARD,0,11067666)
+ 		e:GetHandler():RegisterFlagEffect(11067666,RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END,0,1)

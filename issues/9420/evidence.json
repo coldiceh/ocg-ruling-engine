@@ -1,0 +1,54 @@
+{
+  "id": "9420",
+  "kind": "official-qa",
+  "cards": [
+    "万能地雷未爆弹(42167046)",
+    "月之书(14087893)",
+    "强制脱出装置(94192409)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9420&request_locale=ja",
+  "ruling": "官方 9420：对「万能地雷未爆弹」（选择场上表侧攻击表示的 2 只怪兽发动；选择的怪兽从场上离开时，这张卡破坏；这张卡破坏时，选择的怪兽破坏）的发动，连锁发动「月之书」或「强制脱出装置」等效果，使作为对象的 2 只怪兽中的 1 只在处理时已经不是场上表侧表示的场合，只有剩下的 1 只表侧表示怪兽成为「万能地雷未爆弹」的对象。之后那只作为对象的怪兽离开场上的场合，「万能地雷未爆弹」破坏。",
+  "before": "修前：被「月之书」变成里侧守备表示的那只怪兽仍被当作「万能地雷未爆弹」的对象：把它弹回手卡也会使「万能地雷未爆弹」破坏并连带破坏另一只；反过来，剩下那只表侧怪兽离场时，「万能地雷未爆弹」破坏后又把里侧的那只破坏了。",
+  "change": "「万能地雷未爆弹」脚本 c42167046.lua 第 35 行：处理时把所有还和效果有关联的对象都登记为这张卡的对象；被变成里侧表示的怪兽和效果的关联不会断开，于是也被登记了。改成只登记处理时还是表侧表示的对象。",
+  "files": [
+    "c42167046.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "14087893.json",
+      "after": "14087893.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

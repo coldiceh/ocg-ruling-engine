@@ -1,0 +1,105 @@
+{
+  "qa_id": 20436,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 1,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "pzone": [
+          {
+            "code": 11609969
+          },
+          {
+            "code": 74605254
+          }
+        ],
+        "szone": []
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1184620,
+          1184620
+        ],
+        "mzone": [
+          {
+            "seq": 2,
+            "code": 51788412,
+            "position": "faceup_attack",
+            "summon": {
+              "type": "fusion",
+              "from": "extra"
+            }
+          }
+        ],
+        "hand": [
+          2971090
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [],
+    "probes": [
+      {
+        "after": 0,
+        "player": 1,
+        "decision_kind": "idle",
+        "target": {
+          "card": 2971090,
+          "from": "hand",
+          "cmd": "summon"
+        },
+        "note": "对方能否解放巨人上级召唤5星怪兽"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "type": "card_count",
+      "card": 11609969,
+      "player": 0,
+      "location": "szone",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 74605254,
+      "player": 0,
+      "location": "szone",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 51788412,
+      "player": 1,
+      "location": "mzone",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 2971090,
+      "player": 1,
+      "location": "hand",
+      "count": 1
+    }
+  ],
+  "assertions": [
+    {
+      "type": "probe_offered",
+      "index": 0,
+      "value": true
+    }
+  ]
+}

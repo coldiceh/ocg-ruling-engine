@@ -1,0 +1,11 @@
+--- a/c7563579.lua
++++ b/c7563579.lua
+@@ -27,7 +27,7 @@
+ 	c:RegisterEffect(e3)
+ end
+ function c7563579.cfilter(c,tp)
+-	return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:IsSetCard(0xc6)
++	return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:IsPreviousSetCard(0xc6)
+ 		and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousPosition(POS_FACEUP) and c:IsPreviousControler(tp)
+ end
+ function c7563579.spcon1(e,tp,eg,ep,ev,re,r,rp)

@@ -1,0 +1,159 @@
+--- a/c20073910.lua
++++ b/c20073910.lua
+@@ -42,7 +42,7 @@
+ 	return tg and tg:IsContains(e:GetHandler()) and e:GetHandler():IsFacedown()
+ end
+ function c20073910.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function c20073910.target(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c24207889.lua
++++ b/c24207889.lua
+@@ -51,6 +51,7 @@
+ 		Duel.RegisterEffect(ge1,0)
+ 	end
+ end
++c24207889.faceup_exist_limit=true
+ function c24207889.rmfilter(c,rc)
+ 	return c:IsFaceup() and c:IsRace(rc) and c:IsStatus(STATUS_EFFECT_ENABLED)
+ end
+--- a/c28454232.lua
++++ b/c28454232.lua
+@@ -153,7 +153,7 @@
+ 	return Duel.IsChainDisablable(ev) and tg and tg:IsExists(s.ccfilter,1,nil,tp) and ep~=tp and e:GetHandler():IsFacedown()
+ end
+ function s.discost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.distg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c29570824.lua
++++ b/c29570824.lua
+@@ -135,7 +135,7 @@
+ 	return ep~=tp and re:IsHasCategory(CATEGORY_SPECIAL_SUMMON) and e:GetHandler():IsFacedown()
+ end
+ function s.thcost2(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.thfilter2(c)
+--- a/c53334471.lua
++++ b/c53334471.lua
+@@ -43,6 +43,7 @@
+ end
+ c53334471[0]=0
+ c53334471[1]=0
++c53334471.faceup_exist_limit=true
+ function c53334471.acttg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+ 	c53334471[0]=0
+--- a/c54842941.lua
++++ b/c54842941.lua
+@@ -144,7 +144,7 @@
+ 		and e:GetHandler():IsFacedown() and Duel.GetTurnPlayer()==tp
+ end
+ function s.negcost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.negtg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c55965529.lua
++++ b/c55965529.lua
+@@ -137,7 +137,7 @@
+ 		and e:GetHandler():IsFacedown()
+ end
+ function s.thcost2(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.thfilter2(c)
+--- a/c56187077.lua
++++ b/c56187077.lua
+@@ -137,7 +137,7 @@
+ 		and re:IsActiveType(TYPE_MONSTER) and e:GetHandler():IsFacedown()
+ end
+ function s.thcost2(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.thfilter2(c)
+--- a/c62587693.lua
++++ b/c62587693.lua
+@@ -46,7 +46,7 @@
+ 	return tg and tg:IsContains(e:GetHandler()) and e:GetHandler():IsFacedown()
+ end
+ function c62587693.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function c62587693.target(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c81237046.lua
++++ b/c81237046.lua
+@@ -165,7 +165,7 @@
+ 		and ep~=tp and e:GetHandler():IsFacedown()
+ end
+ function s.indcost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.indtg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c82359538.lua
++++ b/c82359538.lua
+@@ -163,7 +163,7 @@
+ 	return te and p==tp and ep~=tp and e:GetHandler():IsFacedown()
+ end
+ function s.thcost(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.thtg(e,tp,eg,ep,ev,re,r,rp,chk)
+--- a/c90846359.lua
++++ b/c90846359.lua
+@@ -43,6 +43,7 @@
+ end
+ c90846359[0]=0
+ c90846359[1]=0
++c90846359.faceup_exist_limit=true
+ function c90846359.acttg(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return true end
+ 	c90846359[0]=0
+--- a/c92171126.lua
++++ b/c92171126.lua
+@@ -137,7 +137,7 @@
+ 	return ep==1-tp and (ex4 or ex5) and e:GetHandler():IsFacedown()
+ end
+ function s.thcost2(e,tp,eg,ep,ev,re,r,rp,chk)
+-	if chk==0 then return true end
++	if chk==0 then return aux.CanExistFaceup(e:GetHandler()) end
+ 	Duel.ChangePosition(e:GetHandler(),POS_FACEUP_DEFENSE)
+ end
+ function s.thfilter2(c)
+--- a/utility.lua
++++ b/utility.lua
+@@ -937,6 +937,16 @@
+ 	end
+ 	return false
+ end
++--c (face-down in a Monster Zone) may become face-up: no card that limits which monsters can exist face-up
++--(cards whose script sets faceup_exist_limit, checked through their "cannot Flip Summon" restriction) forbids it
++function Auxiliary.CanExistFaceup(c)
++	local tp=c:GetControler()
++	for _,te in ipairs({Duel.IsPlayerAffectedByEffect(tp,EFFECT_CANNOT_FLIP_SUMMON)}) do
++		local tg=te:GetTarget()
++		if te:GetHandler().faceup_exist_limit and tg and tg(te,c,tp,SUMMON_TYPE_FLIP,POS_FACEUP,tp) then return false end
++	end
++	return true
++end
+ --Ursarctic common summon from hand effect
+ function Auxiliary.AddUrsarcticSpSummonEffect(c)
+ 	local e1=Effect.CreateEffect(c)

@@ -1,0 +1,45 @@
+{
+  "id": "6163",
+  "kind": "official-qa",
+  "cards": [
+    "黑翼复仇(9925982)",
+    "DNA改造手术(74701381)",
+    "黑羽-疾风之盖尔(2009101)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6163&request_locale=ja",
+  "ruling": "官方 6163：「DNA改造手术」宣言鸟兽族正在适用时，原本是战士族的怪兽被战斗破坏送去墓地；以及「DNA改造手术」宣言战士族正在适用时，原本是鸟兽族的怪兽被战斗破坏送去墓地。这两种情况都不当作『自己场上的鸟兽族怪兽被战斗破坏送去墓地』，都不能发动「黑翼复仇」。",
+  "before": "修前：第二种情况（在场上被当作战士族、原本是鸟兽族的「黑羽-疾风之盖尔」被战斗破坏送去墓地）仍可以发动「黑翼复仇」，特殊召唤 2 只衍生物。第一种情况本来就不能发动。",
+  "change": "「黑翼复仇」脚本 c9925982.lua 第 14 行：发动条件只看被破坏的怪兽送到墓地之后是不是鸟兽族（墓地里「DNA改造手术」已不再适用，又变回原本的鸟兽族）。加上『离开场上之前在场上也是鸟兽族』（GetPreviousRaceOnField）的条件，两个都满足才能发动；第一种情况（墓地里是战士族）照旧不能发动。",
+  "files": [
+    "c9925982.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

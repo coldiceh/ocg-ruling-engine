@@ -1,0 +1,18 @@
+--- a/c44293356.lua
++++ b/c44293356.lua
+@@ -77,9 +77,12 @@
+ 	end
+ end
+ function s.negop(e,tp,eg,ep,ev,re,r,rp)
+-	if Duel.NegateActivation(ev) and re:GetHandler():IsRelateToChain(ev)
+-		and Duel.Destroy(eg,REASON_EFFECT)~=0
+-		and e:GetLabel()==1
++	if not Duel.NegateActivation(ev) then return end
++	if re:GetHandler():IsRelateToChain(ev) then
++		Duel.Destroy(eg,REASON_EFFECT)
++	end
++	--the release depends only on having negated the activation of an effect that targeted a card on the field
++	if e:GetLabel()==1
+ 		and Duel.IsExistingMatchingCard(Card.IsReleasableByEffect,tp,0,LOCATION_MZONE,1,nil)
+ 		and Duel.SelectYesNo(tp,aux.Stringid(id,2)) then
+ 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_RELEASE)

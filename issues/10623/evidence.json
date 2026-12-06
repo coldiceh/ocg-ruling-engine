@@ -1,0 +1,63 @@
+{
+  "id": "10623",
+  "kind": "official-qa",
+  "cards": [
+    "技能抽取(82732705)",
+    "青眼卡通龙(53183600)",
+    "卡通倒带(70560957)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10623&request_locale=ja",
+  "ruling": "官方 10623：「技能抽取」表侧表示存在时，「青眼卡通龙」『①：这张卡在特殊召唤的回合不能攻击』的效果被无效，这个回合特殊召唤的「青眼卡通龙」也可以攻击，所以可以作为「卡通倒带」的对象发动。之后战斗阶段中「技能抽取」仍然适用的话，它可以借「卡通倒带」的效果攻击 2 次；但如果「技能抽取」被破坏等，『特殊召唤的回合不能攻击』的效果再次适用，「青眼卡通龙」就不能攻击。",
+  "before": "修前：「技能抽取」适用中特殊召唤「青眼卡通龙」、以它为对象发动「卡通倒带」，再用「旋风」破坏「技能抽取」，进入战斗阶段时「青眼卡通龙」仍然可以攻击。",
+  "change": "「青眼卡通龙」脚本 c53183600.lua 第 40–45 行和第 101–107 行：“特殊召唤的回合不能攻击”是在特殊召唤成功时才给自己加上的，而它在「技能抽取」适用中被特殊召唤时这一步根本不执行，之后「技能抽取」被破坏也不会再加上。改成一直存在的效果：这张卡在特殊召唤的回合不能攻击，效果被无效时不适用，不再被无效时重新适用。",
+  "files": [
+    "c53183600.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "no-drain.json",
+      "after": "no-drain.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+--- a/c90640901.lua
++++ b/c90640901.lua
+@@ -2,7 +2,7 @@
+ function c90640901.initial_effect(c)
+ 	local e1=Effect.CreateEffect(c)
+ 	e1:SetType(EFFECT_TYPE_SINGLE)
+-	e1:SetCode(EFFECT_CANNOT_SELECT_BATTLE_TARGET)
++	e1:SetCode(EFFECT_CANNOT_ATTACK_MONSTER)
+ 	e1:SetValue(c90640901.vala)
+ 	c:RegisterEffect(e1)
+ 	local e2=Effect.CreateEffect(c)
+--- a/constant.lua
++++ b/constant.lua
+@@ -616,6 +616,7 @@
+ EFFECT_CHANGE_CARD_TYPE			=379	--改变卡片种类
+ EFFECT_OPPO_SELECT_SPSUMMON_ZONE	=380	--特殊召唤到的区域改为对手选择
+ EFFECT_SYNCHRO_MATERIAL_REQUIRE	=381	--同调素材必须包含特定卡
++EFFECT_CANNOT_ATTACK_MONSTER	=900	--不能攻击X（value(e,c)为真的怪兽；攻击宣言后对象变成X也会引起战斗卷回，和“不能选为攻击对象”不同）
+ EFFECT_FLAG_EFFECT				=0x20000000	--标记类效果，即RegisterFlagEffect()创建的效果
+ 
+ --下面是诱发效果的诱发事件、时点 （如果是TYPE_SINGLE则自己发生以下事件后触发，如果TYPE_FIELD则场上任何卡发生以下事件都触发）
+--- a/card.cpp
++++ b/card.cpp
+@@ -4047,6 +4047,8 @@
+ 		return FALSE;
+ 	if(pcard->is_affected_by_effect(EFFECT_CANNOT_SELECT_BATTLE_TARGET, this))
+ 		return FALSE;
++	if(pcard->is_affected_by_effect(EFFECT_CANNOT_ATTACK_MONSTER, this))
++		return FALSE;
+ 	if(is_affected_by_effect(EFFECT_IGNORE_BATTLE_TARGET, pcard))
+ 		return FALSE;
+ 	return TRUE;
+--- a/effect.h
++++ b/effect.h
+@@ -542,6 +542,10 @@
+ #define EFFECT_REMOVE_CARD_TYPE		378
+ #define EFFECT_CHANGE_CARD_TYPE		379
+ #define EFFECT_OPPO_SELECT_SPSUMMON_ZONE	380
++// codes added by this fixed engine are numbered from 900, away from the numbers upstream will use next
++// the monster cannot attack monsters for which the value function returns true; unlike EFFECT_CANNOT_SELECT_BATTLE_TARGET
++// it is checked again after the attack declaration, so a target that comes to meet the condition causes a replay
++#define EFFECT_CANNOT_ATTACK_MONSTER		900
+ 
+ //#define EVENT_STARTUP		1000
+ #define EVENT_FLIP			1001
+--- a/field.cpp
++++ b/field.cpp
+@@ -2461,6 +2461,8 @@
+ 					continue;
+ 				if(atype >= 2 && atarget->is_affected_by_effect(EFFECT_IGNORE_BATTLE_TARGET, pcard))
+ 					continue;
++				if((atype == 2 || atype == 4) && pcard->is_affected_by_effect(EFFECT_CANNOT_ATTACK_MONSTER, atarget))
++					continue;
+ 				if(select_target && (atype == 2 || atype == 4)) {
+ 					if(atarget->is_affected_by_effect(EFFECT_CANNOT_BE_BATTLE_TARGET, pcard))
+ 						continue;
+@@ -2482,6 +2484,8 @@
+ 		++mcount;
+ 		if(chain_attack && core.chain_attack_target && atarget != core.chain_attack_target)
+ 			continue;
++		if((atype == 2 || atype == 4) && pcard->is_affected_by_effect(EFFECT_CANNOT_ATTACK_MONSTER, atarget))
++			continue;
+ 		if(select_target && (atype == 2 || atype == 4)) {
+ 			if(atarget->is_affected_by_effect(EFFECT_CANNOT_BE_BATTLE_TARGET, pcard))
+ 				continue;

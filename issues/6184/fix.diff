@@ -1,0 +1,11 @@
+--- a/c98139712.lua
++++ b/c98139712.lua
+@@ -8,6 +8,8 @@
+ 	--damage
+ 	local e2=Effect.CreateEffect(c)
+ 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	--applied after the effect that sent the cards has finished (e.g. "Exodia" assembled by that effect wins first)
++	e2:SetProperty(EFFECT_FLAG_DELAY)
+ 	e2:SetCode(EVENT_TO_GRAVE)
+ 	e2:SetRange(LOCATION_SZONE)
+ 	e2:SetOperation(c98139712.operation)

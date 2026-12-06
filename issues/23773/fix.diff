@@ -1,0 +1,37 @@
+--- a/c46247282.lua
++++ b/c46247282.lua
+@@ -74,5 +74,17 @@
+ end
+ function c46247282.disval(e)
+ 	local c=e:GetHandler()
+-	return c:GetColumnZone(LOCATION_ONFIELD,0)
++	--only the zones of its column that are not being used: a zone with a card in it is not affected
++	local zone=c:GetColumnZone(LOCATION_ONFIELD,0)
++	local g=c:GetColumnGroup()
++	g:AddCard(c)
++	for tc in aux.Next(g) do
++		local base=tc:IsControler(0) and 0 or 16
++		if tc:IsLocation(LOCATION_MZONE) then
++			zone=zone&~(1<<(base+tc:GetSequence()))
++		elseif tc:IsLocation(LOCATION_SZONE) then
++			zone=zone&~(1<<(base+8+tc:GetSequence()))
++		end
++	end
++	return zone
+ end
+--- a/c96637156.lua
++++ b/c96637156.lua
+@@ -44,9 +44,11 @@
+ 		return
+ 	end
+ 	if tc then
++		--the monster becomes material as this card moves into its zone: that zone is still in use when this card enters it,
++		--so the field is not adjusted in between (otherwise a zone that may not be used while empty would block the move)
+ 		local og=tc:GetOverlayGroup()
+-		if og:GetCount()>0 then Duel.Overlay(c,og) end
+-		Duel.Overlay(c,tc)
++		if og:GetCount()>0 then Duel.Overlay(c,og,false) end
++		Duel.Overlay(c,tc,false)
+ 	end
+ 	if p==tp then
+ 		Duel.MoveSequence(c,seq)

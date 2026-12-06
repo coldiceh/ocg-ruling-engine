@@ -1,0 +1,53 @@
+{
+  "id": "23511",
+  "kind": "official-qa",
+  "cards": [
+    "金满而谦虚之壶(84211599)",
+    "假面英雄 暗鬼(59642500)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23511&request_locale=ja",
+  "ruling": "官方 23511：「金满而谦虚之壶」的『这张卡发动后，直到回合结束时对方受到的全部伤害变成一半』，和「假面英雄 暗鬼」的『那次直接攻击给与对方的战斗伤害变成一半』不会叠加（不会变成一半的一半）。所以不管对方场上有没有怪兽，攻击力 2800 的暗鬼直接攻击时，对方受到的战斗伤害都是一半的 1400。",
+  "before": "修前：对方场上有怪兽、暗鬼用自己的效果直接攻击时，两个减半叠在一起，对方只受到 700 伤害（对方场上没有怪兽时是 1400，这一局本来就对）。",
+  "change": "脚本 c84211599.lua（金满而谦虚之壶）：『对方受到的全部伤害变成一半』只用一个在伤害真正造成时改数值的效果（EFFECT_CHANGE_DAMAGE，原文件第 89 行登记、第 96 行起的 damval 减半）。战斗伤害在战斗计算时已经被暗鬼的『战斗伤害变成一半』（EFFECT_CHANGE_BATTLE_DAMAGE，值 HALF_DAMAGE）减过一次，到这里又减一次。内核对同一次战斗伤害的多个『变成一半』（HALF_DAMAGE）本来就只减一次，所以改成：战斗伤害部分另外登记一个只对对方的『战斗伤害变成一半』（EFFECT_CHANGE_BATTLE_DAMAGE、HALF_DAMAGE，第 94 行后新增 9 行），原来的 damval 遇到战斗伤害就不再减半（新增 1 行）。效果伤害照旧减半。这和「鬼计之馆」把效果伤害、战斗伤害分开减半的写法一样。",
+  "files": [
+    "c84211599.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "opponent_self_damage.json",
+      "after": "opponent_self_damage.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "fansies.json",
+      "after": "fansies.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

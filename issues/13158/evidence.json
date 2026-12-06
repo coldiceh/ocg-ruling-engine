@@ -1,0 +1,65 @@
+{
+  "id": "13158",
+  "kind": "official-qa",
+  "cards": [
+    "连锁破坏(1248895)",
+    "新空间侠·海洋海豚(78734254)",
+    "新空间侠·水波海豚(17955766)",
+    "融合体(1641882)",
+    "简易融合(1845204)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13158&request_locale=ja",
+  "ruling": "官方 13158：「连锁破坏」的效果不会破坏额外卡组的怪兽。所以融合怪兽、同调怪兽特殊召唤时，基本上不能发动「连锁破坏」；但特殊召唤的是「新空间侠·海洋海豚」的场合，卡组里可能有当作同名卡的「新空间侠·水波海豚」，所以可以发动「连锁破坏」。",
+  "before": "修前：对方用「简易融合」特殊召唤融合怪兽「融合体」时、或特殊召唤同调怪兽时，引擎都允许发动「连锁破坏」（发动后什么都没破坏）。",
+  "change": "「连锁破坏」脚本 c1248895.lua 第 19–25 行：选对象的条件只看表侧表示、攻击力 2000 以下，没有排除『同名卡不可能在手卡·卡组里』的怪兽。加了一个判断 exonly：印刷的卡是额外卡组的怪兽（融合·同调·超量·连接），而且场上的它只有自己这一个卡名（没有被改成或追加别的卡名），就不能作为对象。「新空间侠·海洋海豚」追加了「新空间侠·水波海豚」的卡名，所以仍可以作为对象，照常破坏卡组里的「新空间侠·水波海豚」。",
+  "files": [
+    "c1248895.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-c-adjacent.json",
+      "after": "auto-c-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

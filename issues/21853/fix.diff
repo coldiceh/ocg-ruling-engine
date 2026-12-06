@@ -1,0 +1,12 @@
+--- a/c93655221.lua
++++ b/c93655221.lua
+@@ -105,6 +105,9 @@
+ 		else
+ 			c:CancelToGrave(false)
+ 		end
++	else
++		--the negation cannot be applied, so this card is not equipped either and is sent to the GY
++		c:CancelToGrave(false)
+ 	end
+ end
+ function c93655221.eqlimit(e,c)

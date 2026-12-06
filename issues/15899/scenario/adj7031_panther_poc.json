@@ -1,0 +1,142 @@
+{
+ "qa_id": 15899,
+ "note": "相邻官方 7031：黑暗豹用自身效果得到对方混沌幻影的效果后，发动得到的混沌幻影效果，攻击力变成除外的怪兽（三眼怪1000）的数值，且作为原本攻击力。前提：黑暗豹已用过自身效果，仍能发动得到的另一张卡的复制效果。",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 43237273,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ],
+    "grave": [
+     26202165
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     1184620,
+     1784619,
+     2118022,
+     2311603,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 30312361,
+      "seq": 2,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 43237273,
+     "controller": 0,
+     "desc": 691796368
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 30312361,
+       "controller": 1
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 43237273,
+     "controller": 0,
+     "desc": 484997776
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 26202165,
+       "from": "grave"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 43237273,
+   "player": 0,
+   "count": 2
+  },
+  {
+   "type": "card_count",
+   "card": 26202165,
+   "player": 0,
+   "location": "removed",
+   "count": 1
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "cmd": "activate",
+   "card": 43237273,
+   "controller": 0,
+   "desc": 484997776,
+   "value": true
+  },
+  {
+   "type": "card_state",
+   "card": 43237273,
+   "player": 0,
+   "location": "mzone",
+   "field": "attack",
+   "value": 1000
+  },
+  {
+   "type": "card_state",
+   "card": 43237273,
+   "player": 0,
+   "location": "mzone",
+   "field": "base_attack",
+   "value": 1000
+  }
+ ]
+}

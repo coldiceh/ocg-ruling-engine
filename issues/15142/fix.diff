@@ -1,0 +1,13 @@
+--- a/c19048328.lua
++++ b/c19048328.lua
+@@ -116,8 +116,10 @@
+ 	end
+ end
+ function c19048328.cfilter(c,p)
++	--a monster destroyed face-down that went somewhere hidden (e.g. back to the Deck) never had its Attribute revealed
+ 	return c:IsReason(REASON_BATTLE+REASON_EFFECT) and c:GetOriginalAttribute()~=0
+ 		and c:IsPreviousLocation(LOCATION_MZONE) and c:IsPreviousControler(p)
++		and (c:IsPreviousPosition(POS_FACEUP) or c:IsFaceup())
+ end
+ function c19048328.spcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local g=eg:Filter(c19048328.cfilter,nil,1-tp)

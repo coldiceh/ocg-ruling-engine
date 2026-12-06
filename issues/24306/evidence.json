@@ -1,0 +1,44 @@
+{
+  "id": "24306",
+  "kind": "official-qa",
+  "cards": [
+    "次元幽闭(70342110)",
+    "魔族之链(50078509)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24306&request_locale=ja",
+  "ruling": "官方 24306：对方怪兽攻击宣言时发动「次元幽闭」（以那只攻击怪兽为对象，把它除外），连锁发动「魔族之链」以同一只攻击怪兽为对象（它不能攻击，效果无效）。「次元幽闭」处理时那只怪兽照常除外：即使适用了「魔族之链」的效果，在这一连串连锁处理完以前，它仍然是攻击怪兽。",
+  "before": "修前：「魔族之链」处理后，「次元幽闭」处理时认为那只怪兽已不是攻击怪兽，不除外，怪兽留在场上。",
+  "change": "「次元幽闭」脚本 c70342110.lua 第 26 行的处理要求对象『能攻击』（Card.IsAttackable）并且攻击没有被中止（STATUS_ATTACK_CANCELED）。引擎在每个连锁处理完后，都会把不能攻击的攻击怪兽标成攻击已中止，所以「魔族之链」一处理完，「次元幽闭」就不再除外。改成（第 30–41 行）：攻击怪兽受到『不能攻击』的效果时，改为逐项检查其它会让它不再是攻击怪兽的情况（控制权已转移、变成守备表示、被禁止、攻击被无效、战斗阶段已结束），都没有就照常除外；没有受到『不能攻击』的效果时，判断和以前一样。",
+  "files": [
+    "c70342110.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "chain-then-battle-end.json",
+      "after": "chain-then-battle-end.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

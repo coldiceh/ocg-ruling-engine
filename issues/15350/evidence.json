@@ -1,0 +1,63 @@
+{
+  "id": "15350",
+  "kind": "official-qa",
+  "cards": [
+    "异色眼剑甲龙(19221310)",
+    "异色眼龙(53025096)",
+    "纳祭之魔(64631466)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15350&request_locale=ja",
+  "ruling": "官方 15350：自己怪兽区域里侧守备表示的「异色眼龙」，以及因「纳祭之魔」①的怪兽效果当作装备魔法卡、在自己魔法与陷阱区域表侧表示存在的「异色眼龙」，都不能用「异色眼剑甲龙」①的怪兽效果的处理送去墓地。发动「异色眼剑甲龙」①的效果时，自己的手卡、卡组，或者自己怪兽区域的表侧表示怪兽中必须有「异色眼龙」。",
+  "before": "修前：场上唯一的「异色眼龙」被「纳祭之魔」装备、在自己魔法与陷阱区域表侧表示时，仍可以发动「异色眼剑甲龙」的①，把那张装备中的「异色眼龙」送去墓地并特殊召唤「异色眼剑甲龙」。里侧守备表示的情况本来就不能发动。",
+  "change": "「异色眼剑甲龙」脚本 c19221310.lua 第 27 行（能不能发动）和第 47 行（处理时选卡）：在场上找「异色眼龙」用的范围是整个场上（包括魔法与陷阱区域），只要求表侧表示，于是当作装备卡的「异色眼龙」也被算进去。两处都改成只找怪兽区域（表侧表示的要求不变）。",
+  "files": [
+    "c19221310.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b-after.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control3.json",
+      "after": "auto-b-control3.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+--- a/src/core/operations.cpp
++++ b/src/core/operations.cpp
+@@ -4972,8 +4972,15 @@
+ 			}
+ 			bool trapmonster = false;
+ 			if((opos & POS_FACEUP) && (npos & POS_FACEDOWN)) {
+-				if(pcard->get_type() & TYPE_TRAPMONSTER)
++				if(pcard->get_type() & TYPE_TRAPMONSTER) {
+ 					trapmonster = true;
++					// a Trap Monster changed to face-down is set in the Spell & Trap Zone, i.e. it leaves the Monster Zone
++					// instead of staying there face-down: an effect it activated that is already negated stays negated,
++					// as when a negated monster leaves the field, so RESET_TURN_SET does not end the chain negation
++					auto rg = pcard->single_effect.equal_range(EFFECT_DISABLE_CHAIN);
++					for(; rg.first != rg.second; ++rg.first)
++						rg.first->second->reset_flag &= ~RESET_TURN_SET;
++				}
+ 				if(pcard->status & (STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED))
+ 					pcard->set_status(STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED, FALSE);
+ 				pcard->set_status(STATUS_FLIP_SUMMONING, FALSE);

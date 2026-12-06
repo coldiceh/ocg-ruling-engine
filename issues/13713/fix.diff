@@ -1,0 +1,31 @@
+--- a/c85463083.lua
++++ b/c85463083.lua
+@@ -49,11 +49,25 @@
+ function c85463083.atkcon(e,tp,eg,ep,ev,re,r,rp)
+ 	return Duel.GetCurrentPhase()==PHASE_MAIN1
+ end
++--the sum of the original ATK of the face-up "Ghostrick" monsters on the field
++function c85463083.sumatk(tp)
++	local atk=0
++	local g=Duel.GetMatchingGroup(c85463083.filter,tp,LOCATION_MZONE,LOCATION_MZONE,nil)
++	for bc in aux.Next(g) do
++		atk=atk+math.max(bc:GetBaseAttack(),0)
++	end
++	return atk
++end
++--the effect must change something: the target's ATK, or other monsters of yours that would become unable to attack
++function c85463083.tgfilter(c,tp,atk)
++	return c85463083.filter(c) and (c:GetAttack()~=atk or Duel.IsExistingMatchingCard(aux.TRUE,tp,LOCATION_MZONE,0,1,c))
++end
+ function c85463083.atktg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+-	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c85463083.filter(chkc) end
+-	if chk==0 then return Duel.IsExistingTarget(c85463083.filter,tp,LOCATION_MZONE,0,1,nil) end
++	local atk=c85463083.sumatk(tp)
++	if chkc then return chkc:IsLocation(LOCATION_MZONE) and chkc:IsControler(tp) and c85463083.tgfilter(chkc,tp,atk) end
++	if chk==0 then return Duel.IsExistingTarget(c85463083.tgfilter,tp,LOCATION_MZONE,0,1,nil,tp,atk) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FACEUP)
+-	local g=Duel.SelectTarget(tp,c85463083.filter,tp,LOCATION_MZONE,0,1,1,nil)
++	local g=Duel.SelectTarget(tp,c85463083.tgfilter,tp,LOCATION_MZONE,0,1,1,nil,tp,atk)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_CANNOT_ATTACK)

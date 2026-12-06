@@ -1,0 +1,35 @@
+{
+  "id": "10486",
+  "kind": "official-qa",
+  "cards": [
+    "和睦的使者(12607053)",
+    "黑羽-苍天之捷特(87390067)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=10486&request_locale=ja",
+  "ruling": "官方 10486：「和睦的使者」等效果适用中、「黑羽」怪兽已经不会被战斗破坏的场合，不能发动「黑羽-苍天之捷特」的效果（自己的「黑羽」怪兽进行战斗的伤害计算时，把手卡的这张卡送去墓地才能发动：那只怪兽不会被那次战斗破坏）。",
+  "before": "修前：「和睦的使者」适用中、自己的黑羽怪兽被攻击的伤害计算时，仍可以从手卡发动苍天之捷特。",
+  "change": "「黑羽-苍天之捷特」脚本 c87390067.lua 的发动条件（原文件第 14–20 行）只看自己的「黑羽」怪兽是否在战斗，没看它是否已经不会被这次战斗破坏。改成那只怪兽身上已经有对这次战斗的对方怪兽适用的『不会被战斗破坏』效果时不能发动（新增函数 c87390067.indes，按内核判断战斗破坏抗性的同样方式取值）。",
+  "files": [
+    "c87390067.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

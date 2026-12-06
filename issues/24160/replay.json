@@ -1,0 +1,26 @@
+{
+  "case_before": "roar-opponent-turn.json",
+  "case_after": "roar-opponent-turn.json",
+  "before": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "MISMATCH",
+    "responses": 20,
+    "reproduced_script_error": false,
+    "yrp_sha256": "564ecbcd738efa1bf5214be74cf5c6b11b1033db7e42e877373977898d35a42f",
+    "lua_sha256": "007e4c5b2280fd73f0c0c20b92db206df6f7a3941c59a973e5b16ce1d1b88522",
+    "log_sha256": "3659772f23565b1a96a103135ffa7bfb245ce70992a21037a16044108f78d377",
+    "state_sha256": "955a11621cbfa6f01e9dbd3043094275863845b2a8f068511ccfe589157d9b82"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 20,
+    "reproduced_script_error": false,
+    "yrp_sha256": "afbb3947c50e7536653c9b2677f7c14b044f0f1153db754d97ce4d5136f2dcfd",
+    "lua_sha256": "007e4c5b2280fd73f0c0c20b92db206df6f7a3941c59a973e5b16ce1d1b88522",
+    "log_sha256": "3659772f23565b1a96a103135ffa7bfb245ce70992a21037a16044108f78d377",
+    "state_sha256": "955a11621cbfa6f01e9dbd3043094275863845b2a8f068511ccfe589157d9b82"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "22571",
+  "kind": "official-qa",
+  "cards": [
+    "布局上钩拳(19590644)",
+    "命运女郎·帕丝蒂(57869175)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22571&request_locale=ja",
+  "ruling": "官方 22571：被战斗破坏的「命运女郎·帕丝蒂」是原本攻击力「？」的怪兽，所以这时「布局上钩拳」本身不能发动。",
+  "before": "修前：「命运女郎·帕丝蒂」被战斗破坏送去墓地时，「布局上钩拳」可以发动，并把它的攻击力当成 0，从卡组特殊召唤攻击力 0 的怪兽。",
+  "change": "脚本 c19590644.lua 第 19–20 行把被破坏怪兽的攻击力小于 0（即「？」）的情况改当成 0 处理。改成被破坏怪兽的原本攻击力是「？」时不能发动。",
+  "files": [
+    "c19590644.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1-after.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

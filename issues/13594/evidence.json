@@ -1,0 +1,36 @@
+{
+  "id": "13594",
+  "kind": "official-qa",
+  "cards": [
+    "元素英雄 烈焰侠(63060238)",
+    "技能抽取(82732705)",
+    "元素英雄 新宇侠(89943723)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13594&request_locale=ja",
+  "ruling": "官方 13594：「元素英雄 烈焰侠」用自己②的效果把「元素英雄 新宇侠」送去墓地，变成光属性·攻击力 2500·守备力 2000 之后，「技能抽取」发动、烈焰侠的怪兽效果被无效的场合，属性·攻击力·守备力恢复原状（回到炎属性·攻击力 1200·守备力 1800）。",
+  "before": "修前：「技能抽取」适用、烈焰侠的效果被无效之后，它仍然是光属性·攻击力 2500·守备力 2000。",
+  "change": "「元素英雄 烈焰侠」脚本 c63060238.lua 第 60 行：②的效果给自己加的『属性·攻击力·守备力变成和送去墓地的怪兽相同』这三个效果带着 EFFECT_FLAG_CANNOT_DISABLE（不会被无效），所以烈焰侠的效果被无效后数值也不变。去掉这个标记后，烈焰侠的效果被无效期间，这三个效果不适用，数值回到原本的炎属性 1200/1800。",
+  "files": [
+    "c63060238.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

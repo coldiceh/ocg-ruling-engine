@@ -1,0 +1,125 @@
+{
+ "id": "P24b",
+ "title": "P24a 再回答表示形式：锁缚龙 锁镰同调召唤成功，回放走到 P0 的行动选择，那里列出了星尘龙的特殊召唤",
+ "origin": "2026-12-04 stored production plan s344: its step listed one Synchro Material, the engine asks for the materials one prompt at a time",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     4891376,
+     44508094
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 81846453,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 29071332,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 2,
+      "code": 97268402,
+      "position": "faceup_attack"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 4891376,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 81846453,
+       "from": "mzone"
+      }
+     ]
+    }
+   }
+  ],
+  "probes": [],
+  "answers": [
+   {
+    "decision": 3,
+    "choice": [
+     0
+    ]
+   },
+   {
+    "decision": 5,
+    "choice": [
+     0
+    ]
+   }
+  ],
+  "ask_optional": true
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "replayed"
+  },
+  {
+   "type": "completion",
+   "kind": "action_window"
+  },
+  {
+   "type": "pending",
+   "required": true,
+   "decision_kind": "idle",
+   "player": 0,
+   "offers": [
+    44508094,
+    97268402
+   ]
+  },
+  {
+   "type": "card_count",
+   "card": 4891376,
+   "player": 0,
+   "location": "mzone",
+   "count": 1
+  }
+ ],
+ "expected_log_sha256": "68d028e8e58832403514a16e390c99d4deff869fb173c59dfcfa73efd288346d"
+}

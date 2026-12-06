@@ -1,0 +1,69 @@
+--- a/field.h
++++ b/field.h
+@@ -302,6 +302,7 @@
+ 	uint8_t attack_rollback{ FALSE };
+ 	uint8_t effect_damage_step{ 0 };
+ 	int32_t battle_damage[2]{};
++	uint8_t battle_damage_fixed[2]{};
+ 	int32_t summon_count[2]{};
+ 	uint8_t extra_summon[2]{};
+ 	int32_t spe_effect[2]{};
+--- a/operations.cpp
++++ b/operations.cpp
+@@ -457,6 +457,9 @@
+ 		returns.ivalue[0] = amount;
+ 		if(amount <= 0)
+ 			return TRUE;
++		// battle damage whose value was fixed by EFFECT_CHANGE_BATTLE_DAMAGE ("the battle damage becomes N"):
++		// EFFECT_CHANGE_DAMAGE can still reduce it to 0, but cannot change it to another value
++		const bool fixed_battle_damage = (reason == REASON_BATTLE) && !reason_effect && core.battle_damage_fixed[playerid];
+ 		if(!(reason & REASON_RDAMAGE)) {
+ 			filter_player_effect(playerid, EFFECT_REVERSE_DAMAGE, &eset);
+ 			for(effect_set::size_type i = 0; i < eset.size(); ++i) {
+@@ -498,6 +501,10 @@
+ 			returns.ivalue[0] = val;
+ 			if(val == 0)
+ 				return TRUE;
++			if(fixed_battle_damage) {
++				val = amount;
++				returns.ivalue[0] = val;
++			}
+ 		}
+ 		eset.clear();
+ 		filter_player_effect(playerid, EFFECT_REPLACE_DAMAGE, &eset);
+--- a/processor.cpp
++++ b/processor.cpp
+@@ -3374,6 +3374,7 @@
+ 	uint8_t bd[2] = {FALSE, FALSE};
+ 	bool pierce = false;
+ 	core.battle_damage[0] = core.battle_damage[1] = 0;
++	core.battle_damage_fixed[0] = core.battle_damage_fixed[1] = FALSE;
+ 	if(core.attacker->is_position(POS_FACEUP_DEFENSE)) {
+ 		effect* defattack = core.attacker->is_affected_by_effect(EFFECT_DEFENSE_ATTACK);
+ 		if(defattack && defattack->get_value(core.attacker))
+@@ -3532,8 +3533,11 @@
+ 							core.battle_damage[p] *= 2;
+ 						if(half_dam)
+ 							core.battle_damage[p] /= 2;
+-						if(dam_value >= 0 && core.battle_damage[p] > 0)
++						if(dam_value >= 0 && core.battle_damage[p] > 0) {
+ 							core.battle_damage[p] = dam_value;
++							if(dam_value > 0)
++								core.battle_damage_fixed[p] = TRUE;
++						}
+ 					}
+ 					if(core.attacker->is_affected_by_effect(EFFECT_NO_BATTLE_DAMAGE)
+ 						|| core.attack_target->is_affected_by_effect(EFFECT_AVOID_BATTLE_DAMAGE, core.attacker)
+@@ -3658,8 +3662,11 @@
+ 				core.battle_damage[p] *= 2;
+ 			if(half_dam)
+ 				core.battle_damage[p] /= 2;
+-			if(dam_value >= 0 && core.battle_damage[p] > 0)
++			if(dam_value >= 0 && core.battle_damage[p] > 0) {
+ 				core.battle_damage[p] = dam_value;
++				if(dam_value > 0)
++					core.battle_damage_fixed[p] = TRUE;
++			}
+ 		}
+ 		if(reason_card->is_affected_by_effect(EFFECT_NO_BATTLE_DAMAGE)
+ 			|| dam_card && dam_card->is_affected_by_effect(EFFECT_AVOID_BATTLE_DAMAGE, reason_card)

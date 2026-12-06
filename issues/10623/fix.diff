@@ -1,0 +1,34 @@
+--- a/c53183600.lua
++++ b/c53183600.lua
+@@ -37,11 +37,12 @@
+ 	e6:SetCode(EFFECT_CANNOT_DIRECT_ATTACK)
+ 	e6:SetCondition(c53183600.atcon)
+ 	c:RegisterEffect(e6)
+-	--cannot attack
++	--cannot attack the turn it was Special Summoned (a continuous effect of this card: it does not apply while
++	--this card's effects are negated and applies again when they no longer are)
+ 	local e7=Effect.CreateEffect(c)
+-	e7:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_CONTINUOUS)
+-	e7:SetCode(EVENT_SPSUMMON_SUCCESS)
+-	e7:SetOperation(c53183600.atklimit)
++	e7:SetType(EFFECT_TYPE_SINGLE)
++	e7:SetCode(EFFECT_CANNOT_ATTACK)
++	e7:SetCondition(c53183600.atklimit)
+ 	c:RegisterEffect(e7)
+ 	--attack cost
+ 	local e8=Effect.CreateEffect(c)
+@@ -97,12 +98,8 @@
+ function c53183600.atlimit(e,c)
+ 	return not c:IsType(TYPE_TOON) or c:IsFacedown()
+ end
+-function c53183600.atklimit(e,tp,eg,ep,ev,re,r,rp)
+-	local e1=Effect.CreateEffect(e:GetHandler())
+-	e1:SetType(EFFECT_TYPE_SINGLE)
+-	e1:SetCode(EFFECT_CANNOT_ATTACK)
+-	e1:SetReset(RESET_EVENT+RESETS_STANDARD+RESET_PHASE+PHASE_END)
+-	e:GetHandler():RegisterEffect(e1)
++function c53183600.atklimit(e)
++	return e:GetHandler():IsStatus(STATUS_SPSUMMON_TURN)
+ end
+ function c53183600.atcost(e,c,tp)
+ 	return Duel.CheckLPCost(tp,500)

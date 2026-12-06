@@ -1,0 +1,12 @@
+--- a/c41359411.lua
++++ b/c41359411.lua
+@@ -61,7 +61,8 @@
+ 	end
+ end
+ function c41359411.dircon(e,tp,eg,ep,ev,re,r,rp)
+-	return Duel.IsAbleToEnterBP()
++	local ec=e:GetHandler():GetEquipTarget()
++	return Duel.IsAbleToEnterBP() and ec and not ec:IsHasEffect(EFFECT_DIRECT_ATTACK)
+ end
+ function c41359411.dircost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.CheckLPCost(tp,500) end

@@ -1,0 +1,71 @@
+{
+ "id": "P04",
+ "title": "阶段时点负例：开局的抽卡/准备阶段，非回合玩家没有任何可发动的卡",
+ "origin": "constructed for replay-rule and probe coverage (cards not from the benchmark questions)",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 7,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "hand": [
+     4206964
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     15025844,
+     15025844,
+     15025844
+    ],
+    "mzone": [
+     {
+      "seq": 2,
+      "code": 11091375,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [],
+  "probes": [
+   {
+    "after": 0,
+    "player": 0,
+    "decision_kind": "chain",
+    "target": {
+     "card": 4206964
+    }
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "not_reproduced"
+  },
+  {
+   "type": "failure",
+   "reason": "probe_not_reached"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "not_reached"
+  }
+ ],
+ "expected_log_sha256": "4adf57c8da9d45db16f54a650d0d750836f16d79369a07da9f76b753e0db3d2e",
+ "note": "阶段时点在没有任何可发动效果时核心不发决策消息（process_phase_event），所以是“未到达”；这不能当作“不能发动”的证据。"
+}

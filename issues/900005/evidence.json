@@ -1,0 +1,39 @@
+{
+  "id": "900005",
+  "kind": "code-scan",
+  "cards": [
+    "破械式鬼 萨拉(95136979)",
+    "地缚神 库西略(33537328)",
+    "旋风(5318639)",
+    "落穴(4206964)",
+    "魔物狩人(1184620)",
+    "硬毛鼠(549481)"
+  ],
+  "official_url": null,
+  "ruling": "扫描发现 5（没有对应的官方问答）：「破械式鬼 萨拉」②：这张卡在墓地存在的状态，场上的卡被战斗或者「破械式鬼 萨拉」以外的卡的效果破坏的场合才能发动，这张卡加入手卡或特殊召唤。「地缚神 库西略」这类“场上没有场地魔法卡表侧表示存在的场合这张卡破坏”的怪兽自己破坏，也是被卡（它自己）的效果破坏，所以萨拉的②可以发动。",
+  "before": "修前：场上的卡因为“自己破坏”这类效果被破坏时，萨拉在墓地的话，引擎检查②的发动条件时报脚本错误（c95136979.lua 第 69 行 attempt to index a nil value (local 're')），②发动不了。局面 selfdestroy.json：墓地有萨拉，上级召唤「地缚神 库西略」（场上没有场地魔法卡，召唤后它立刻自己破坏）。",
+  "change": "「破械式鬼 萨拉」脚本 c95136979.lua 第 69 行，判断“被萨拉以外的卡的效果破坏”时直接取造成破坏的那个效果（re）的卡，没考虑 re 为空。引擎对“自己破坏”（EFFECT_SELF_DESTROY）这类按条件自动执行的破坏，原因记为“效果”，但不带具体是哪个效果。改成 re 为空时也算“萨拉以外的卡的效果”（not (re and re:GetHandler():IsCode(id))）。",
+  "files": [
+    "c95136979.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "selfdestroy.json",
+      "after": "selfdestroy.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "typhoon-destroys.json",
+      "after": "typhoon-destroys.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

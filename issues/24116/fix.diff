@@ -1,0 +1,22 @@
+--- a/c9822220.lua
++++ b/c9822220.lua
+@@ -83,7 +83,9 @@
+ 			local sg=g:Select(tp,1,1,nil)
+ 			Duel.SSet(tp,sg)
+ 			local tc=sg:GetFirst()
+-			tc:RegisterFlagEffect(id,RESET_EVENT+RESETS_REDIRECT,0,1)
++			--still "that card" while it stays on the field as a Spell/Trap card, even after moving between the Monster Zone
++			--and the Spell & Trap Zone; it stops applying once the card is no longer treated as a Spell/Trap card (see s.rmcon)
++			tc:RegisterFlagEffect(id,RESET_EVENT+RESETS_REDIRECT-RESET_MSCHANGE,0,1)
+ 			local e1=Effect.CreateEffect(c)
+ 			e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+ 			e1:SetCode(EVENT_PHASE+PHASE_END)
+@@ -100,7 +102,7 @@
+ end
+ function s.rmcon(e,tp,eg,ep,ev,re,r,rp)
+ 	local tc=e:GetLabelObject()
+-	if tc:GetFlagEffect(id)~=0 then
++	if tc:GetFlagEffect(id)~=0 and tc:IsType(TYPE_SPELL+TYPE_TRAP) then
+ 		return Duel.GetTurnCount()==e:GetLabel()
+ 	else
+ 		e:Reset()

@@ -1,0 +1,71 @@
+{
+  "id": "19629",
+  "kind": "official-qa",
+  "cards": [
+    "恩底弥翁的仆从(92559258)",
+    "门之防壁(8102334)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19629&request_locale=ja",
+  "ruling": "官方 19629：对方的「门之防壁」在怪兽区域时（不能给场上的卡放置指示物），「恩底弥翁的仆从」被破坏时的③效果（在灵摆区域放置，那之后放置原来数量的魔力指示物）不能发动；被破坏前没有魔力指示物时也一样不能发动。",
+  "before": "修前：对方「门之防壁」在场时，「恩底弥翁的仆从」被破坏后③效果照样能发动，并放进灵摆区域。",
+  "change": "脚本 c92559258.lua 第 136 行③效果的发动条件只查灵摆区域有空位，没有查自己能不能给这张卡放置魔力指示物。加上这个检查。",
+  "files": [
+    "c92559258.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-a-direct.json",
+      "after": "auto-a-direct.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b-direct.json",
+      "after": "auto-b-direct.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

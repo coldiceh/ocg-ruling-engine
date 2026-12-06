@@ -1,0 +1,44 @@
+{
+  "id": "13713",
+  "kind": "official-qa",
+  "cards": [
+    "鬼计食尸鬼(85463083)",
+    "突进(70046172)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13713&request_locale=ja",
+  "ruling": "官方 13713：自己场上的怪兽只有 1 只「鬼计食尸鬼」、而且它的攻击力没有被其他卡的效果改变的场合，「鬼计食尸鬼」②（以自己场上 1 只「鬼计」怪兽为对象，那只怪兽的攻击力直到下次的对方回合结束时变成场上的「鬼计」怪兽的原本攻击力合计数值，这个回合对象以外的怪兽不能攻击）本身不能发动。如果它因「突进」等效果使场上的攻击力和原本攻击力不同，就可以发动。",
+  "before": "修前：自己场上只有 1 只攻击力没有变化的「鬼计食尸鬼」时，②仍可以发动。",
+  "change": "「鬼计食尸鬼」脚本 c85463083.lua 第 52–72 行（②的对象选择）：只要有表侧的「鬼计」怪兽就能作为对象。改成：只有效果会改变点什么的怪兽才能作为对象——它现在的攻击力和场上「鬼计」怪兽原本攻击力合计不同，或者自己场上还有它以外的怪兽（那些怪兽会变得不能攻击）。攻击力被「突进」改变时照常可以发动（对照 boost-true.json，分支 b 仍一致）。",
+  "files": [
+    "c85463083.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a-after.json",
+      "after": "auto-a-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

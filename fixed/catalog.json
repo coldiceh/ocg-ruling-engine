@@ -1,0 +1,3536 @@
+[
+  {
+    "id": "22",
+    "source": "official-qa",
+    "directory": "issues/22",
+    "acceptance_rows": 21
+  },
+  {
+    "id": "46",
+    "source": "official-qa",
+    "directory": "issues/46",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "61",
+    "source": "official-qa",
+    "directory": "issues/61",
+    "acceptance_rows": 112
+  },
+  {
+    "id": "69",
+    "source": "official-qa",
+    "directory": "issues/69",
+    "acceptance_rows": 29
+  },
+  {
+    "id": "93",
+    "source": "official-qa",
+    "directory": "issues/93",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "102",
+    "source": "official-qa",
+    "directory": "issues/102",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "103",
+    "source": "official-qa",
+    "directory": "issues/103",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "151",
+    "source": "official-qa",
+    "directory": "issues/151",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "192",
+    "source": "official-qa",
+    "directory": "issues/192",
+    "acceptance_rows": 29
+  },
+  {
+    "id": "207",
+    "source": "official-qa",
+    "directory": "issues/207",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "224",
+    "source": "official-qa",
+    "directory": "issues/224",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "242",
+    "source": "official-qa",
+    "directory": "issues/242",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "265",
+    "source": "official-qa",
+    "directory": "issues/265",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "4260",
+    "source": "official-qa",
+    "directory": "issues/4260",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "4626",
+    "source": "official-qa",
+    "directory": "issues/4626",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6055",
+    "source": "official-qa",
+    "directory": "issues/6055",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6059",
+    "source": "official-qa",
+    "directory": "issues/6059",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "6080",
+    "source": "official-qa",
+    "directory": "issues/6080",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6107",
+    "source": "official-qa",
+    "directory": "issues/6107",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6147",
+    "source": "official-qa",
+    "directory": "issues/6147",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "6156",
+    "source": "official-qa",
+    "directory": "issues/6156",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "6163",
+    "source": "official-qa",
+    "directory": "issues/6163",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6179",
+    "source": "official-qa",
+    "directory": "issues/6179",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6184",
+    "source": "official-qa",
+    "directory": "issues/6184",
+    "acceptance_rows": 1
+  },
+  {
+    "id": "6219",
+    "source": "official-qa",
+    "directory": "issues/6219",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6224",
+    "source": "official-qa",
+    "directory": "issues/6224",
+    "acceptance_rows": 14
+  },
+  {
+    "id": "6256",
+    "source": "official-qa",
+    "directory": "issues/6256",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "6335",
+    "source": "official-qa",
+    "directory": "issues/6335",
+    "acceptance_rows": 15
+  },
+  {
+    "id": "6381",
+    "source": "official-qa",
+    "directory": "issues/6381",
+    "acceptance_rows": 169
+  },
+  {
+    "id": "6390",
+    "source": "official-qa",
+    "directory": "issues/6390",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6415",
+    "source": "official-qa",
+    "directory": "issues/6415",
+    "acceptance_rows": 25
+  },
+  {
+    "id": "6539",
+    "source": "official-qa",
+    "directory": "issues/6539",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "6636",
+    "source": "official-qa",
+    "directory": "issues/6636",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "6659",
+    "source": "official-qa",
+    "directory": "issues/6659",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "6776",
+    "source": "official-qa",
+    "directory": "issues/6776",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "6781",
+    "source": "official-qa",
+    "directory": "issues/6781",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "6822",
+    "source": "official-qa",
+    "directory": "issues/6822",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "6824",
+    "source": "official-qa",
+    "directory": "issues/6824",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "6826",
+    "source": "official-qa",
+    "directory": "issues/6826",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6830",
+    "source": "official-qa",
+    "directory": "issues/6830",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "6831",
+    "source": "official-qa",
+    "directory": "issues/6831",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "6858",
+    "source": "official-qa",
+    "directory": "issues/6858",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "6878",
+    "source": "official-qa",
+    "directory": "issues/6878",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "7038",
+    "source": "official-qa",
+    "directory": "issues/7038",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "7042",
+    "source": "official-qa",
+    "directory": "issues/7042",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "7296",
+    "source": "official-qa",
+    "directory": "issues/7296",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "7434",
+    "source": "official-qa",
+    "directory": "issues/7434",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "7463",
+    "source": "official-qa",
+    "directory": "issues/7463",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "7516",
+    "source": "official-qa",
+    "directory": "issues/7516",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "7614",
+    "source": "official-qa",
+    "directory": "issues/7614",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "7615",
+    "source": "official-qa",
+    "directory": "issues/7615",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "7617",
+    "source": "official-qa",
+    "directory": "issues/7617",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "7619",
+    "source": "official-qa",
+    "directory": "issues/7619",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "7628",
+    "source": "official-qa",
+    "directory": "issues/7628",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "7674",
+    "source": "official-qa",
+    "directory": "issues/7674",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "7793",
+    "source": "official-qa",
+    "directory": "issues/7793",
+    "acceptance_rows": 10
+  },
+  {
+    "id": "7819",
+    "source": "official-qa",
+    "directory": "issues/7819",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "7823",
+    "source": "official-qa",
+    "directory": "issues/7823",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "7956",
+    "source": "official-qa",
+    "directory": "issues/7956",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "7965",
+    "source": "official-qa",
+    "directory": "issues/7965",
+    "acceptance_rows": 63
+  },
+  {
+    "id": "7966",
+    "source": "official-qa",
+    "directory": "issues/7966",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "7973",
+    "source": "official-qa",
+    "directory": "issues/7973",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "7979",
+    "source": "official-qa",
+    "directory": "issues/7979",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8002",
+    "source": "official-qa",
+    "directory": "issues/8002",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "8139",
+    "source": "official-qa",
+    "directory": "issues/8139",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "8167",
+    "source": "official-qa",
+    "directory": "issues/8167",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "8188",
+    "source": "official-qa",
+    "directory": "issues/8188",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "8333",
+    "source": "official-qa",
+    "directory": "issues/8333",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8349",
+    "source": "official-qa",
+    "directory": "issues/8349",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8360",
+    "source": "official-qa",
+    "directory": "issues/8360",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "8406",
+    "source": "official-qa",
+    "directory": "issues/8406",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8419",
+    "source": "official-qa",
+    "directory": "issues/8419",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8421",
+    "source": "official-qa",
+    "directory": "issues/8421",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "8427",
+    "source": "official-qa",
+    "directory": "issues/8427",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "8466",
+    "source": "official-qa",
+    "directory": "issues/8466",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8468",
+    "source": "official-qa",
+    "directory": "issues/8468",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "8603",
+    "source": "official-qa",
+    "directory": "issues/8603",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "8633",
+    "source": "official-qa",
+    "directory": "issues/8633",
+    "acceptance_rows": 12
+  },
+  {
+    "id": "8639",
+    "source": "official-qa",
+    "directory": "issues/8639",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8749",
+    "source": "official-qa",
+    "directory": "issues/8749",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "8753",
+    "source": "official-qa",
+    "directory": "issues/8753",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "8755",
+    "source": "official-qa",
+    "directory": "issues/8755",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "8757",
+    "source": "official-qa",
+    "directory": "issues/8757",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "8792",
+    "source": "official-qa",
+    "directory": "issues/8792",
+    "acceptance_rows": 31
+  },
+  {
+    "id": "8798",
+    "source": "official-qa",
+    "directory": "issues/8798",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "8828",
+    "source": "official-qa",
+    "directory": "issues/8828",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "8984",
+    "source": "official-qa",
+    "directory": "issues/8984",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "8994",
+    "source": "official-qa",
+    "directory": "issues/8994",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "9006",
+    "source": "official-qa",
+    "directory": "issues/9006",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9018",
+    "source": "official-qa",
+    "directory": "issues/9018",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9046",
+    "source": "official-qa",
+    "directory": "issues/9046",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "9049",
+    "source": "official-qa",
+    "directory": "issues/9049",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "9061",
+    "source": "official-qa",
+    "directory": "issues/9061",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "9074",
+    "source": "official-qa",
+    "directory": "issues/9074",
+    "acceptance_rows": 1
+  },
+  {
+    "id": "9103",
+    "source": "official-qa",
+    "directory": "issues/9103",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9125",
+    "source": "official-qa",
+    "directory": "issues/9125",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "9137",
+    "source": "official-qa",
+    "directory": "issues/9137",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9217",
+    "source": "official-qa",
+    "directory": "issues/9217",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9283",
+    "source": "official-qa",
+    "directory": "issues/9283",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "9420",
+    "source": "official-qa",
+    "directory": "issues/9420",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "9426",
+    "source": "official-qa",
+    "directory": "issues/9426",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "9433",
+    "source": "official-qa",
+    "directory": "issues/9433",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9434",
+    "source": "official-qa",
+    "directory": "issues/9434",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9448",
+    "source": "official-qa",
+    "directory": "issues/9448",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "9450",
+    "source": "official-qa",
+    "directory": "issues/9450",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9464",
+    "source": "official-qa",
+    "directory": "issues/9464",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "9465",
+    "source": "official-qa",
+    "directory": "issues/9465",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "9473",
+    "source": "official-qa",
+    "directory": "issues/9473",
+    "acceptance_rows": 23
+  },
+  {
+    "id": "9540",
+    "source": "official-qa",
+    "directory": "issues/9540",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9543",
+    "source": "official-qa",
+    "directory": "issues/9543",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "9544",
+    "source": "official-qa",
+    "directory": "issues/9544",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "9621",
+    "source": "official-qa",
+    "directory": "issues/9621",
+    "acceptance_rows": 11
+  },
+  {
+    "id": "9677",
+    "source": "official-qa",
+    "directory": "issues/9677",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "9830",
+    "source": "official-qa",
+    "directory": "issues/9830",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "9922",
+    "source": "official-qa",
+    "directory": "issues/9922",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "9927",
+    "source": "official-qa",
+    "directory": "issues/9927",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "9932",
+    "source": "official-qa",
+    "directory": "issues/9932",
+    "acceptance_rows": 40
+  },
+  {
+    "id": "9937",
+    "source": "official-qa",
+    "directory": "issues/9937",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10003",
+    "source": "official-qa",
+    "directory": "issues/10003",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10036",
+    "source": "official-qa",
+    "directory": "issues/10036",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10041",
+    "source": "official-qa",
+    "directory": "issues/10041",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "10042",
+    "source": "official-qa",
+    "directory": "issues/10042",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10056",
+    "source": "official-qa",
+    "directory": "issues/10056",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10081",
+    "source": "official-qa",
+    "directory": "issues/10081",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "10095",
+    "source": "official-qa",
+    "directory": "issues/10095",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "10097",
+    "source": "official-qa",
+    "directory": "issues/10097",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "10098",
+    "source": "official-qa",
+    "directory": "issues/10098",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "10103",
+    "source": "official-qa",
+    "directory": "issues/10103",
+    "acceptance_rows": 35
+  },
+  {
+    "id": "10199",
+    "source": "official-qa",
+    "directory": "issues/10199",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10201",
+    "source": "official-qa",
+    "directory": "issues/10201",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "10214",
+    "source": "official-qa",
+    "directory": "issues/10214",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "10218",
+    "source": "official-qa",
+    "directory": "issues/10218",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "10219",
+    "source": "official-qa",
+    "directory": "issues/10219",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "10228",
+    "source": "official-qa",
+    "directory": "issues/10228",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10244",
+    "source": "official-qa",
+    "directory": "issues/10244",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "10325",
+    "source": "official-qa",
+    "directory": "issues/10325",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "10333",
+    "source": "official-qa",
+    "directory": "issues/10333",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "10345",
+    "source": "official-qa",
+    "directory": "issues/10345",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10348",
+    "source": "official-qa",
+    "directory": "issues/10348",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10359",
+    "source": "official-qa",
+    "directory": "issues/10359",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "10486",
+    "source": "official-qa",
+    "directory": "issues/10486",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "10586",
+    "source": "official-qa",
+    "directory": "issues/10586",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "10603",
+    "source": "official-qa",
+    "directory": "issues/10603",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "10623",
+    "source": "official-qa",
+    "directory": "issues/10623",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "10674",
+    "source": "official-qa",
+    "directory": "issues/10674",
+    "acceptance_rows": 19
+  },
+  {
+    "id": "10760",
+    "source": "official-qa",
+    "directory": "issues/10760",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "10786",
+    "source": "official-qa",
+    "directory": "issues/10786",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "10828",
+    "source": "official-qa",
+    "directory": "issues/10828",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "10921",
+    "source": "official-qa",
+    "directory": "issues/10921",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "10930",
+    "source": "official-qa",
+    "directory": "issues/10930",
+    "acceptance_rows": 20
+  },
+  {
+    "id": "10960",
+    "source": "official-qa",
+    "directory": "issues/10960",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "11167",
+    "source": "official-qa",
+    "directory": "issues/11167",
+    "acceptance_rows": 23
+  },
+  {
+    "id": "11251",
+    "source": "official-qa",
+    "directory": "issues/11251",
+    "acceptance_rows": 11
+  },
+  {
+    "id": "11296",
+    "source": "official-qa",
+    "directory": "issues/11296",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "11331",
+    "source": "official-qa",
+    "directory": "issues/11331",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "11352",
+    "source": "official-qa",
+    "directory": "issues/11352",
+    "acceptance_rows": 85
+  },
+  {
+    "id": "11481",
+    "source": "official-qa",
+    "directory": "issues/11481",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "11483",
+    "source": "official-qa",
+    "directory": "issues/11483",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "11502",
+    "source": "official-qa",
+    "directory": "issues/11502",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "11503",
+    "source": "official-qa",
+    "directory": "issues/11503",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "11510",
+    "source": "official-qa",
+    "directory": "issues/11510",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "11514",
+    "source": "official-qa",
+    "directory": "issues/11514",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "11533",
+    "source": "official-qa",
+    "directory": "issues/11533",
+    "acceptance_rows": 46
+  },
+  {
+    "id": "11646",
+    "source": "official-qa",
+    "directory": "issues/11646",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "11707",
+    "source": "official-qa",
+    "directory": "issues/11707",
+    "acceptance_rows": 33
+  },
+  {
+    "id": "11876",
+    "source": "official-qa",
+    "directory": "issues/11876",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "11947",
+    "source": "official-qa",
+    "directory": "issues/11947",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12006",
+    "source": "official-qa",
+    "directory": "issues/12006",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "12095",
+    "source": "official-qa",
+    "directory": "issues/12095",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12099",
+    "source": "official-qa",
+    "directory": "issues/12099",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "12112",
+    "source": "official-qa",
+    "directory": "issues/12112",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "12162",
+    "source": "official-qa",
+    "directory": "issues/12162",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "12164",
+    "source": "official-qa",
+    "directory": "issues/12164",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "12263",
+    "source": "official-qa",
+    "directory": "issues/12263",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "12264",
+    "source": "official-qa",
+    "directory": "issues/12264",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "12303",
+    "source": "official-qa",
+    "directory": "issues/12303",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12313",
+    "source": "official-qa",
+    "directory": "issues/12313",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "12318",
+    "source": "official-qa",
+    "directory": "issues/12318",
+    "acceptance_rows": 10
+  },
+  {
+    "id": "12383",
+    "source": "official-qa",
+    "directory": "issues/12383",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12396",
+    "source": "official-qa",
+    "directory": "issues/12396",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12398",
+    "source": "official-qa",
+    "directory": "issues/12398",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12401",
+    "source": "official-qa",
+    "directory": "issues/12401",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "12407",
+    "source": "official-qa",
+    "directory": "issues/12407",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12442",
+    "source": "official-qa",
+    "directory": "issues/12442",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "12462",
+    "source": "official-qa",
+    "directory": "issues/12462",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12478",
+    "source": "official-qa",
+    "directory": "issues/12478",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12506",
+    "source": "official-qa",
+    "directory": "issues/12506",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12528",
+    "source": "official-qa",
+    "directory": "issues/12528",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12530",
+    "source": "official-qa",
+    "directory": "issues/12530",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "12539",
+    "source": "official-qa",
+    "directory": "issues/12539",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12544",
+    "source": "official-qa",
+    "directory": "issues/12544",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12596",
+    "source": "official-qa",
+    "directory": "issues/12596",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12641",
+    "source": "official-qa",
+    "directory": "issues/12641",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12645",
+    "source": "official-qa",
+    "directory": "issues/12645",
+    "acceptance_rows": 24
+  },
+  {
+    "id": "12668",
+    "source": "official-qa",
+    "directory": "issues/12668",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12712",
+    "source": "official-qa",
+    "directory": "issues/12712",
+    "acceptance_rows": 13
+  },
+  {
+    "id": "12792",
+    "source": "official-qa",
+    "directory": "issues/12792",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12794",
+    "source": "official-qa",
+    "directory": "issues/12794",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12862",
+    "source": "official-qa",
+    "directory": "issues/12862",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12870",
+    "source": "official-qa",
+    "directory": "issues/12870",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12913",
+    "source": "official-qa",
+    "directory": "issues/12913",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "12944",
+    "source": "official-qa",
+    "directory": "issues/12944",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "12954",
+    "source": "official-qa",
+    "directory": "issues/12954",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "12957",
+    "source": "official-qa",
+    "directory": "issues/12957",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13064",
+    "source": "official-qa",
+    "directory": "issues/13064",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "13093",
+    "source": "official-qa",
+    "directory": "issues/13093",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13158",
+    "source": "official-qa",
+    "directory": "issues/13158",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "13268",
+    "source": "official-qa",
+    "directory": "issues/13268",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "13270",
+    "source": "official-qa",
+    "directory": "issues/13270",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "13352",
+    "source": "official-qa",
+    "directory": "issues/13352",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13353",
+    "source": "official-qa",
+    "directory": "issues/13353",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13457",
+    "source": "official-qa",
+    "directory": "issues/13457",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "13484",
+    "source": "official-qa",
+    "directory": "issues/13484",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "13591",
+    "source": "official-qa",
+    "directory": "issues/13591",
+    "acceptance_rows": 71
+  },
+  {
+    "id": "13594",
+    "source": "official-qa",
+    "directory": "issues/13594",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13601",
+    "source": "official-qa",
+    "directory": "issues/13601",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13621",
+    "source": "official-qa",
+    "directory": "issues/13621",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13636",
+    "source": "official-qa",
+    "directory": "issues/13636",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "13653",
+    "source": "official-qa",
+    "directory": "issues/13653",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13655",
+    "source": "official-qa",
+    "directory": "issues/13655",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13684",
+    "source": "official-qa",
+    "directory": "issues/13684",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13696",
+    "source": "official-qa",
+    "directory": "issues/13696",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13702",
+    "source": "official-qa",
+    "directory": "issues/13702",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13713",
+    "source": "official-qa",
+    "directory": "issues/13713",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13714",
+    "source": "official-qa",
+    "directory": "issues/13714",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13731",
+    "source": "official-qa",
+    "directory": "issues/13731",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "13773",
+    "source": "official-qa",
+    "directory": "issues/13773",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "13780",
+    "source": "official-qa",
+    "directory": "issues/13780",
+    "acceptance_rows": 20
+  },
+  {
+    "id": "13807",
+    "source": "official-qa",
+    "directory": "issues/13807",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13811",
+    "source": "official-qa",
+    "directory": "issues/13811",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13826",
+    "source": "official-qa",
+    "directory": "issues/13826",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13854",
+    "source": "official-qa",
+    "directory": "issues/13854",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13882",
+    "source": "official-qa",
+    "directory": "issues/13882",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "13944",
+    "source": "official-qa",
+    "directory": "issues/13944",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "13951",
+    "source": "official-qa",
+    "directory": "issues/13951",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "14022",
+    "source": "official-qa",
+    "directory": "issues/14022",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14049",
+    "source": "official-qa",
+    "directory": "issues/14049",
+    "acceptance_rows": 13
+  },
+  {
+    "id": "14058",
+    "source": "official-qa",
+    "directory": "issues/14058",
+    "acceptance_rows": 37
+  },
+  {
+    "id": "14164",
+    "source": "official-qa",
+    "directory": "issues/14164",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "14239",
+    "source": "official-qa",
+    "directory": "issues/14239",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14261",
+    "source": "official-qa",
+    "directory": "issues/14261",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "14324",
+    "source": "official-qa",
+    "directory": "issues/14324",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "14371",
+    "source": "official-qa",
+    "directory": "issues/14371",
+    "acceptance_rows": 27
+  },
+  {
+    "id": "14375",
+    "source": "official-qa",
+    "directory": "issues/14375",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "14397",
+    "source": "official-qa",
+    "directory": "issues/14397",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "14505",
+    "source": "official-qa",
+    "directory": "issues/14505",
+    "acceptance_rows": 13
+  },
+  {
+    "id": "14519",
+    "source": "official-qa",
+    "directory": "issues/14519",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14605",
+    "source": "official-qa",
+    "directory": "issues/14605",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14611",
+    "source": "official-qa",
+    "directory": "issues/14611",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14681",
+    "source": "official-qa",
+    "directory": "issues/14681",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14686",
+    "source": "official-qa",
+    "directory": "issues/14686",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "14722",
+    "source": "official-qa",
+    "directory": "issues/14722",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14782",
+    "source": "official-qa",
+    "directory": "issues/14782",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "14798",
+    "source": "official-qa",
+    "directory": "issues/14798",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "14833",
+    "source": "official-qa",
+    "directory": "issues/14833",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "14876",
+    "source": "official-qa",
+    "directory": "issues/14876",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "14884",
+    "source": "official-qa",
+    "directory": "issues/14884",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "14991",
+    "source": "official-qa",
+    "directory": "issues/14991",
+    "acceptance_rows": 39
+  },
+  {
+    "id": "15013",
+    "source": "official-qa",
+    "directory": "issues/15013",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "15079",
+    "source": "official-qa",
+    "directory": "issues/15079",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "15142",
+    "source": "official-qa",
+    "directory": "issues/15142",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "15211",
+    "source": "official-qa",
+    "directory": "issues/15211",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "15260",
+    "source": "official-qa",
+    "directory": "issues/15260",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "15270",
+    "source": "official-qa",
+    "directory": "issues/15270",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "15345",
+    "source": "official-qa",
+    "directory": "issues/15345",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "15350",
+    "source": "official-qa",
+    "directory": "issues/15350",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "15386",
+    "source": "official-qa",
+    "directory": "issues/15386",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "15525",
+    "source": "official-qa",
+    "directory": "issues/15525",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "15763",
+    "source": "official-qa",
+    "directory": "issues/15763",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "15826",
+    "source": "official-qa",
+    "directory": "issues/15826",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "15845",
+    "source": "official-qa",
+    "directory": "issues/15845",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "15878",
+    "source": "official-qa",
+    "directory": "issues/15878",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "15948",
+    "source": "official-qa",
+    "directory": "issues/15948",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "15989",
+    "source": "official-qa",
+    "directory": "issues/15989",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "16112",
+    "source": "official-qa",
+    "directory": "issues/16112",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "16123",
+    "source": "official-qa",
+    "directory": "issues/16123",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "16346",
+    "source": "official-qa",
+    "directory": "issues/16346",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "16359",
+    "source": "official-qa",
+    "directory": "issues/16359",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "16380",
+    "source": "official-qa",
+    "directory": "issues/16380",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "16389",
+    "source": "official-qa",
+    "directory": "issues/16389",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "16538",
+    "source": "official-qa",
+    "directory": "issues/16538",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "16682",
+    "source": "official-qa",
+    "directory": "issues/16682",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "16718",
+    "source": "official-qa",
+    "directory": "issues/16718",
+    "acceptance_rows": 12
+  },
+  {
+    "id": "16727",
+    "source": "official-qa",
+    "directory": "issues/16727",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "16735",
+    "source": "official-qa",
+    "directory": "issues/16735",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "16808",
+    "source": "official-qa",
+    "directory": "issues/16808",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "16901",
+    "source": "official-qa",
+    "directory": "issues/16901",
+    "acceptance_rows": 110
+  },
+  {
+    "id": "16916",
+    "source": "official-qa",
+    "directory": "issues/16916",
+    "acceptance_rows": 13
+  },
+  {
+    "id": "16996",
+    "source": "official-qa",
+    "directory": "issues/16996",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "17084",
+    "source": "official-qa",
+    "directory": "issues/17084",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "17099",
+    "source": "official-qa",
+    "directory": "issues/17099",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "17188",
+    "source": "official-qa",
+    "directory": "issues/17188",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "17280",
+    "source": "official-qa",
+    "directory": "issues/17280",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "17287",
+    "source": "official-qa",
+    "directory": "issues/17287",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "17476",
+    "source": "official-qa",
+    "directory": "issues/17476",
+    "acceptance_rows": 108
+  },
+  {
+    "id": "17487",
+    "source": "official-qa",
+    "directory": "issues/17487",
+    "acceptance_rows": 1
+  },
+  {
+    "id": "17548",
+    "source": "official-qa",
+    "directory": "issues/17548",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "17586",
+    "source": "official-qa",
+    "directory": "issues/17586",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "17616",
+    "source": "official-qa",
+    "directory": "issues/17616",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "17843",
+    "source": "official-qa",
+    "directory": "issues/17843",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "17844",
+    "source": "official-qa",
+    "directory": "issues/17844",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "17846",
+    "source": "official-qa",
+    "directory": "issues/17846",
+    "acceptance_rows": 48
+  },
+  {
+    "id": "17850",
+    "source": "official-qa",
+    "directory": "issues/17850",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "17852",
+    "source": "official-qa",
+    "directory": "issues/17852",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "17907",
+    "source": "official-qa",
+    "directory": "issues/17907",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "17951",
+    "source": "official-qa",
+    "directory": "issues/17951",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "18040",
+    "source": "official-qa",
+    "directory": "issues/18040",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "18091",
+    "source": "official-qa",
+    "directory": "issues/18091",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "18097",
+    "source": "official-qa",
+    "directory": "issues/18097",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "18110",
+    "source": "official-qa",
+    "directory": "issues/18110",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "18146",
+    "source": "official-qa",
+    "directory": "issues/18146",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "18191",
+    "source": "official-qa",
+    "directory": "issues/18191",
+    "acceptance_rows": 65
+  },
+  {
+    "id": "18264",
+    "source": "official-qa",
+    "directory": "issues/18264",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "18276",
+    "source": "official-qa",
+    "directory": "issues/18276",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "18277",
+    "source": "official-qa",
+    "directory": "issues/18277",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "18350",
+    "source": "official-qa",
+    "directory": "issues/18350",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "18428",
+    "source": "official-qa",
+    "directory": "issues/18428",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "18435",
+    "source": "official-qa",
+    "directory": "issues/18435",
+    "acceptance_rows": 20
+  },
+  {
+    "id": "18498",
+    "source": "official-qa",
+    "directory": "issues/18498",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "18550",
+    "source": "official-qa",
+    "directory": "issues/18550",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "18759",
+    "source": "official-qa",
+    "directory": "issues/18759",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "18760",
+    "source": "official-qa",
+    "directory": "issues/18760",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "18815",
+    "source": "official-qa",
+    "directory": "issues/18815",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "18867",
+    "source": "official-qa",
+    "directory": "issues/18867",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "18868",
+    "source": "official-qa",
+    "directory": "issues/18868",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "18887",
+    "source": "official-qa",
+    "directory": "issues/18887",
+    "acceptance_rows": 19
+  },
+  {
+    "id": "18896",
+    "source": "official-qa",
+    "directory": "issues/18896",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "18916",
+    "source": "official-qa",
+    "directory": "issues/18916",
+    "acceptance_rows": 12
+  },
+  {
+    "id": "18939",
+    "source": "official-qa",
+    "directory": "issues/18939",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "19011",
+    "source": "official-qa",
+    "directory": "issues/19011",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "19159",
+    "source": "official-qa",
+    "directory": "issues/19159",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "19182",
+    "source": "official-qa",
+    "directory": "issues/19182",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "19207",
+    "source": "official-qa",
+    "directory": "issues/19207",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "19230",
+    "source": "official-qa",
+    "directory": "issues/19230",
+    "acceptance_rows": 13
+  },
+  {
+    "id": "19236",
+    "source": "official-qa",
+    "directory": "issues/19236",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "19360",
+    "source": "official-qa",
+    "directory": "issues/19360",
+    "acceptance_rows": 53
+  },
+  {
+    "id": "19441",
+    "source": "official-qa",
+    "directory": "issues/19441",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "19468",
+    "source": "official-qa",
+    "directory": "issues/19468",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "19484",
+    "source": "official-qa",
+    "directory": "issues/19484",
+    "acceptance_rows": 117
+  },
+  {
+    "id": "19485",
+    "source": "official-qa",
+    "directory": "issues/19485",
+    "acceptance_rows": 90
+  },
+  {
+    "id": "19518",
+    "source": "official-qa",
+    "directory": "issues/19518",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "19568",
+    "source": "official-qa",
+    "directory": "issues/19568",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "19576",
+    "source": "official-qa",
+    "directory": "issues/19576",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "19629",
+    "source": "official-qa",
+    "directory": "issues/19629",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "19660",
+    "source": "official-qa",
+    "directory": "issues/19660",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "19747",
+    "source": "official-qa",
+    "directory": "issues/19747",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "19752",
+    "source": "official-qa",
+    "directory": "issues/19752",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "19808",
+    "source": "official-qa",
+    "directory": "issues/19808",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "19849",
+    "source": "official-qa",
+    "directory": "issues/19849",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "19862",
+    "source": "official-qa",
+    "directory": "issues/19862",
+    "acceptance_rows": 1
+  },
+  {
+    "id": "19878",
+    "source": "official-qa",
+    "directory": "issues/19878",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "19942",
+    "source": "official-qa",
+    "directory": "issues/19942",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20009",
+    "source": "official-qa",
+    "directory": "issues/20009",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "20089",
+    "source": "official-qa",
+    "directory": "issues/20089",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20099",
+    "source": "official-qa",
+    "directory": "issues/20099",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20100",
+    "source": "official-qa",
+    "directory": "issues/20100",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20144",
+    "source": "official-qa",
+    "directory": "issues/20144",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "20152",
+    "source": "official-qa",
+    "directory": "issues/20152",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "20161",
+    "source": "official-qa",
+    "directory": "issues/20161",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20164",
+    "source": "official-qa",
+    "directory": "issues/20164",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20232",
+    "source": "official-qa",
+    "directory": "issues/20232",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20233",
+    "source": "official-qa",
+    "directory": "issues/20233",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20326",
+    "source": "official-qa",
+    "directory": "issues/20326",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20329",
+    "source": "official-qa",
+    "directory": "issues/20329",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20332",
+    "source": "official-qa",
+    "directory": "issues/20332",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20334",
+    "source": "official-qa",
+    "directory": "issues/20334",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "20356",
+    "source": "official-qa",
+    "directory": "issues/20356",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20420",
+    "source": "official-qa",
+    "directory": "issues/20420",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "20548",
+    "source": "official-qa",
+    "directory": "issues/20548",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "20554",
+    "source": "official-qa",
+    "directory": "issues/20554",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20565",
+    "source": "official-qa",
+    "directory": "issues/20565",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "20581",
+    "source": "official-qa",
+    "directory": "issues/20581",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20586",
+    "source": "official-qa",
+    "directory": "issues/20586",
+    "acceptance_rows": 16
+  },
+  {
+    "id": "20647",
+    "source": "official-qa",
+    "directory": "issues/20647",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20651",
+    "source": "official-qa",
+    "directory": "issues/20651",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20688",
+    "source": "official-qa",
+    "directory": "issues/20688",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "20696",
+    "source": "official-qa",
+    "directory": "issues/20696",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20795",
+    "source": "official-qa",
+    "directory": "issues/20795",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20796",
+    "source": "official-qa",
+    "directory": "issues/20796",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "20837",
+    "source": "official-qa",
+    "directory": "issues/20837",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "20839",
+    "source": "official-qa",
+    "directory": "issues/20839",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20845",
+    "source": "official-qa",
+    "directory": "issues/20845",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20853",
+    "source": "official-qa",
+    "directory": "issues/20853",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20937",
+    "source": "official-qa",
+    "directory": "issues/20937",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "20948",
+    "source": "official-qa",
+    "directory": "issues/20948",
+    "acceptance_rows": 47
+  },
+  {
+    "id": "20968",
+    "source": "official-qa",
+    "directory": "issues/20968",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "20974",
+    "source": "official-qa",
+    "directory": "issues/20974",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "20985",
+    "source": "official-qa",
+    "directory": "issues/20985",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21041",
+    "source": "official-qa",
+    "directory": "issues/21041",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21046",
+    "source": "official-qa",
+    "directory": "issues/21046",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21054",
+    "source": "official-qa",
+    "directory": "issues/21054",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21141",
+    "source": "official-qa",
+    "directory": "issues/21141",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21229",
+    "source": "official-qa",
+    "directory": "issues/21229",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21260",
+    "source": "official-qa",
+    "directory": "issues/21260",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21261",
+    "source": "official-qa",
+    "directory": "issues/21261",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "21273",
+    "source": "official-qa",
+    "directory": "issues/21273",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "21294",
+    "source": "official-qa",
+    "directory": "issues/21294",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21307",
+    "source": "official-qa",
+    "directory": "issues/21307",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "21362",
+    "source": "official-qa",
+    "directory": "issues/21362",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21363",
+    "source": "official-qa",
+    "directory": "issues/21363",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21364",
+    "source": "official-qa",
+    "directory": "issues/21364",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21366",
+    "source": "official-qa",
+    "directory": "issues/21366",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21390",
+    "source": "official-qa",
+    "directory": "issues/21390",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21411",
+    "source": "official-qa",
+    "directory": "issues/21411",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "21427",
+    "source": "official-qa",
+    "directory": "issues/21427",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21486",
+    "source": "official-qa",
+    "directory": "issues/21486",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21494",
+    "source": "official-qa",
+    "directory": "issues/21494",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21512",
+    "source": "official-qa",
+    "directory": "issues/21512",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21514",
+    "source": "official-qa",
+    "directory": "issues/21514",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21541",
+    "source": "official-qa",
+    "directory": "issues/21541",
+    "acceptance_rows": 14
+  },
+  {
+    "id": "21558",
+    "source": "official-qa",
+    "directory": "issues/21558",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21785",
+    "source": "official-qa",
+    "directory": "issues/21785",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21803",
+    "source": "official-qa",
+    "directory": "issues/21803",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21817",
+    "source": "official-qa",
+    "directory": "issues/21817",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "21853",
+    "source": "official-qa",
+    "directory": "issues/21853",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21860",
+    "source": "official-qa",
+    "directory": "issues/21860",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "21889",
+    "source": "official-qa",
+    "directory": "issues/21889",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21911",
+    "source": "official-qa",
+    "directory": "issues/21911",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21940",
+    "source": "official-qa",
+    "directory": "issues/21940",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21974",
+    "source": "official-qa",
+    "directory": "issues/21974",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "21980",
+    "source": "official-qa",
+    "directory": "issues/21980",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "21997",
+    "source": "official-qa",
+    "directory": "issues/21997",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22009",
+    "source": "official-qa",
+    "directory": "issues/22009",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22062",
+    "source": "official-qa",
+    "directory": "issues/22062",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22064",
+    "source": "official-qa",
+    "directory": "issues/22064",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22083",
+    "source": "official-qa",
+    "directory": "issues/22083",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22112",
+    "source": "official-qa",
+    "directory": "issues/22112",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22116",
+    "source": "official-qa",
+    "directory": "issues/22116",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22126",
+    "source": "official-qa",
+    "directory": "issues/22126",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22127",
+    "source": "official-qa",
+    "directory": "issues/22127",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22155",
+    "source": "official-qa",
+    "directory": "issues/22155",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22161",
+    "source": "official-qa",
+    "directory": "issues/22161",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "22233",
+    "source": "official-qa",
+    "directory": "issues/22233",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22258",
+    "source": "official-qa",
+    "directory": "issues/22258",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "22288",
+    "source": "official-qa",
+    "directory": "issues/22288",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "22297",
+    "source": "official-qa",
+    "directory": "issues/22297",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22301",
+    "source": "official-qa",
+    "directory": "issues/22301",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22352",
+    "source": "official-qa",
+    "directory": "issues/22352",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22362",
+    "source": "official-qa",
+    "directory": "issues/22362",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22372",
+    "source": "official-qa",
+    "directory": "issues/22372",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "22375",
+    "source": "official-qa",
+    "directory": "issues/22375",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "22381",
+    "source": "official-qa",
+    "directory": "issues/22381",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22383",
+    "source": "official-qa",
+    "directory": "issues/22383",
+    "acceptance_rows": 36
+  },
+  {
+    "id": "22387",
+    "source": "official-qa",
+    "directory": "issues/22387",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22398",
+    "source": "official-qa",
+    "directory": "issues/22398",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22419",
+    "source": "official-qa",
+    "directory": "issues/22419",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22448",
+    "source": "official-qa",
+    "directory": "issues/22448",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22561",
+    "source": "official-qa",
+    "directory": "issues/22561",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22565",
+    "source": "official-qa",
+    "directory": "issues/22565",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22571",
+    "source": "official-qa",
+    "directory": "issues/22571",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22577",
+    "source": "official-qa",
+    "directory": "issues/22577",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22581",
+    "source": "official-qa",
+    "directory": "issues/22581",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22598",
+    "source": "official-qa",
+    "directory": "issues/22598",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22602",
+    "source": "official-qa",
+    "directory": "issues/22602",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22605",
+    "source": "official-qa",
+    "directory": "issues/22605",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22608",
+    "source": "official-qa",
+    "directory": "issues/22608",
+    "acceptance_rows": 1
+  },
+  {
+    "id": "22667",
+    "source": "official-qa",
+    "directory": "issues/22667",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "22670",
+    "source": "official-qa",
+    "directory": "issues/22670",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22679",
+    "source": "official-qa",
+    "directory": "issues/22679",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22701",
+    "source": "official-qa",
+    "directory": "issues/22701",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22718",
+    "source": "official-qa",
+    "directory": "issues/22718",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22748",
+    "source": "official-qa",
+    "directory": "issues/22748",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22749",
+    "source": "official-qa",
+    "directory": "issues/22749",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22750",
+    "source": "official-qa",
+    "directory": "issues/22750",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22799",
+    "source": "official-qa",
+    "directory": "issues/22799",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "22800",
+    "source": "official-qa",
+    "directory": "issues/22800",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "22805",
+    "source": "official-qa",
+    "directory": "issues/22805",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "22810",
+    "source": "official-qa",
+    "directory": "issues/22810",
+    "acceptance_rows": 18
+  },
+  {
+    "id": "22948",
+    "source": "official-qa",
+    "directory": "issues/22948",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "22996",
+    "source": "official-qa",
+    "directory": "issues/22996",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23029",
+    "source": "official-qa",
+    "directory": "issues/23029",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "23032",
+    "source": "official-qa",
+    "directory": "issues/23032",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23042",
+    "source": "official-qa",
+    "directory": "issues/23042",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23046",
+    "source": "official-qa",
+    "directory": "issues/23046",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "23067",
+    "source": "official-qa",
+    "directory": "issues/23067",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "23076",
+    "source": "official-qa",
+    "directory": "issues/23076",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23099",
+    "source": "official-qa",
+    "directory": "issues/23099",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23108",
+    "source": "official-qa",
+    "directory": "issues/23108",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "23112",
+    "source": "official-qa",
+    "directory": "issues/23112",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23144",
+    "source": "official-qa",
+    "directory": "issues/23144",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23157",
+    "source": "official-qa",
+    "directory": "issues/23157",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23158",
+    "source": "official-qa",
+    "directory": "issues/23158",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23160",
+    "source": "official-qa",
+    "directory": "issues/23160",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23165",
+    "source": "official-qa",
+    "directory": "issues/23165",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23173",
+    "source": "official-qa",
+    "directory": "issues/23173",
+    "acceptance_rows": 71
+  },
+  {
+    "id": "23215",
+    "source": "official-qa",
+    "directory": "issues/23215",
+    "acceptance_rows": 142
+  },
+  {
+    "id": "23266",
+    "source": "official-qa",
+    "directory": "issues/23266",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "23271",
+    "source": "official-qa",
+    "directory": "issues/23271",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23295",
+    "source": "official-qa",
+    "directory": "issues/23295",
+    "acceptance_rows": 35
+  },
+  {
+    "id": "23319",
+    "source": "official-qa",
+    "directory": "issues/23319",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23369",
+    "source": "official-qa",
+    "directory": "issues/23369",
+    "acceptance_rows": 55
+  },
+  {
+    "id": "23384",
+    "source": "official-qa",
+    "directory": "issues/23384",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23386",
+    "source": "official-qa",
+    "directory": "issues/23386",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23390",
+    "source": "official-qa",
+    "directory": "issues/23390",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23392",
+    "source": "official-qa",
+    "directory": "issues/23392",
+    "acceptance_rows": 11
+  },
+  {
+    "id": "23405",
+    "source": "official-qa",
+    "directory": "issues/23405",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "23411",
+    "source": "official-qa",
+    "directory": "issues/23411",
+    "acceptance_rows": 26
+  },
+  {
+    "id": "23427",
+    "source": "official-qa",
+    "directory": "issues/23427",
+    "acceptance_rows": 21
+  },
+  {
+    "id": "23436",
+    "source": "official-qa",
+    "directory": "issues/23436",
+    "acceptance_rows": 1
+  },
+  {
+    "id": "23446",
+    "source": "official-qa",
+    "directory": "issues/23446",
+    "acceptance_rows": 10
+  },
+  {
+    "id": "23448",
+    "source": "official-qa",
+    "directory": "issues/23448",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "23462",
+    "source": "official-qa",
+    "directory": "issues/23462",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23484",
+    "source": "official-qa",
+    "directory": "issues/23484",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "23491",
+    "source": "official-qa",
+    "directory": "issues/23491",
+    "acceptance_rows": 68
+  },
+  {
+    "id": "23511",
+    "source": "official-qa",
+    "directory": "issues/23511",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23513",
+    "source": "official-qa",
+    "directory": "issues/23513",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "23524",
+    "source": "official-qa",
+    "directory": "issues/23524",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23544",
+    "source": "official-qa",
+    "directory": "issues/23544",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23571",
+    "source": "official-qa",
+    "directory": "issues/23571",
+    "acceptance_rows": 13
+  },
+  {
+    "id": "23603",
+    "source": "official-qa",
+    "directory": "issues/23603",
+    "acceptance_rows": 12
+  },
+  {
+    "id": "23605",
+    "source": "official-qa",
+    "directory": "issues/23605",
+    "acceptance_rows": 12
+  },
+  {
+    "id": "23627",
+    "source": "official-qa",
+    "directory": "issues/23627",
+    "acceptance_rows": 45
+  },
+  {
+    "id": "23772",
+    "source": "official-qa",
+    "directory": "issues/23772",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23773",
+    "source": "official-qa",
+    "directory": "issues/23773",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "23774",
+    "source": "official-qa",
+    "directory": "issues/23774",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "23779",
+    "source": "official-qa",
+    "directory": "issues/23779",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23781",
+    "source": "official-qa",
+    "directory": "issues/23781",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23808",
+    "source": "official-qa",
+    "directory": "issues/23808",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "23810",
+    "source": "official-qa",
+    "directory": "issues/23810",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "23822",
+    "source": "official-qa",
+    "directory": "issues/23822",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "23911",
+    "source": "official-qa",
+    "directory": "issues/23911",
+    "acceptance_rows": 108
+  },
+  {
+    "id": "23947",
+    "source": "official-qa",
+    "directory": "issues/23947",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "23973",
+    "source": "official-qa",
+    "directory": "issues/23973",
+    "acceptance_rows": 38
+  },
+  {
+    "id": "23975",
+    "source": "official-qa",
+    "directory": "issues/23975",
+    "acceptance_rows": 21
+  },
+  {
+    "id": "23978",
+    "source": "official-qa",
+    "directory": "issues/23978",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "23982",
+    "source": "official-qa",
+    "directory": "issues/23982",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "23993",
+    "source": "official-qa",
+    "directory": "issues/23993",
+    "acceptance_rows": 13
+  },
+  {
+    "id": "24001",
+    "source": "official-qa",
+    "directory": "issues/24001",
+    "acceptance_rows": 16
+  },
+  {
+    "id": "24013",
+    "source": "official-qa",
+    "directory": "issues/24013",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "24030",
+    "source": "official-qa",
+    "directory": "issues/24030",
+    "acceptance_rows": 60
+  },
+  {
+    "id": "24031",
+    "source": "official-qa",
+    "directory": "issues/24031",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "24034",
+    "source": "official-qa",
+    "directory": "issues/24034",
+    "acceptance_rows": 5
+  },
+  {
+    "id": "24043",
+    "source": "official-qa",
+    "directory": "issues/24043",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "24054",
+    "source": "official-qa",
+    "directory": "issues/24054",
+    "acceptance_rows": 121
+  },
+  {
+    "id": "24067",
+    "source": "official-qa",
+    "directory": "issues/24067",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "24071",
+    "source": "official-qa",
+    "directory": "issues/24071",
+    "acceptance_rows": 68
+  },
+  {
+    "id": "24087",
+    "source": "official-qa",
+    "directory": "issues/24087",
+    "acceptance_rows": 45
+  },
+  {
+    "id": "24089",
+    "source": "official-qa",
+    "directory": "issues/24089",
+    "acceptance_rows": 17
+  },
+  {
+    "id": "24100",
+    "source": "official-qa",
+    "directory": "issues/24100",
+    "acceptance_rows": 37
+  },
+  {
+    "id": "24103",
+    "source": "official-qa",
+    "directory": "issues/24103",
+    "acceptance_rows": 12
+  },
+  {
+    "id": "24105",
+    "source": "official-qa",
+    "directory": "issues/24105",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "24110",
+    "source": "official-qa",
+    "directory": "issues/24110",
+    "acceptance_rows": 28
+  },
+  {
+    "id": "24115",
+    "source": "official-qa",
+    "directory": "issues/24115",
+    "acceptance_rows": 24
+  },
+  {
+    "id": "24116",
+    "source": "official-qa",
+    "directory": "issues/24116",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "24125",
+    "source": "official-qa",
+    "directory": "issues/24125",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "24127",
+    "source": "official-qa",
+    "directory": "issues/24127",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "24141",
+    "source": "official-qa",
+    "directory": "issues/24141",
+    "acceptance_rows": 10
+  },
+  {
+    "id": "24151",
+    "source": "official-qa",
+    "directory": "issues/24151",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "24160",
+    "source": "official-qa",
+    "directory": "issues/24160",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "24161",
+    "source": "official-qa",
+    "directory": "issues/24161",
+    "acceptance_rows": 38
+  },
+  {
+    "id": "24175",
+    "source": "official-qa",
+    "directory": "issues/24175",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "24178",
+    "source": "official-qa",
+    "directory": "issues/24178",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "24185",
+    "source": "official-qa",
+    "directory": "issues/24185",
+    "acceptance_rows": 6
+  },
+  {
+    "id": "24193",
+    "source": "official-qa",
+    "directory": "issues/24193",
+    "acceptance_rows": 25
+  },
+  {
+    "id": "24198",
+    "source": "official-qa",
+    "directory": "issues/24198",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "24208",
+    "source": "official-qa",
+    "directory": "issues/24208",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "24212",
+    "source": "official-qa",
+    "directory": "issues/24212",
+    "acceptance_rows": 60
+  },
+  {
+    "id": "24213",
+    "source": "official-qa",
+    "directory": "issues/24213",
+    "acceptance_rows": 20
+  },
+  {
+    "id": "24227",
+    "source": "official-qa",
+    "directory": "issues/24227",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "24233",
+    "source": "official-qa",
+    "directory": "issues/24233",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "24253",
+    "source": "official-qa",
+    "directory": "issues/24253",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "24263",
+    "source": "official-qa",
+    "directory": "issues/24263",
+    "acceptance_rows": 14
+  },
+  {
+    "id": "24273",
+    "source": "official-qa",
+    "directory": "issues/24273",
+    "acceptance_rows": 15
+  },
+  {
+    "id": "24281",
+    "source": "official-qa",
+    "directory": "issues/24281",
+    "acceptance_rows": 28
+  },
+  {
+    "id": "24284",
+    "source": "official-qa",
+    "directory": "issues/24284",
+    "acceptance_rows": 4
+  },
+  {
+    "id": "24306",
+    "source": "official-qa",
+    "directory": "issues/24306",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "24318",
+    "source": "official-qa",
+    "directory": "issues/24318",
+    "acceptance_rows": 17
+  },
+  {
+    "id": "24322",
+    "source": "official-qa",
+    "directory": "issues/24322",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "24343",
+    "source": "official-qa",
+    "directory": "issues/24343",
+    "acceptance_rows": 35
+  },
+  {
+    "id": "24346",
+    "source": "official-qa",
+    "directory": "issues/24346",
+    "acceptance_rows": 84
+  },
+  {
+    "id": "24354",
+    "source": "official-qa",
+    "directory": "issues/24354",
+    "acceptance_rows": 3
+  },
+  {
+    "id": "24355",
+    "source": "official-qa",
+    "directory": "issues/24355",
+    "acceptance_rows": 7
+  },
+  {
+    "id": "24357",
+    "source": "official-qa",
+    "directory": "issues/24357",
+    "acceptance_rows": 10
+  },
+  {
+    "id": "24358",
+    "source": "official-qa",
+    "directory": "issues/24358",
+    "acceptance_rows": 18
+  },
+  {
+    "id": "24366",
+    "source": "official-qa",
+    "directory": "issues/24366",
+    "acceptance_rows": 8
+  },
+  {
+    "id": "24374",
+    "source": "official-qa",
+    "directory": "issues/24374",
+    "acceptance_rows": 32
+  },
+  {
+    "id": "24401",
+    "source": "official-qa",
+    "directory": "issues/24401",
+    "acceptance_rows": 9
+  },
+  {
+    "id": "24402",
+    "source": "official-qa",
+    "directory": "issues/24402",
+    "acceptance_rows": 15
+  },
+  {
+    "id": "900001",
+    "source": "code-scan",
+    "directory": "issues/900001",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900002",
+    "source": "code-scan",
+    "directory": "issues/900002",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900003",
+    "source": "code-scan",
+    "directory": "issues/900003",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900004",
+    "source": "code-scan",
+    "directory": "issues/900004",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900005",
+    "source": "code-scan",
+    "directory": "issues/900005",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900006",
+    "source": "code-scan",
+    "directory": "issues/900006",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900007",
+    "source": "code-scan",
+    "directory": "issues/900007",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900008",
+    "source": "code-scan",
+    "directory": "issues/900008",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900009",
+    "source": "code-scan",
+    "directory": "issues/900009",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900010",
+    "source": "code-scan",
+    "directory": "issues/900010",
+    "acceptance_rows": 2
+  },
+  {
+    "id": "900011",
+    "source": "code-scan",
+    "directory": "issues/900011",
+    "acceptance_rows": 2
+  }
+]

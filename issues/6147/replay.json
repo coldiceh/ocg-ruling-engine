@@ -1,0 +1,26 @@
+{
+  "case_before": "jinzo-summoned-after.json",
+  "case_after": "jinzo-summoned-after.json",
+  "before": {
+    "recorded_status": "not_reproduced",
+    "reason": "action_mismatch",
+    "verdict": "NOT_REPLAYED",
+    "responses": 20,
+    "reproduced_script_error": false,
+    "yrp_sha256": "d1c57140ac0ae3dbbc81ecf32b4188fea27d88f13d10db28d42bdb6cf6789a1d",
+    "lua_sha256": "6aece565a8118be534e7e7346b90ec2fa54893e61f16013bd2481009abe301ea",
+    "log_sha256": "08aee7a01df847a7669ddf28a75fa4d550c481f36d15b67a4532d709611a2fc6",
+    "state_sha256": "0cfa3d735f392e32310d3c5e1c9b83fd2a27a60cb5a6ef7f16856847c0990ab6"
+  },
+  "after": {
+    "recorded_status": "replayed",
+    "reason": null,
+    "verdict": "PASS",
+    "responses": 23,
+    "reproduced_script_error": false,
+    "yrp_sha256": "95e5a26eb98bd085c99fd85a0e5cd1cff294f540ee6832dd928a30a26891aeb6",
+    "lua_sha256": "6aece565a8118be534e7e7346b90ec2fa54893e61f16013bd2481009abe301ea",
+    "log_sha256": "9b7f83e03ac5d59f8e35d5503adb8a3a069bd37601d97a7a2b48d05f33a6fa4f",
+    "state_sha256": "29e3557f8fcd67680cd9989e7b5fa0173b9e5b024ca030ad48f38de402d5799a"
+  }
+}

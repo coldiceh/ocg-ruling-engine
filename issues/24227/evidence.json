@@ -1,0 +1,54 @@
+{
+  "id": "24227",
+  "kind": "official-qa",
+  "cards": [
+    "断影烈破(57232301)",
+    "灰流丽(14558127)",
+    "圣王的粉碎(97045737)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24227&request_locale=ja",
+  "ruling": "官方 24227：只除外怪兽来发动怪兽效果的那一组连锁处理完之后，发动「断影烈破」①（为让怪兽的效果发动而让手卡·场上的卡被表侧除外的场合才能发动，按除外的卡的种类适用：●怪兽：场上 1 张表侧表示的魔法·陷阱卡的效果直到回合结束时无效；●魔法：自己抽 2 张；●陷阱：场上 1 只怪兽除外），对它可以发动「灰流丽」或「圣王的粉碎」的效果。",
+  "before": "修前：只除外了怪兽的场合，「断影烈破」①发动后，「灰流丽」「圣王的粉碎」都不能对它发动；除外了魔法的场合才可以。",
+  "change": "「断影烈破」脚本 c57232301.lua 的发动处理（第 82 行）每次发动时把效果的分类缩小成这次能适用的那几项：只除外了怪兽时只剩『无效』，『抽卡』被去掉，「灰流丽」「圣王的粉碎」按『抽卡』分类判断，就不能发动。卡上的这个效果本身包含『自己抽 2 张』，删掉这一句，分类保持登记时的『无效·抽卡·除外』三项；实际适用哪一项仍按除外的卡的种类决定。",
+  "files": [
+    "c57232301.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+ "qa_id": 24075,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 35877582,
+      "seq": 0,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "fusion",
+       "from": "extra"
+      }
+     }
+    ],
+    "szone": [
+     {
+      "code": 15259703,
+      "seq": 1,
+      "position": "faceup"
+     }
+    ],
+    "hand": [
+     33453260,
+     45247637
+    ],
+    "grave": [
+     20546916
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     32864,
+     32864,
+     32864,
+     32864,
+     32864
+    ],
+    "mzone": [
+     {
+      "code": 75830094,
+      "seq": 0,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 33453260
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 75830094
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 45247637
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 2
+     }
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 20546916
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 75830094
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "idle",
+    "choose": {
+     "cmd": "activate",
+     "card": 35877582
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 75830094
+      }
+     ]
+    }
+   },
+   {
+    "player": 0,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 0,
+      "zone": "szone",
+      "seq": 3
+     }
+    }
+   }
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {
+   "type": "chaining_count",
+   "card": 33453260,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 45247637,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "chaining_count",
+   "card": 35877582,
+   "player": 0,
+   "count": 1
+  },
+  {
+   "type": "card_count",
+   "card": 75830094,
+   "player": 1,
+   "location": "mzone",
+   "count": 1
+  },
+  {
+   "type": "card_state",
+   "card": 33453260,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 1,
+    "location": "mzone",
+    "seq": 0,
+    "card": 75830094
+   }
+  },
+  {
+   "type": "card_state",
+   "card": 45247637,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 1,
+    "location": "mzone",
+    "seq": 0,
+    "card": 75830094
+   }
+  },
+  {
+   "type": "card_state",
+   "card": 35877582,
+   "player": 0,
+   "location": "szone",
+   "field": "equip_target",
+   "value": {
+    "player": 1,
+    "location": "mzone",
+    "seq": 0,
+    "card": 75830094
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "offered_at_step",
+   "step": 2,
+   "card": 75830094,
+   "value": false,
+   "controller": 1,
+   "location": "mzone"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 6,
+   "card": 75830094,
+   "value": false,
+   "controller": 1,
+   "location": "mzone"
+  },
+  {
+   "type": "offered_at_step",
+   "step": 8,
+   "card": 75830094,
+   "value": false,
+   "controller": 1,
+   "location": "mzone"
+  }
+ ]
+}

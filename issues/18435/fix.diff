@@ -1,0 +1,70 @@
+--- a/c69868555.lua
++++ b/c69868555.lua
+@@ -10,12 +10,33 @@
+ 	e2:SetDescription(aux.Stringid(69868555,0))
+ 	e2:SetCategory(CATEGORY_DISABLE)
+ 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_TRIGGER_F)
+-	e2:SetCode(EVENT_SPSUMMON_SUCCESS)
++	--monsters Special Summoned by several effects in the same chain: it activates only once, for all of them
++	e2:SetCode(EVENT_CUSTOM+69868555)
+ 	e2:SetRange(LOCATION_SZONE)
+-	e2:SetCondition(c69868555.discon)
++	e2:SetCondition(c69868555.raisedcon)
+ 	e2:SetTarget(c69868555.distg)
+ 	e2:SetOperation(c69868555.disop)
+ 	c:RegisterEffect(e2)
++	--each Special Summon is checked when it happens (discon: a Level 7/8 Dragon is already on your field); the monsters
++	--that qualify are collected while this card is face-up on the field, and the event for e2 is raised once after the chain
++	local g=Group.CreateGroup()
++	g:KeepAlive()
++	local e5=Effect.CreateEffect(c)
++	e5:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	--the collecting is not negated with this card: a negated card's trigger still activates, only its effect is not applied
++	e5:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)
++	e5:SetCode(EVENT_SPSUMMON_SUCCESS)
++	e5:SetRange(LOCATION_SZONE)
++	e5:SetLabelObject(g)
++	e5:SetOperation(c69868555.regop)
++	c:RegisterEffect(e5)
++	local e6=Effect.CreateEffect(c)
++	e6:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
++	e6:SetCode(EVENT_CHAIN_END)
++	e6:SetLabelObject(e5)
++	e6:SetOperation(c69868555.raiseop)
++	Duel.RegisterEffect(e6,0)
++	e2:SetLabelObject(e5)
+ 	--token
+ 	local e3=Effect.CreateEffect(c)
+ 	e3:SetDescription(aux.Stringid(69868555,1))
+@@ -117,3 +138,31 @@
+ 		Duel.ConfirmCards(1-tp,e:GetHandler())
+ 	end
+ end
++function c69868555.regop(e,tp,eg,ep,ev,re,r,rp)
++	if not c69868555.discon(e,tp,eg,ep,ev,re,r,rp) then return end
++	local c=e:GetHandler()
++	local g=e:GetLabelObject()
++	--a group left over from before this card was moved or turned face-down belongs to an earlier card
++	if e:GetLabel()~=c:GetFieldID() then
++		g:Clear()
++		e:SetLabel(c:GetFieldID())
++	end
++	g:Merge(eg:Filter(c69868555.cfilter,nil))
++	if Duel.GetCurrentChain()==0 and not Duel.CheckEvent(EVENT_CHAIN_END) then
++		c69868555.raise(e)
++	end
++end
++function c69868555.raiseop(e,tp,eg,ep,ev,re,r,rp)
++	c69868555.raise(e:GetLabelObject())
++end
++function c69868555.raise(ce)
++	local c=ce:GetHandler()
++	local g=ce:GetLabelObject()
++	if #g>0 and c:IsLocation(LOCATION_SZONE) and c:IsFaceup() and c:GetFieldID()==ce:GetLabel() then
++		Duel.RaiseEvent(g:Clone(),EVENT_CUSTOM+69868555,ce,0,c:GetControler(),c:GetControler(),0)
++	end
++	g:Clear()
++end
++function c69868555.raisedcon(e,tp,eg,ep,ev,re,r,rp)
++	return re==e:GetLabelObject()
++end

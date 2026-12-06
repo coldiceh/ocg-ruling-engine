@@ -1,0 +1,83 @@
+{
+  "id": "13731",
+  "kind": "official-qa",
+  "cards": [
+    "喔喔公鸡(42338879)",
+    "魔人之歌(81489939)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13731&request_locale=ja",
+  "ruling": "官方 13731：对方场上有表侧表示的「魔人之歌」（对方场上的怪兽等级下降 1 星）。(A) 双方场上都没有怪兽时，用「喔喔公鸡」①『当作 3 星怪兽从手卡特殊召唤』：它是作为 3 星怪兽特殊召唤的，「魔人之歌」的效果再适用，等级下降 1 星，是 2 星。(B) 对方场上有怪兽、自己场上没有卡时，用②『当作 4 星怪兽从手卡特殊召唤』：同样再下降 1 星，是 3 星。",
+  "before": "修前：(A) 是 3 星、(B) 是 4 星，「魔人之歌」的 -1 没有算进去。",
+  "change": "「喔喔公鸡」的特殊召唤手续（c42338879.lua 的 spop）在召唤时给自己登记『等级变成 3（或 4）』（单体 EFFECT_CHANGE_LEVEL）。内核排效果先后（effect.cpp 的 effect_sort_id）只把卡自己初始登记的持续效果排在最前，其余按登记先后；这个召唤时登记的效果比早已在适用的「魔人之歌」新，于是先 -1、再『变成 3』，-1 被盖掉。官方的规则是：作为 N 星怪兽特殊召唤，N 星就是它出场时的状态，之后场上已有的效果在此基础上再适用。\n改法：内核加一个效果属性 EFFECT_FLAG2_SPSUMMON_BASE（第二个属性字 0x02000000；effect.h 里定义，constant.lua 加同名常量），意思是『作为特殊召唤的一部分给与怪兽的单体效果（如“当作 3 星怪兽特殊召唤”“这个效果特殊召唤的怪兽变成不死族”）：和怪兽自身的效果一样排在最前，先于它到场时已经在适用的效果套用』。只改 effect.cpp 的 effect_sort_id 开头两行：带这个属性的单体效果和卡自身初始的持续效果分在同一组（排在最前），组内仍按登记先后。没有带这个属性的效果，排序和修前完全一样。「喔喔公鸡」手续里登记等级的那个效果带上这个属性（c42338879.lua 第 23–25 行）。\n这处改动还会影响哪些卡：只影响在脚本里声明了这个属性的效果，目前是「喔喔公鸡」（题 23446 的「吸血鬼吸食者」①、「六花圣 花簪剑菊」①之后也用它）。对「喔喔公鸡」来说，只是在它到场之前就在适用的效果改为在它的『当作 N 星』之后套用；它到场之后才开始适用的效果（如之后才发动的「魔人之歌」「星级变化」）本来就排在后面，结果不变。",
+  "files": [
+    "c42338879.lua",
+    "constant.lua",
+    "effect.cpp",
+    "effect.h"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "song-after-summon.json",
+      "after": "song-after-summon.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "changer-after-summon.json",
+      "after": "changer-after-summon.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "other-card-unflagged.json",
+      "after": "other-card-unflagged.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

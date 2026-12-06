@@ -1,0 +1,56 @@
+{
+  "id": "23144",
+  "kind": "official-qa",
+  "cards": [
+    "冰结界的传道师(50088247)",
+    "冰结界的术者(23950192)",
+    "神之通告(40605147)",
+    "死者苏生(83764718)",
+    "青眼白龙(89631139)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23144&request_locale=ja",
+  "ruling": "官方 23144：「冰结界的传道师」用①（自己场上有「冰结界」怪兽存在的场合，可以从手卡特殊召唤；用这个方法特殊召唤的回合，自己不能把 5 星以上的怪兽特殊召唤）的方法特殊召唤，但这次特殊召唤被无效了的场合，那个回合仍然可以把 5 星以上的怪兽特殊召唤：『不能特殊召唤 5 星以上』只在实际用①的方法特殊召唤成功时才适用。",
+  "before": "修前：用①的方法特殊召唤「冰结界的传道师」时被对方「神之通告」无效并破坏之后，那个回合自己仍然不能特殊召唤 5 星以上的怪兽（局面里用「死者苏生」时，墓地的「青眼白龙」不能被选为对象）。",
+  "change": "「冰结界的传道师」脚本 c50088247.lua：原来在特殊召唤的手续里（召唤还没成功、还能被无效的时候）就登记『这回合不能特殊召唤 5 星以上』，所以召唤被无效也照样适用。改成：手续标记为『用自身的方法特殊召唤』（第 10 行），另加一个特殊召唤成功时才执行的效果去登记这个限制（第 12–18 行，判定在第 45–47 行，登记在第 48 行起）。",
+  "files": [
+    "c50088247.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "review-negated-bewd-selectable.json",
+      "after": "review-negated-bewd-selectable.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "review-negated-reborn-bewd.json",
+      "after": "review-negated-reborn-bewd.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-control-no-missionary.json",
+      "after": "review-control-no-missionary.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "review-control-summon-succeeds.json",
+      "after": "review-control-summon-succeeds.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

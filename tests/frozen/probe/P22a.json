@@ -1,0 +1,170 @@
+{
+ "id": "P22a",
+ "title": "P22 的探测点名了卡自己的另一句字符串（卡号×16+1）：引擎问的是通用问句 96，不是点名的那一句，这次询问不算目标；回放停在一个没有步骤回答、也没有探测对上的必需询问上，仍是未完成，那次询问记在 same_card 里",
+ "origin": "2026-12-04 the same production section as it was planned: the planner took the number from the card's string list",
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 2026,
+  "first_player": 1,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "mzone": [
+     {
+      "seq": 5,
+      "code": 36346532,
+      "position": "faceup_attack",
+      "summon": {
+       "type": "link",
+       "from": "extra"
+      }
+     },
+     {
+      "seq": 0,
+      "code": 13179332,
+      "position": "facedown_defense"
+     }
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [
+     13179332,
+     756652,
+     1761063,
+     1184620,
+     549481
+    ],
+    "extra": [
+     73580471
+    ],
+    "mzone": [
+     {
+      "seq": 0,
+      "code": 63977008,
+      "position": "faceup_attack"
+     },
+     {
+      "seq": 1,
+      "code": 1184620,
+      "position": "faceup_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {
+    "player": 1,
+    "decision": "idle",
+    "choose": {
+     "cmd": "spsummon",
+     "card": 73580471,
+     "from": "extra"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_card",
+    "choose": {
+     "cards": [
+      {
+       "card": 63977008,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_sum",
+    "choose": {
+     "cards": [
+      {
+       "card": 1184620,
+       "from": "mzone"
+      }
+     ]
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_place",
+    "choose": {
+     "place": {
+      "player": 1,
+      "zone": "mzone",
+      "seq": 0
+     }
+    }
+   },
+   {
+    "player": 1,
+    "decision": "select_position",
+    "choose": {
+     "position": "faceup_attack"
+    }
+   },
+   {
+    "player": 1,
+    "decision": "effect_yn",
+    "choose": {
+     "answer": true
+    }
+   }
+  ],
+  "probes": [
+   {
+    "after": 6,
+    "player": 0,
+    "decision_kind": "yesno",
+    "target": {
+     "card": 36346532,
+     "desc": 581544513
+    },
+    "until": "chain_end"
+   }
+  ]
+ },
+ "assertions": [
+  {
+   "type": "status",
+   "value": "not_reproduced"
+  },
+  {
+   "type": "failure",
+   "reason": "required_decision_pending",
+   "decision_kind": "effect_yn"
+  },
+  {
+   "type": "probe",
+   "index": 0,
+   "result": "incomplete"
+  },
+  {
+   "type": "probe_window",
+   "index": 0,
+   "kind": "effect_yn",
+   "contains_target": false
+  },
+  {
+   "type": "probe_same_card",
+   "index": 0,
+   "kind": "effect_yn",
+   "player": 0,
+   "desc": 96
+  }
+ ],
+ "expected_log_sha256": "ef388880e4485a2f5b00b092eb5a2caf891f70d58a80e8104641772e641748a5"
+}

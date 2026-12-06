@@ -1,0 +1,44 @@
+{
+  "id": "22381",
+  "kind": "official-qa",
+  "cards": [
+    "魔神仪的隐蔽房间(13482262)",
+    "魔神仪-蜡烛人偶(53303460)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22381&request_locale=ja",
+  "ruling": "官方 22381：自己空着的主要怪兽区域只有 1 处时，也可以发动「魔神仪的隐蔽房间」这张卡。那时不能特殊召唤 2 只怪兽，所以也不进行『把手卡的「魔神仪」怪兽给对方观看』的处理。",
+  "before": "修前：只剩 1 个主要怪兽区域时发动「魔神仪的隐蔽房间」，仍然询问是否展示手卡的「魔神仪-蜡烛人偶」；选『是』后从卡组特殊召唤 1 只同名怪兽，另 1 只因没有位置被送去墓地，展示的那张回到卡组。",
+  "change": "脚本 c13482262.lua 第 35 行处理时没有查主要怪兽区域是否有 2 处空位。加上这个检查，空位不足 2 处时不展示、不特殊召唤。",
+  "files": [
+    "c13482262.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

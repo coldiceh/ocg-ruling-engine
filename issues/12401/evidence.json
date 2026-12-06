@@ -1,0 +1,54 @@
+{
+  "id": "12401",
+  "kind": "official-qa",
+  "cards": [
+    "W星云陨石(90075978)",
+    "DNA移植手术(56769674)",
+    "阿匹卜之化神(28649820)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12401&request_locale=ja",
+  "ruling": "官方 12401：表侧表示的「DNA移植手术」宣言了光属性，自己怪兽区域有用自身效果当作怪兽卡的「阿匹卜之化神」（成为爬虫类族·光属性怪兽）。这个回合的结束阶段，处理自己的「W星云陨石」『这个回合的结束阶段，自己场上表侧表示存在的爬虫类族·光属性怪兽全部变成里侧守备表示，自己从卡组抽那个数量的卡。那之后，可以从自己卡组把 1 只 7 星以上的爬虫类族·光属性怪兽特殊召唤』的场合：「阿匹卜之化神」也适用『全部变成里侧守备表示』，但它会盖放到魔法与陷阱区域，结果没有变成里侧守备表示，所以抽卡时不计它那一张。另外，抽卡的处理中一只其他怪兽都没能变成里侧守备表示的场合，『那之后，从卡组特殊召唤』的处理也不能适用。",
+  "before": "修前：「阿匹卜之化神」被盖放到魔法与陷阱区域也计入抽卡张数（多抽 1 张）；它是唯一一只的场合仍抽 1 张，并可以从卡组特殊召唤。",
+  "change": "「W星云陨石」脚本 c90075978.lua 第 42–58 行：按『要变成里侧的怪兽』的张数抽卡。改成按实际在怪兽区域变成里侧守备表示的张数（新增第 39–41 行的判断）；一张都没有时就此结束，不抽卡、也不进行之后的特殊召唤。",
+  "files": [
+    "c90075978.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b1-control1.json",
+      "after": "auto-b1-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

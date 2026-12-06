@@ -1,0 +1,72 @@
+{
+  "id": "14164",
+  "kind": "official-qa",
+  "cards": [
+    "临时取消(95254840)",
+    "缩退回路(36995273)",
+    "娱乐伙伴 天空徒弟(122520)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14164&request_locale=ja",
+  "ruling": "官方 14164：发动「临时取消」后，直到回合结束时，被战斗·效果破坏的自己场上表侧表示「娱乐伙伴」怪兽不去墓地而回到持有者手卡。但同时还适用「缩退回路」（只要这张卡在场上存在，从场上回到手卡的怪兽卡不回手卡而除外）的场合，结果这些被战斗·效果破坏的自己场上表侧表示「娱乐伙伴」怪兽会被除外。",
+  "before": "修前：被战斗或效果破坏的娱乐伙伴照临时取消回到了手卡，缩退回路没有起作用。",
+  "change": "内核 operations.cpp：卡要送去某处时（send_to 第 3 步），内核按目的地查一次『改送别处』的效果（destination_redirect）。去墓地的卡被临时取消改成回手卡以后，没有再按『回手卡』这个新去处去查缩退回路的『回手卡的改为除外』。改成：去处被改过以后，按新去处再查一次（只多查这一层，不会来回循环；在原文件第 4055–4059 行的判断里新增 11 行）。",
+  "files": [
+    "operations.cpp"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control2.json",
+      "after": "auto-a-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

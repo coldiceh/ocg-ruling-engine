@@ -1,0 +1,53 @@
+{
+  "id": "22387",
+  "kind": "official-qa",
+  "cards": [
+    "星遗物的对焉(73192600)",
+    "王家长眠之谷(47355498)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22387&request_locale=ja",
+  "ruling": "官方 22387：对方场地区域有「王家长眠之谷」（②：只要这张卡在场地区域存在，双方不能把墓地的卡除外，涉及墓地的卡的效果无效化、不适用）的状态下，连接怪兽之间进行战斗的攻击宣言时，也能发动「星遗物的对焉」（①：把双方场上·墓地的怪兽全部回到持有者卡组，发动这张卡的回合双方不能连接召唤）。效果处理时双方墓地一只怪兽都没有的话，照常处理，双方怪兽区域的怪兽全部回到持有者卡组；自己或对方墓地有哪怕 1 只怪兽的话，这个效果被「王家长眠之谷」无效化，怪兽区域和墓地的怪兽都不回卡组。",
+  "before": "修前：对方墓地有 1 只怪兽时，「星遗物的对焉」照常处理，双方场上的连接怪兽回到额外卡组，墓地那只怪兽也回到了卡组。",
+  "change": "「星遗物的对焉」脚本 c73192600.lua 不选对象地处理墓地的怪兽，「王家长眠之谷」只看效果的说明和对象来决定要不要无效，看不出这个效果涉及墓地。改法：效果处理时，要回卡组的怪兽里有受「王家长眠之谷」影响的墓地怪兽，就把整个效果无效（第 29–30 行，用脚本里通用的『对不选对象的效果做王家长眠之谷检查』）。",
+  "files": [
+    "c73192600.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b.json",
+      "after": "auto-b-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control1.json",
+      "after": "auto-b-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b-control2.json",
+      "after": "auto-b-control2.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

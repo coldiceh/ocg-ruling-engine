@@ -1,0 +1,36 @@
+{
+  "id": "22602",
+  "kind": "official-qa",
+  "cards": [
+    "天威龙-真知蟠龙(24557335)",
+    "天威之拳僧(32519092)",
+    "激流葬(53582587)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22602&request_locale=ja",
+  "ruling": "官方 22602：「天威龙-真知蟠龙」的『那只怪兽特殊召唤，那之后可以选对方场上 1 只怪兽破坏』的效果，是「天威龙-真知蟠龙」在自己手卡或墓地存在的状态下，自己怪兽区域表侧表示的效果怪兽以外的怪兽被破坏时才能发动的效果。像提问那样，效果怪兽以外的怪兽（额外怪兽区域的「天威之拳僧」）和「天威龙-真知蟠龙」自己同时被「激流葬」破坏送去墓地的场合，这张被破坏送去墓地的「天威龙-真知蟠龙」不能发动这个效果。",
+  "before": "修前：「天威龙-真知蟠龙」用自己的效果从手卡特殊召唤后，和「天威之拳僧」一起被「激流葬」破坏送去墓地，引擎仍询问这张「天威龙-真知蟠龙」是否发动②，可以除外它让「天威之拳僧」特殊召唤。",
+  "change": "「天威龙-真知蟠龙」脚本 c24557335.lua 第 51–53 行：②在手卡·墓地都能发动，发动条件只看被破坏的卡里有没有符合条件的非效果怪兽，没有排除『这张卡自己也在这次被破坏的卡里』（那时它在场上，不在手卡·墓地）。加上这个条件（同类效果常用的写法）。",
+  "files": [
+    "c24557335.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b1.json",
+      "after": "auto-b1-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "grave-copy-control.json",
+      "after": "grave-copy-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

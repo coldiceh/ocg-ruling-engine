@@ -1,0 +1,36 @@
+--- a/script/c23924608.lua
++++ b/script/c23924608.lua
+@@ -14,6 +14,9 @@
+ end
+ function c23924608.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+ 	if chk==0 then return Duel.GetActivityCount(tp,ACTIVITY_BATTLE_PHASE)==0 end
++	c23924608.bplimit(e,tp)
++end
++function c23924608.bplimit(e,tp)
+ 	local e1=Effect.CreateEffect(e:GetHandler())
+ 	e1:SetType(EFFECT_TYPE_FIELD)
+ 	e1:SetCode(EFFECT_CANNOT_BP)
+@@ -24,7 +27,11 @@
+ end
+ function c23924608.target(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
+ 	if chkc then return chkc:IsOnField() and chkc:IsType(TYPE_SPELL+TYPE_TRAP) and chkc~=e:GetHandler() end
+-	if chk==0 then return Duel.IsExistingTarget(Card.IsType,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,e:GetHandler(),TYPE_SPELL+TYPE_TRAP) end
++	--copied by a card activation (cost neglected): the activation-turn restriction still applies
++	local copied=e:IsHasType(EFFECT_TYPE_ACTIVATE) and not e:IsCostChecked()
++	if chk==0 then return (not copied or Duel.GetActivityCount(tp,ACTIVITY_BATTLE_PHASE)==0)
++		and Duel.IsExistingTarget(Card.IsType,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,e:GetHandler(),TYPE_SPELL+TYPE_TRAP) end
++	if copied then c23924608.bplimit(e,tp) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_DESTROY)
+ 	local g=Duel.SelectTarget(tp,Card.IsType,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,2,e:GetHandler(),TYPE_SPELL+TYPE_TRAP)
+ 	Duel.SetOperationInfo(0,CATEGORY_DESTROY,g,g:GetCount(),0,0)
+--- a/script/c43986064.lua
++++ b/script/c43986064.lua
+@@ -19,7 +19,7 @@
+ 	if chk==0 then return Duel.IsExistingTarget(c43986064.filter,tp,LOCATION_MZONE,LOCATION_MZONE,1,nil) end
+ 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FACEUP)
+ 	Duel.SelectTarget(tp,c43986064.filter,tp,LOCATION_MZONE,LOCATION_MZONE,1,1,nil)
+-	if e:IsHasType(EFFECT_TYPE_ACTIVATE) then
++	if e:IsCostChecked() and e:IsHasType(EFFECT_TYPE_ACTIVATE) then
+ 		Duel.SetChainLimit(c43986064.chainlm)
+ 	end
+ end

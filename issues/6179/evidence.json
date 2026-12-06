@@ -1,0 +1,44 @@
+{
+  "id": "6179",
+  "kind": "official-qa",
+  "cards": [
+    "虚空之黑魔导师(85551711)",
+    "墓场蠕动者(48343627)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6179&request_locale=ja",
+  "ruling": "官方 6179：这个场合也能发动被破坏送去墓地的「虚空之黑魔导师」的怪兽效果。那个场合，“从手卡·卡组把 1 只魔法师族·暗属性怪兽特殊召唤”的处理照常适用，“那之后，可以选场上 1 张卡破坏”的处理可以不适用而完成处理。（另外，也可以适用“那之后，可以选场上 1 张卡破坏”的处理，把用前面的处理特殊召唤的魔法师族·暗属性怪兽破坏。）（提问：自己的「虚空之黑魔导师」战斗破坏对方「墓场蠕动者」时，对方发动「墓场蠕动者」的效果把自己的「虚空之黑魔导师」破坏送去墓地。这时双方场上 1 张卡也没有的场合，能发动「虚空之黑魔导师」的②吗？）",
+  "before": "修前：场上原本没有卡时，「虚空之黑魔导师」②特殊召唤后不会询问是否破坏场上的卡，不能选择刚特殊召唤的怪兽破坏。",
+  "change": "「虚空之黑魔导师」脚本 c85551711.lua 第 73–76 行（②的处理）在特殊召唤之前就数好了场上可以破坏的卡，场上原本没有卡时就直接结束。改成特殊召唤之后再看场上的卡，这样刚特殊召唤的怪兽也可以选来破坏，也可以选择不破坏。对照：场上原本有卡时照常可以选择破坏。",
+  "files": [
+    "c85551711.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-b2.json",
+      "after": "auto-b2-after.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-b2-control1.json",
+      "after": "auto-b2-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b1-adjacent.json",
+      "after": "auto-b1-adjacent-after.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

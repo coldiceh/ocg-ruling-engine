@@ -1,0 +1,215 @@
+{
+  "qa_id": 9927,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "seed": 1,
+    "first_player": 1,
+    "first_turn_attack": false,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          2118022,
+          2311603,
+          89631139
+        ],
+        "mzone": [
+          {
+            "code": 4756629,
+            "seq": 0,
+            "position": "faceup_attack"
+          }
+        ],
+        "grave": [
+          4756629
+        ],
+        "szone": [
+          {
+            "code": 72710085,
+            "seq": 0,
+            "position": "faceup"
+          },
+          {
+            "code": 83968380,
+            "seq": 3,
+            "position": "facedown"
+          }
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          1184620,
+          1784619,
+          2118022,
+          2311603,
+          32864
+        ],
+        "mzone": [
+          {
+            "code": 1184620,
+            "seq": 0,
+            "position": "faceup_attack"
+          },
+          {
+            "code": 1784619,
+            "seq": 1,
+            "position": "faceup_attack"
+          }
+        ],
+        "hand": [
+          87288189,
+          24508238
+        ],
+        "szone": [
+          {
+            "code": 83968380,
+            "seq": 0,
+            "position": "facedown"
+          }
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 1,
+        "decision": "idle",
+        "choose": {
+          "cmd": "summon",
+          "card": 87288189
+        }
+      },
+      {
+        "player": 1,
+        "decision": "select_tribute",
+        "choose": {
+          "cards": [
+            {
+              "card": 1184620,
+              "from": "mzone",
+              "seq": 0,
+              "controller": 1
+            },
+            {
+              "card": 1784619,
+              "from": "mzone",
+              "seq": 1,
+              "controller": 1
+            }
+          ]
+        }
+      },
+      {
+        "player": 1,
+        "decision": "select_place",
+        "choose": {
+          "place": {
+            "player": 1,
+            "zone": "mzone",
+            "seq": 0
+          }
+        }
+      },
+      {
+        "player": 1,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 4756629,
+              "from": "mzone"
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "chain",
+        "choose": {
+          "pass": true
+        },
+        "chain_links": 1
+      },
+      {
+        "player": 1,
+        "decision": "chain",
+        "choose": {
+          "pass": true
+        },
+        "chain_links": 1
+      }
+    ],
+    "probes": [
+      {
+        "after": 6,
+        "player": 0,
+        "decision_kind": "chain",
+        "target": {
+          "card": 72710085
+        }
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "type": "event_count",
+      "event": "move",
+      "count": 1,
+      "card": 4756629,
+      "fields": {
+        "from": {
+          "location": "grave"
+        },
+        "to": {
+          "location": "removed"
+        }
+      }
+    },
+    {
+      "type": "event_count",
+      "event": "move",
+      "count": 1,
+      "card": 4756629,
+      "fields": {
+        "from": {
+          "location": "mzone"
+        },
+        "to": {
+          "location": "removed"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "type": "probe_offered",
+      "index": 0,
+      "value": false
+    },
+    {
+      "type": "chaining_count",
+      "card": 72710085,
+      "player": 0,
+      "count": 0
+    },
+    {
+      "type": "event_count",
+      "event": "move",
+      "count": 0,
+      "card": 2118022,
+      "fields": {
+        "from": {
+          "location": "deck"
+        },
+        "to": {
+          "location": "grave"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "qa_id": 17183,
+ "scenario": {
+  "schema": "ocg-repro-scenario/v1",
+  "seed": 1,
+  "first_player": 0,
+  "players": [
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1184620, 1184620],
+    "mzone": [
+     {"seq": 1, "code": 71279983, "position": "faceup_attack", "summon": {"type": "special", "from": "hand"}},
+     {"seq": 3, "code": 98229575, "position": "faceup_attack", "summon": {"type": "special", "from": "hand"}}
+    ]
+   },
+   {
+    "lp": 8000,
+    "draw_count": 0,
+    "deck": [1184620, 1184620, 1184620],
+    "grave": [4906301]
+   }
+  ]
+ },
+ "actions": {
+  "schema": "ocg-repro-actions/v1",
+  "setup": [
+   {"player": 0, "decision": "idle", "choose": {"cmd": "to_bp"}},
+   {"player": 0, "decision": "battle", "choose": {"cmd": "attack", "card": 71279983}},
+   {"player": 0, "decision": "effect_yn", "choose": {"answer": true}},
+   {"player": 1, "decision": "chain", "choose": {"card": 4906301, "from": "grave"}}
+  ],
+  "probes": []
+ },
+ "evidence": [
+  {"type": "chaining_count", "card": 98229575, "player": 0, "count": 1},
+  {"type": "chaining_count", "card": 4906301, "player": 1, "count": 1},
+  {"type": "event", "event": "attack_disabled", "present": true},
+  {"type": "card_count", "card": 4906301, "player": 1, "location": "removed", "count": 1}
+ ],
+ "assertions": [
+  {"type": "card_state", "card": 98229575, "player": 0, "location": "mzone", "field": "attack", "value": 1800},
+  {"type": "card_state", "card": 71279983, "player": 0, "location": "mzone", "field": "attack", "value": 2500}
+ ]
+}

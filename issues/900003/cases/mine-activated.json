@@ -1,0 +1,150 @@
+{
+  "qa_id": 900003,
+  "scenario": {
+    "schema": "ocg-repro-scenario/v1",
+    "first_player": 0,
+    "first_turn_attack": false,
+    "seed": 7,
+    "players": [
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          549481,
+          549481,
+          549481,
+          549481
+        ],
+        "mzone": [
+          {
+            "code": 52083044,
+            "seq": 1,
+            "position": "faceup_attack",
+            "summon": {
+              "type": "normal",
+              "from": "hand"
+            }
+          }
+        ]
+      },
+      {
+        "lp": 8000,
+        "draw_count": 0,
+        "deck": [
+          549481,
+          549481,
+          549481,
+          549481
+        ],
+        "mzone": [
+          {
+            "code": 1184620,
+            "seq": 2,
+            "position": "faceup_attack",
+            "summon": {
+              "type": "normal",
+              "from": "hand"
+            }
+          }
+        ],
+        "szone": [
+          {
+            "code": 42167046,
+            "seq": 0,
+            "position": "facedown"
+          }
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "schema": "ocg-repro-actions/v1",
+    "setup": [
+      {
+        "player": 1,
+        "decision": "chain",
+        "choose": {
+          "cmd": "chain",
+          "card": 42167046
+        }
+      },
+      {
+        "player": 1,
+        "decision": "select_card",
+        "choose": {
+          "cards": [
+            {
+              "card": 52083044
+            },
+            {
+              "card": 1184620
+            }
+          ]
+        }
+      },
+      {
+        "player": 0,
+        "decision": "idle",
+        "choose": {
+          "cmd": "activate",
+          "card": 52083044
+        }
+      }
+    ],
+    "probes": []
+  },
+  "evidence": [
+    {
+      "type": "card_count",
+      "card": 52083044,
+      "player": 0,
+      "location": "grave",
+      "count": 1
+    },
+    {
+      "type": "chaining_count",
+      "card": 42167046,
+      "player": 1,
+      "count": 1
+    },
+    {
+      "type": "event_count",
+      "event": "card_target",
+      "count": 2
+    },
+    {
+      "type": "event_order",
+      "first": {
+        "event": "chaining",
+        "card": 42167046
+      },
+      "then": {
+        "event": "chaining",
+        "card": 52083044
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "type": "chaining_count",
+      "card": 52083044,
+      "player": 0,
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 42167046,
+      "player": 1,
+      "location": "grave",
+      "count": 1
+    },
+    {
+      "type": "card_count",
+      "card": 1184620,
+      "player": 1,
+      "location": "grave",
+      "count": 1
+    }
+  ],
+  "name": "发动地雷选择两只怪兽，再发动摆轮救生艇"
+}

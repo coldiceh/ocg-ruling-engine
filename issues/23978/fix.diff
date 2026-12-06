@@ -1,0 +1,22 @@
+--- a/c46412900.lua
++++ b/c46412900.lua
+@@ -103,6 +103,8 @@
+ 	return eg:IsExists(c46412900.cfilter,1,nil,1-tp)
+ end
+ function c46412900.damop2(e,tp,eg,ep,ev,re,r,rp)
++	--a Special Summon during a chain link is applied after that link finishes: not if this card's effects are negated by then
++	if e:GetHandler():IsDisabled() then return end
+ 	Duel.Hint(HINT_CARD,0,46412900)
+ 	Duel.Damage(1-tp,500,REASON_EFFECT)
+ end
+--- a/c90162951.lua
++++ b/c90162951.lua
+@@ -47,6 +47,8 @@
+ 	return c:GetOverlayCount()>0 and eg:IsExists(c90162951.cfilter,1,nil,1-tp)
+ end
+ function c90162951.damop(e,tp,eg,ep,ev,re,r,rp)
++	--a Special Summon during a chain link is applied after that link finishes: not if this card's effects are negated by then
++	if e:GetHandler():IsDisabled() then return end
+ 	Duel.Hint(HINT_CARD,0,90162951)
+ 	Duel.Damage(1-tp,600,REASON_EFFECT)
+ end

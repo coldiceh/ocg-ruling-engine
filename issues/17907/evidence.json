@@ -1,0 +1,54 @@
+{
+  "id": "17907",
+  "kind": "official-qa",
+  "cards": [
+    "红莲霸权(50584941)",
+    "红莲魔龙(70902743)",
+    "红莲魔龙·右红痕(80666118)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17907&request_locale=ja",
+  "ruling": "官方 17907：把自己墓地的「红莲魔龙」除外，以自己怪兽区域里因自身『①：这张卡的卡名只要在场上·墓地存在当作「红莲魔龙」使用』而被当作「红莲魔龙」的「红莲魔龙·右红痕」为对象，可以发动「红莲霸权」。这时对象的卡名变成「红莲魔龙」，拥有『①：这张卡攻击对方守备表示怪兽的伤害计算后发动，对方场上的守备表示怪兽全部破坏』和『②：自己结束阶段发动，这张卡在场上表侧表示存在的场合，这回合没有宣言攻击的这张卡以外的自己场上的怪兽全部破坏』的效果；不再拥有右红痕自身的①（卡名当作「红莲魔龙」）和②（自己主要阶段破坏特殊召唤的效果怪兽并给与伤害）。",
+  "before": "修前：墓地有「红莲魔龙」、场上有「红莲魔龙·右红痕」时，自己主要阶段的菜单里没有「红莲霸权」的发动选项，无法以右红痕为对象发动。",
+  "change": "「红莲霸权」脚本 c50584941.lua 第 34 行：对象的条件里有『卡名不是除外的那张卡的卡名』（IsCode），而右红痕在场上因自身效果当作「红莲魔龙」，于是被排除，没有可以选的对象。卡文并没有这个限制；改为比较卡本身的卡名（IsOriginalCodeRule），右红痕可以作为对象。本来就是同一张卡（例如以「红莲魔龙」为对象、除外另一张「红莲魔龙」）时仍按原来的写法不能选，这种情况没有找到官方回答，没有改动。",
+  "files": [
+    "c50584941.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-a.json",
+      "after": "auto-a.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "scarlight-supremacy.json",
+      "after": "scarlight-supremacy.json",
+      "original": "NOT_REPLAYED",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-a-control1.json",
+      "after": "auto-a-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "scarlight-own-effect-control.json",
+      "after": "scarlight-own-effect-control.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

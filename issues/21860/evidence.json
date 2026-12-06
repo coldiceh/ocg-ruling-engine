@@ -1,0 +1,63 @@
+{
+  "id": "21860",
+  "kind": "official-qa",
+  "cards": [
+    "神殿守卫者(24221739)",
+    "庄家选择(89462956)",
+    "活死人的呼声(97077563)"
+  ],
+  "official_url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21860&request_locale=ja",
+  "ruling": "官方 21860：「神殿守卫者」的效果（对方在抽卡阶段以外不能抽卡）适用、有一方玩家不能抽卡时，不能发动「庄家选择」。另外，对「庄家选择」的发动连锁发动「活死人的呼声」把「神殿守卫者」特殊召唤的场合，因「神殿守卫者」的效果不能抽卡的玩家不进行洗切卡组和丢弃手卡的处理，只有不受「神殿守卫者」效果影响的玩家洗切卡组之后抽 1 张，再丢弃 1 张手卡。",
+  "before": "修前：连锁复活「神殿守卫者」后，不能抽卡的一方没有抽卡也没有丢弃手卡（这部分正确），但引擎把双方的卡组都洗切了；由哪一方复活「神殿守卫者」都是这样。",
+  "change": "「庄家选择」脚本 c89462956.lua 第 22–23 行：处理时无条件洗切双方卡组。改成只洗切能抽卡的玩家的卡组；抽卡、丢弃手卡原本就只对抽到了卡的玩家进行，不变。",
+  "files": [
+    "c89462956.lua"
+  ],
+  "rows": [
+    {
+      "kind": "official",
+      "before": "auto-c.json",
+      "after": "auto-c.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "official",
+      "before": "late1.json",
+      "after": "late1.json",
+      "original": "MISMATCH",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "control",
+      "before": "auto-c-control1.json",
+      "after": "auto-c-control1.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-a-adjacent.json",
+      "after": "auto-a-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    },
+    {
+      "kind": "adjacent",
+      "before": "auto-b-adjacent.json",
+      "after": "auto-b-adjacent.json",
+      "original": "PASS",
+      "fixed": "PASS",
+      "mycard_fixed": "PASS",
+      "stable": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+--- a/c48445393.lua
++++ b/c48445393.lua
+@@ -36,7 +36,8 @@
+ 		Duel.BreakEffect()
+ 		Duel.Draw(tp,1,REASON_EFFECT)
+ 		local tc=Duel.GetFirstTarget()
+-		if tc:IsRelateToEffect(e) and tc:IsFaceup() then
++		--the selected monster is destroyed even if it has been turned face-down since the activation (official Q&A 10244)
++		if tc:IsRelateToEffect(e) then
+ 			Duel.BreakEffect()
+ 			Duel.Destroy(tc,REASON_EFFECT)
+ 		end
