@@ -38,12 +38,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build the engine
-        run: python3 build/runtime.py "$RUNNER_TEMP/engine"
+      # prerelease is what the service runs (Containerfile); stable is MyCard's ladder pool with the fixes
+      - name: Build the engine (prerelease and stable profiles)
+        run: |
+          python3 build/runtime.py "$RUNNER_TEMP/prerelease" --profile prerelease
+          python3 build/runtime.py "$RUNNER_TEMP/stable" --profile stable
       - name: Engine tests
-        run: OCG_REPRO_ROOT="$RUNNER_TEMP/engine" python3 -m unittest discover -s tests -t .
+        run: |
+          OCG_REPRO_ROOT="$RUNNER_TEMP/prerelease" python3 -m unittest discover -s tests -t .
+          OCG_REPRO_ROOT="$RUNNER_TEMP/stable" python3 -m unittest discover -s tests -t .
       - name: Every fixed ruling still matches the official answer
-        run: python3 tools/verify_cases.py "$RUNNER_TEMP/engine" --jobs 4
+        run: |
+          python3 tools/verify_cases.py "$RUNNER_TEMP/prerelease" --jobs 4
+          python3 tools/verify_cases.py "$RUNNER_TEMP/stable" --jobs 4
 
   deploy:
     needs: test

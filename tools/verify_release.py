@@ -36,7 +36,7 @@ def check_stable_sources(archives):
         arc = archives[layer]
         built.update(runtime.checked_tar(ROOT / "build" / "vendor" / arc["file"], arc["sha256"]))
         if base is None:
-            if layer != "stable-base":
+            if not layer.startswith("stable-base"):
                 raise ValueError("Unexpected stable base layer")
             base = dict(built)
     for name in cfg["remove"]:

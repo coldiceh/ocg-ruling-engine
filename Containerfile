@@ -5,7 +5,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends g++ make git cu
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY build/ build/
-RUN bash build/build.sh
+# The service runs the pre-release profile: MyCard's stable pool + this repository's fixes + pre-release cards.
+ARG OCG_BUILD_PROFILE=prerelease
+RUN OCG_BUILD_PROFILE="$OCG_BUILD_PROFILE" bash build/build.sh
 
 FROM python:3.12-slim-bookworm
 RUN useradd --system --uid 10001 engine

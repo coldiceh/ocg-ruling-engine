@@ -1,0 +1,84 @@
+name: upstream-sync
+# Daily: follow MyCard upstream with build/upstream.py: newest pins, regenerated source archives, this
+# repository's fixes carried over to them, then the tests and every fixed ruling's acceptance cases.
+# When anything changed it opens or updates one pull request (branch chore/upstream-sync) whose description
+# lists the new cards, the fixes the upstream touched and the check results. Merging it deploys (ci workflow).
+# Opening the pull request needs Settings > Actions > General > "Allow GitHub Actions to create and approve
+# pull requests". With the repository variable SYNC_AUTO_MERGE=true a pull request whose checks all pass and
+# that has no conflicts is merged by this workflow, which then starts ci on main (a merge made with the
+# workflow token does not start it by itself).
+on:
+  schedule:
+    - cron: "40 6 * * *"
+      timezone: "Asia/Shanghai"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      BRANCH: chore/upstream-sync
+    steps:
+      - name: Check out main (without the GIF and MP4 recordings)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.gif
+            !*.mp4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Follow upstream, carry the fixes over, verify
+        run: python3 build/upstream.py --work "$RUNNER_TEMP/up" --write --verify --summary "$RUNNER_TEMP/summary.md"
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_MERGE: ${{ vars.SYNC_AUTO_MERGE }}
+        run: |
+          status="$RUNNER_TEMP/up/status.json"
+          if [ "$(jq '.changed | length' "$status")" = "0" ] && git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "up to date"
+            exit 0
+          fi
+          ok="$(jq -r '.ok' "$status")"
+          conflicts="$(jq -r '.conflicts' "$status")"
+          body="$RUNNER_TEMP/body.md"
+          {
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "[本次运行]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          } > "$body"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A build fixed
+          git commit -q -m "同步萌卡上游（$(date -u +%Y-%m-%d)）"
+          git push -q -f origin "$BRANCH"
+          title="同步萌卡上游"
+          if [ "$ok" != "true" ]; then title="$title（验收未通过）"; elif [ "$conflicts" != "0" ]; then title="$title（有冲突要看）"; fi
+          number="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')"
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$title" --body-file "$body"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$body"
+            number="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')"
+          fi
+          if [ "$AUTO_MERGE" = "true" ] && [ "$ok" = "true" ] && [ "$conflicts" = "0" ]; then
+            gh pr merge "$number" --squash --delete-branch
+            gh workflow run ci.yml --ref main
+            echo "merged #$number and started ci on main"
+          fi

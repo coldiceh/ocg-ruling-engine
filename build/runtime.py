@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import subprocess
+import sys
 import tarfile
 import tempfile
 import shutil
@@ -80,7 +81,18 @@ def compile_core(out, cxx, jobs):
     return output
 
 
-def build(out, profile, cxx, jobs):
+PRE_DIR = "db/prerelease"   # MyCard's pre-release databases and string files, merged into db/ at build time
+DB_PATCH = "db/patch.json"  # cells of cards.cdb this repository's fixes change, applied after the merge
+
+
+def empty_pool():
+    return {"schema": "ocg-repro-pool/v1", "script_layers": {"888": [], "prerelease": []},
+            "scripts_888_not_copied": [], "card_layers": {"prerelease": [], "prerelease_update": []},
+            "prerelease_databases": [], "twins": {}, "twins_ambiguous": {}}
+
+
+def load_profile(profile):
+    """(profile.json, versions.json, {path: bytes}): the profile's layers and removals, checked against the pins."""
     cfg = read_json(PROFILES / profile / "profile.json")
     indexes = read_json(PROFILES / "archives.json")
     versions = read_json(HERE / "versions.json")
@@ -89,12 +101,74 @@ def build(out, profile, cxx, jobs):
     actual["lua_sha256"] = versions["lua"]["sha256"]
     if actual != lock:
         raise ValueError("Version pins differ from the vendored source snapshot. Regenerate and verify the sources before upgrading.")
+    for key, commit in cfg.get("pins", {}).items():   # the pre-release sources a profile was assembled from
+        if (versions.get(key) or {}).get("commit") != commit:
+            raise ValueError(f"build/versions.json {key} differs from profile {profile}. Regenerate the sources (build/upstream.py) before upgrading.")
     files = {}
     for layer in cfg["layers"]:
         spec = indexes[layer]
         files.update(checked_tar(HERE / "vendor" / spec["file"], spec["sha256"]))
     for n in cfg["remove"]:
         files.pop(n, None)
+    return cfg, versions, files
+
+
+def apply_db_patch(db, patch):
+    """{"datas"|"texts": {"<id>": {column: value}}}: change cells of rows that exist, nothing else."""
+    import sqlite3
+    conn = sqlite3.connect(db)
+    try:
+        for table in ("datas", "texts"):
+            columns = {r[1] for r in conn.execute(f"pragma table_info({table})")} - {"id"}
+            for code, cells in sorted(patch.get(table, {}).items(), key=lambda kv: int(kv[0])):
+                if not cells or set(cells) - columns:
+                    raise ValueError(f"db patch: bad columns for {table} {code}: {sorted(cells)}")
+                names = sorted(cells)
+                cur = conn.execute(f"update {table} set {', '.join(n + ' = ?' for n in names)} where id = ?",
+                                   [cells[n] for n in names] + [int(code)])
+                if cur.rowcount != 1:
+                    raise ValueError(f"db patch: {table} has no row {code}")
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def compose(stage):
+    """Finish db/ the way MyCard's pre-release server assembles it (build/layers.py): when the profile carries
+    db/prerelease/, merge its databases and string files into cards.cdb and strings.conf; then apply the
+    fixes' cell patch db/patch.json. Returns pool.json (empty layers when there is no pre-release part)."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import layers  # build/layers.py
+    pool = empty_pool()
+    db, strings, pre = stage / "db" / "cards.cdb", stage / "db" / "strings.conf", stage / PRE_DIR
+    if pre.is_dir():
+        merged = stage / "db" / "cards.merged.cdb"
+        origin, groups = layers.build_db(str(db), str(pre), str(merged))
+        merged.replace(db)
+        overlays = [str(pre / f) for f in layers.ls_sorted(os.listdir(pre)) if f.endswith(".conf") and (pre / f).is_file()]
+        merged = stage / "db" / "strings.merged.conf"
+        layers.merge_strings(str(strings), overlays, str(merged))
+        merged.replace(strings)
+        script_layers = read_json(pre / "layers.json")   # written by build/upstream.py with the scripts
+        twins, ambiguous = layers.find_twins(str(db), origin, str(stage / "script"))
+        by = lambda name: sorted(k for k, v in origin.items() if v == name)
+        pool.update({"script_layers": {"888": script_layers["888"], "prerelease": script_layers["prerelease"]},
+                     "scripts_888_not_copied": script_layers["scripts_888_not_copied"],
+                     "card_layers": {"prerelease": by("prerelease"), "prerelease_update": by("prerelease_update")},
+                     "prerelease_databases": groups,
+                     "twins": {str(k): v for k, v in sorted(twins.items())},
+                     "twins_ambiguous": {str(k): v for k, v in sorted(ambiguous.items())}})
+        shutil.rmtree(pre)
+    patch = stage / DB_PATCH
+    if patch.is_file():
+        apply_db_patch(db, read_json(patch))
+        patch.unlink()
+    return pool
+
+
+def build(out, profile, cxx, jobs):
+    cfg, versions, files = load_profile(profile)
     digest, count = source_digest(files)
     if (digest, count) != (cfg["source_digest"], cfg["files"]):
         raise ValueError("The engine source files do not match the profile")
@@ -118,10 +192,8 @@ def build(out, profile, cxx, jobs):
             p.parent.mkdir(exist_ok=True, parents=True)
             p.write_bytes(data)
         pp = PROFILES / profile / "pool.json"
-        pool = read_json(pp) if pp.is_file() else {
-            "schema": "ocg-repro-pool/v1", "script_layers": {"888": [], "prerelease": []},
-            "scripts_888_not_copied": [], "card_layers": {"prerelease": [], "prerelease_update": []},
-            "prerelease_databases": [], "twins": {}, "twins_ambiguous": {}}
+        composed = compose(stage)
+        pool = read_json(pp) if pp.is_file() else composed
         h = hashlib.sha256()
         for p in sorted((stage / "script").iterdir(), key=lambda p:p.name):
             h.update(p.name.encode() + b"\0" + hashlib.sha256(p.read_bytes()).digest())
@@ -131,7 +203,7 @@ def build(out, profile, cxx, jobs):
         bm = PROFILES / profile / "baseline-manifest.json"
         manifest = read_json(bm) if bm.is_file() else {
             "schema":"ocg-repro-build/v1", **{k:versions[k]["commit"] for k in ("core","scripts","database")},
-            "lua":lua["version"], "scripts_tree":cfg.get("base_scripts_tree","")}
+            "lua":lua["version"], "scripts_tree":cfg.get("base_scripts_tree",""), **cfg.get("pins", {})}
         manifest.update({"profile":profile, "source_sha256":digest,
                          "pool":{"scripts_from_888":len(pool["script_layers"]["888"]),
                                  "scripts_from_prerelease":len(pool["script_layers"]["prerelease"]),
