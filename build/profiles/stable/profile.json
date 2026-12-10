@@ -1,14 +1,10 @@
 {
- "layers": [
-  "stable-base",
-  "stable-fix",
-  "stable-12645-7965",
-  "16718-client-d5dfaeec25c2",
-  "18887-option-labels-stable",
-  "rulings-11267-12645-18723"
- ],
- "remove": [],
- "source_digest": "b6f7b965de9f5912a3d37e4c0634a7c6682179f8d2dcc07b4e4e3d4a0d746964",
- "files": 13751,
- "base_scripts_tree": "6fc753bcdd76506e44af6f802fc6245858c93b10"
+  "layers": [
+    "stable-base-ba5fb41-d9b3e87-136552e-af435282",
+    "fixes-stable-3388aaa1"
+  ],
+  "remove": [],
+  "base_scripts_tree": "6fc753bcdd76506e44af6f802fc6245858c93b10",
+  "source_digest": "4183b12751e38fd928b078f527349067117166ffb18f98cb236a0ef3b5e8ee94",
+  "files": 13752
 }

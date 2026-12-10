@@ -1,0 +1,99 @@
+name: ci
+# Every push and pull request: build the engine, run its tests and every fixed ruling's acceptance cases.
+# A push to main (or a manual run on main) then deploys that commit to the Cloud Run service the ruling
+# assistant calls, with tools/deploy/cloud_run.sh: a zero-traffic revision first, checked, then all traffic.
+# Deploying is on once the repository variable DEPLOY_ENABLED is "true" (docs/部署.md, one-time setup).
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  PROJECT: gen-lang-client-0209272999
+  REGION: us-east4
+  SERVICE: ocgrepro
+  REGISTRY: us-east4-docker.pkg.dev/gen-lang-client-0209272999/ocgrepro/engine
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out (without the GIF and MP4 recordings)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.gif
+            !*.mp4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # prerelease is what the service runs (Containerfile); stable is MyCard's ladder pool with the fixes
+      - name: Build the engine (prerelease and stable profiles)
+        run: |
+          python3 build/runtime.py "$RUNNER_TEMP/prerelease" --profile prerelease
+          python3 build/runtime.py "$RUNNER_TEMP/stable" --profile stable
+      - name: Engine tests
+        run: |
+          OCG_REPRO_ROOT="$RUNNER_TEMP/prerelease" python3 -m unittest discover -s tests -t .
+          OCG_REPRO_ROOT="$RUNNER_TEMP/stable" python3 -m unittest discover -s tests -t .
+      - name: Every fixed ruling still matches the official answer
+        run: |
+          python3 tools/verify_cases.py "$RUNNER_TEMP/prerelease" --jobs 4
+          python3 tools/verify_cases.py "$RUNNER_TEMP/stable" --jobs 4
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: deploy-ocgrepro
+      cancel-in-progress: false
+    steps:
+      - name: Check out (without the GIF and MP4 recordings)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.gif
+            !*.mp4
+      - name: Log in to Google Cloud (keyless, main branch of this repository only)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/69754994145/locations/global/workloadIdentityPools/github/providers/ocg-ruling-engine
+          service_account: engine-deployer@gen-lang-client-0209272999.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build and push the image
+        run: |
+          IMAGE="$REGISTRY:${GITHUB_SHA::7}"
+          gcloud auth configure-docker us-east4-docker.pkg.dev --quiet
+          docker build -f Containerfile --build-arg ENGINE_BUILD_COMMIT="$GITHUB_SHA" -t "$IMAGE" .
+          docker push "$IMAGE"
+          manifest="$(docker run --rm --entrypoint cat "$IMAGE" build/out/manifest.json)"
+          {
+            echo "IMAGE=$IMAGE"
+            echo "EXPECT_PROFILE=$(jq -r .profile <<<"$manifest")"
+            echo "EXPECT_SOURCE=$(jq -r .source_sha256 <<<"$manifest")"
+          } >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deploy (zero-traffic revision, checks, then all traffic)
+        env:
+          COMMIT: ${{ github.sha }}
+        run: bash tools/deploy/cloud_run.sh
