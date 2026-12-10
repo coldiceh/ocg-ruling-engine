@@ -47,6 +47,9 @@ class Config:
         self.max_concurrency = max(1, int(env.get("ENGINE_MAX_CONCURRENCY", 2)))
         self.queue_wait = float(env.get("ENGINE_QUEUE_WAIT_SECONDS", 10))
         self.port = int(env.get("PORT", 8080))
+        # The repository commit the image was built from (set by the deploy workflow), so /health says
+        # which version of github.com/coldiceh/ocg-ruling-engine is running.
+        self.build_commit = env.get("ENGINE_BUILD_COMMIT", "").strip()
 
 
 def make_handler(cfg):
@@ -77,8 +80,11 @@ def make_handler(cfg):
 
         def do_GET(self):
             if self.path == "/health":
-                self._send(200, {"ok": True, "versions": Runtime.get(cfg.root).versions(),
-                                 "max_concurrency": cfg.max_concurrency, "schemas": schemas})
+                body = {"ok": True, "versions": Runtime.get(cfg.root).versions(),
+                        "max_concurrency": cfg.max_concurrency, "schemas": schemas}
+                if cfg.build_commit:
+                    body["build"] = {"commit": cfg.build_commit}
+                self._send(200, body)
             else:
                 self._send(404, {"ok": False, "error": "not_found"})
 

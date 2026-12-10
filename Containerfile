@@ -17,7 +17,10 @@ COPY --from=build /src/build/out/script/ build/out/script/
 COPY --from=build /src/build/out/db/ build/out/db/
 # GPL-2.0 card scripts ship as source (build/out/script). Core source for the MIT notice:
 COPY --from=build /src/build/out/src/ build/out/src/
-ENV OCG_REPRO_ROOT=/app/build/out PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080
+# The commit this image was built from (the deploy workflow passes it); /health reports it.
+ARG ENGINE_BUILD_COMMIT=""
+ENV OCG_REPRO_ROOT=/app/build/out PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080 \
+    ENGINE_BUILD_COMMIT=${ENGINE_BUILD_COMMIT}
 USER engine
 EXPOSE 8080
 CMD ["python3", "-m", "ocgrepro", "serve"]
