@@ -83,5 +83,15 @@
     "file": "fixes-prerelease-39536054.tar.gz",
     "sha256": "39536054b91dabc7c34474dd92fb6f0c1ff8dc93906316e140e266c43407235f",
     "files": 808
+  },
+  "prerelease-dbbb0ec-225d55d0": {
+    "file": "prerelease-dbbb0ec-225d55d0.tar.gz",
+    "sha256": "225d55d078436e6afc2d7fd8c0075e51312b63ede2278c2619c48ad71c93ca57",
+    "files": 113
+  },
+  "fixes-prerelease-859a4483": {
+    "file": "fixes-prerelease-859a4483.tar.gz",
+    "sha256": "859a4483d7fa76a8c7743790234ea6edad8fbb0d606ec6d65d8e3933b3aaaa69",
+    "files": 808
   }
 }
