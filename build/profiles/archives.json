@@ -93,5 +93,10 @@
     "file": "fixes-prerelease-859a4483.tar.gz",
     "sha256": "859a4483d7fa76a8c7743790234ea6edad8fbb0d606ec6d65d8e3933b3aaaa69",
     "files": 808
+  },
+  "prerelease-d0fb9b4-b1d825d5": {
+    "file": "prerelease-d0fb9b4-b1d825d5.tar.gz",
+    "sha256": "b1d825d59415555a6be2175b8653ce69eaea91b88fe186440e2a8ea15e81c039",
+    "files": 114
   }
 }

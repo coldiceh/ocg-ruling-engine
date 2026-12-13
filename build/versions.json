@@ -33,7 +33,7 @@
     "sha256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae"
   },
   "client_check": {
-    "date": "2026-12-11",
+    "date": "2026-12-13",
     "client": "b2aaeaf943e2de6dd7d0a61f09599eb1e6a8f7c1",
     "server": "ca3f921bed80237327663a3a33c3a738267b1083",
     "server_pins_match": true,
@@ -42,7 +42,7 @@
   "prerelease": {
     "repository": "https://code.moenext.com/mycard/pre-release-database-cdb",
     "branch": "master",
-    "commit": "dbbb0ec93a61fd5a977386c27cb3c8a145e33d08",
-    "date": "2026-12-11"
+    "commit": "d0fb9b4b71a10e12dfa2f1c604dcda9504a41c2a",
+    "date": "2026-12-13"
   }
 }
