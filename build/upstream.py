@@ -443,10 +443,14 @@ def verify(work, profiles):
         if failed or code:
             ok = False
             results += [f"  - 问答 {q} `{name}`：{verdict}" for q, name, verdict in failed[:30]]
-        also = (report.get("compare") or {}).get("issues_passing_without_fixes")
-        if also is not None:
-            results.append(f"- 不带修复的新版本上也已经和官方一致的题（上游可能自己修了，可以考虑撤掉修复）：{len(also)} 道"
-                           + (f"：{'、'.join(also[:40])}" if also else ""))
+        compare = report.get("compare") or {}
+        carried, dropped = compare.get("fix_still_carried"), compare.get("fix_not_carried")
+        if carried is not None:
+            results.append(f"- 本仓库还带着改动、但不带修复的新版本上也已经和官方一致的题（上游可能自己修了，可以考虑撤掉修复）：{len(carried)} 道"
+                           + (f"：{'、'.join(carried[:40])}" if carried else ""))
+        if dropped:
+            results.append(f"- 上游已经带了同样的改动、本仓库不再带修复的题（没有可撤的，验收局面照常跑）：{len(dropped)} 道"
+                           + f"：{'、'.join(dropped[:40])}")
     return ok, results
 
 

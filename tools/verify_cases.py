@@ -8,8 +8,12 @@ ENGINE is a runtime directory made by build/runtime.py. Each acceptance row of f
 must PASS on ENGINE, otherwise the exit status is 1 and the failing rows are listed.
 
 --compare OTHER evaluates the same cases on a second build, usually the same upstream sources without
-this repository's fixes. Rows that PASS there too are listed as "also passes without the fixes": the
-upstream may have fixed that ruling itself. That list is information for a person, never a failure.
+this repository's fixes. Issues whose every row PASSes there too are listed in two groups, as information
+for a person, never a failure:
+  still carried  ENGINE differs from OTHER in a file the issue's fix changes (issues/<id>/evidence.json
+                 "files"): the upstream may have fixed that ruling itself, so the fix may be withdrawn
+  not carried    every such file is the same in both builds: the upstream already has the change, this
+                 repository carries nothing for the issue any more and there is nothing to withdraw
 
 Needs no media files (GIF/MP4), so it runs on a checkout without them.
 """
@@ -60,6 +64,24 @@ def evaluate_all(engine, rows, jobs):
         return list(pool.map(_evaluate, rows, chunksize=32))
 
 
+def fix_paths(q):
+    """Where the files issue q's fix changes sit in a runtime directory (evidence.json "files")."""
+    doc = json.loads((ROOT / "issues" / q / "evidence.json").read_text("utf-8"))
+    return [("script/" if name.endswith(".lua") else "src/core/") + name for name in doc.get("files", [])]
+
+
+def still_carried(paths, engine, other):
+    """True when ENGINE differs from OTHER in one of these files, or that cannot be told (no file named,
+    or a file missing from a build). Only then is there a fix of this repository left to withdraw."""
+    if not paths:
+        return True
+    for rel in paths:
+        a, b = Path(engine) / rel, Path(other) / rel
+        if not (a.is_file() and b.is_file()) or a.read_bytes() != b.read_bytes():
+            return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("engine", type=Path)
@@ -82,10 +104,16 @@ def main():
         other = evaluate_all(args.compare.resolve(), rows, args.jobs)
         also = sorted({q for (q, _, v) in other if v == "PASS"}
                       - {q for (q, _, v) in other if v != "PASS"}, key=int)
-        report["compare"] = {"engine": str(args.compare), "issues_passing_without_fixes": also}
+        carried = [q for q in also if still_carried(fix_paths(q), args.engine.resolve(), args.compare.resolve())]
+        dropped = [q for q in also if q not in carried]
+        report["compare"] = {"engine": str(args.compare), "issues_passing_without_fixes": also,
+                             "fix_still_carried": carried, "fix_not_carried": dropped}
         print(f"{len(also)} fixed issues also pass on {args.compare} (every row):")
-        for q in also[:50]:
-            print(f"  issues/{q}")
+        for title, group in ((f"still carry a change in {args.engine} (the fix may be withdrawn)", carried),
+                             ("carry none any more (same files in both builds, nothing to withdraw)", dropped)):
+            print(f"  {len(group)} {title}:")
+            for q in group[:50]:
+                print(f"    issues/{q}")
 
     if args.json:
         args.json.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", "utf-8")
