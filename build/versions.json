@@ -15,14 +15,14 @@
   "database": {
     "repository": "https://code.moenext.com/mycard/ygopro-database",
     "branch": "master",
-    "commit": "ef50f823de2cbf8093f773edab1e95e9bb278380",
-    "date": "2026-12-15",
+    "commit": "e07e69b05259caa5f4be687ed5ec76be63bae9e6",
+    "date": "2026-12-16",
     "files": [
       "locales/zh-CN/cards.cdb",
       "locales/zh-CN/strings.conf"
     ],
     "sha256": {
-      "locales/zh-CN/cards.cdb": "79a6f05c25026ac5c818687a74c6eddd830d3e3af1cf86503d126fa3d1f66d3e",
+      "locales/zh-CN/cards.cdb": "4849b61d907e57f31bb00a4b95e11e3bfc0c5eb4c9fc4e1a64be3e79a6dcd4eb",
       "locales/zh-CN/strings.conf": "067f5033451eaedbe4d31296c62fb2c1f6096612bc950f20b671da209a4a64f7"
     }
   },
@@ -33,7 +33,7 @@
     "sha256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae"
   },
   "client_check": {
-    "date": "2026-12-15",
+    "date": "2026-12-18",
     "client": "b2aaeaf943e2de6dd7d0a61f09599eb1e6a8f7c1",
     "server": "ca3f921bed80237327663a3a33c3a738267b1083",
     "server_pins_match": true,
@@ -42,7 +42,7 @@
   "prerelease": {
     "repository": "https://code.moenext.com/mycard/pre-release-database-cdb",
     "branch": "master",
-    "commit": "fa71558ed4b84dce62a5b6e76214f8c05bed1663",
-    "date": "2026-12-15"
+    "commit": "544167111aa63c1fe25e268b5098ffa44a1f23c0",
+    "date": "2026-12-16"
   }
 }
