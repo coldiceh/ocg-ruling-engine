@@ -128,5 +128,10 @@
     "file": "prerelease-c4dd884-ae9afbca.tar.gz",
     "sha256": "ae9afbcacfbe8d5035efa09e83540b530b7c324fb1bbeef1ad1f05568a28065d",
     "files": 115
+  },
+  "prerelease-b24d752-476d68d1": {
+    "file": "prerelease-b24d752-476d68d1.tar.gz",
+    "sha256": "476d68d1a57f9084cd6925f166d5c2b5e80cb1905941df98233bae2cd60ac7d3",
+    "files": 134
   }
 }
