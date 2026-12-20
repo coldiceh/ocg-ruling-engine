@@ -15,8 +15,8 @@ The pre-release layer holds the pre-release repository's scripts and its root .c
 build/runtime.py merges the databases and string files the way MyCard's client does (build/layers.py).
 MyCard's pre-release server also loads ygopro-scripts-888, its experimental branch. It is left out: it
 rewrites shared procedures the fixes change (2026-12: FusionSpell, the Shaddoll fusion procedure moved out of
-procedure.lua) and changes hundreds of official cards relative to the ladder. A pre-release script that needs
-it is listed in the summary.
+procedure.lua) and changes hundreds of official cards relative to the ladder. The summary flags possible
+missing dependencies for review. Effect resolution is checked separately by the replay tests.
 
 Carrying the fixes: the fixes are every file where the current stable profile differs from its base, plus the
 cards.cdb cells it changes (written as db/patch.json, applied at build time). On new sources a file the
@@ -140,25 +140,58 @@ def pre_card_names(pre):
     return out
 
 
+# Lua long strings and comments have matching bracket levels, e.g. [=[ ... ]=].
+# Remove literals and comments before looking for block boundaries or calls.
+LUA_NONCODE = re.compile(
+    r"""(?:--)?\[(=*)\[.*?\]\1\]|--[^\r\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""", re.S)
+
+
+def unguarded_table_calls(text):
+    """Ignore calls to T only inside the positive branch of a simple 'if T then' guard.
+    Keep compound conditions as candidates. Every nested block has its own stack entry.
+    """
+    tokens = re.findall(r"\w+|\S", text)
+    guards = []
+    for i, word in enumerate(tokens):
+        if word in ("end", "until", "else", "elseif") and guards:
+            guards.pop()
+        if word in ("if", "elseif", "else", "function", "do", "repeat"):
+            guarded = word in ("if", "elseif") and i + 2 < len(tokens) and tokens[i + 2] == "then"
+            guards.append(tokens[i + 1] if guarded else None)
+        elif (word[0].isupper() and word not in guards and i + 3 < len(tokens)
+              and tokens[i + 1] == "." and tokens[i + 2].isidentifier() and tokens[i + 3] == "("):
+            yield word
+
+
 def missing_globals(target, names):
     """Pre-release scripts that call a global table or aux function the composed scripts do not define
     (usually one only MyCard's 888 branch has). Lexical, for the summary only."""
     defined, tables = set(), set()
     for lib in ("utility.lua", "procedure.lua", "constant.lua"):
-        text = target.get("script/" + lib, b"").decode("utf-8", "replace")
+        text = LUA_NONCODE.sub(" ", target.get("script/" + lib, b"").decode("utf-8", "replace"))
         defined |= set(re.findall(r"function\s+(?:Auxiliary|aux)\.(\w+)", text))
         defined |= set(re.findall(r"(?:Auxiliary|aux)\.(\w+)\s*=", text))
         tables |= set(re.findall(r"^(\w+)\s*=\s*\{", text, re.M))
     out = {}
     for name in names:
-        text = target.get("script/" + name, b"").decode("utf-8", "replace")
+        text = LUA_NONCODE.sub(" ", target.get("script/" + name, b"").decode("utf-8", "replace"))
         local = set(re.findall(r"(?:Auxiliary|aux)\.(\w+)\s*=", text)) | set(re.findall(r"function\s+(?:Auxiliary|aux)\.(\w+)", text))
         used = {m for m in re.findall(r"(?:Auxiliary|aux)\.(\w+)\s*\(", text)} - defined - local
-        used |= {t for t in re.findall(r"\b([A-Z]\w+)\.\w+\(", text)
-                 if t.isidentifier() and t not in tables and t not in KNOWN_TABLES}
+        used |= set(unguarded_table_calls(text)) - tables - KNOWN_TABLES
         if used:
             out[name] = sorted(used)
     return out
+
+
+def dependency_section(needs, names):
+    if not needs:
+        return []
+    lines = ["", "### 待核对的先行卡脚本依赖", "",
+             "静态检查在公共脚本中未找到下列定义。是否影响效果发动或结算，需用对应局面复现。"]
+    for name, used in needs.items():
+        code = int(name[1:-4]) if name.startswith("c") and name[1:-4].isdigit() else None
+        lines.append(f"- 「{names.get(code, '?')}」（`{name}`）：{'、'.join(used)}")
+    return lines
 
 
 # ---------------------------------------------------------------- carrying the fixes
@@ -511,13 +544,7 @@ def main():
     lines = sources_section(current, new, fx)
     lines += carry_section(reports, owners)
     if needs:
-        names = pre_card_names(pre)
-        lines += ["", "### 跑不起来的先行卡脚本", "",
-                  "这些先行卡脚本调用了公共脚本里没有的函数（多为萌卡 888 分支才有，本仓库不带 888）。卡能加载，"
-                  "发动相关效果时会报错："]
-        for name, used in needs.items():
-            code = int(name[1:-4]) if name.startswith("c") and name[1:-4].isdigit() else None
-            lines.append(f"- 「{names.get(code, '?')}」（`{name}`）：{'、'.join(used)}")
+        lines += dependency_section(needs, pre_card_names(pre))
 
     if a.write:
         base_name = fixes.base_layer
