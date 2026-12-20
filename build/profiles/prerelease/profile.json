@@ -1,13 +1,13 @@
 {
   "layers": [
     "stable-base-ba5fb41-d9b3e87-e07e69b-a88c35be",
-    "prerelease-c4dd884-ae9afbca",
+    "prerelease-b24d752-476d68d1",
     "fixes-prerelease-859a4483"
   ],
   "remove": [],
   "pins": {
-    "prerelease": "c4dd884b3a0e376f57765a3db69e6d2862676ffd"
+    "prerelease": "b24d7528fb668e26476ac2a95380a95b0c45c339"
   },
-  "source_digest": "641c6f29f5e47f121f8b2e1a1715115ed6aa6ae019c4399e275e49ab41740539",
-  "files": 13850
+  "source_digest": "86d91e506feb35bc345855796060775f1c7cf2395403822a5ab8aa25b55ad576",
+  "files": 13869
 }
