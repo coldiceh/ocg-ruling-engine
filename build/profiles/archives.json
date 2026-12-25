@@ -133,5 +133,15 @@
     "file": "prerelease-b24d752-476d68d1.tar.gz",
     "sha256": "476d68d1a57f9084cd6925f166d5c2b5e80cb1905941df98233bae2cd60ac7d3",
     "files": 134
+  },
+  "stable-base-ba5fb41-d9b3e87-e49cee9-6b70a371": {
+    "file": "stable-base-ba5fb41-d9b3e87-e49cee9-6b70a371.tar.gz",
+    "sha256": "6b70a37142930ca0237b34fdbadc9a14990143d1f739f9f1195451a7d4f432aa",
+    "files": 13753
+  },
+  "prerelease-dcc6125-8911e451": {
+    "file": "prerelease-dcc6125-8911e451.tar.gz",
+    "sha256": "8911e4515e505362cd5ca88f941a4d38d189ff763c73f4d6868ae7718ea0e6fa",
+    "files": 146
   }
 }
