@@ -133,5 +133,15 @@
     "file": "prerelease-b24d752-476d68d1.tar.gz",
     "sha256": "476d68d1a57f9084cd6925f166d5c2b5e80cb1905941df98233bae2cd60ac7d3",
     "files": 134
+  },
+  "fixes-prerelease-787a7d84": {
+    "file": "fixes-prerelease-787a7d84.tar.gz",
+    "sha256": "787a7d84c00d57816ca4a9fadd5ac87b33450e196d51630ada89a88e8000d415",
+    "files": 808
+  },
+  "fixes-stable-5af6befa": {
+    "file": "fixes-stable-5af6befa.tar.gz",
+    "sha256": "5af6befa60b28e46475c617b831cc4c0248c42748edc6f4071a3eb46b6d0b72a",
+    "files": 808
   }
 }

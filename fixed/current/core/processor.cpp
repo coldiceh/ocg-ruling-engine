@@ -5029,7 +5029,14 @@ int32_t field::solve_chain(uint16_t step, uint32_t chainend_arg1, uint32_t chain
 		// creating continuous target: peffect->is_flag(EFFECT_FLAG_CONTINUOUS_TARGET) && !cait->replace_op
 		// operation function creating continuous target should be executed even when disabled
 		if(is_chain_disablable(cait->chain_count) && (!peffect->is_flag(EFFECT_FLAG_CONTINUOUS_TARGET) || cait->replace_op)) {
-			if(is_chain_disabled(cait->chain_count) || (pcard->get_status(STATUS_DISABLED | STATUS_FORBIDDEN) && pcard->is_has_relation(*cait))) {
+			// Trap-only negation in the Spell & Trap Zone (e.g. Trap Stun)
+			// does not negate a monster effect activated before the return.
+			// Explicit negation of the pending link still applies.
+			const bool returned_trap = cait->triggering_location == LOCATION_MZONE
+				&& (peffect->card_type & TYPE_TRAPMONSTER) && pcard->current.location == LOCATION_SZONE;
+			const bool disabled = pcard->get_status(STATUS_FORBIDDEN)
+				|| (!returned_trap && pcard->get_status(STATUS_DISABLED));
+			if(is_chain_disabled(cait->chain_count) || (disabled && pcard->is_has_relation(*cait))) {
 				if(!(cait->flag & CHAIN_DISABLE_EFFECT)) {
 					pduel->write_buffer8(MSG_CHAIN_DISABLED);
 					pduel->write_buffer8(cait->chain_count);

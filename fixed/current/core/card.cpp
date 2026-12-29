@@ -2152,7 +2152,7 @@ int32_t card::replace_effect(uint32_t code, uint32_t reset, int32_t count) {
 	}
 	return pduel->game_field->infos.copy_id - 1;
 }
-void card::reset(uint32_t id, uint32_t reset_type) {
+void card::reset(uint32_t id, uint32_t reset_type, bool faceup_trap_return) {
 	if (reset_type != RESET_EVENT && reset_type != RESET_PHASE && reset_type != RESET_CODE && reset_type != RESET_COPY && reset_type != RESET_CARD)
 		return;
 	if (reset_type == RESET_EVENT) {
@@ -2225,9 +2225,26 @@ void card::reset(uint32_t id, uint32_t reset_type) {
 		delete_card_target(TRUE);
 		effect_target_cards.clear();
 	}
+	// A face-up return uses two synthetic resets (Set, then leave/enter).
+	// Negation of the whole card survives both (official 24115 C). Match
+	// single effects from the same source; monster-only negation and field
+	// effects such as column negation must not follow it into the back row.
+	card_set negating_sources;
+	if(faceup_trap_return) {
+		auto rg = single_effect.equal_range(EFFECT_DISABLE_TRAPMONSTER);
+		for(; rg.first != rg.second; ++rg.first)
+			negating_sources.insert(rg.first->second->owner);
+	}
 	bool reload = false;
 	for (auto it = indexer.begin(); it != indexer.end();) {
 		effect* const& peffect = it->first;
+		if(faceup_trap_return && (peffect->type & EFFECT_TYPE_SINGLE)
+			&& (peffect->code == EFFECT_DISABLE || peffect->code == EFFECT_DISABLE_EFFECT
+				|| (id == RESET_TURN_SET && peffect->code == EFFECT_DISABLE_TRAPMONSTER))
+			&& negating_sources.count(peffect->owner)) {
+			++it;
+			continue;
+		}
 		if (peffect->reset(id, reset_type)) {
 			if (is_status(STATUS_EFFECT_REPLACED) && peffect->is_flag(EFFECT_FLAG_INITIAL) && peffect->copy_id)
 				reload = true;

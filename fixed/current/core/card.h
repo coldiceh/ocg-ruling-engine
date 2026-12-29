@@ -311,7 +311,7 @@ public:
 	effect_indexer::iterator remove_effect(effect* peffect);
 	int32_t copy_effect(uint32_t code, uint32_t reset, int32_t count);
 	int32_t replace_effect(uint32_t code, uint32_t reset, int32_t count);
-	void reset(uint32_t id, uint32_t reset_type);
+	void reset(uint32_t id, uint32_t reset_type, bool faceup_trap_return = false);
 	void reset_effect_count();
 	void refresh_disable_status();
 	std::tuple<uint8_t, effect*> refresh_control_status();

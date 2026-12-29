@@ -1413,6 +1413,14 @@ int32_t field::self_destroy(uint16_t step, card* ucard, int32_t p) {
 	}
 	return TRUE;
 }
+// A Trap Monster returning to the Spell & Trap Zone leaves the Monster Zone.
+// Neither a face-up return nor being Set there undoes negation already applied
+// to a pending link (official 24426). Keep its chain id and normal chain expiry.
+static void preserve_trap_monster_chain_negation(card* pcard) {
+	auto rg = pcard->single_effect.equal_range(EFFECT_DISABLE_CHAIN);
+	for(; rg.first != rg.second; ++rg.first)
+		rg.first->second->reset_flag &= ~RESET_TURN_SET;
+}
 int32_t field::trap_monster_adjust(uint16_t step) {
 	switch(step) {
 	case 0: {
@@ -1473,7 +1481,8 @@ int32_t field::trap_monster_adjust(uint16_t step) {
 		uint8_t tp = infos.turn_player;
 		for(uint8_t p = 0; p < 2; ++p) {
 			for(auto& pcard : core.trap_monster_adjust_set[tp]) {
-				pcard->reset(RESET_TURN_SET, RESET_EVENT);
+				preserve_trap_monster_chain_negation(pcard);
+				pcard->reset(RESET_TURN_SET, RESET_EVENT, true);
 				if(core.duel_rule <= 4)
 					refresh_location_info_instant();
 				move_to_field(pcard, tp, tp, LOCATION_SZONE, pcard->current.position, FALSE, RETURN_TRAP_MONSTER_TO_SZONE);
@@ -4988,7 +4997,8 @@ int32_t field::move_to_field(uint16_t step, card* target, uint32_t enable, uint3
 				if((location & LOCATION_ONFIELD) && (target->current.location & LOCATION_ONFIELD)
 						&& !(peffect && (peffect->value & TYPE_TRAP)) && ret != 2)
 					resetflag |= RESET_MSCHANGE;
-				target->reset(resetflag, RESET_EVENT);
+				const bool faceup_trap_return = ret == RETURN_TRAP_MONSTER_TO_SZONE && (positions & POS_FACEUP);
+				target->reset(resetflag, RESET_EVENT, faceup_trap_return);
 				target->clear_card_target();
 			}
 		}
@@ -5299,12 +5309,7 @@ int32_t field::change_position(uint16_t step, group * targets, effect * reason_e
 			if((opos & POS_FACEUP) && (npos & POS_FACEDOWN)) {
 				if(pcard->get_type() & TYPE_TRAPMONSTER) {
 					trapmonster = true;
-					// a Trap Monster changed to face-down is set in the Spell & Trap Zone, i.e. it leaves the Monster Zone
-					// instead of staying there face-down: an effect it activated that is already negated stays negated,
-					// as when a negated monster leaves the field, so RESET_TURN_SET does not end the chain negation
-					auto rg = pcard->single_effect.equal_range(EFFECT_DISABLE_CHAIN);
-					for(; rg.first != rg.second; ++rg.first)
-						rg.first->second->reset_flag &= ~RESET_TURN_SET;
+					preserve_trap_monster_chain_negation(pcard);
 				}
 				if(pcard->status & (STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED))
 					pcard->set_status(STATUS_SUMMON_DISABLED | STATUS_ACTIVATE_DISABLED, FALSE);
