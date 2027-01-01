@@ -98,7 +98,9 @@ function c55795155.ptg(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 function c55795155.pop(e,tp,eg,ep,ev,re,r,rp)
 	local lpz=Duel.GetFieldCard(tp,LOCATION_PZONE,0)
-	if lpz then Duel.SpecialSummonRule(tp,lpz,SUMMON_TYPE_PENDULUM) end
+	local rpz=Duel.GetFieldCard(tp,LOCATION_PZONE,1)
+	if not lpz or not rpz then return end
+	Duel.SpecialSummonRule(tp,lpz,SUMMON_TYPE_PENDULUM)
 end
 function c55795155.atkcon(e,tp,eg,ep,ev,re,r,rp)
 	return Duel.IsAbleToEnterBP()

@@ -37,7 +37,7 @@
     {
       "kind": "adjacent",
       "before": "auto-b2-adjacent.json",
-      "after": "auto-b2-adjacent.json",
+      "after": "auto-b2-adjacent-after.json",
       "original": "PASS",
       "fixed": "PASS",
       "mycard_fixed": "PASS",
