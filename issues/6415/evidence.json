@@ -210,7 +210,7 @@
     {
       "kind": "adjacent",
       "before": "auto-s14957440-adjacent.json",
-      "after": "auto-s14957440-adjacent.json",
+      "after": "auto-s14957440-adjacent-after.json",
       "original": "PASS",
       "fixed": "PASS",
       "mycard_fixed": "PASS",

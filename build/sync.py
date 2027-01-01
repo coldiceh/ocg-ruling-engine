@@ -14,6 +14,7 @@ commits, and the cards the new pre-release and database commits add or remove.
 A git command that fails prints git's own message; commands that reach a remote are tried up to 3 times.
 """
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -55,8 +56,17 @@ def net(*args, cwd=None, pauses=(15, 30)):
     return run(*args, cwd=cwd)
 
 
+def git_url(url):
+    """Use MyCard GitLab's clone endpoint directly. Keep the web URL for comparison links."""
+    if url.startswith("https://code.moenext.com/"):
+        url = url.rstrip("/")
+        if not url.endswith(".git"):
+            return url + ".git"
+    return url
+
+
 def ls_remote(url, ref):
-    out = net("git", "ls-remote", url, ref).split()
+    out = net("git", "ls-remote", git_url(url), ref).split()
     if not out:
         raise SystemExit(f"{url}: no {ref}")
     return out[0]
@@ -68,11 +78,16 @@ class Fetcher:
     def __init__(self, root):
         self.root, self.repos = root, {}
 
+    def init(self, path, url):
+        run("git", "init", "-q", path)
+        # Hash and merge the same bytes on Windows as on the Linux runner.
+        run("git", "-C", path, "config", "--local", "core.autocrlf", "false")
+        run("git", "-C", path, "remote", "add", "origin", git_url(url))
+
     def repo(self, url):
         if url not in self.repos:
             path = os.path.join(self.root, f"r{len(self.repos)}")
-            run("git", "init", "-q", path)
-            run("git", "-C", path, "remote", "add", "origin", url)
+            self.init(path, url)
             self.repos[url] = path
         return self.repos[url]
 
@@ -90,8 +105,7 @@ class Fetcher:
     def files(self, url, sha, patterns):
         """Checkout of only these paths at sha, in a fresh directory."""
         path = os.path.join(self.root, f"w{len(os.listdir(self.root))}")
-        run("git", "init", "-q", path)
-        run("git", "-C", path, "remote", "add", "origin", url)
+        self.init(path, url)
         net("git", "-C", path, "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", sha)
         run("git", "-C", path, "sparse-checkout", "set", "--no-cone", *patterns)
         # The fetch left out file contents (blob:none): the checkout downloads them.
@@ -133,7 +147,7 @@ def latest(v, fx):
         path = fx.files(v["database"]["repository"], new["database"]["commit"], ["/" + f for f in DB_FILES])
         new["database"]["sha256"] = {f: sha256(os.path.join(path, f)) for f in DB_FILES}
 
-    new["client_check"]["date"] = run("date", "-u", "+%Y-%m-%d").strip()
+    new["client_check"]["date"] = datetime.now(timezone.utc).date().isoformat()
     new["client_check"]["client"] = client
     new["client_check"]["server"] = server
     new["client_check"]["server_pins_match"] = pins[server] == pins[client]

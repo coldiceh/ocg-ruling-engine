@@ -143,5 +143,25 @@
     "file": "fixes-stable-5af6befa.tar.gz",
     "sha256": "5af6befa60b28e46475c617b831cc4c0248c42748edc6f4071a3eb46b6d0b72a",
     "files": 808
+  },
+  "stable-base-7612bf8-72d5a7e-c1b5a30-fd60f061": {
+    "file": "stable-base-7612bf8-72d5a7e-c1b5a30-fd60f061.tar.gz",
+    "sha256": "fd60f061d349b571c407746b83b3aa55055787d5a55e0efaecc7dc7528499f60",
+    "files": 13797
+  },
+  "prerelease-d856923-4e0ceb82": {
+    "file": "prerelease-d856923-4e0ceb82.tar.gz",
+    "sha256": "4e0ceb82c4f1938fad3fdde4cfb8d07250f3b50d887c4000b3d3c2d2a873d199",
+    "files": 85
+  },
+  "fixes-stable-26238191": {
+    "file": "fixes-stable-26238191.tar.gz",
+    "sha256": "2623819199b8ca46be941f40e97c674cfeabb5f7fa6ab3ba6d6aa1728dbc974b",
+    "files": 803
+  },
+  "fixes-prerelease-26238191": {
+    "file": "fixes-prerelease-26238191.tar.gz",
+    "sha256": "2623819199b8ca46be941f40e97c674cfeabb5f7fa6ab3ba6d6aa1728dbc974b",
+    "files": 803
   }
 }

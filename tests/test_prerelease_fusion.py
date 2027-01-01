@@ -62,20 +62,20 @@ class PrereleaseFusion(unittest.TestCase):
             [(89943723, "mzone", "grave"), (21844576, "deck", "grave")], [pick(83764718)])
 
     def test_cubic_thunder(self):
-        # 方界雷霆 — revive Vijam, then choose the optional Fusion.
-        summoned = self.fuse(100275004, 28395288, {
-            "grave": [100275004, 15610297], "hand": [30270176, 30270176]},
+        # 方界雷霆 (formerly 100275004) — revive Vijam, then choose the optional Fusion.
+        summoned = self.fuse(35848331, 28395288, {
+            "grave": [35848331, 15610297], "hand": [30270176, 30270176]},
             [(15610297, "mzone", "grave"), (30270176, "hand", "grave"), (30270176, "hand", "grave")],
             [pick(15610297), attack(), step("yesno", answer=True)])
         self.assertEqual(summoned, [15610297, 28395288])
 
     def test_high_speed_chant(self):
-        # 高速咏唱 — choose Fusion, paying with the spare card.
-        self.fuse(100275009, 35809262, {
-            "szone": [{"code": 100275009, "seq": 0, "position": "facedown"}],
+        # 高速咏唱 (formerly 100275009) — choose Fusion, paying with the spare card.
+        self.fuse(93509597, 35809262, {
+            "szone": [{"code": 93509597, "seq": 0, "position": "facedown"}],
             "hand": [83764718, 21844576, 58932615]},
             [(21844576, "hand", "grave"), (58932615, "hand", "grave")],
-            [step("select_option", option=100275009 * 16 + 2), pick(83764718)])
+            [step("select_option", option=93509597 * 16 + 2), pick(83764718)])
 
     def test_neo_chaos_form(self):
         # 真混沌形态 — Blue-Eyes White Dragons from different locations.
